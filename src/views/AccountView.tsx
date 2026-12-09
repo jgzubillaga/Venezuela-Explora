@@ -12,6 +12,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { PageHeader } from '../components/ui/DesignSystem';
+import { JgzLogo } from '../components/brand/JgzLogo';
 
 interface AccountViewProps {
   usuario: UsuarioActual;
@@ -182,6 +183,29 @@ export const AccountView: React.FC<AccountViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Tarjeta del creador de A MANO */}
+      <section
+        aria-label="Sobre el creador de A MANO"
+        className="bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-6 shadow-xs"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+          <div className="w-16 h-16 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] flex items-center justify-center shrink-0">
+            <JgzLogo className="w-12 h-12" />
+          </div>
+          <div className="space-y-1 min-w-0">
+            <h3 className="text-base font-black text-[#0F172A] dark:text-[#F8FAFC] tracking-tight">
+              Juan Gerardo Zubillaga
+            </h3>
+            <p className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA]">
+              Creador y desarrollador de A MANO
+            </p>
+            <p className="text-xs text-[#475569] dark:text-[#CBD5E1] leading-relaxed max-w-2xl">
+              A MANO reúne en una aplicación rápida, clara y funcional incluso sin conexión las herramientas de cálculo, finanzas, nutrición, territorio y utilidad diaria pensadas para tener todo lo esencial en un solo lugar.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };
