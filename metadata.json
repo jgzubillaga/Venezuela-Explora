@@ -1,0 +1,6 @@
+{
+  "name": "Venezuela Explora",
+  "description": "Plataforma digital de información territorial, demográfica, documental y empresarial de Venezuela.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

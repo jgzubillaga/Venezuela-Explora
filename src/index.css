@@ -1,0 +1,361 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Paleta Oficial A MANO — Grafito & Cobalto (Modo Claro por defecto) */
+    --bg-app: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #F1F5F9;
+    --border-default: #E2E8F0;
+    --border-hover: #93C5FD;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --accent-primary: #2563EB;
+    --accent-hover: #1D4ED8;
+    --accent-soft: #EFF6FF;
+
+    /* Tokens Semánticos compatibles */
+    --amano-bg: var(--bg-app);
+    --amano-surface: var(--bg-card);
+    --amano-surface-elevated: var(--bg-card);
+    --amano-text: var(--text-primary);
+    --amano-muted: var(--text-secondary);
+    --amano-border: var(--border-default);
+    --amano-accent: var(--accent-primary);
+
+    /* Tipografía única oficial: Overlock */
+    --font-display: 'Overlock', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Overlock', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* Compatibilidad para sub-vistas integradas */
+    --vzla-blue: #2563EB;
+    --vzla-blue-light: #1D4ED8;
+    --vzla-yellow: #EAB308;
+    --vzla-red: #EF4444;
+    --vzla-bg: var(--bg-app);
+    --vzla-surface: var(--bg-card);
+    --vzla-text: var(--text-primary);
+    --vzla-muted: var(--text-secondary);
+    --vzla-border: var(--border-default);
+  }
+
+  .dark {
+    /* Paleta Oficial A MANO — Grafito & Cobalto (Modo Oscuro) */
+    --bg-app: #0B1120;
+    --bg-card: #1E293B;
+    --bg-subtle: #0F172A;
+    --border-default: #334155;
+    --border-hover: #60A5FA;
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --accent-primary: #3B82F6;
+    --accent-hover: #2563EB;
+    --accent-soft: rgba(59, 130, 246, 0.16);
+
+    --amano-bg: var(--bg-app);
+    --amano-surface: var(--bg-card);
+    --amano-surface-elevated: var(--bg-card);
+    --amano-text: var(--text-primary);
+    --amano-muted: var(--text-secondary);
+    --amano-border: var(--border-default);
+    --amano-accent: var(--accent-primary);
+
+    --vzla-bg: var(--bg-app);
+    --vzla-surface: var(--bg-card);
+    --vzla-text: var(--text-primary);
+    --vzla-muted: var(--text-secondary);
+    --vzla-border: var(--border-default);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Evitar zoom automático en inputs en móviles (iOS/Android) */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
+  /* Accesibilidad: foco visible claro en Azul Cobalto */
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  /* Mejor tacto en dispositivos móviles */
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: rgba(37, 99, 235, 0.14);
+  }
+}
+
+/* Clases tipográficas unificadas en Overlock */
+.font-marmelad,
+.font-voltaire,
+.font-overlock,
+.font-body {
+  font-family: var(--font-display);
+}
+
+/* Adaptación limpia en modo oscuro (Grafito & Cobalto) para sub-vistas integradas */
+.dark .amano-legacy-view .bg-white {
+  background-color: #1E293B;
+}
+.dark .amano-legacy-view .bg-slate-50,
+.dark .amano-legacy-view .bg-slate-50\/70,
+.dark .amano-legacy-view .bg-slate-50\/80,
+.dark .amano-legacy-view .bg-\[\#F6F8FB\],
+.dark .amano-legacy-view .bg-\[\#F5F8FC\] {
+  background-color: #0F172A;
+}
+.dark .amano-legacy-view .bg-slate-100 {
+  background-color: #162033;
+}
+.dark .amano-legacy-view .border-slate-200,
+.dark .amano-legacy-view .border-slate-200\/90,
+.dark .amano-legacy-view .border-slate-200\/80,
+.dark .amano-legacy-view .border-slate-100,
+.dark .amano-legacy-view .border-slate-300 {
+  border-color: #334155;
+}
+.dark .amano-legacy-view .text-slate-900,
+.dark .amano-legacy-view .text-slate-800,
+.dark .amano-legacy-view .text-\[\#17243A\],
+.dark .amano-legacy-view .text-\[\#00277A\] {
+  color: #F8FAFC;
+}
+.dark .amano-legacy-view .text-slate-700,
+.dark .amano-legacy-view .text-slate-600 {
+  color: #CBD5E1;
+}
+.dark .amano-legacy-view .text-slate-500,
+.dark .amano-legacy-view .text-slate-400 {
+  color: #94A3B8;
+}
+.dark .amano-legacy-view .text-\[\#0050B8\] {
+  color: #60A5FA;
+}
+.dark .amano-legacy-view .bg-blue-50,
+.dark .amano-legacy-view .bg-blue-50\/80,
+.dark .amano-legacy-view .bg-blue-50\/70,
+.dark .amano-legacy-view .bg-blue-50\/50 {
+  background-color: rgba(59, 130, 246, 0.16);
+}
+.dark .amano-legacy-view .bg-\[\#00277A\] {
+  background-color: #2563EB;
+}
+.dark .amano-legacy-view input,
+.dark .amano-legacy-view select,
+.dark .amano-legacy-view textarea {
+  background-color: #0F172A;
+  color: #F8FAFC;
+  border-color: #334155;
+}
+
+/* Soporte para áreas seguras en dispositivos móviles (iOS/Android PWA) */
+.pb-safe {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+/* Ocultar barras de desplazamiento en contenedores horizontales limpios */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Microinteracciones y transiciones suaves (solo propiedades de compositor) */
+button:not(:disabled) {
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+@keyframes vxFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vxSheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes amanoBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes amanoToastUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes amanoCardPop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes amanoCheckPop {
+  0% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes vxDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.vx-view-enter {
+  animation: vxFadeSlideIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.vx-sheet-enter {
+  animation: vxSheetUp 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.amano-backdrop-enter {
+  animation: amanoBackdropFade 160ms ease-out both;
+}
+
+.amano-toast-enter {
+  animation: amanoToastUp 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.amano-card-enter {
+  animation: amanoCardPop 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.amano-check-pop {
+  animation: amanoCheckPop 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.vx-dropdown-enter {
+  animation: vxDropdownIn 140ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Respeto estricto a preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  button:not(:disabled):active {
+    transform: none !important;
+  }
+  .vx-view-enter,
+  .vx-sheet-enter,
+  .vx-dropdown-enter,
+  .amano-backdrop-enter,
+  .amano-toast-enter,
+  .amano-card-enter,
+  .amano-check-pop {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Scrollbar sutil en escritorio */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

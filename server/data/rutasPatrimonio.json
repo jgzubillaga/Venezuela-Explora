@@ -1,0 +1,4855 @@
+{
+  "fuente": "Rutas Venezuela (Grupo 4 + SBD_G9 + Proyecto BD Agudelo/Alburjas)",
+  "hitos": [
+    {
+      "id": "hito-1",
+      "nombre": "Plaza Bolívar de Caracas",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "Catedral",
+      "latitud": 10.5061,
+      "longitud": -66.9146,
+      "elevacionM": 920,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "histórico",
+        "urbano",
+        "Histórico",
+        "Recreación"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-CCS-PLZ-001",
+      "eventos": [
+        {
+          "nombre": "Aniversario de la Fundación de Caracas",
+          "inicio": "2027-07-25",
+          "fin": "2027-07-26"
+        }
+      ]
+    },
+    {
+      "id": "hito-2",
+      "nombre": "Catedral de Caracas",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "Catedral",
+      "latitud": 10.5063,
+      "longitud": -66.9144,
+      "elevacionM": 920,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "religioso",
+        "histórico",
+        "arquitectura",
+        "Religioso",
+        "Arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-CCS-CAT-001",
+      "eventos": [
+        {
+          "nombre": "Aniversario de la Fundación de Caracas",
+          "inicio": "2027-07-25",
+          "fin": "2027-07-26"
+        }
+      ],
+      "recursosRA": [
+        {
+          "archivo": "catedral_caracas_fachada_colonial.glb",
+          "formato": "glb",
+          "bytes": 15200000,
+          "radioM": 30
+        }
+      ]
+    },
+    {
+      "id": "hito-3",
+      "nombre": "Casa Natal del Libertador",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "Catedral",
+      "latitud": 10.5059,
+      "longitud": -66.9152,
+      "elevacionM": 920,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "histórico",
+        "museo"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-CCS-NAT-001",
+      "eventos": []
+    },
+    {
+      "id": "hito-4",
+      "nombre": "Capitolio Nacional",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "Catedral",
+      "latitud": 10.5064,
+      "longitud": -66.9137,
+      "elevacionM": 920,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "histórico",
+        "arquitectura",
+        "Arquitectura",
+        "Histórico"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "capitolio_original_1873.gltf",
+      "eventos": [],
+      "recursosRA": [
+        {
+          "archivo": "capitolio_original_1873.gltf",
+          "formato": "gltf",
+          "bytes": 9800000,
+          "radioM": 35
+        }
+      ]
+    },
+    {
+      "id": "hito-5",
+      "nombre": "Panteón Nacional",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "Altagracia",
+      "latitud": 10.5124,
+      "longitud": -66.9109,
+      "elevacionM": 940,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "histórico",
+        "museo",
+        "Histórico",
+        "Arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-CCS-PAN-001",
+      "eventos": [
+        {
+          "nombre": "Guardia de honor y ofrenda floral",
+          "inicio": "2026-12-17 10:00",
+          "fin": "2026-12-17 11:30"
+        }
+      ],
+      "recursosRA": [
+        {
+          "archivo": "panteon_nacional_reconstruccion.glb",
+          "formato": "glb",
+          "bytes": 18500000,
+          "radioM": 25
+        },
+        {
+          "archivo": "panteon_nacional_reconstruccion.glb",
+          "formato": "glb",
+          "bytes": 18500000,
+          "radioM": 20
+        }
+      ]
+    },
+    {
+      "id": "hito-6",
+      "nombre": "Teatro Teresa Carreño",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "Santa Teresa",
+      "latitud": 10.5005,
+      "longitud": -66.9023,
+      "elevacionM": 900,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "cultural",
+        "arquitectura",
+        "Cultural",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": [
+        {
+          "nombre": "Festival de Música en el Teresa Carreño",
+          "inicio": "2026-12-10",
+          "fin": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "hito-7",
+      "nombre": "Quinta de Anauco",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "San Bernardino",
+      "latitud": 10.519,
+      "longitud": -66.896,
+      "elevacionM": 960,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "museo",
+        "histórico",
+        "cultural",
+        "Museos",
+        "Histórico"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-CCS-ANA-001",
+      "eventos": []
+    },
+    {
+      "id": "hito-8",
+      "nombre": "Plaza Altamira",
+      "estado": "Miranda",
+      "estadoId": "miranda",
+      "municipio": "Chacao",
+      "parroquia": "Chacao",
+      "latitud": 10.4975,
+      "longitud": -66.8484,
+      "elevacionM": 920,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "urbano",
+        "Recreación",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-9",
+      "nombre": "Casco Histórico de El Hatillo",
+      "estado": "Miranda",
+      "estadoId": "miranda",
+      "municipio": "El Hatillo",
+      "parroquia": "El Hatillo",
+      "latitud": 10.427,
+      "longitud": -66.8256,
+      "elevacionM": 1000,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "histórico",
+        "urbano",
+        "gastronómico"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": [
+        {
+          "nombre": "Navidad en El Hatillo",
+          "inicio": "2026-12-01",
+          "fin": "2027-01-06"
+        }
+      ]
+    },
+    {
+      "id": "hito-10",
+      "nombre": "Iglesia Santa Rosa de Lima de El Hatillo",
+      "estado": "Miranda",
+      "estadoId": "miranda",
+      "municipio": "El Hatillo",
+      "parroquia": "El Hatillo",
+      "latitud": 10.4268,
+      "longitud": -66.8254,
+      "elevacionM": 1000,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "religioso",
+        "arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": [
+        {
+          "nombre": "Navidad en El Hatillo",
+          "inicio": "2026-12-01",
+          "fin": "2027-01-06"
+        }
+      ]
+    },
+    {
+      "id": "hito-11",
+      "nombre": "Casco Histórico de Petare",
+      "estado": "Miranda",
+      "estadoId": "miranda",
+      "municipio": "Sucre",
+      "parroquia": "Petare",
+      "latitud": 10.479,
+      "longitud": -66.807,
+      "elevacionM": 880,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "histórico",
+        "urbano",
+        "Histórico",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-12",
+      "nombre": "Plaza Bolívar de Mérida",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "parroquia": "Sagrario",
+      "latitud": 8.5896,
+      "longitud": -71.1561,
+      "elevacionM": 1630,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "histórico",
+        "urbano",
+        "Histórico",
+        "Recreación"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": [
+        {
+          "nombre": "Feria del Sol de Mérida",
+          "inicio": "2027-02-21",
+          "fin": "2027-02-28"
+        }
+      ]
+    },
+    {
+      "id": "hito-13",
+      "nombre": "Catedral de Mérida",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "parroquia": "Sagrario",
+      "latitud": 8.5897,
+      "longitud": -71.1552,
+      "elevacionM": 1630,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "religioso",
+        "arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-MER-CAT-001",
+      "eventos": [
+        {
+          "nombre": "Feria del Sol de Mérida",
+          "inicio": "2027-02-21",
+          "fin": "2027-02-28"
+        }
+      ]
+    },
+    {
+      "id": "hito-14",
+      "nombre": "Teleférico de Mérida (Estación Barinitas)",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "parroquia": "Milla",
+      "latitud": 8.5953,
+      "longitud": -71.1467,
+      "elevacionM": 1577,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "aventura",
+        "naturaleza",
+        "Aventura",
+        "Recreación"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "teleferico_merida_estacion_barinitas.glb",
+      "eventos": [],
+      "recursosRA": [
+        {
+          "archivo": "teleferico_merida_estacion_barinitas.glb",
+          "formato": "glb",
+          "bytes": 7200000,
+          "radioM": 40
+        }
+      ]
+    },
+    {
+      "id": "hito-15",
+      "nombre": "Parque Los Chorros de Milla",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "parroquia": "Milla",
+      "latitud": 8.6137,
+      "longitud": -71.1658,
+      "elevacionM": 1700,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "naturaleza"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-16",
+      "nombre": "Laguna de Mucubají",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Rangel",
+      "parroquia": "Apartaderos",
+      "latitud": 8.7944,
+      "longitud": -70.8317,
+      "elevacionM": 3600,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "naturaleza",
+        "aventura",
+        "Natural",
+        "Aventura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-17",
+      "nombre": "Capilla de Piedra de San Rafael de Mucuchíes",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Rangel",
+      "parroquia": "San Rafael",
+      "latitud": 8.8213,
+      "longitud": -70.9498,
+      "elevacionM": 3140,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "religioso",
+        "arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-18",
+      "nombre": "Catedral de Coro",
+      "estado": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Miranda",
+      "parroquia": "Santa Ana",
+      "latitud": 11.4044,
+      "longitud": -69.673,
+      "elevacionM": 15,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "religioso",
+        "histórico",
+        "arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-COR-CAT-001",
+      "eventos": [
+        {
+          "nombre": "Semana Santa en Coro",
+          "inicio": "2027-03-21",
+          "fin": "2027-03-28"
+        }
+      ]
+    },
+    {
+      "id": "hito-19",
+      "nombre": "Casa de las Ventanas de Hierro",
+      "estado": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Miranda",
+      "parroquia": "Santa Ana",
+      "latitud": 11.4048,
+      "longitud": -69.6727,
+      "elevacionM": 15,
+      "estadoOperativo": "clausurado temporalmente",
+      "libreAcceso": false,
+      "categorias": [
+        "histórico",
+        "arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-COR-VEN-001",
+      "eventos": [
+        {
+          "nombre": "Semana Santa en Coro",
+          "inicio": "2027-03-21",
+          "fin": "2027-03-28"
+        }
+      ]
+    },
+    {
+      "id": "hito-20",
+      "nombre": "Museo de Arte de Coro",
+      "estado": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Miranda",
+      "parroquia": "Santa Ana",
+      "latitud": 11.4041,
+      "longitud": -69.6741,
+      "elevacionM": 15,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "museo",
+        "cultural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-21",
+      "nombre": "Parque Nacional Los Médanos de Coro",
+      "estado": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Miranda",
+      "parroquia": "San Antonio",
+      "latitud": 11.4369,
+      "longitud": -69.6783,
+      "elevacionM": 10,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "naturaleza",
+        "aventura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-22",
+      "nombre": "Parque Nacional Morrocoy",
+      "estado": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Silva",
+      "parroquia": "Tucacas",
+      "latitud": 10.8083,
+      "longitud": -68.233,
+      "elevacionM": 2,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "naturaleza",
+        "aventura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-23",
+      "nombre": "Catedral de Ciudad Bolívar",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Heres",
+      "parroquia": "Catedral",
+      "latitud": 8.1281,
+      "longitud": -63.548,
+      "elevacionM": 55,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "religioso",
+        "histórico"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-24",
+      "nombre": "Casa del Congreso de Angostura",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Heres",
+      "parroquia": "Catedral",
+      "latitud": 8.1273,
+      "longitud": -63.549,
+      "elevacionM": 55,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "museo",
+        "histórico"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-CBO-CON-001",
+      "eventos": [
+        {
+          "nombre": "Festival de la Cultura Orinoquense",
+          "inicio": "2026-12-04",
+          "fin": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "hito-25",
+      "nombre": "Paseo Orinoco",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Heres",
+      "parroquia": "Catedral",
+      "latitud": 8.1275,
+      "longitud": -63.5462,
+      "elevacionM": 40,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "urbano",
+        "histórico"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": [
+        {
+          "nombre": "Festival de la Cultura Orinoquense",
+          "inicio": "2026-12-04",
+          "fin": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "hito-26",
+      "nombre": "Museo de Arte Moderno Jesús Soto",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Heres",
+      "parroquia": "Vista Hermosa",
+      "latitud": 8.1292,
+      "longitud": -63.547,
+      "elevacionM": 60,
+      "estadoOperativo": "clausurado temporalmente",
+      "libreAcceso": false,
+      "categorias": [
+        "cultural",
+        "museo"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-27",
+      "nombre": "Parque Cachamay",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Caroní",
+      "parroquia": "Cachamay",
+      "latitud": 8.2972,
+      "longitud": -62.7542,
+      "elevacionM": 130,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "naturaleza"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-28",
+      "nombre": "Parque La Llovizna",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Caroní",
+      "parroquia": "Unare",
+      "latitud": 8.2778,
+      "longitud": -62.7589,
+      "elevacionM": 120,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "naturaleza",
+        "Natural",
+        "Recreación"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-29",
+      "nombre": "Salto Ángel",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Gran Sabana",
+      "parroquia": "Santa Elena de Uairén",
+      "latitud": 5.9676,
+      "longitud": -62.5361,
+      "elevacionM": 979,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "naturaleza",
+        "aventura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-30",
+      "nombre": "Quebrada de Jaspe",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Gran Sabana",
+      "parroquia": "Santa Elena de Uairén",
+      "latitud": 4.7,
+      "longitud": -61.05,
+      "elevacionM": 900,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "naturaleza",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-31",
+      "nombre": "Castillo de San Antonio de la Eminencia",
+      "estado": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Sucre",
+      "parroquia": "Altagracia",
+      "latitud": 10.462,
+      "longitud": -64.183,
+      "elevacionM": 45,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "histórico",
+        "arquitectura",
+        "Histórico",
+        "Arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-CUM-SAE-001",
+      "eventos": []
+    },
+    {
+      "id": "hito-32",
+      "nombre": "Castillo de Santa María de la Cabeza",
+      "estado": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Sucre",
+      "parroquia": "Santa Inés",
+      "latitud": 10.46,
+      "longitud": -64.178,
+      "elevacionM": 30,
+      "estadoOperativo": "en restauración",
+      "libreAcceso": false,
+      "categorias": [
+        "histórico",
+        "arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-33",
+      "nombre": "Plaza Bolívar de Cumaná",
+      "estado": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Sucre",
+      "parroquia": "Altagracia",
+      "latitud": 10.4575,
+      "longitud": -64.1749,
+      "elevacionM": 10,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "histórico",
+        "urbano"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-34",
+      "nombre": "Casa Natal del Mariscal Sucre",
+      "estado": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Sucre",
+      "parroquia": "Altagracia",
+      "latitud": 10.4561,
+      "longitud": -64.1752,
+      "elevacionM": 10,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "museo",
+        "histórico"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": [
+        {
+          "nombre": "Noche de Museos de Cumaná",
+          "inicio": "2026-12-18",
+          "fin": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "hito-35",
+      "nombre": "Castillo de Santiago de León de Araya",
+      "estado": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Cruz Salmerón Acosta",
+      "parroquia": "Araya",
+      "latitud": 10.5755,
+      "longitud": -64.2594,
+      "elevacionM": 5,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "histórico",
+        "arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-ARA-CAS-001",
+      "eventos": []
+    },
+    {
+      "id": "hito-36",
+      "nombre": "Catedral de Santa Rosa de Lima de Carúpano",
+      "estado": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Bermúdez",
+      "parroquia": "Santa Rosa",
+      "latitud": 10.6683,
+      "longitud": -63.249,
+      "elevacionM": 5,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "religioso",
+        "arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": [
+        {
+          "nombre": "Carnaval de Carúpano",
+          "inicio": "2027-02-06",
+          "fin": "2027-02-09"
+        }
+      ]
+    },
+    {
+      "id": "hito-37",
+      "nombre": "Hacienda Bukare",
+      "estado": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Arismendi",
+      "parroquia": "Río Caribe",
+      "latitud": 10.718,
+      "longitud": -63.095,
+      "elevacionM": 60,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "gastronómico",
+        "cultural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-38",
+      "nombre": "Plaza Bolívar de Maracaibo",
+      "estado": "Zulia",
+      "estadoId": "zulia",
+      "municipio": "Maracaibo",
+      "parroquia": "Bolívar",
+      "latitud": 10.6409,
+      "longitud": -71.6123,
+      "elevacionM": 6,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "histórico",
+        "urbano"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-39",
+      "nombre": "Catedral de Maracaibo",
+      "estado": "Zulia",
+      "estadoId": "zulia",
+      "municipio": "Maracaibo",
+      "parroquia": "Bolívar",
+      "latitud": 10.6411,
+      "longitud": -71.6129,
+      "elevacionM": 6,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "religioso",
+        "histórico"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-40",
+      "nombre": "Teatro Baralt",
+      "estado": "Zulia",
+      "estadoId": "zulia",
+      "municipio": "Maracaibo",
+      "parroquia": "Bolívar",
+      "latitud": 10.6409,
+      "longitud": -71.611,
+      "elevacionM": 6,
+      "estadoOperativo": "en restauración",
+      "libreAcceso": false,
+      "categorias": [
+        "cultural",
+        "arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-MCB-BAR-001",
+      "eventos": []
+    },
+    {
+      "id": "hito-41",
+      "nombre": "Basílica de Nuestra Señora de Chiquinquirá",
+      "estado": "Zulia",
+      "estadoId": "zulia",
+      "municipio": "Maracaibo",
+      "parroquia": "Chiquinquirá",
+      "latitud": 10.6657,
+      "longitud": -71.6227,
+      "elevacionM": 8,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "religioso",
+        "arquitectura",
+        "Religioso",
+        "Arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "basilica_chinita_original.glb",
+      "eventos": [
+        {
+          "nombre": "Feria de la Chinita",
+          "inicio": "2026-11-11",
+          "fin": "2026-11-18"
+        }
+      ],
+      "recursosRA": [
+        {
+          "archivo": "basilica_chinita_original.glb",
+          "formato": "glb",
+          "bytes": 10100000,
+          "radioM": 30
+        }
+      ]
+    },
+    {
+      "id": "hito-42",
+      "nombre": "Barrio Santa Lucía",
+      "estado": "Zulia",
+      "estadoId": "zulia",
+      "municipio": "Maracaibo",
+      "parroquia": "Santa Lucía",
+      "latitud": 10.6384,
+      "longitud": -71.617,
+      "elevacionM": 6,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "histórico",
+        "urbano",
+        "Histórico",
+        "Cultural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-43",
+      "nombre": "Castillo de Santa Rosa de la Eminencia",
+      "estado": "Nueva Esparta",
+      "estadoId": "nueva-esparta",
+      "municipio": "Arismendi",
+      "parroquia": "La Asunción",
+      "latitud": 11.0319,
+      "longitud": -63.8632,
+      "elevacionM": 100,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "histórico",
+        "arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-NES-SRE-001",
+      "eventos": []
+    },
+    {
+      "id": "hito-44",
+      "nombre": "Catedral de La Asunción",
+      "estado": "Nueva Esparta",
+      "estadoId": "nueva-esparta",
+      "municipio": "Arismendi",
+      "parroquia": "La Asunción",
+      "latitud": 11.0308,
+      "longitud": -63.8625,
+      "elevacionM": 100,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "religioso",
+        "histórico"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": []
+    },
+    {
+      "id": "hito-45",
+      "nombre": "Castillo San Carlos de Borromeo",
+      "estado": "Nueva Esparta",
+      "estadoId": "nueva-esparta",
+      "municipio": "Maneiro",
+      "parroquia": "Pampatar",
+      "latitud": 10.996,
+      "longitud": -63.796,
+      "elevacionM": 3,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "histórico",
+        "arquitectura",
+        "Histórico",
+        "Arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "RA-NES-SCB-001",
+      "eventos": [],
+      "recursosRA": [
+        {
+          "archivo": "castillo_san_carlos_borromeo.obj",
+          "formato": "obj",
+          "bytes": 22000000,
+          "radioM": 50
+        }
+      ]
+    },
+    {
+      "id": "hito-46",
+      "nombre": "Basílica Menor Nuestra Señora del Valle",
+      "estado": "Nueva Esparta",
+      "estadoId": "nueva-esparta",
+      "municipio": "García",
+      "parroquia": "El Valle del Espíritu Santo",
+      "latitud": 11.0045,
+      "longitud": -63.88,
+      "elevacionM": 40,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "religioso",
+        "arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "eventos": [
+        {
+          "nombre": "Fiestas de la Virgen del Valle",
+          "inicio": "2027-09-08",
+          "fin": "2027-09-09"
+        }
+      ]
+    },
+    {
+      "id": "bd-hito-2",
+      "nombre": "Casa Natal de Simón Bolívar",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "Catedral",
+      "latitud": 10.5063,
+      "longitud": -66.9147,
+      "elevacionM": 915,
+      "estadoOperativo": "en restauración",
+      "libreAcceso": false,
+      "categorias": [
+        "Histórico",
+        "Museos"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "casa_natal_bolivar_1783.glb",
+      "recursosRA": [
+        {
+          "archivo": "casa_natal_bolivar_1783.glb",
+          "formato": "glb",
+          "bytes": 12400000,
+          "radioM": 15
+        }
+      ],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-5",
+      "nombre": "Museo Sacro de la Catedral",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "Catedral",
+      "latitud": 10.5063,
+      "longitud": -66.9139,
+      "elevacionM": 915,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Museos",
+        "Religioso"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-7",
+      "nombre": "Teleférico Waraira Repano (Estación Maripérez)",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "San Bernardino",
+      "latitud": 10.5156,
+      "longitud": -66.8995,
+      "elevacionM": 960,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Aventura",
+        "Recreación"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-9",
+      "nombre": "Parque Los Caobos",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "El Recreo",
+      "latitud": 10.5011,
+      "longitud": -66.8965,
+      "elevacionM": 910,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Recreación",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-10",
+      "nombre": "Museo de Bellas Artes",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "El Recreo",
+      "latitud": 10.5007,
+      "longitud": -66.897,
+      "elevacionM": 910,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Museos",
+        "Cultural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": [
+        {
+          "nombre": "Exposición: arte moderno venezolano",
+          "inicio": "2026-11-20 10:00",
+          "fin": "2027-01-20 17:00"
+        }
+      ]
+    },
+    {
+      "id": "bd-hito-12",
+      "nombre": "Cuartel de la Montaña",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "23 de Enero",
+      "latitud": 10.5083,
+      "longitud": -66.9276,
+      "elevacionM": 935,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Histórico"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-13",
+      "nombre": "Mercado de Quinta Crespo",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "Altagracia",
+      "latitud": 10.51,
+      "longitud": -66.923,
+      "elevacionM": 925,
+      "estadoOperativo": "clausurado temporalmente",
+      "libreAcceso": false,
+      "categorias": [
+        "Mercados y artesanía",
+        "Gastronómico"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-14",
+      "nombre": "Antiguo Cine Rialto (demo)",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "La Pastora",
+      "latitud": 10.5143,
+      "longitud": -66.9128,
+      "elevacionM": 930,
+      "estadoOperativo": "cerrado permanentemente",
+      "libreAcceso": false,
+      "categorias": [
+        "Arquitectura",
+        "Cultural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-15",
+      "nombre": "Iglesia de La Candelaria",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "Candelaria",
+      "latitud": 10.5033,
+      "longitud": -66.9082,
+      "elevacionM": 912,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Religioso",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-16",
+      "nombre": "Museo Bolivariano",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "parroquia": "Catedral",
+      "latitud": 10.5063,
+      "longitud": -66.9147,
+      "elevacionM": 915,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Museos",
+        "Histórico"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-17",
+      "nombre": "Parque del Este",
+      "estado": "Miranda",
+      "estadoId": "miranda",
+      "municipio": "Sucre",
+      "parroquia": "Leoncio Martínez",
+      "latitud": 10.4975,
+      "longitud": -66.835,
+      "elevacionM": 900,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Natural",
+        "Recreación"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-20",
+      "nombre": "Parque Los Chorros",
+      "estado": "Miranda",
+      "estadoId": "miranda",
+      "municipio": "Sucre",
+      "parroquia": "Leoncio Martínez",
+      "latitud": 10.5233,
+      "longitud": -66.824,
+      "elevacionM": 980,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Natural",
+        "Recreación"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-21",
+      "nombre": "Waraira Repano – Entrada Sabas Nieves",
+      "estado": "Miranda",
+      "estadoId": "miranda",
+      "municipio": "Chacao",
+      "parroquia": "Chacao",
+      "latitud": 10.5285,
+      "longitud": -66.8603,
+      "elevacionM": 1100,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Natural",
+        "Aventura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-22",
+      "nombre": "Plaza Guaicaipuro de Los Teques",
+      "estado": "Miranda",
+      "estadoId": "miranda",
+      "municipio": "Guaicaipuro",
+      "parroquia": "Los Teques",
+      "latitud": 10.3441,
+      "longitud": -67.0419,
+      "elevacionM": 1190,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Histórico",
+        "Recreación"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-23",
+      "nombre": "Plaza Bolívar de Maracay",
+      "estado": "Aragua",
+      "estadoId": "aragua",
+      "municipio": "Girardot",
+      "parroquia": "Madre María de San José",
+      "latitud": 10.2469,
+      "longitud": -67.5958,
+      "elevacionM": 440,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Histórico",
+        "Recreación"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-24",
+      "nombre": "Casco colonial de Choroní",
+      "estado": "Aragua",
+      "estadoId": "aragua",
+      "municipio": "Girardot",
+      "parroquia": "Choroní",
+      "latitud": 10.4965,
+      "longitud": -67.6038,
+      "elevacionM": 20,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Histórico",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-25",
+      "nombre": "Playa Grande de Choroní",
+      "estado": "Aragua",
+      "estadoId": "aragua",
+      "municipio": "Girardot",
+      "parroquia": "Choroní",
+      "latitud": 10.511,
+      "longitud": -67.5994,
+      "elevacionM": 2,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Playas",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-26",
+      "nombre": "Bahía de Cata",
+      "estado": "Aragua",
+      "estadoId": "aragua",
+      "municipio": "Costa de Oro",
+      "parroquia": "Ocumare de la Costa",
+      "latitud": 10.4856,
+      "longitud": -67.77,
+      "elevacionM": 3,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Playas",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-27",
+      "nombre": "Campo de Carabobo",
+      "estado": "Carabobo",
+      "estadoId": "carabobo",
+      "municipio": "Libertador",
+      "parroquia": "Tocuyito",
+      "latitud": 10.17,
+      "longitud": -68.075,
+      "elevacionM": 520,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Histórico",
+        "Museos"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-28",
+      "nombre": "Catedral de Valencia",
+      "estado": "Carabobo",
+      "estadoId": "carabobo",
+      "municipio": "Valencia",
+      "parroquia": "Catedral",
+      "latitud": 10.162,
+      "longitud": -68.0077,
+      "elevacionM": 480,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Religioso",
+        "Arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "catedral_valencia_interior.gltf",
+      "recursosRA": [
+        {
+          "archivo": "catedral_valencia_interior.gltf",
+          "formato": "gltf",
+          "bytes": 13600000,
+          "radioM": 25
+        }
+      ],
+      "eventos": [
+        {
+          "nombre": "Concierto en la Catedral de Valencia",
+          "inicio": "2026-12-19 18:00",
+          "fin": "2026-12-19 20:00"
+        }
+      ]
+    },
+    {
+      "id": "bd-hito-29",
+      "nombre": "Teatro Municipal de Valencia",
+      "estado": "Carabobo",
+      "estadoId": "carabobo",
+      "municipio": "Valencia",
+      "parroquia": "Catedral",
+      "latitud": 10.163,
+      "longitud": -68.009,
+      "elevacionM": 480,
+      "estadoOperativo": "en restauración",
+      "libreAcceso": false,
+      "categorias": [
+        "Cultural",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": [
+        {
+          "nombre": "Reapertura del Teatro Municipal",
+          "inicio": "2027-02-01 19:00",
+          "fin": "2027-02-01 22:00"
+        }
+      ]
+    },
+    {
+      "id": "bd-hito-30",
+      "nombre": "Plaza Bolívar de Valencia",
+      "estado": "Carabobo",
+      "estadoId": "carabobo",
+      "municipio": "Valencia",
+      "parroquia": "Catedral",
+      "latitud": 10.1625,
+      "longitud": -68.0083,
+      "elevacionM": 480,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Histórico",
+        "Recreación"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-31",
+      "nombre": "Castillo San Felipe de Puerto Cabello",
+      "estado": "Carabobo",
+      "estadoId": "carabobo",
+      "municipio": "Puerto Cabello",
+      "parroquia": "Goaigoaza",
+      "latitud": 10.4755,
+      "longitud": -68.015,
+      "elevacionM": 12,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Histórico",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-33",
+      "nombre": "Mirador de la Estación Barinitas",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "parroquia": "Milla",
+      "latitud": 8.5962,
+      "longitud": -71.1475,
+      "elevacionM": 1640,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Recreación",
+        "Natural"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "teleferico_merida_estacion_barinitas.glb",
+      "recursosRA": [
+        {
+          "archivo": "teleferico_merida_estacion_barinitas.glb",
+          "formato": "glb",
+          "bytes": 7200000,
+          "radioM": 25
+        }
+      ],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-35",
+      "nombre": "Catedral Basílica de Mérida",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "parroquia": "Sagrario",
+      "latitud": 8.5894,
+      "longitud": -71.1559,
+      "elevacionM": 1630,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Religioso",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-36",
+      "nombre": "Mercado Principal de Mérida",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "parroquia": "Milla",
+      "latitud": 8.5953,
+      "longitud": -71.1491,
+      "elevacionM": 1635,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Mercados y artesanía",
+        "Gastronómico"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": [
+        {
+          "nombre": "Mercado nocturno de dulces típicos",
+          "inicio": "2026-12-20 17:00",
+          "fin": "2026-12-20 22:00"
+        }
+      ]
+    },
+    {
+      "id": "bd-hito-38",
+      "nombre": "Pueblo de Jají",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Campo Elías",
+      "parroquia": "Jají",
+      "latitud": 8.635,
+      "longitud": -71.215,
+      "elevacionM": 1750,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Histórico",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-39",
+      "nombre": "Catedral de Barquisimeto",
+      "estado": "Lara",
+      "estadoId": "lara",
+      "municipio": "Iribarren",
+      "parroquia": "Concepción",
+      "latitud": 10.0646,
+      "longitud": -69.3235,
+      "elevacionM": 565,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Religioso",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-40",
+      "nombre": "Zoológico y Parque Botánico Bararida",
+      "estado": "Lara",
+      "estadoId": "lara",
+      "municipio": "Iribarren",
+      "parroquia": "Concepción",
+      "latitud": 10.07,
+      "longitud": -69.335,
+      "elevacionM": 560,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Natural",
+        "Recreación"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-41",
+      "nombre": "Parque Nacional Yacambú",
+      "estado": "Lara",
+      "estadoId": "lara",
+      "municipio": "Andrés Eloy Blanco",
+      "parroquia": "Sanare",
+      "latitud": 9.7167,
+      "longitud": -69.6167,
+      "elevacionM": 1500,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Natural",
+        "Aventura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-42",
+      "nombre": "Casco colonial de Coro",
+      "estado": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Miranda",
+      "parroquia": "Santa Ana",
+      "latitud": 11.4045,
+      "longitud": -69.6735,
+      "elevacionM": 15,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Histórico",
+        "Arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "casco_colonial_coro_maqueta.glb",
+      "recursosRA": [
+        {
+          "archivo": "casco_colonial_coro_maqueta.glb",
+          "formato": "glb",
+          "bytes": 25400000,
+          "radioM": 60
+        }
+      ],
+      "eventos": [
+        {
+          "nombre": "Festival de las dunas",
+          "inicio": "2027-01-10 10:00",
+          "fin": "2027-01-10 20:00"
+        }
+      ]
+    },
+    {
+      "id": "bd-hito-43",
+      "nombre": "Médanos de Coro",
+      "estado": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Miranda",
+      "parroquia": "San Antonio",
+      "latitud": 11.445,
+      "longitud": -69.69,
+      "elevacionM": 5,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Natural",
+        "Aventura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-44",
+      "nombre": "Parque Nacional Morrocoy – Cayo Sombrero",
+      "estado": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Silva",
+      "parroquia": "Tucacas",
+      "latitud": 10.86,
+      "longitud": -68.25,
+      "elevacionM": 0,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Playas",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-45",
+      "nombre": "Castillo de Santa Rosa",
+      "estado": "Nueva Esparta",
+      "estadoId": "nueva-esparta",
+      "municipio": "Arismendi",
+      "parroquia": "La Asunción",
+      "latitud": 11.03,
+      "longitud": -63.863,
+      "elevacionM": 90,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Histórico",
+        "Arquitectura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "castillo_santa_rosa_asuncion.glb",
+      "recursosRA": [
+        {
+          "archivo": "castillo_santa_rosa_asuncion.glb",
+          "formato": "glb",
+          "bytes": 11300000,
+          "radioM": 30
+        }
+      ],
+      "eventos": [
+        {
+          "nombre": "Recorrido nocturno por el Castillo de Santa Rosa",
+          "inicio": "2026-12-26 19:00",
+          "fin": "2026-12-26 21:00"
+        }
+      ]
+    },
+    {
+      "id": "bd-hito-47",
+      "nombre": "Basílica de Nuestra Señora del Valle",
+      "estado": "Nueva Esparta",
+      "estadoId": "nueva-esparta",
+      "municipio": "García",
+      "parroquia": "El Valle del Espíritu Santo",
+      "latitud": 11,
+      "longitud": -63.89,
+      "elevacionM": 25,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Religioso",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": [
+        {
+          "nombre": "Procesión de la Inmaculada",
+          "inicio": "2026-12-08 08:00",
+          "fin": "2026-12-08 20:00"
+        }
+      ]
+    },
+    {
+      "id": "bd-hito-48",
+      "nombre": "Playa El Agua",
+      "estado": "Nueva Esparta",
+      "estadoId": "nueva-esparta",
+      "municipio": "Antolín del Campo",
+      "parroquia": "Antolín del Campo",
+      "latitud": 11.15,
+      "longitud": -63.845,
+      "elevacionM": 2,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Playas"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-51",
+      "nombre": "Parque La Marina",
+      "estado": "Zulia",
+      "estadoId": "zulia",
+      "municipio": "Maracaibo",
+      "parroquia": "Chiquinquirá",
+      "latitud": 10.664,
+      "longitud": -71.624,
+      "elevacionM": 5,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Recreación",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-52",
+      "nombre": "Laguna de Sinamaica",
+      "estado": "Zulia",
+      "estadoId": "zulia",
+      "municipio": "Páez",
+      "parroquia": "Sinamaica",
+      "latitud": 11.05,
+      "longitud": -71.88,
+      "elevacionM": 2,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Natural",
+        "Aventura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-53",
+      "nombre": "Catedral de San Cristóbal",
+      "estado": "Táchira",
+      "estadoId": "tachira",
+      "municipio": "San Cristóbal",
+      "parroquia": "San Juan Bautista",
+      "latitud": 7.769,
+      "longitud": -72.2253,
+      "elevacionM": 830,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Religioso",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-54",
+      "nombre": "Basílica de la Virgen de la Consolación de Táriba",
+      "estado": "Táchira",
+      "estadoId": "tachira",
+      "municipio": "Cárdenas",
+      "parroquia": "Táriba",
+      "latitud": 7.819,
+      "longitud": -72.22,
+      "elevacionM": 900,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Religioso",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-55",
+      "nombre": "Catedral de Trujillo",
+      "estado": "Trujillo",
+      "estadoId": "trujillo",
+      "municipio": "Trujillo",
+      "parroquia": "Matriz",
+      "latitud": 9.367,
+      "longitud": -70.435,
+      "elevacionM": 790,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Religioso",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-56",
+      "nombre": "Monumento a la Virgen de la Paz",
+      "estado": "Trujillo",
+      "estadoId": "trujillo",
+      "municipio": "Trujillo",
+      "parroquia": "Chiquinquirá",
+      "latitud": 9.35,
+      "longitud": -70.44,
+      "elevacionM": 1700,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Religioso",
+        "Recreación"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-57",
+      "nombre": "Cueva del Guácharo",
+      "estado": "Monagas",
+      "estadoId": "monagas",
+      "municipio": "Caripe",
+      "parroquia": "Caripe",
+      "latitud": 10.1744,
+      "longitud": -63.5342,
+      "elevacionM": 1100,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Natural",
+        "Aventura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "cueva_guacharo_galeria_principal.glb",
+      "recursosRA": [
+        {
+          "archivo": "cueva_guacharo_galeria_principal.glb",
+          "formato": "glb",
+          "bytes": 31000000,
+          "radioM": 20
+        }
+      ],
+      "eventos": [
+        {
+          "nombre": "Jornada de espeleología familiar",
+          "inicio": "2026-12-13 09:00",
+          "fin": "2026-12-13 14:00"
+        }
+      ]
+    },
+    {
+      "id": "bd-hito-58",
+      "nombre": "Bahía de Mochima",
+      "estado": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Mochima",
+      "parroquia": "Mochima",
+      "latitud": 10.35,
+      "longitud": -64.33,
+      "elevacionM": 3,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Playas",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-60",
+      "nombre": "Paseo Colón",
+      "estado": "Anzoátegui",
+      "estadoId": "anzoategui",
+      "municipio": "Sotillo",
+      "parroquia": "Puerto La Cruz",
+      "latitud": 10.214,
+      "longitud": -64.632,
+      "elevacionM": 5,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Recreación",
+        "Playas"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-61",
+      "nombre": "Salto Ángel (Parque Nacional Canaima)",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Gran Sabana",
+      "parroquia": "Canaima",
+      "latitud": 5.9701,
+      "longitud": -62.5362,
+      "elevacionM": 1000,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Natural",
+        "Aventura"
+      ],
+      "tieneRA": true,
+      "recurso3dId": "salto_angel_cascada.glb",
+      "recursosRA": [
+        {
+          "archivo": "salto_angel_cascada.glb",
+          "formato": "glb",
+          "bytes": 41000000,
+          "radioM": 200
+        }
+      ],
+      "eventos": [
+        {
+          "nombre": "Observación de aves en Canaima",
+          "inicio": "2027-01-24 06:00",
+          "fin": "2027-01-24 10:00"
+        }
+      ]
+    },
+    {
+      "id": "bd-hito-63",
+      "nombre": "Casco histórico de Ciudad Bolívar",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Heres",
+      "parroquia": "Catedral",
+      "latitud": 8.122,
+      "longitud": -63.54,
+      "elevacionM": 50,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Histórico",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": [
+        {
+          "nombre": "Feria del Orinoco",
+          "inicio": "2026-12-28 09:00",
+          "fin": "2026-12-28 20:00"
+        }
+      ]
+    },
+    {
+      "id": "bd-hito-65",
+      "nombre": "Santuario Nacional de Nuestra Señora de Coromoto",
+      "estado": "Portuguesa",
+      "estadoId": "portuguesa",
+      "municipio": "Guanare",
+      "parroquia": "Guanare",
+      "latitud": 9.042,
+      "longitud": -69.745,
+      "elevacionM": 180,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Religioso",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-66",
+      "nombre": "Monumento Natural Cerro Sorte",
+      "estado": "Yaracuy",
+      "estadoId": "yaracuy",
+      "municipio": "Bruzual",
+      "parroquia": "Chivacoa",
+      "latitud": 10.16,
+      "longitud": -68.88,
+      "elevacionM": 450,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Natural",
+        "Religioso"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-67",
+      "nombre": "Parque Tobogán de la Selva",
+      "estado": "Amazonas",
+      "estadoId": "amazonas",
+      "municipio": "Atures",
+      "parroquia": "Fernando Girón Tovar",
+      "latitud": 5.656,
+      "longitud": -67.587,
+      "elevacionM": 85,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Natural",
+        "Aventura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-68",
+      "nombre": "Malecón de Tucupita",
+      "estado": "Delta Amacuro",
+      "estadoId": "delta-amacuro",
+      "municipio": "Tucupita",
+      "parroquia": "San José",
+      "latitud": 9.06,
+      "longitud": -62.05,
+      "elevacionM": 5,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Recreación",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-69",
+      "nombre": "Casco histórico de La Guaira",
+      "estado": "La Guaira",
+      "estadoId": "vargas",
+      "municipio": "Vargas",
+      "parroquia": "La Guaira",
+      "latitud": 10.602,
+      "longitud": -66.933,
+      "elevacionM": 5,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Histórico",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-70",
+      "nombre": "Playa Los Caracas",
+      "estado": "La Guaira",
+      "estadoId": "vargas",
+      "municipio": "Vargas",
+      "parroquia": "Naiguatá",
+      "latitud": 10.618,
+      "longitud": -66.76,
+      "elevacionM": 2,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Playas"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-71",
+      "nombre": "Monumento Natural Los Morros",
+      "estado": "Guárico",
+      "estadoId": "guarico",
+      "municipio": "Juan Germán Roscio",
+      "parroquia": "San Juan de los Morros",
+      "latitud": 9.9115,
+      "longitud": -67.3534,
+      "elevacionM": 450,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Natural",
+        "Aventura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-72",
+      "nombre": "Catedral de Barinas",
+      "estado": "Barinas",
+      "estadoId": "barinas",
+      "municipio": "Barinas",
+      "parroquia": "Barinas",
+      "latitud": 8.6226,
+      "longitud": -70.2075,
+      "elevacionM": 190,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Religioso",
+        "Arquitectura"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-73",
+      "nombre": "Hato El Cedral",
+      "estado": "Apure",
+      "estadoId": "apure",
+      "municipio": "Muñoz",
+      "parroquia": "Mantecal",
+      "latitud": 7.5667,
+      "longitud": -69.1167,
+      "elevacionM": 85,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Ecoturismo",
+        "Observación de fauna",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-74",
+      "nombre": "Parque Nacional Santos Luzardo (acceso por Elorza)",
+      "estado": "Apure",
+      "estadoId": "apure",
+      "municipio": "Rómulo Gallegos",
+      "parroquia": "Elorza",
+      "latitud": 7.0517,
+      "longitud": -69.5083,
+      "elevacionM": 90,
+      "estadoOperativo": "clausurado temporalmente",
+      "libreAcceso": false,
+      "categorias": [
+        "Ecoturismo",
+        "Observación de fauna",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-75",
+      "nombre": "Hato Piñero",
+      "estado": "Cojedes",
+      "estadoId": "cojedes",
+      "municipio": "Girardot",
+      "parroquia": "El Baúl",
+      "latitud": 8.91,
+      "longitud": -68.22,
+      "elevacionM": 120,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Ecoturismo",
+        "Observación de fauna",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-76",
+      "nombre": "Plaza Bolívar de Tinaquillo",
+      "estado": "Cojedes",
+      "estadoId": "cojedes",
+      "municipio": "Tinaquillo",
+      "parroquia": "Tinaquillo",
+      "latitud": 9.9167,
+      "longitud": -68.3,
+      "elevacionM": 150,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Histórico",
+        "Recreación"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-77",
+      "nombre": "Delta del Orinoco: Curiapo y caños warao",
+      "estado": "Delta Amacuro",
+      "estadoId": "delta-amacuro",
+      "municipio": "Antonio Díaz",
+      "parroquia": "Curiapo",
+      "latitud": 8.5667,
+      "longitud": -61.9833,
+      "elevacionM": 5,
+      "estadoOperativo": "disponible",
+      "libreAcceso": false,
+      "categorias": [
+        "Ecoturismo",
+        "Cultural",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-78",
+      "nombre": "Reserva Forestal de Imataca",
+      "estado": "Delta Amacuro",
+      "estadoId": "delta-amacuro",
+      "municipio": "Casacoima",
+      "parroquia": "Imataca",
+      "latitud": 8.3,
+      "longitud": -61.6,
+      "elevacionM": 300,
+      "estadoOperativo": "cerrado permanentemente",
+      "libreAcceso": false,
+      "categorias": [
+        "Ecoturismo",
+        "Senderismo",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-79",
+      "nombre": "Playa Care (Caruao)",
+      "estado": "La Guaira",
+      "estadoId": "vargas",
+      "municipio": "Vargas",
+      "parroquia": "Caruao",
+      "latitud": 10.5833,
+      "longitud": -66.33,
+      "elevacionM": 3,
+      "estadoOperativo": "disponible",
+      "libreAcceso": true,
+      "categorias": [
+        "Playas",
+        "Recreación"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    },
+    {
+      "id": "bd-hito-80",
+      "nombre": "Pico Naiguatá (Parque Nacional El Ávila)",
+      "estado": "La Guaira",
+      "estadoId": "vargas",
+      "municipio": "Vargas",
+      "parroquia": "Naiguatá",
+      "latitud": 10.5439,
+      "longitud": -66.75,
+      "elevacionM": 2765,
+      "estadoOperativo": "en restauración",
+      "libreAcceso": false,
+      "categorias": [
+        "Senderismo",
+        "Aventura",
+        "Natural"
+      ],
+      "tieneRA": false,
+      "recurso3dId": null,
+      "recursosRA": [],
+      "eventos": []
+    }
+  ],
+  "rutas": [
+    {
+      "id": "ruta-1",
+      "nombre": "Ruta del Casco Histórico de Caracas",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "tipo": "Fija oficial",
+      "duracionEstimada": "3 hours 0 minutes",
+      "mejorHorario": "09:00",
+      "dificultad": "baja",
+      "modalidades": [],
+      "categorias": [
+        "histórico",
+        "urbano"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Plaza Bolívar de Caracas",
+          "parroquia": "Catedral",
+          "municipio": "Libertador",
+          "estado": "Distrito Capital"
+        },
+        {
+          "orden": 2,
+          "nombre": "Catedral de Caracas",
+          "parroquia": "Catedral",
+          "municipio": "Libertador",
+          "estado": "Distrito Capital"
+        },
+        {
+          "orden": 3,
+          "nombre": "Casa Natal del Libertador",
+          "parroquia": "Catedral",
+          "municipio": "Libertador",
+          "estado": "Distrito Capital"
+        },
+        {
+          "orden": 4,
+          "nombre": "Capitolio Nacional",
+          "parroquia": "Catedral",
+          "municipio": "Libertador",
+          "estado": "Distrito Capital"
+        },
+        {
+          "orden": 6,
+          "nombre": "Panteón Nacional",
+          "parroquia": "Altagracia",
+          "municipio": "Libertador",
+          "estado": "Distrito Capital"
+        }
+      ],
+      "paradas": [
+        {
+          "orden": 5,
+          "codigo": "MTR-CCS-01",
+          "nombre": "Estación Capitolio",
+          "modalidad": "metro",
+          "tarifaBasica": 15,
+          "accesible": true,
+          "horario": "05:00 - 22:00"
+        }
+      ],
+      "guiasRegistro": [
+        "RNT-2301",
+        "RNT-2302"
+      ],
+      "calificacionPromedio": 4.5,
+      "indiceSeguridadPromedio": 5,
+      "totalEvaluaciones": 2
+    },
+    {
+      "id": "ruta-2",
+      "nombre": "Caracas Cultural: Teresa Carreño y Quinta de Anauco",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "tipo": "Fija oficial",
+      "duracionEstimada": "4 hours 0 minutes",
+      "mejorHorario": "10:00",
+      "dificultad": "baja",
+      "modalidades": [],
+      "categorias": [
+        "cultural",
+        "museo"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Teatro Teresa Carreño",
+          "parroquia": "Santa Teresa",
+          "municipio": "Libertador",
+          "estado": "Distrito Capital"
+        },
+        {
+          "orden": 3,
+          "nombre": "Quinta de Anauco",
+          "parroquia": "San Bernardino",
+          "municipio": "Libertador",
+          "estado": "Distrito Capital"
+        }
+      ],
+      "paradas": [
+        {
+          "orden": 2,
+          "codigo": "MTR-CCS-02",
+          "nombre": "Estación Parque Central",
+          "modalidad": "metro",
+          "tarifaBasica": 15,
+          "accesible": true,
+          "horario": "05:00 - 22:00"
+        }
+      ],
+      "guiasRegistro": [
+        "RNT-2302"
+      ],
+      "calificacionPromedio": 5,
+      "indiceSeguridadPromedio": 4,
+      "totalEvaluaciones": 1
+    },
+    {
+      "id": "ruta-3",
+      "nombre": "Mérida Colonial y Teleférico",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "tipo": "Fija oficial",
+      "duracionEstimada": "5 hours 0 minutes",
+      "mejorHorario": "08:00",
+      "dificultad": "media",
+      "modalidades": [],
+      "categorias": [
+        "histórico",
+        "aventura",
+        "naturaleza"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Plaza Bolívar de Mérida",
+          "parroquia": "Sagrario",
+          "municipio": "Libertador",
+          "estado": "Mérida"
+        },
+        {
+          "orden": 2,
+          "nombre": "Catedral de Mérida",
+          "parroquia": "Sagrario",
+          "municipio": "Libertador",
+          "estado": "Mérida"
+        },
+        {
+          "orden": 5,
+          "nombre": "Teleférico de Mérida (Estación Barinitas)",
+          "parroquia": "Milla",
+          "municipio": "Libertador",
+          "estado": "Mérida"
+        },
+        {
+          "orden": 6,
+          "nombre": "Parque Los Chorros de Milla",
+          "parroquia": "Milla",
+          "municipio": "Libertador",
+          "estado": "Mérida"
+        }
+      ],
+      "paradas": [
+        {
+          "orden": 3,
+          "codigo": "BUS-MER-03",
+          "nombre": "Parada Plaza Bolívar de Mérida",
+          "modalidad": "autobús",
+          "tarifaBasica": 20,
+          "accesible": true,
+          "horario": "06:00 - 20:00"
+        },
+        {
+          "orden": 4,
+          "codigo": "TLF-MER-01",
+          "nombre": "Estación Barinitas",
+          "modalidad": "teleférico",
+          "tarifaBasica": 1750,
+          "accesible": false,
+          "horario": "08:00 - 14:00"
+        }
+      ],
+      "guiasRegistro": [
+        "RNT-2410",
+        "RNT-2411"
+      ],
+      "calificacionPromedio": 3.5,
+      "indiceSeguridadPromedio": 3.5,
+      "totalEvaluaciones": 2
+    },
+    {
+      "id": "ruta-4",
+      "nombre": "Ruta de los Páramos Merideños",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Rangel",
+      "tipo": "Fija oficial",
+      "duracionEstimada": "6 hours 30 minutes",
+      "mejorHorario": "07:00",
+      "dificultad": "alta",
+      "modalidades": [],
+      "categorias": [
+        "naturaleza",
+        "religioso"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Laguna de Mucubají",
+          "parroquia": "Apartaderos",
+          "municipio": "Rangel",
+          "estado": "Mérida"
+        },
+        {
+          "orden": 2,
+          "nombre": "Capilla de Piedra de San Rafael de Mucuchíes",
+          "parroquia": "San Rafael",
+          "municipio": "Rangel",
+          "estado": "Mérida"
+        }
+      ],
+      "paradas": [],
+      "guiasRegistro": [
+        "RNT-2411"
+      ],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "ruta-5",
+      "nombre": "Ruta Colonial de Coro",
+      "estado": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Miranda",
+      "tipo": "Fija oficial",
+      "duracionEstimada": "4 hours 30 minutes",
+      "mejorHorario": "08:00",
+      "dificultad": "baja",
+      "modalidades": [],
+      "categorias": [
+        "histórico",
+        "cultural",
+        "naturaleza"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Catedral de Coro",
+          "parroquia": "Santa Ana",
+          "municipio": "Miranda",
+          "estado": "Falcón"
+        },
+        {
+          "orden": 2,
+          "nombre": "Casa de las Ventanas de Hierro",
+          "parroquia": "Santa Ana",
+          "municipio": "Miranda",
+          "estado": "Falcón"
+        },
+        {
+          "orden": 3,
+          "nombre": "Museo de Arte de Coro",
+          "parroquia": "Santa Ana",
+          "municipio": "Miranda",
+          "estado": "Falcón"
+        },
+        {
+          "orden": 4,
+          "nombre": "Parque Nacional Los Médanos de Coro",
+          "parroquia": "San Antonio",
+          "municipio": "Miranda",
+          "estado": "Falcón"
+        }
+      ],
+      "paradas": [
+        {
+          "orden": 5,
+          "codigo": "BUS-COR-01",
+          "nombre": "Terminal de Pasajeros de Coro",
+          "modalidad": "autobús",
+          "tarifaBasica": 30,
+          "accesible": true,
+          "horario": "05:00 - 21:00"
+        }
+      ],
+      "guiasRegistro": [
+        "RNT-2520"
+      ],
+      "calificacionPromedio": 4.5,
+      "indiceSeguridadPromedio": 4,
+      "totalEvaluaciones": 2
+    },
+    {
+      "id": "ruta-6",
+      "nombre": "Ruta Histórica de Ciudad Bolívar",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Heres",
+      "tipo": "Fija oficial",
+      "duracionEstimada": "3 hours 30 minutes",
+      "mejorHorario": "08:00",
+      "dificultad": "baja",
+      "modalidades": [],
+      "categorias": [
+        "histórico",
+        "cultural"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Casa del Congreso de Angostura",
+          "parroquia": "Catedral",
+          "municipio": "Heres",
+          "estado": "Bolívar"
+        },
+        {
+          "orden": 2,
+          "nombre": "Catedral de Ciudad Bolívar",
+          "parroquia": "Catedral",
+          "municipio": "Heres",
+          "estado": "Bolívar"
+        },
+        {
+          "orden": 3,
+          "nombre": "Paseo Orinoco",
+          "parroquia": "Catedral",
+          "municipio": "Heres",
+          "estado": "Bolívar"
+        },
+        {
+          "orden": 4,
+          "nombre": "Museo de Arte Moderno Jesús Soto",
+          "parroquia": "Vista Hermosa",
+          "municipio": "Heres",
+          "estado": "Bolívar"
+        }
+      ],
+      "paradas": [
+        {
+          "orden": 5,
+          "codigo": "BUS-CBO-01",
+          "nombre": "Terminal de Pasajeros de Ciudad Bolívar",
+          "modalidad": "autobús",
+          "tarifaBasica": 35,
+          "accesible": true,
+          "horario": "05:00 - 21:00"
+        }
+      ],
+      "guiasRegistro": [
+        "RNT-2630"
+      ],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "ruta-7",
+      "nombre": "Ruta de los Castillos de Cumaná",
+      "estado": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Sucre",
+      "tipo": "Fija oficial",
+      "duracionEstimada": "4 hours 0 minutes",
+      "mejorHorario": "08:00",
+      "dificultad": "media",
+      "modalidades": [],
+      "categorias": [
+        "histórico",
+        "arquitectura"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Plaza Bolívar de Cumaná",
+          "parroquia": "Altagracia",
+          "municipio": "Sucre",
+          "estado": "Sucre"
+        },
+        {
+          "orden": 2,
+          "nombre": "Casa Natal del Mariscal Sucre",
+          "parroquia": "Altagracia",
+          "municipio": "Sucre",
+          "estado": "Sucre"
+        },
+        {
+          "orden": 3,
+          "nombre": "Castillo de San Antonio de la Eminencia",
+          "parroquia": "Altagracia",
+          "municipio": "Sucre",
+          "estado": "Sucre"
+        },
+        {
+          "orden": 4,
+          "nombre": "Castillo de Santa María de la Cabeza",
+          "parroquia": "Santa Inés",
+          "municipio": "Sucre",
+          "estado": "Sucre"
+        }
+      ],
+      "paradas": [
+        {
+          "orden": 5,
+          "codigo": "BUS-CUM-01",
+          "nombre": "Terminal de Pasajeros de Cumaná",
+          "modalidad": "autobús",
+          "tarifaBasica": 30,
+          "accesible": true,
+          "horario": "05:00 - 21:00"
+        }
+      ],
+      "guiasRegistro": [
+        "RNT-2740"
+      ],
+      "calificacionPromedio": 5,
+      "indiceSeguridadPromedio": 4,
+      "totalEvaluaciones": 1
+    },
+    {
+      "id": "ruta-8",
+      "nombre": "Ruta Maracucha Histórica",
+      "estado": "Zulia",
+      "estadoId": "zulia",
+      "municipio": "Maracaibo",
+      "tipo": "Fija oficial",
+      "duracionEstimada": "4 hours 0 minutes",
+      "mejorHorario": "09:00",
+      "dificultad": "baja",
+      "modalidades": [],
+      "categorias": [
+        "histórico",
+        "religioso",
+        "urbano"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Plaza Bolívar de Maracaibo",
+          "parroquia": "Bolívar",
+          "municipio": "Maracaibo",
+          "estado": "Zulia"
+        },
+        {
+          "orden": 2,
+          "nombre": "Catedral de Maracaibo",
+          "parroquia": "Bolívar",
+          "municipio": "Maracaibo",
+          "estado": "Zulia"
+        },
+        {
+          "orden": 3,
+          "nombre": "Teatro Baralt",
+          "parroquia": "Bolívar",
+          "municipio": "Maracaibo",
+          "estado": "Zulia"
+        },
+        {
+          "orden": 4,
+          "nombre": "Barrio Santa Lucía",
+          "parroquia": "Santa Lucía",
+          "municipio": "Maracaibo",
+          "estado": "Zulia"
+        },
+        {
+          "orden": 6,
+          "nombre": "Basílica de Nuestra Señora de Chiquinquirá",
+          "parroquia": "Chiquinquirá",
+          "municipio": "Maracaibo",
+          "estado": "Zulia"
+        }
+      ],
+      "paradas": [
+        {
+          "orden": 5,
+          "codigo": "BUS-MCB-02",
+          "nombre": "Parada Plaza Bolívar de Maracaibo",
+          "modalidad": "autobús",
+          "tarifaBasica": 20,
+          "accesible": false,
+          "horario": "06:00 - 20:00"
+        }
+      ],
+      "guiasRegistro": [
+        "RNT-2850"
+      ],
+      "calificacionPromedio": 4,
+      "indiceSeguridadPromedio": 4,
+      "totalEvaluaciones": 1
+    },
+    {
+      "id": "ruta-9",
+      "nombre": "Mi día en Caracas colonial",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "tipo": "Dinámica comunitaria",
+      "duracionEstimada": "2 hours 0 minutes",
+      "mejorHorario": "09:00",
+      "dificultad": "baja",
+      "modalidades": [
+        "a pie"
+      ],
+      "categorias": [
+        "histórico"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Casa Natal del Libertador",
+          "parroquia": "Catedral",
+          "municipio": "Libertador",
+          "estado": "Distrito Capital"
+        },
+        {
+          "orden": 2,
+          "nombre": "Catedral de Caracas",
+          "parroquia": "Catedral",
+          "municipio": "Libertador",
+          "estado": "Distrito Capital"
+        },
+        {
+          "orden": 3,
+          "nombre": "Plaza Bolívar de Caracas",
+          "parroquia": "Catedral",
+          "municipio": "Libertador",
+          "estado": "Distrito Capital"
+        }
+      ],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "ruta-10",
+      "nombre": "Caracas cultural en metro",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "tipo": "Dinámica comunitaria",
+      "duracionEstimada": "3 hours 0 minutes",
+      "mejorHorario": "10:00",
+      "dificultad": "baja",
+      "modalidades": [
+        "metro",
+        "a pie"
+      ],
+      "categorias": [
+        "cultural",
+        "urbano"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Teatro Teresa Carreño",
+          "parroquia": "Santa Teresa",
+          "municipio": "Libertador",
+          "estado": "Distrito Capital"
+        },
+        {
+          "orden": 4,
+          "nombre": "Capitolio Nacional",
+          "parroquia": "Catedral",
+          "municipio": "Libertador",
+          "estado": "Distrito Capital"
+        }
+      ],
+      "paradas": [
+        {
+          "orden": 2,
+          "codigo": "MTR-CCS-02",
+          "nombre": "Estación Parque Central",
+          "modalidad": "metro",
+          "tarifaBasica": 15,
+          "accesible": true,
+          "horario": "05:00 - 22:00"
+        },
+        {
+          "orden": 3,
+          "codigo": "MTR-CCS-01",
+          "nombre": "Estación Capitolio",
+          "modalidad": "metro",
+          "tarifaBasica": 15,
+          "accesible": true,
+          "horario": "05:00 - 22:00"
+        }
+      ],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "ruta-11",
+      "nombre": "Fin de semana en Mérida",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "tipo": "Dinámica comunitaria",
+      "duracionEstimada": "6 hours 0 minutes",
+      "mejorHorario": "08:00",
+      "dificultad": "media",
+      "modalidades": [
+        "teleférico",
+        "autobús"
+      ],
+      "categorias": [
+        "aventura",
+        "naturaleza"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Catedral de Mérida",
+          "parroquia": "Sagrario",
+          "municipio": "Libertador",
+          "estado": "Mérida"
+        },
+        {
+          "orden": 2,
+          "nombre": "Teleférico de Mérida (Estación Barinitas)",
+          "parroquia": "Milla",
+          "municipio": "Libertador",
+          "estado": "Mérida"
+        }
+      ],
+      "paradas": [
+        {
+          "orden": 3,
+          "codigo": "TLF-MER-02",
+          "nombre": "Estación La Montaña",
+          "modalidad": "teleférico",
+          "tarifaBasica": 1750,
+          "accesible": false,
+          "horario": "08:00 - 14:00"
+        }
+      ],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "ruta-12",
+      "nombre": "Isla de Margarita patrimonial",
+      "estado": "Nueva Esparta",
+      "estadoId": "nueva-esparta",
+      "municipio": "Arismendi",
+      "tipo": "Dinámica comunitaria",
+      "duracionEstimada": "5 hours 0 minutes",
+      "mejorHorario": "09:00",
+      "dificultad": "baja",
+      "modalidades": [
+        "autobús",
+        "taxi"
+      ],
+      "categorias": [
+        "histórico",
+        "religioso",
+        "arquitectura"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Castillo de Santa Rosa de la Eminencia",
+          "parroquia": "La Asunción",
+          "municipio": "Arismendi",
+          "estado": "Nueva Esparta"
+        },
+        {
+          "orden": 2,
+          "nombre": "Catedral de La Asunción",
+          "parroquia": "La Asunción",
+          "municipio": "Arismendi",
+          "estado": "Nueva Esparta"
+        },
+        {
+          "orden": 4,
+          "nombre": "Basílica Menor Nuestra Señora del Valle",
+          "parroquia": "El Valle del Espíritu Santo",
+          "municipio": "García",
+          "estado": "Nueva Esparta"
+        },
+        {
+          "orden": 5,
+          "nombre": "Castillo San Carlos de Borromeo",
+          "parroquia": "Pampatar",
+          "municipio": "Maneiro",
+          "estado": "Nueva Esparta"
+        }
+      ],
+      "paradas": [
+        {
+          "orden": 3,
+          "codigo": "BUS-LAS-01",
+          "nombre": "Terminal de La Asunción",
+          "modalidad": "autobús",
+          "tarifaBasica": 25,
+          "accesible": false,
+          "horario": "06:00 - 20:00"
+        }
+      ],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "ruta-13",
+      "nombre": "Aventura en la Gran Sabana",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Gran Sabana",
+      "tipo": "Dinámica comunitaria",
+      "duracionEstimada": "8 hours 0 minutes",
+      "mejorHorario": "06:00",
+      "dificultad": "alta",
+      "modalidades": [
+        "autobús",
+        "a pie"
+      ],
+      "categorias": [
+        "aventura",
+        "naturaleza"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Quebrada de Jaspe",
+          "parroquia": "Santa Elena de Uairén",
+          "municipio": "Gran Sabana",
+          "estado": "Bolívar"
+        },
+        {
+          "orden": 2,
+          "nombre": "Salto Ángel",
+          "parroquia": "Santa Elena de Uairén",
+          "municipio": "Gran Sabana",
+          "estado": "Bolívar"
+        }
+      ],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "ruta-14",
+      "nombre": "Ruta del Cacao",
+      "estado": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Bermúdez",
+      "tipo": "Dinámica comunitaria",
+      "duracionEstimada": "4 hours 0 minutes",
+      "mejorHorario": "09:00",
+      "dificultad": "media",
+      "modalidades": [
+        "autobús",
+        "taxi"
+      ],
+      "categorias": [
+        "gastronómico",
+        "cultural"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Catedral de Santa Rosa de Lima de Carúpano",
+          "parroquia": "Santa Rosa",
+          "municipio": "Bermúdez",
+          "estado": "Sucre"
+        },
+        {
+          "orden": 2,
+          "nombre": "Hacienda Bukare",
+          "parroquia": "Río Caribe",
+          "municipio": "Arismendi",
+          "estado": "Sucre"
+        }
+      ],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "ruta-15",
+      "nombre": "Ruta del Cacao",
+      "estado": "Miranda",
+      "estadoId": "miranda",
+      "municipio": "El Hatillo",
+      "tipo": "Dinámica comunitaria",
+      "duracionEstimada": "2 hours 30 minutes",
+      "mejorHorario": "10:00",
+      "dificultad": "baja",
+      "modalidades": [
+        "a pie",
+        "bicicleta"
+      ],
+      "categorias": [
+        "gastronómico",
+        "cultural"
+      ],
+      "hitos": [
+        {
+          "orden": 1,
+          "nombre": "Casco Histórico de El Hatillo",
+          "parroquia": "El Hatillo",
+          "municipio": "El Hatillo",
+          "estado": "Miranda"
+        },
+        {
+          "orden": 2,
+          "nombre": "Iglesia Santa Rosa de Lima de El Hatillo",
+          "parroquia": "El Hatillo",
+          "municipio": "El Hatillo",
+          "estado": "Miranda"
+        }
+      ],
+      "paradas": [
+        {
+          "orden": 3,
+          "codigo": "BUS-HAT-01",
+          "nombre": "Parada Plaza de El Hatillo",
+          "modalidad": "autobús",
+          "tarifaBasica": 20,
+          "accesible": false,
+          "horario": "06:00 - 20:00"
+        }
+      ],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-1",
+      "nombre": "Caracas colonial: Plaza Bolívar y Casco Histórico",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "tipo": "Fija guiada",
+      "duracionEstimada": "2h 30m",
+      "mejorHorario": "09:00",
+      "dificultad": "fácil",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Histórico",
+        "Arquitectura"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-2",
+      "nombre": "Caracas cultural: Los Caobos y Bellas Artes",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "tipo": "Fija guiada",
+      "duracionEstimada": "2h",
+      "mejorHorario": "10:00",
+      "dificultad": "fácil",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Cultural",
+        "Museos"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-3",
+      "nombre": "Waraira Repano: de la Quinta Anauco a Sabas Nieves",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "tipo": "Fija guiada",
+      "duracionEstimada": "4h",
+      "mejorHorario": "08:00",
+      "dificultad": "moderado",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Natural",
+        "Aventura"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-4",
+      "nombre": "Mérida: casco histórico y teleférico",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "tipo": "Fija guiada",
+      "duracionEstimada": "5h",
+      "mejorHorario": "08:00",
+      "dificultad": "moderado",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Aventura",
+        "Recreación"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-5",
+      "nombre": "Los Andes: Jají y laguna de Mucubají",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "tipo": "Fija guiada",
+      "duracionEstimada": "8h",
+      "mejorHorario": "07:00",
+      "dificultad": "difícil",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Natural",
+        "Aventura"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-6",
+      "nombre": "Coro: casco colonial y médanos",
+      "estado": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Miranda",
+      "tipo": "Fija guiada",
+      "duracionEstimada": "4h",
+      "mejorHorario": "08:30",
+      "dificultad": "fácil",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Histórico",
+        "Natural"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-7",
+      "nombre": "Morrocoy: cayos desde Tucacas",
+      "estado": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Silva",
+      "tipo": "Fija guiada",
+      "duracionEstimada": "6h",
+      "mejorHorario": "07:00",
+      "dificultad": "moderado",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Playas",
+        "Natural"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-8",
+      "nombre": "Margarita: castillos y fe",
+      "estado": "Nueva Esparta",
+      "estadoId": "nueva-esparta",
+      "municipio": "Arismendi",
+      "tipo": "Fija guiada",
+      "duracionEstimada": "5h",
+      "mejorHorario": "09:00",
+      "dificultad": "moderado",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Histórico",
+        "Religioso"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-9",
+      "nombre": "Valencia histórica",
+      "estado": "Carabobo",
+      "estadoId": "carabobo",
+      "municipio": "Valencia",
+      "tipo": "Fija guiada",
+      "duracionEstimada": "2h 30m",
+      "mejorHorario": "09:30",
+      "dificultad": "fácil",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Histórico",
+        "Arquitectura"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-10",
+      "nombre": "Maracaibo: La Chinita y Santa Lucía",
+      "estado": "Zulia",
+      "estadoId": "zulia",
+      "municipio": "Maracaibo",
+      "tipo": "Fija guiada",
+      "duracionEstimada": "3h",
+      "mejorHorario": "09:00",
+      "dificultad": "fácil",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Religioso",
+        "Histórico"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-11",
+      "nombre": "Ruta del Guácharo",
+      "estado": "Monagas",
+      "estadoId": "monagas",
+      "municipio": "Maturín",
+      "tipo": "Fija guiada",
+      "duracionEstimada": "7h",
+      "mejorHorario": "07:30",
+      "dificultad": "moderado",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Natural",
+        "Aventura"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-12",
+      "nombre": "Mochima: castillo cumanés y bahía",
+      "estado": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Sucre",
+      "tipo": "Fija guiada",
+      "duracionEstimada": "5h",
+      "mejorHorario": "08:00",
+      "dificultad": "moderado",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Playas",
+        "Histórico"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-13",
+      "nombre": "Mi día en el centro de Caracas",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "tipo": "Dinámica comunitaria",
+      "duracionEstimada": "2h",
+      "mejorHorario": "10:00",
+      "dificultad": "fácil",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Histórico"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-14",
+      "nombre": "Tarde de plazas en Valencia",
+      "estado": "Carabobo",
+      "estadoId": "carabobo",
+      "municipio": "Valencia",
+      "tipo": "Dinámica comunitaria",
+      "duracionEstimada": "1h 30m",
+      "mejorHorario": "15:00",
+      "dificultad": "fácil",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Histórico",
+        "Recreación"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    },
+    {
+      "id": "bd-ruta-15",
+      "nombre": "Margarita en bicicleta",
+      "estado": "Nueva Esparta",
+      "estadoId": "nueva-esparta",
+      "municipio": "Arismendi",
+      "tipo": "Dinámica comunitaria",
+      "duracionEstimada": "3h 20m",
+      "mejorHorario": "09:00",
+      "dificultad": "moderado",
+      "modalidades": [
+        "Caminata"
+      ],
+      "categorias": [
+        "Histórico",
+        "Religioso"
+      ],
+      "hitos": [],
+      "paradas": [],
+      "guiasRegistro": [],
+      "calificacionPromedio": null,
+      "indiceSeguridadPromedio": null,
+      "totalEvaluaciones": 0
+    }
+  ],
+  "guias": [
+    {
+      "id": "guia-1",
+      "registro": "RNT-2301",
+      "licencia": "LG-9001",
+      "acreditacion": "Guía de turismo patrimonial",
+      "aniosTrayectoria": 12,
+      "tarifaHoraria": 750,
+      "zonaAsignada": "Distrito Capital",
+      "especialidades": [
+        "historia colonial",
+        "patrimonio religioso"
+      ],
+      "idiomas": [
+        "español",
+        "inglés"
+      ],
+      "rutas": [
+        "Ruta del Casco Histórico de Caracas"
+      ]
+    },
+    {
+      "id": "guia-2",
+      "registro": "RNT-2302",
+      "licencia": "LG-9002",
+      "acreditacion": "Guía de turismo cultural",
+      "aniosTrayectoria": 8,
+      "tarifaHoraria": 700,
+      "zonaAsignada": "Distrito Capital",
+      "especialidades": [
+        "artes escénicas",
+        "museos"
+      ],
+      "idiomas": [
+        "español",
+        "francés"
+      ],
+      "rutas": [
+        "Ruta del Casco Histórico de Caracas",
+        "Caracas Cultural: Teresa Carreño y Quinta de Anauco"
+      ]
+    },
+    {
+      "id": "guia-3",
+      "registro": "RNT-2410",
+      "licencia": "LG-9010",
+      "acreditacion": "Baquiano de montaña",
+      "aniosTrayectoria": 15,
+      "tarifaHoraria": 900,
+      "zonaAsignada": "Mérida",
+      "especialidades": [
+        "alta montaña",
+        "primeros auxilios"
+      ],
+      "idiomas": [
+        "español",
+        "inglés",
+        "alemán"
+      ],
+      "rutas": [
+        "Mérida Colonial y Teleférico"
+      ]
+    },
+    {
+      "id": "guia-4",
+      "registro": "RNT-2411",
+      "licencia": "LG-9011",
+      "acreditacion": "Baquiano de páramo",
+      "aniosTrayectoria": 10,
+      "tarifaHoraria": 850,
+      "zonaAsignada": "Mérida",
+      "especialidades": [
+        "flora de páramo",
+        "senderismo"
+      ],
+      "idiomas": [
+        "español",
+        "inglés"
+      ],
+      "rutas": [
+        "Mérida Colonial y Teleférico",
+        "Ruta de los Páramos Merideños"
+      ]
+    },
+    {
+      "id": "guia-5",
+      "registro": "RNT-2520",
+      "licencia": "LG-9020",
+      "acreditacion": "Guía de turismo patrimonial",
+      "aniosTrayectoria": 9,
+      "tarifaHoraria": 650,
+      "zonaAsignada": "Falcón",
+      "especialidades": [
+        "arquitectura colonial",
+        "ecoturismo"
+      ],
+      "idiomas": [
+        "español",
+        "portugués"
+      ],
+      "rutas": [
+        "Ruta Colonial de Coro"
+      ]
+    },
+    {
+      "id": "guia-6",
+      "registro": "RNT-2630",
+      "licencia": "LG-9030",
+      "acreditacion": "Guía de turismo histórico",
+      "aniosTrayectoria": 11,
+      "tarifaHoraria": 700,
+      "zonaAsignada": "Bolívar",
+      "especialidades": [
+        "historia de la independencia"
+      ],
+      "idiomas": [
+        "español",
+        "inglés"
+      ],
+      "rutas": [
+        "Ruta Histórica de Ciudad Bolívar"
+      ]
+    },
+    {
+      "id": "guia-7",
+      "registro": "RNT-2740",
+      "licencia": "LG-9040",
+      "acreditacion": "Guía de turismo histórico",
+      "aniosTrayectoria": 7,
+      "tarifaHoraria": 650,
+      "zonaAsignada": "Sucre",
+      "especialidades": [
+        "fortificaciones coloniales"
+      ],
+      "idiomas": [
+        "español",
+        "italiano"
+      ],
+      "rutas": [
+        "Ruta de los Castillos de Cumaná"
+      ]
+    },
+    {
+      "id": "guia-8",
+      "registro": "RNT-2850",
+      "licencia": "LG-9050",
+      "acreditacion": "Guía de turismo urbano",
+      "aniosTrayectoria": 6,
+      "tarifaHoraria": 600,
+      "zonaAsignada": "Zulia",
+      "especialidades": [
+        "historia del Zulia",
+        "gastronomía"
+      ],
+      "idiomas": [
+        "español",
+        "inglés",
+        "wayuunaiki"
+      ],
+      "rutas": [
+        "Ruta Maracucha Histórica"
+      ]
+    }
+  ],
+  "experiencias": [
+    {
+      "id": "exp-1",
+      "titulo": "Caracas Colonial con Café",
+      "descripcion": "Recorrido por el casco histórico con desayuno criollo incluido.",
+      "precioTotalBs": 1750,
+      "cupoMaximo": 20,
+      "descuentoPct": 10,
+      "codigoPromo": "CCSCOL10",
+      "vigenciaHasta": "2027-03-31",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "rutaNombre": "Ruta del Casco Histórico de Caracas",
+      "guiaRegistro": "RNT-2301",
+      "comercioNombre": "Café Ávila Caracas, C.A.",
+      "comercioCategoria": "cafetería",
+      "hitosIncluidos": [
+        "Plaza Bolívar de Caracas",
+        "Catedral de Caracas",
+        "Casa Natal del Libertador"
+      ]
+    },
+    {
+      "id": "exp-2",
+      "titulo": "Noche de Teatro y Quinta de Anauco",
+      "descripcion": "Visita cultural con acompañamiento de guía.",
+      "precioTotalBs": 1250,
+      "cupoMaximo": 15,
+      "descuentoPct": 5,
+      "codigoPromo": "CCSCUL05",
+      "vigenciaHasta": "2027-02-28",
+      "estado": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "rutaNombre": "Caracas Cultural: Teresa Carreño y Quinta de Anauco",
+      "guiaRegistro": "RNT-2302",
+      "comercioNombre": "Café Ávila Caracas, C.A.",
+      "comercioCategoria": "cafetería",
+      "hitosIncluidos": [
+        "Teatro Teresa Carreño",
+        "Quinta de Anauco"
+      ]
+    },
+    {
+      "id": "exp-3",
+      "titulo": "Mérida Colonial y Cumbres",
+      "descripcion": "Ciudad colonial, teleférico y parque con baquiano.",
+      "precioTotalBs": 4200,
+      "cupoMaximo": 12,
+      "descuentoPct": 15,
+      "codigoPromo": "MERCUM15",
+      "vigenciaHasta": "2027-04-30",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "rutaNombre": "Mérida Colonial y Teleférico",
+      "guiaRegistro": "RNT-2411",
+      "comercioNombre": "Mukumbarí Aventura, C.A.",
+      "comercioCategoria": "operador turístico",
+      "hitosIncluidos": [
+        "Plaza Bolívar de Mérida",
+        "Catedral de Mérida",
+        "Teleférico de Mérida (Estación Barinitas)"
+      ]
+    },
+    {
+      "id": "exp-4",
+      "titulo": "Páramo y Laguna de Mucubají",
+      "descripcion": "Jornada de alta montaña en el páramo merideño.",
+      "precioTotalBs": 3600,
+      "cupoMaximo": 10,
+      "descuentoPct": 0,
+      "codigoPromo": null,
+      "vigenciaHasta": "2027-05-31",
+      "estado": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Rangel",
+      "rutaNombre": "Ruta de los Páramos Merideños",
+      "guiaRegistro": "RNT-2411",
+      "comercioNombre": "Mukumbarí Aventura, C.A.",
+      "comercioCategoria": "operador turístico",
+      "hitosIncluidos": [
+        "Laguna de Mucubají"
+      ]
+    },
+    {
+      "id": "exp-5",
+      "titulo": "Coro Patrimonio de la Humanidad",
+      "descripcion": "Casco colonial y dunas con alojamiento incluido.",
+      "precioTotalBs": 3900,
+      "cupoMaximo": 18,
+      "descuentoPct": 12.5,
+      "codigoPromo": "COROPH12",
+      "vigenciaHasta": "2027-03-15",
+      "estado": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Miranda",
+      "rutaNombre": "Ruta Colonial de Coro",
+      "guiaRegistro": "RNT-2520",
+      "comercioNombre": "Posada Los Médanos de Coro, C.A.",
+      "comercioCategoria": "alojamiento",
+      "hitosIncluidos": [
+        "Catedral de Coro",
+        "Casa de las Ventanas de Hierro",
+        "Parque Nacional Los Médanos de Coro"
+      ]
+    },
+    {
+      "id": "exp-6",
+      "titulo": "Ciudad Bolívar, Cuna del Congreso",
+      "descripcion": "Historia de la Angostura de Bolívar.",
+      "precioTotalBs": 1500,
+      "cupoMaximo": 25,
+      "descuentoPct": 8,
+      "codigoPromo": "CBOL0820",
+      "vigenciaHasta": "2027-02-15",
+      "estado": "Bolívar",
+      "estadoId": "bolivar",
+      "municipio": "Heres",
+      "rutaNombre": "Ruta Histórica de Ciudad Bolívar",
+      "guiaRegistro": "RNT-2630",
+      "comercioNombre": "Gran Sabana Expediciones, C.A.",
+      "comercioCategoria": "operador turístico",
+      "hitosIncluidos": [
+        "Casa del Congreso de Angostura",
+        "Paseo Orinoco"
+      ]
+    },
+    {
+      "id": "exp-7",
+      "titulo": "Castillos y Cacao de Cumaná",
+      "descripcion": "Fortalezas coloniales y degustación de cacao.",
+      "precioTotalBs": 2700,
+      "cupoMaximo": 16,
+      "descuentoPct": 0,
+      "codigoPromo": null,
+      "vigenciaHasta": "2027-03-20",
+      "estado": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Sucre",
+      "rutaNombre": "Ruta de los Castillos de Cumaná",
+      "guiaRegistro": "RNT-2740",
+      "comercioNombre": "Chocolates de Río Caribe, C.A.",
+      "comercioCategoria": "artesanía y gastronomía",
+      "hitosIncluidos": [
+        "Castillo de San Antonio de la Eminencia",
+        "Plaza Bolívar de Cumaná"
+      ]
+    },
+    {
+      "id": "exp-8",
+      "titulo": "Maracaibo Histórica y Zuliana",
+      "descripcion": "Centro histórico y cena zuliana.",
+      "precioTotalBs": 2200,
+      "cupoMaximo": 20,
+      "descuentoPct": 7.5,
+      "codigoPromo": "MCBHZ075",
+      "vigenciaHasta": "2027-04-10",
+      "estado": "Zulia",
+      "estadoId": "zulia",
+      "municipio": "Maracaibo",
+      "rutaNombre": "Ruta Maracucha Histórica",
+      "guiaRegistro": "RNT-2850",
+      "comercioNombre": "Casa del Maracucho, C.A.",
+      "comercioCategoria": "restaurante",
+      "hitosIncluidos": [
+        "Plaza Bolívar de Maracaibo",
+        "Catedral de Maracaibo"
+      ]
+    }
+  ],
+  "incidencias": [
+    {
+      "id": "inc-1",
+      "narrativa": "Cierre de la calle Vargas por trabajos de repavimentación.",
+      "estado": "activo",
+      "severidad": "medio",
+      "ubicacionNombre": "Calle 23 Vargas",
+      "tipoElemento": "Vía / Sendero",
+      "entidad": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "inc-2",
+      "narrativa": "Derrumbe parcial de un muro en el paseo de acceso al castillo.",
+      "estado": "activo",
+      "severidad": "crítico",
+      "ubicacionNombre": "Castillo de Santa María de la Cabeza",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Sucre",
+      "justificacion": "La cuadrilla requiere materiales adicionales.",
+      "verificada": true
+    },
+    {
+      "id": "inc-3",
+      "narrativa": "Luminarias dañadas en el ingreso al teatro.",
+      "estado": "activo",
+      "severidad": "bajo",
+      "ubicacionNombre": "Teatro Baralt",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Zulia",
+      "estadoId": "zulia",
+      "municipio": "Maracaibo",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "inc-4",
+      "narrativa": "Socavón en la avenida Perimetral que dificulta el paso de autobuses.",
+      "estado": "preliminar",
+      "severidad": "medio",
+      "ubicacionNombre": "Av. Perimetral",
+      "tipoElemento": "Vía / Sendero",
+      "entidad": "Sucre",
+      "estadoId": "sucre",
+      "municipio": "Sucre",
+      "justificacion": null,
+      "verificada": false
+    },
+    {
+      "id": "inc-5",
+      "narrativa": "Sendero resbaladizo por lluvias, riesgo de caída en el tramo de escalinatas.",
+      "estado": "preliminar",
+      "severidad": "medio",
+      "ubicacionNombre": "Sendero Sierra Nevada",
+      "tipoElemento": "Vía / Sendero",
+      "entidad": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Libertador",
+      "justificacion": null,
+      "verificada": false
+    },
+    {
+      "id": "inc-6",
+      "narrativa": "Rotura de tubería que inundó el área de acceso a la capilla.",
+      "estado": "resuelto",
+      "severidad": "medio",
+      "ubicacionNombre": "Capilla de Piedra de San Rafael de Mucuchíes",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Mérida",
+      "estadoId": "merida",
+      "municipio": "Rangel",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "inc-7",
+      "narrativa": "Árbol caído sobre la vía hacia Los Médanos.",
+      "estado": "resuelto",
+      "severidad": "bajo",
+      "ubicacionNombre": "Av. Los Médanos",
+      "tipoElemento": "Vía / Sendero",
+      "entidad": "Falcón",
+      "estadoId": "falcon",
+      "municipio": "Miranda",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "inc-8",
+      "narrativa": "Pintura vandálica en la fachada.",
+      "estado": "activo",
+      "severidad": "bajo",
+      "ubicacionNombre": "Catedral de Maracaibo",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Zulia",
+      "estadoId": "zulia",
+      "municipio": "Maracaibo",
+      "justificacion": "Se espera la autorización para la restauración.",
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-1",
+      "narrativa": "Derrumbe parcial en el sendero hacia Sabas Nieves.",
+      "estado": "activo",
+      "severidad": "critica",
+      "ubicacionNombre": "Vía turística #7 (derrumbe)",
+      "tipoElemento": "Vía de acceso",
+      "entidad": "Nacional",
+      "estadoId": null,
+      "municipio": "Corredor vial",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-2",
+      "narrativa": "Trabajos de restauración en la fachada de la casa natal.",
+      "estado": "activo",
+      "severidad": "media",
+      "ubicacionNombre": "Casa Natal de Simón Bolívar",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-3",
+      "narrativa": "Sin energía eléctrica en las salas del museo.",
+      "estado": "preliminar",
+      "severidad": "baja",
+      "ubicacionNombre": "Museo Sacro de la Catedral",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "justificacion": null,
+      "verificada": false
+    },
+    {
+      "id": "bd-inc-4",
+      "narrativa": "Caída de rocas en el sendero hacia Jají.",
+      "estado": "activo",
+      "severidad": "critica",
+      "ubicacionNombre": "Vía turística #14 (derrumbe)",
+      "tipoElemento": "Vía de acceso",
+      "entidad": "Nacional",
+      "estadoId": null,
+      "municipio": "Corredor vial",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-5",
+      "narrativa": "Cierre temporal de la avenida por una manifestación.",
+      "estado": "resuelto",
+      "severidad": "baja",
+      "ubicacionNombre": "Vía turística #3 (manifestación)",
+      "tipoElemento": "Vía de acceso",
+      "entidad": "Nacional",
+      "estadoId": null,
+      "municipio": "Corredor vial",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-6",
+      "narrativa": "Reparación del pavimento en la calle del casco.",
+      "estado": "activo",
+      "severidad": "media",
+      "ubicacionNombre": "Vía turística #17 (obras)",
+      "tipoElemento": "Vía de acceso",
+      "entidad": "Nacional",
+      "estadoId": null,
+      "municipio": "Corredor vial",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-7",
+      "narrativa": "Reasfaltado de la vía de acceso al teatro.",
+      "estado": "activo",
+      "severidad": "media",
+      "ubicacionNombre": "Vía turística #24 (obras)",
+      "tipoElemento": "Vía de acceso",
+      "entidad": "Nacional",
+      "estadoId": null,
+      "municipio": "Corredor vial",
+      "justificacion": "Retraso en la entrega de materiales.",
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-8",
+      "narrativa": "Restauración integral del Teatro Municipal.",
+      "estado": "activo",
+      "severidad": "media",
+      "ubicacionNombre": "Teatro Municipal de Valencia",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Carabobo",
+      "estadoId": "carabobo",
+      "municipio": "Valencia",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-9",
+      "narrativa": "Mantenimiento correctivo del sistema de cables del teleférico.",
+      "estado": "activo",
+      "severidad": "critica",
+      "ubicacionNombre": "Teleférico Waraira Repano (Estación Maripérez)",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-10",
+      "narrativa": "Acumulación de residuos en la orilla de la playa.",
+      "estado": "preliminar",
+      "severidad": "baja",
+      "ubicacionNombre": "Playa Grande de Choroní",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Aragua",
+      "estadoId": "aragua",
+      "municipio": "Girardot",
+      "justificacion": null,
+      "verificada": false
+    },
+    {
+      "id": "bd-inc-11",
+      "narrativa": "Bache profundo frente al mercado.",
+      "estado": "preliminar",
+      "severidad": "baja",
+      "ubicacionNombre": "Vía turística #11 (bache)",
+      "tipoElemento": "Vía de acceso",
+      "entidad": "Nacional",
+      "estadoId": null,
+      "municipio": "Corredor vial",
+      "justificacion": null,
+      "verificada": false
+    },
+    {
+      "id": "bd-inc-12",
+      "narrativa": "Inundación de un tramo de la avenida tras fuertes lluvias.",
+      "estado": "resuelto",
+      "severidad": "media",
+      "ubicacionNombre": "Vía turística #10 (inundación)",
+      "tipoElemento": "Vía de acceso",
+      "entidad": "Nacional",
+      "estadoId": null,
+      "municipio": "Corredor vial",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-13",
+      "narrativa": "Obras de ampliación que cierran la calle por completo.",
+      "estado": "activo",
+      "severidad": "critica",
+      "ubicacionNombre": "Vía turística #9 (cierre por obras)",
+      "tipoElemento": "Vía de acceso",
+      "entidad": "Nacional",
+      "estadoId": null,
+      "municipio": "Corredor vial",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-14",
+      "narrativa": "Oleaje fuerte; bañistas en riesgo.",
+      "estado": "preliminar",
+      "severidad": "media",
+      "ubicacionNombre": "Playa El Agua",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Nueva Esparta",
+      "estadoId": "nueva-esparta",
+      "municipio": "Antolín del Campo",
+      "justificacion": null,
+      "verificada": false
+    },
+    {
+      "id": "bd-inc-15",
+      "narrativa": "Acceso restringido a la cueva por crecida del río interior.",
+      "estado": "activo",
+      "severidad": "media",
+      "ubicacionNombre": "Cueva del Guácharo",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Monagas",
+      "estadoId": "monagas",
+      "municipio": "Caripe",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-16",
+      "narrativa": "Mercado cerrado por saneamiento general.",
+      "estado": "resuelto",
+      "severidad": "media",
+      "ubicacionNombre": "Mercado de Quinta Crespo",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Distrito Capital",
+      "estadoId": "distrito-capital",
+      "municipio": "Libertador",
+      "justificacion": null,
+      "verificada": true
+    },
+    {
+      "id": "bd-inc-17",
+      "narrativa": "Faltan carteles informativos en el castillo.",
+      "estado": "preliminar",
+      "severidad": "baja",
+      "ubicacionNombre": "Castillo San Felipe de Puerto Cabello",
+      "tipoElemento": "Hito patrimonial",
+      "entidad": "Carabobo",
+      "estadoId": "carabobo",
+      "municipio": "Puerto Cabello",
+      "justificacion": null,
+      "verificada": false
+    }
+  ],
+  "evaluaciones": [
+    {
+      "codigo": "RES-0001",
+      "calificacion": 5,
+      "indiceSeguridad": 5,
+      "fecha": "2026-11-15",
+      "opinion": "Excelente recorrido, el guía conocía cada detalle.",
+      "verificada": true,
+      "objetivoTipo": "Ruta",
+      "objetivoNombre": "Ruta del Casco Histórico de Caracas",
+      "entidad": "Distrito Capital",
+      "estadoId": "distrito-capital"
+    },
+    {
+      "codigo": "RES-0002",
+      "calificacion": 4,
+      "indiceSeguridad": 5,
+      "fecha": "2026-11-22",
+      "opinion": "Muy bien organizado y seguro.",
+      "verificada": true,
+      "objetivoTipo": "Ruta",
+      "objetivoNombre": "Ruta del Casco Histórico de Caracas",
+      "entidad": "Distrito Capital",
+      "estadoId": "distrito-capital"
+    },
+    {
+      "codigo": "RES-0003",
+      "calificacion": 5,
+      "indiceSeguridad": 4,
+      "fecha": "2026-11-23",
+      "opinion": "Una noche cultural inolvidable.",
+      "verificada": true,
+      "objetivoTipo": "Ruta",
+      "objetivoNombre": "Caracas Cultural: Teresa Carreño y Quinta de Anauco",
+      "entidad": "Distrito Capital",
+      "estadoId": "distrito-capital"
+    },
+    {
+      "codigo": "RES-0004",
+      "calificacion": 4,
+      "indiceSeguridad": 4,
+      "fecha": "2026-11-29",
+      "opinion": "El teleférico y la ciudad valen la pena.",
+      "verificada": true,
+      "objetivoTipo": "Ruta",
+      "objetivoNombre": "Mérida Colonial y Teleférico",
+      "entidad": "Mérida",
+      "estadoId": "merida"
+    },
+    {
+      "codigo": "RES-0005",
+      "calificacion": 3,
+      "indiceSeguridad": 3,
+      "fecha": "2026-11-11",
+      "opinion": "Buena ruta, pero el tramo de la calle Vargas estaba cerrado.",
+      "verificada": true,
+      "objetivoTipo": "Ruta",
+      "objetivoNombre": "Mérida Colonial y Teleférico",
+      "entidad": "Mérida",
+      "estadoId": "merida"
+    },
+    {
+      "codigo": "RES-0006",
+      "calificacion": 5,
+      "indiceSeguridad": 4,
+      "fecha": "2026-11-27",
+      "opinion": "Coro es una joya patrimonial.",
+      "verificada": true,
+      "objetivoTipo": "Ruta",
+      "objetivoNombre": "Ruta Colonial de Coro",
+      "entidad": "Falcón",
+      "estadoId": "falcon"
+    },
+    {
+      "codigo": "RES-0007",
+      "calificacion": 4,
+      "indiceSeguridad": 4,
+      "fecha": "2026-11-10",
+      "opinion": "Casco colonial muy bien conservado.",
+      "verificada": true,
+      "objetivoTipo": "Ruta",
+      "objetivoNombre": "Ruta Colonial de Coro",
+      "entidad": "Falcón",
+      "estadoId": "falcon"
+    },
+    {
+      "codigo": "RES-0008",
+      "calificacion": 4,
+      "indiceSeguridad": 5,
+      "fecha": "2026-11-07",
+      "opinion": "Paseo Orinoco tranquilo y limpio.",
+      "verificada": true,
+      "objetivoTipo": "Hito",
+      "objetivoNombre": "Paseo Orinoco",
+      "entidad": "Bolívar",
+      "estadoId": "bolivar"
+    },
+    {
+      "codigo": "RES-0009",
+      "calificacion": 5,
+      "indiceSeguridad": 4,
+      "fecha": "2026-11-28",
+      "opinion": "Los castillos son impresionantes.",
+      "verificada": true,
+      "objetivoTipo": "Ruta",
+      "objetivoNombre": "Ruta de los Castillos de Cumaná",
+      "entidad": "Sucre",
+      "estadoId": "sucre"
+    },
+    {
+      "codigo": "RES-0010",
+      "calificacion": 4,
+      "indiceSeguridad": 4,
+      "fecha": "2026-12-01",
+      "opinion": "Recorrido agradable por el centro de Maracaibo.",
+      "verificada": true,
+      "objetivoTipo": "Ruta",
+      "objetivoNombre": "Ruta Maracucha Histórica",
+      "entidad": "Zulia",
+      "estadoId": "zulia"
+    },
+    {
+      "codigo": "RES-0011",
+      "calificacion": 5,
+      "indiceSeguridad": 5,
+      "fecha": "2026-11-14",
+      "opinion": "La Catedral es preciosa.",
+      "verificada": true,
+      "objetivoTipo": "Hito",
+      "objetivoNombre": "Catedral de Caracas",
+      "entidad": "Distrito Capital",
+      "estadoId": "distrito-capital"
+    },
+    {
+      "codigo": "RES-0012",
+      "calificacion": 5,
+      "indiceSeguridad": 3,
+      "fecha": "2026-11-13",
+      "opinion": "Paisaje de páramo espectacular, hay que ir abrigado.",
+      "verificada": true,
+      "objetivoTipo": "Hito",
+      "objetivoNombre": "Laguna de Mucubají",
+      "entidad": "Mérida",
+      "estadoId": "merida"
+    },
+    {
+      "codigo": "RES-0013",
+      "calificacion": 4,
+      "indiceSeguridad": 3,
+      "fecha": "2026-11-08",
+      "opinion": "Bonito pueblo, algo concurrido.",
+      "verificada": true,
+      "objetivoTipo": "Hito",
+      "objetivoNombre": "Casco Histórico de El Hatillo",
+      "entidad": "Miranda",
+      "estadoId": "miranda"
+    },
+    {
+      "codigo": "RES-0014",
+      "calificacion": 3,
+      "indiceSeguridad": 2,
+      "fecha": "2026-09-06",
+      "opinion": "El acceso al salto fue difícil.",
+      "verificada": true,
+      "objetivoTipo": "Hito",
+      "objetivoNombre": "Salto Ángel",
+      "entidad": "Bolívar",
+      "estadoId": "bolivar"
+    },
+    {
+      "codigo": "RES-0015",
+      "calificacion": 4,
+      "indiceSeguridad": 4,
+      "fecha": "2026-11-14",
+      "opinion": "Plaza muy cuidada.",
+      "verificada": true,
+      "objetivoTipo": "Hito",
+      "objetivoNombre": "Plaza Bolívar de Caracas",
+      "entidad": "Distrito Capital",
+      "estadoId": "distrito-capital"
+    },
+    {
+      "codigo": "RES-0016",
+      "calificacion": 5,
+      "indiceSeguridad": 4,
+      "fecha": "2026-11-17",
+      "opinion": "Muy buena atención en la catedral.",
+      "verificada": true,
+      "objetivoTipo": "Hito",
+      "objetivoNombre": "Catedral de Coro",
+      "entidad": "Falcón",
+      "estadoId": "falcon"
+    }
+  ],
+  "paradasAccesibilidad": [
+    {
+      "codigo": "1",
+      "nombre": "MTR-CCS-CAP",
+      "modalidad": "Metro Capitolio",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "0.50",
+      "accesible": false,
+      "estadoOperativo": "23:00",
+      "horario": "4 - 800"
+    },
+    {
+      "codigo": "2",
+      "nombre": "MTR-CCS-BEL",
+      "modalidad": "Metro Bellas Artes",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "0.50",
+      "accesible": false,
+      "estadoOperativo": "23:00",
+      "horario": "4 - 800"
+    },
+    {
+      "codigo": "3",
+      "nombre": "MTR-CCS-PLV",
+      "modalidad": "Metro Plaza Venezuela",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "0.50",
+      "accesible": false,
+      "estadoOperativo": "23:00",
+      "horario": "4 - 900"
+    },
+    {
+      "codigo": "4",
+      "nombre": "MTR-CCS-PET",
+      "modalidad": "Metro Petare",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "0.50",
+      "accesible": false,
+      "estadoOperativo": "23:00",
+      "horario": "5 - 900"
+    },
+    {
+      "codigo": "5",
+      "nombre": "MTR-CCS-ALT",
+      "modalidad": "Metro Altamira",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "0.50",
+      "accesible": false,
+      "estadoOperativo": "23:00",
+      "horario": "4 - 700"
+    },
+    {
+      "codigo": "6",
+      "nombre": "MTC-CCS-SAG",
+      "modalidad": "Metrocable San Agustín",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "0.30",
+      "accesible": false,
+      "estadoOperativo": "21:00",
+      "horario": "2 - 120"
+    },
+    {
+      "codigo": "7",
+      "nombre": "TLF-CCS-MAR",
+      "modalidad": "Teleférico Waraira Repano - Maripérez",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "8.00",
+      "accesible": false,
+      "estadoOperativo": "17:00",
+      "horario": "10 - 200"
+    },
+    {
+      "codigo": "8",
+      "nombre": "BUS-CCS-BAN",
+      "modalidad": "Terminal La Bandera",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "1.00",
+      "accesible": false,
+      "estadoOperativo": "22:00",
+      "horario": "5 - 400"
+    },
+    {
+      "codigo": "9",
+      "nombre": "BUS-CCS-CER",
+      "modalidad": "Parada Av. Libertador (vía cerrada, demo)",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "0.80",
+      "accesible": false,
+      "estadoOperativo": "20:00",
+      "horario": "10 - 60"
+    },
+    {
+      "codigo": "10",
+      "nombre": "TLF-MER-BAR",
+      "modalidad": "Teleférico de Mérida - Estación Barinitas",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "25.00",
+      "accesible": false,
+      "estadoOperativo": "14:00",
+      "horario": "15 - 120"
+    },
+    {
+      "codigo": "11",
+      "nombre": "TLF-MER-MON",
+      "modalidad": "Teleférico de Mérida - La Montaña",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "25.00",
+      "accesible": false,
+      "estadoOperativo": "14:00",
+      "horario": "15 - 80"
+    },
+    {
+      "codigo": "12",
+      "nombre": "TLF-MER-ESP",
+      "modalidad": "Teleférico de Mérida - Pico Espejo",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "25.00",
+      "accesible": false,
+      "estadoOperativo": "14:00",
+      "horario": "15 - 60"
+    },
+    {
+      "codigo": "13",
+      "nombre": "BUS-MER-TER",
+      "modalidad": "Terminal de Pasajeros de Mérida",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "1.50",
+      "accesible": false,
+      "estadoOperativo": "21:00",
+      "horario": "10 - 500"
+    },
+    {
+      "codigo": "14",
+      "nombre": "BUS-CORO-TER",
+      "modalidad": "Terminal de Coro",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "1.20",
+      "accesible": false,
+      "estadoOperativo": "21:00",
+      "horario": "12 - 350"
+    },
+    {
+      "codigo": "15",
+      "nombre": "BUS-CORO-CER",
+      "modalidad": "Parada Av. Josefa Camejo (vía cerrada, demo)",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "1.00",
+      "accesible": false,
+      "estadoOperativo": "20:00",
+      "horario": "15 - 40"
+    },
+    {
+      "codigo": "16",
+      "nombre": "EMB-TUC-01",
+      "modalidad": "Embarcadero de Tucacas",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "15.00",
+      "accesible": false,
+      "estadoOperativo": "17:00",
+      "horario": "20 - 150"
+    },
+    {
+      "codigo": "17",
+      "nombre": "BUS-MGT-ASU",
+      "modalidad": "Terminal de La Asunción",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "1.00",
+      "accesible": false,
+      "estadoOperativo": "20:00",
+      "horario": "15 - 200"
+    },
+    {
+      "codigo": "18",
+      "nombre": "EMB-PAM-01",
+      "modalidad": "Puerto de Pampatar",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "10.00",
+      "accesible": false,
+      "estadoOperativo": "19:00",
+      "horario": "30 - 300"
+    },
+    {
+      "codigo": "19",
+      "nombre": "MTR-VAL-MON",
+      "modalidad": "Metro de Valencia - Monumental",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "0.60",
+      "accesible": false,
+      "estadoOperativo": "21:30",
+      "horario": "6 - 500"
+    },
+    {
+      "codigo": "20",
+      "nombre": "BUS-VAL-TER",
+      "modalidad": "Terminal de Valencia",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "1.20",
+      "accesible": false,
+      "estadoOperativo": "22:00",
+      "horario": "8 - 600"
+    },
+    {
+      "codigo": "21",
+      "nombre": "MTR-MCBO-01",
+      "modalidad": "Metro de Maracaibo - Altos de Jalisco",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "0.50",
+      "accesible": false,
+      "estadoOperativo": "21:00",
+      "horario": "8 - 400"
+    },
+    {
+      "codigo": "22",
+      "nombre": "BUS-MCBO-TER",
+      "modalidad": "Terminal de Maracaibo",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "1.00",
+      "accesible": false,
+      "estadoOperativo": "22:00",
+      "horario": "10 - 450"
+    },
+    {
+      "codigo": "23",
+      "nombre": "BUS-MAT-TER",
+      "modalidad": "Terminal de Maturín",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "1.50",
+      "accesible": false,
+      "estadoOperativo": "21:00",
+      "horario": "15 - 300"
+    },
+    {
+      "codigo": "24",
+      "nombre": "EMB-MOC-01",
+      "modalidad": "Embarcadero de Mochima",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "12.00",
+      "accesible": false,
+      "estadoOperativo": "17:00",
+      "horario": "20 - 100"
+    },
+    {
+      "codigo": "25",
+      "nombre": "EMB-CUM-01",
+      "modalidad": "Embarcadero de Cumaná",
+      "tarifaBasica": 0,
+      "nivelAdecuacion": "3.00",
+      "accesible": false,
+      "estadoOperativo": "18:00",
+      "horario": "20 - 150"
+    }
+  ]
+}

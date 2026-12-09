@@ -1,0 +1,54 @@
+{
+  "fuente": "BCV Today (Servicio Abierto Comunitario basado en Banco Central de Venezuela)",
+  "fuente_tipo": "comunitaria_abierta",
+  "fuente_url": "https://bcv.today",
+  "estado_proveedor": "en_linea",
+  "fecha_efectiva": "2026-11-12",
+  "fecha_actualizacion_fuente": "2026-11-12T01:37:56.128489+00:00",
+  "fecha_consulta_servidor": "2026-11-12T13:06:18.604Z",
+  "moneda_base": "VES",
+  "tasas": {
+    "USD": {
+      "codigo": "USD",
+      "nombre": "Dólar de los Estados Unidos",
+      "simbolo": "$",
+      "tasa_bs": 904.4485,
+      "tasa_bs_str": "904.4485"
+    },
+    "EUR": {
+      "codigo": "EUR",
+      "nombre": "Euro de la Unión Europea",
+      "simbolo": "€",
+      "tasa_bs": 1003.49465523,
+      "tasa_bs_str": "1003.4947"
+    },
+    "CNY": {
+      "codigo": "CNY",
+      "nombre": "Yuan Chino",
+      "simbolo": "¥",
+      "tasa_bs": 135.60354133,
+      "tasa_bs_str": "135.6035"
+    },
+    "TRY": {
+      "codigo": "TRY",
+      "nombre": "Lira Turca",
+      "simbolo": "₺",
+      "tasa_bs": 18.00702363,
+      "tasa_bs_str": "18.0070"
+    },
+    "RUB": {
+      "codigo": "RUB",
+      "nombre": "Rublo Ruso",
+      "simbolo": "₽",
+      "tasa_bs": 10.94483705,
+      "tasa_bs_str": "10.9448"
+    }
+  },
+  "monedas_disponibles": [
+    "USD",
+    "EUR",
+    "CNY",
+    "TRY",
+    "RUB"
+  ]
+}
