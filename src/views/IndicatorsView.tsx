@@ -1,23 +1,34 @@
 import React, { useState, useMemo } from 'react';
 import { INDICADORES_NACIONALES } from '../data/indicadoresData';
-import { IndicadorNacional } from '../types';
 import { generarPdfIndicadores } from '../services/pdfService';
 import {
-  BarChart3,
-  FileDown,
-  Layers,
-  Fuel,
-  GraduationCap,
-  Globe2,
-  HeartPulse,
-  Filter,
-} from 'lucide-react';
-import { PageHeader } from '../components/ui/DesignSystem';
+  AMANO_BTN_PRIMARY,
+  AMANO_CARD_CLASS,
+  PageHeader,
+  SegmentedTabs,
+} from '../components/ui/DesignSystem';
+import {
+  IconDescargar,
+  IconDivisas,
+  IconEmergencias,
+  IconExplorar,
+  IconGraficos,
+  IconUbicacion,
+  IconUniversidades,
+  IconVehiculos,
+} from '../components/brand/AManoIcons';
 
 export const IndicatorsView: React.FC = () => {
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState<string>('Todos');
 
-  const categorias = ['Todos', 'Demografía', 'Territorio', 'Economía', 'Educación', 'Social'];
+  const categorias = [
+    { id: 'Todos', label: 'Todos', icono: IconGraficos },
+    { id: 'Demografía', label: 'Demografía', icono: IconExplorar },
+    { id: 'Territorio', label: 'Territorio', icono: IconUbicacion },
+    { id: 'Economía', label: 'Economía', icono: IconDivisas },
+    { id: 'Educación', label: 'Educación', icono: IconUniversidades },
+    { id: 'Social', label: 'Social', icono: IconEmergencias },
+  ];
 
   const indicadoresFiltrados = useMemo(() => {
     if (categoriaSeleccionada === 'Todos') return INDICADORES_NACIONALES;
@@ -27,58 +38,48 @@ export const IndicatorsView: React.FC = () => {
   const getIconoCategoria = (cat: string) => {
     switch (cat) {
       case 'Demografía':
-        return Layers;
+        return IconExplorar;
       case 'Territorio':
-        return Globe2;
+        return IconUbicacion;
       case 'Economía':
-        return Fuel;
+        return IconVehiculos;
       case 'Educación':
-        return GraduationCap;
+        return IconUniversidades;
       case 'Social':
       default:
-        return HeartPulse;
+        return IconEmergencias;
     }
   };
 
   return (
-    <div className="space-y-8">
-      {/* Encabezado */}
+    <div className="space-y-6 max-w-6xl mx-auto">
       <PageHeader
         titulo="Indicadores Nacionales"
         descripcion="Compendio de datos demográficos, territoriales, económicos y sociales verificados por organismos oficiales."
+        estadisticas={[
+          { valor: indicadoresFiltrados.length, etiqueta: 'indicadores mostrados', acento: true },
+          { valor: INDICADORES_NACIONALES.length, etiqueta: 'series verificadas' },
+        ]}
         accion={
           <button
+            type="button"
             onClick={() => generarPdfIndicadores(indicadoresFiltrados)}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#00277A] text-white text-xs font-semibold hover:bg-[#0050B8] transition shadow-xs"
+            className={AMANO_BTN_PRIMARY}
           >
-            <FileDown className="w-4 h-4 text-[#F8D800]" />
+            <IconDescargar className="w-4 h-4 amano-icon-on-accent" />
             <span>Exportar informe PDF</span>
           </button>
         }
       />
 
-      {/* Filtros por Categoría */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
-        {categorias.map((cat) => {
-          const isActive = categoriaSeleccionada === cat;
-          return (
-            <button
-              key={cat}
-              onClick={() => setCategoriaSeleccionada(cat)}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
-                isActive
-                  ? 'bg-[#00277A] text-white shadow-xs'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
-              }`}
-            >
-              {cat}
-            </button>
-          );
-        })}
-      </div>
+      <SegmentedTabs
+        ariaLabel="Filtrar indicadores por categoría"
+        activeId={categoriaSeleccionada}
+        onChange={setCategoriaSeleccionada}
+        items={categorias}
+      />
 
-      {/* Grid de Indicadores */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {indicadoresFiltrados.map((ind) => {
           const Icon = getIconoCategoria(ind.categoria);
           const valorFormateado =
@@ -87,42 +88,43 @@ export const IndicatorsView: React.FC = () => {
           return (
             <div
               key={ind.id}
-              className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:border-[#0050B8] transition flex flex-col justify-between"
+              className={`${AMANO_CARD_CLASS} p-5 hover:border-[#718653] dark:hover:border-[#B7C77A] transition flex flex-col justify-between`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0050B8]">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-[#173F46] dark:text-[#9FD0D6]">
                     {ind.categoria}
                   </span>
-                  <div className="p-1.5 rounded-lg bg-slate-50 text-slate-500">
+                  <div className="p-1.5 rounded-lg bg-[#F5F1E5] dark:bg-[#213326] text-[#173F46] dark:text-[#B7C77A]">
                     <Icon className="w-4 h-4" />
                   </div>
                 </div>
 
-                <h3 className="font-semibold text-sm text-slate-900 leading-snug">
+                <h3 className="font-bold text-sm text-[#263B2B] dark:text-[#F5F1E5] leading-snug">
                   {ind.nombre}
                 </h3>
 
                 <div className="space-y-0.5">
-                  <p className="font-marmelad text-3xl font-bold text-[#00277A] tracking-tight tabular-nums">
+                  <p className="text-3xl font-black text-[#173F46] dark:text-[#B7C77A] tracking-tight tabular-nums">
                     {valorFormateado}
                   </p>
-                  <p className="text-xs text-slate-500 font-medium">{ind.unidad}</p>
+                  <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] font-bold">
+                    {ind.unidad}
+                  </p>
                 </div>
 
                 {ind.descripcion && (
-                  <p className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-slate-100">
+                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
                     {ind.descripcion}
                   </p>
                 )}
               </div>
 
-              {/* Pie de tarjeta con fuente oficial */}
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+              <div className="mt-4 pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                 <span className="truncate max-w-[200px]" title={ind.fuente}>
                   {ind.fuente}
                 </span>
-                <span className="font-mono">{ind.periodo}</span>
+                <span className="font-mono tabular-nums">{ind.periodo}</span>
               </div>
             </div>
           );

@@ -14,6 +14,7 @@ export const PersonasHubView: React.FC<PersonasHubViewProps> = ({ usuario, modoP
       <PageHeader
         titulo="Consulta de Cédulas e Identificación"
         descripcion="Identidad oficial venezolana vinculada a su estado, municipio, parroquia y ficha censal."
+        herramientaId="org-cedula"
       />
 
       <CedulaView usuario={usuario} modoPruebas={modoPruebas} />

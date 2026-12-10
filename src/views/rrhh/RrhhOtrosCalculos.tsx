@@ -3,28 +3,33 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Sección 8 — Otros Cálculos Laborales de Venezuela.
- * Permite acceder a cálculos adicionales contemplados en la legislación venezolana:
  * - Seguridad Social y Parafiscales (IVSS, RPE, FAOV, INCES, Ley de Pensiones 9%)
  * - Indemnizaciones Especiales (Art. 92, Art. 83 Contrato Determinado, Art. 142.f < 3 meses)
  * - Permisos, Reposos, Maternidad y Paternidad (Arts. 335–339 LOTTT, Art. 9 LSS, LOPCYMAT)
  * - Cestaticket Socialista y prorrateo por inasistencias
- * - Verificador Independiente de Auditoría Legal (Doble Motor: Motor Principal vs Independiente)
+ * - Verificador Independiente de Auditoría Legal (Doble Motor)
  * - Marco Jurídico Venezolano vigente (LOTTT, LSS, FAOV, INCES, Pensiones)
  */
 
 import React, { useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeft,
-  Calculator,
-  CheckCircle2,
-  Download,
-  Edit3,
-  FileSpreadsheet,
-  Printer,
-  RotateCcw,
-  ShieldAlert,
-  ShieldCheck,
-} from 'lucide-react';
+  IconCalculadora,
+  IconCheckCirculo,
+  IconDescargar,
+  IconEditar,
+  IconEscudo,
+  IconHojaCalculo,
+  IconImpresora,
+  IconReiniciar,
+  IconVolver,
+} from '../../components/brand/AManoIcons';
+import {
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  SegmentedTabs,
+} from '../../components/ui/DesignSystem';
 import type {
   EmpresaConfig,
   MotivoEgreso,
@@ -124,7 +129,9 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
 
   const [subtab, setSubtab] = useState<SubCalculoExtra>('seguridad_social');
   const [lunesMes, setLunesMes] = useState<number>(4);
-  const [tipoIndem, setTipoIndem] = useState<TipoIndemnizacionEspecial>('contrato_tiempo_determinado_art_83');
+  const [tipoIndem, setTipoIndem] = useState<TipoIndemnizacionEspecial>(
+    'contrato_tiempo_determinado_art_83'
+  );
   const [fechaVencContrato, setFechaVencContrato] = useState<string>('2027-06-30');
   const [tipoPermiso, setTipoPermiso] = useState<TipoPermisoCalculo>('maternidad');
   const [fechaInicioPermiso, setFechaInicioPermiso] = useState<string>(fechaCorteEfectiva);
@@ -133,7 +140,9 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
   const [motivoAuditoria, setMotivoAuditoria] = useState<MotivoEgreso>('renuncia_voluntaria');
 
   const nombreCompleto = `${trabajador.nombres} ${trabajador.apellidos}`.trim();
-  const cedulaFmt = trabajador.cedula ? `${trabajador.nacionalidad}-${trabajador.cedula}` : 'No indicada';
+  const cedulaFmt = trabajador.cedula
+    ? `${trabajador.nacionalidad}-${trabajador.cedula}`
+    : 'No indicada';
   const fechaEgresoReal = esFechaISOValida(contexto.fecha_egreso) ? contexto.fecha_egreso : null;
   const tasaBcvNumerica = parsearMontoVenezolano(contexto.tasa_cambio_bcv) || 45;
 
@@ -198,9 +207,20 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
     if (subtab !== 'auditoria_independiente') return null;
     const anio = Number(fechaCorteEfectiva.slice(0, 4)) || new Date().getFullYear();
     const inputLiq = { fecha_egreso: fechaCorteEfectiva, motivo_terminacion: motivoAuditoria };
-    const prestaciones = calcularPrestacionesSociales(trabajador, parametros, empresa, fechaCorteEfectiva);
+    const prestaciones = calcularPrestacionesSociales(
+      trabajador,
+      parametros,
+      empresa,
+      fechaCorteEfectiva
+    );
     const vacaciones = calcularVacaciones(trabajador, parametros, empresa, fechaCorteEfectiva);
-    const utilidades = calcularUtilidades(trabajador, parametros, empresa, fechaCorteEfectiva, anio);
+    const utilidades = calcularUtilidades(
+      trabajador,
+      parametros,
+      empresa,
+      fechaCorteEfectiva,
+      anio
+    );
     const liquidacion = calcularLiquidacion(trabajador, parametros, empresa, inputLiq);
     return ejecutarComparadorAuditoriaLegal({
       trabajador,
@@ -216,34 +236,28 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
   return (
     <div className="space-y-5">
       {/* Selector segmentado de otros cálculos laborales */}
-      <div className="bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 print:hidden">
-        {SUBTABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setSubtab(t.id)}
-            className={`px-3 py-2 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
-              subtab === t.id
-                ? 'bg-white text-[#00277A] shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
+      <div className="print:hidden">
+        <SegmentedTabs
+          items={SUBTABS}
+          activeId={subtab}
+          onChange={setSubtab}
+          ariaLabel="Otros cálculos laborales"
+        />
       </div>
 
       {/* 1. SEGURIDAD SOCIAL Y RETENCIONES */}
       {subtab === 'seguridad_social' && calcSS && (
         <div className="space-y-4">
-          <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 print:hidden">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
               <label className="block space-y-1 text-xs">
-                <span className="font-semibold text-slate-700">Lunes del mes (IVSS/RPE)</span>
+                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  Lunes del mes (IVSS/RPE)
+                </span>
                 <select
                   value={lunesMes}
                   onChange={(e) => setLunesMes(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs"
+                  className={AMANO_INPUT_CLASS}
                 >
                   <option value={4}>4 lunes</option>
                   <option value={5}>5 lunes</option>
@@ -251,13 +265,17 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               </label>
 
               <label className="block space-y-1 text-xs">
-                <span className="font-semibold text-slate-700">Nivel de riesgo IVSS</span>
+                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  Nivel de riesgo IVSS
+                </span>
                 <select
                   value={contexto.nivel_riesgo_ivss}
                   onChange={(e) =>
-                    onActualizarContexto({ nivel_riesgo_ivss: e.target.value as 'minimo' | 'medio' | 'maximo' })
+                    onActualizarContexto({
+                      nivel_riesgo_ivss: e.target.value as 'minimo' | 'medio' | 'maximo',
+                    })
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs"
+                  className={AMANO_INPUT_CLASS}
                 >
                   <option value="minimo">Riesgo mínimo (9% patrono)</option>
                   <option value="medio">Riesgo medio (10% patrono)</option>
@@ -266,34 +284,34 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               </label>
 
               <label className="block space-y-1 text-xs">
-                <span className="font-semibold text-slate-700">Tasa de cambio BCV referencial (Bs./US$)</span>
+                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  Tasa de cambio BCV referencial (Bs./US$)
+                </span>
                 <MontoVenezolanoInput
                   value={contexto.tasa_cambio_bcv}
                   onChange={(val) => onActualizarContexto({ tasa_cambio_bcv: val })}
                   placeholder="Ej. 45,00"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} font-mono tabular-nums`}
                 />
               </label>
 
-              <label className="flex items-center gap-2 text-xs font-medium text-slate-700 py-2">
+              <label className="flex items-center gap-2 text-xs font-semibold text-[#3E5343] dark:text-[#D7D2C2] py-2 min-h-[44px]">
                 <input
                   type="checkbox"
                   checked={contexto.es_emprendimiento_rne}
-                  onChange={(e) => onActualizarContexto({ es_emprendimiento_rne: e.target.checked })}
-                  className="rounded border-slate-300 text-[#00277A]"
+                  onChange={(e) =>
+                    onActualizarContexto({ es_emprendimiento_rne: e.target.checked })
+                  }
+                  className="rounded border-[#C7BFA9] dark:border-[#2F4736] accent-[#173F46] dark:accent-[#B7C77A]"
                 />
-                Exonerado Ley Pensiones (RNE)
+                <span>Exonerado Ley Pensiones (RNE)</span>
               </label>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex justify-end">
-              <button
-                type="button"
-                onClick={irAResultado}
-                className="min-h-[40px] px-4 py-2 rounded-lg bg-[#00277A] hover:bg-[#001D5E] text-white text-xs font-semibold flex items-center gap-1.5 transition"
-              >
-                <Calculator className="w-3.5 h-3.5 text-[#F8D800]" />
-                Calcular seguridad social
+            <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex justify-end">
+              <button type="button" onClick={irAResultado} className={AMANO_BTN_PRIMARY}>
+                <IconCalculadora className="w-4 h-4" />
+                <span>Calcular seguridad social</span>
               </button>
             </div>
           </section>
@@ -375,14 +393,16 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
       {/* 2. INDEMNIZACIONES ESPECIALES */}
       {subtab === 'indemnizaciones' && calcIndem && (
         <div className="space-y-4">
-          <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 print:hidden">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
               <label className="block space-y-1 text-xs">
-                <span className="font-semibold text-slate-700">Supuesto legal de indemnización</span>
+                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  Supuesto legal de indemnización
+                </span>
                 <select
                   value={tipoIndem}
                   onChange={(e) => setTipoIndem(e.target.value as TipoIndemnizacionEspecial)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs"
+                  className={AMANO_INPUT_CLASS}
                 >
                   <option value="contrato_tiempo_determinado_art_83">
                     Ruptura anticipada contrato a tiempo determinado (Art. 83 LOTTT)
@@ -398,25 +418,23 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
 
               {tipoIndem === 'contrato_tiempo_determinado_art_83' && (
                 <label className="block space-y-1 text-xs">
-                  <span className="font-semibold text-slate-700">Fecha de vencimiento pactada del contrato</span>
+                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                    Fecha de vencimiento pactada del contrato
+                  </span>
                   <input
                     type="date"
                     value={fechaVencContrato}
                     onChange={(e) => setFechaVencContrato(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs tabular-nums"
+                    className={`${AMANO_INPUT_CLASS} tabular-nums`}
                   />
                 </label>
               )}
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex justify-end">
-              <button
-                type="button"
-                onClick={irAResultado}
-                className="min-h-[40px] px-4 py-2 rounded-lg bg-[#00277A] hover:bg-[#001D5E] text-white text-xs font-semibold flex items-center gap-1.5 transition"
-              >
-                <Calculator className="w-3.5 h-3.5 text-[#F8D800]" />
-                Calcular indemnización
+            <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex justify-end">
+              <button type="button" onClick={irAResultado} className={AMANO_BTN_PRIMARY}>
+                <IconCalculadora className="w-4 h-4" />
+                <span>Calcular indemnización</span>
               </button>
             </div>
           </section>
@@ -465,18 +483,22 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
       {/* 3. PERMISOS, REPOSOS, MATERNIDAD Y PATERNIDAD */}
       {subtab === 'permisos_reposos' && calcPermiso && (
         <div className="space-y-4">
-          <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 print:hidden">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
               <label className="block space-y-1 text-xs">
-                <span className="font-semibold text-slate-700">Tipo de permiso o reposo</span>
+                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  Tipo de permiso o reposo
+                </span>
                 <select
                   value={tipoPermiso}
                   onChange={(e) => setTipoPermiso(e.target.value as TipoPermisoCalculo)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs"
+                  className={AMANO_INPUT_CLASS}
                 >
                   <option value="maternidad">Maternidad (6 + 20 semanas · Art. 336 LOTTT)</option>
                   <option value="paternidad">Paternidad (14 días continuos · Art. 339 LOTTT)</option>
-                  <option value="reposo_enfermedad_comun">Reposo médico común (Art. 9 LSS · 3d + 66,67% IVSS)</option>
+                  <option value="reposo_enfermedad_comun">
+                    Reposo médico común (Art. 9 LSS · 3d + 66,67% IVSS)
+                  </option>
                   <option value="accidente_enfermedad_ocupacional">
                     Accidente laboral / enfermedad ocupacional (Art. 79 LOPCYMAT)
                   </option>
@@ -484,38 +506,39 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               </label>
 
               <label className="block space-y-1 text-xs">
-                <span className="font-semibold text-slate-700">Fecha de inicio</span>
+                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  Fecha de inicio
+                </span>
                 <input
                   type="date"
                   value={fechaInicioPermiso}
                   onChange={(e) => setFechaInicioPermiso(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums`}
                 />
               </label>
 
-              {(tipoPermiso === 'reposo_enfermedad_comun' || tipoPermiso === 'accidente_enfermedad_ocupacional') && (
+              {(tipoPermiso === 'reposo_enfermedad_comun' ||
+                tipoPermiso === 'accidente_enfermedad_ocupacional') && (
                 <label className="block space-y-1 text-xs">
-                  <span className="font-semibold text-slate-700">Días continuos de reposo</span>
+                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                    Días continuos de reposo
+                  </span>
                   <input
                     type="number"
                     min={1}
                     max={365}
                     value={diasReposo}
                     onChange={(e) => setDiasReposo(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono tabular-nums"
+                    className={`${AMANO_INPUT_CLASS} font-mono tabular-nums`}
                   />
                 </label>
               )}
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex justify-end">
-              <button
-                type="button"
-                onClick={irAResultado}
-                className="min-h-[40px] px-4 py-2 rounded-lg bg-[#00277A] hover:bg-[#001D5E] text-white text-xs font-semibold flex items-center gap-1.5 transition"
-              >
-                <Calculator className="w-3.5 h-3.5 text-[#F8D800]" />
-                Calcular permiso o reposo
+            <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex justify-end">
+              <button type="button" onClick={irAResultado} className={AMANO_BTN_PRIMARY}>
+                <IconCalculadora className="w-4 h-4" />
+                <span>Calcular permiso o reposo</span>
               </button>
             </div>
           </section>
@@ -577,10 +600,10 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
       {/* 4. CESTATICKET SOCIALISTA */}
       {subtab === 'cestaticket' && calcCesta && (
         <div className="space-y-4">
-          <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 print:hidden">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
               <label className="block space-y-1 text-xs">
-                <span className="font-semibold text-slate-700">
+                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
                   Monto mensual Cestaticket ({contexto.moneda === 'VES' ? 'Bs.' : 'US$'})
                 </span>
                 <MontoVenezolanoInput
@@ -591,39 +614,39 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
                   }
                   value={contexto.cestaticket_mensual}
                   onChange={(val) => onActualizarContexto({ cestaticket_mensual: val })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} font-mono tabular-nums`}
                 />
               </label>
               <label className="block space-y-1 text-xs">
-                <span className="font-semibold text-slate-700">Días de inasistencia injustificada</span>
+                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  Días de inasistencia injustificada
+                </span>
                 <input
                   type="number"
                   min={0}
                   max={30}
                   value={diasInasCesta}
                   onChange={(e) => setDiasInasCesta(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} font-mono tabular-nums`}
                 />
               </label>
               <label className="block space-y-1 text-xs">
-                <span className="font-semibold text-slate-700">Tasa BCV referencial (Bs./US$)</span>
+                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  Tasa BCV referencial (Bs./US$)
+                </span>
                 <MontoVenezolanoInput
                   value={contexto.tasa_cambio_bcv}
                   onChange={(val) => onActualizarContexto({ tasa_cambio_bcv: val })}
                   placeholder="Ej. 45,00"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} font-mono tabular-nums`}
                 />
               </label>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex justify-end">
-              <button
-                type="button"
-                onClick={irAResultado}
-                className="min-h-[40px] px-4 py-2 rounded-lg bg-[#00277A] hover:bg-[#001D5E] text-white text-xs font-semibold flex items-center gap-1.5 transition"
-              >
-                <Calculator className="w-3.5 h-3.5 text-[#F8D800]" />
-                Calcular Cestaticket
+            <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex justify-end">
+              <button type="button" onClick={irAResultado} className={AMANO_BTN_PRIMARY}>
+                <IconCalculadora className="w-4 h-4" />
+                <span>Calcular Cestaticket</span>
               </button>
             </div>
           </section>
@@ -632,7 +655,8 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
             resultadoRef={resultadoRef}
             resultado={{
               titulo: 'Cestaticket Socialista — Beneficio de Alimentación',
-              subtitulo: 'Cálculo mensual y prorrateo por inasistencia injustificada (sin incidencia salarial)',
+              subtitulo:
+                'Cálculo mensual y prorrateo por inasistencia injustificada (sin incidencia salarial)',
               nombre_archivo_base: 'Cestaticket_Socialista',
               moneda: calcCesta.moneda,
               trabajador_nombre: nombreCompleto,
@@ -652,7 +676,10 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               subtotales: [
                 {
                   etiqueta: `Equivalente referencial (${calcCesta.otra_moneda === 'VES' ? 'Bs.' : 'US$'} a tasa ${formatearNumeroVenezolano(calcCesta.tasa_bcv_usada, 2, false)})`,
-                  valor: formatMonto(calcCesta.equivalente_referencial_otra_moneda, calcCesta.otra_moneda),
+                  valor: formatMonto(
+                    calcCesta.equivalente_referencial_otra_moneda,
+                    calcCesta.otra_moneda
+                  ),
                 },
               ],
               desglose: calcCesta.desglose,
@@ -677,13 +704,13 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
 
       {/* 5. VERIFICADOR INDEPENDIENTE DE AUDITORÍA LEGAL */}
       {subtab === 'auditoria_independiente' && informeComparador && (
-        <article className="bg-white rounded-2xl border border-slate-200 overflow-hidden print:border-0">
-          <header className="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <article className={`${AMANO_CARD_CLASS} overflow-hidden print:border-0`}>
+          <header className="p-5 sm:p-6 border-b border-[#E2DDD0] dark:border-[#2F4736] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900">
+              <h2 className="text-base sm:text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 Verificador Independiente de Cálculos Laborales (Doble Motor)
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
                 Contrasta en vivo el Motor Principal contra un segundo motor independiente sin funciones compartidas.
               </p>
             </div>
@@ -691,7 +718,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               <select
                 value={motivoAuditoria}
                 onChange={(e) => setMotivoAuditoria(e.target.value as MotivoEgreso)}
-                className="px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs"
+                className={AMANO_INPUT_CLASS}
               >
                 {(Object.keys(ETIQUETA_MOTIVO_EGRESO) as MotivoEgreso[]).map((m) => (
                   <option key={m} value={m}>
@@ -702,41 +729,42 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
             </div>
           </header>
 
-          <div className="px-5 sm:px-6 py-4 bg-slate-50/70 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 font-semibold">
+          <div className="px-5 sm:px-6 py-4 bg-[#F5F1E5]/75 dark:bg-[#111B14]/70 border-b border-[#E2DDD0] dark:border-[#2F4736] flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2 font-bold">
               {informeComparador.total_diferencias === 0 ? (
                 <>
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span className="text-emerald-800">
-                    Verificación conforme: {informeComparador.total_coincidencias}/{informeComparador.total_conceptos}{' '}
-                    conceptos con diferencia 0,00
+                  <IconEscudo className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A] shrink-0" />
+                  <span className="text-[#556B3A] dark:text-[#B7C77A]">
+                    Verificación conforme: {informeComparador.total_coincidencias}/
+                    {informeComparador.total_conceptos} conceptos con diferencia 0,00
                   </span>
                 </>
               ) : (
                 <>
-                  <ShieldAlert className="w-4 h-4 text-red-600 shrink-0" />
-                  <span className="text-red-700">
+                  <IconEscudo className="w-4 h-4 text-[#8A2F28] dark:text-[#EB8B83] amano-icon-mono shrink-0" />
+                  <span className="text-[#8A2F28] dark:text-[#EB8B83]">
                     {informeComparador.total_diferencias} discrepancia(s) detectadas
                   </span>
                 </>
               )}
             </div>
-            <div className="text-slate-600 font-mono tabular-nums">
+            <div className="text-[#3E5343] dark:text-[#D7D2C2] font-mono tabular-nums">
               Trabajador: {nombreCompleto} ({cedulaFmt}) · Corte: {informeComparador.fecha_corte}
             </div>
           </div>
 
-          {/* Lista vertical 100% legible sin scroll horizontal */}
-          <ol className="divide-y divide-slate-200 px-5 sm:px-6">
+          <ol className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] px-5 sm:px-6">
             {informeComparador.items.map((i, idx) => (
               <li key={i.id} className="py-4 space-y-2 text-xs">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <strong className="text-sm text-slate-900 font-bold">
+                  <strong className="text-sm text-[#263B2B] dark:text-[#F5F1E5] font-black">
                     {String(idx + 1).padStart(2, '0')}. {i.concepto}
                   </strong>
                   <span
-                    className={`font-semibold ${
-                      i.coincide ? 'text-emerald-700' : 'text-red-700'
+                    className={`font-bold ${
+                      i.coincide
+                        ? 'text-[#556B3A] dark:text-[#B7C77A]'
+                        : 'text-[#8A2F28] dark:text-[#EB8B83]'
                     }`}
                   >
                     {i.coincide ? 'Coincide (0,00)' : 'Diferencia detectada'}
@@ -745,83 +773,93 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
 
                 <dl className="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono tabular-nums">
                   <div>
-                    <dt className="font-sans text-[11px] text-slate-500">Motor principal</dt>
-                    <dd className="text-slate-900 font-semibold">{formatMonto(i.resultado_principal, i.moneda)}</dd>
+                    <dt className="font-sans text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                      Motor principal
+                    </dt>
+                    <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold">
+                      {formatMonto(i.resultado_principal, i.moneda)}
+                    </dd>
                   </div>
                   <div>
-                    <dt className="font-sans text-[11px] text-slate-500">Motor independiente</dt>
-                    <dd className="text-slate-900 font-semibold">{formatMonto(i.resultado_independiente, i.moneda)}</dd>
+                    <dt className="font-sans text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                      Motor independiente
+                    </dt>
+                    <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold">
+                      {formatMonto(i.resultado_independiente, i.moneda)}
+                    </dd>
                   </div>
                   <div>
-                    <dt className="font-sans text-[11px] text-slate-500">Diferencia</dt>
-                    <dd className={`font-bold ${i.coincide ? 'text-emerald-700' : 'text-red-700'}`}>
+                    <dt className="font-sans text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                      Diferencia
+                    </dt>
+                    <dd
+                      className={`font-black ${
+                        i.coincide
+                          ? 'text-[#556B3A] dark:text-[#B7C77A]'
+                          : 'text-[#8A2F28] dark:text-[#EB8B83]'
+                      }`}
+                    >
                       {formatMonto(i.diferencia, i.moneda)}
                     </dd>
                   </div>
                 </dl>
 
-                <p className="text-slate-600 leading-relaxed">
-                  <span className="font-semibold text-slate-700">Fórmula: </span>
+                <p className="text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+                  <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">Fórmula: </span>
                   <span className="font-mono text-[11px]">{i.formula_aplicada}</span>
                   {' · '}
-                  <span className="font-semibold text-slate-700">Fundamento: </span>
+                  <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                    Fundamento:{' '}
+                  </span>
                   {i.articulo_legal}
                 </p>
               </li>
             ))}
           </ol>
 
-          <footer className="px-5 sm:px-6 py-4 border-t border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2.5 print:hidden">
+          <footer className="px-5 sm:px-6 py-4 border-t border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5]/75 dark:bg-[#111B14]/70 flex flex-wrap items-center justify-between gap-2.5 print:hidden">
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={onVolverCalculadores}
-                className="min-h-[38px] px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:border-[#00277A] text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                Volver a los calculadores
+              <button type="button" onClick={onVolverCalculadores} className={AMANO_BTN_SECONDARY}>
+                <IconVolver className="w-4 h-4" />
+                <span>Volver a los calculadores</span>
               </button>
-              <button
-                type="button"
-                onClick={onModificarDatos}
-                className="min-h-[38px] px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:border-[#00277A] text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition"
-              >
-                <Edit3 className="w-3.5 h-3.5" />
-                Modificar datos
+              <button type="button" onClick={onModificarDatos} className={AMANO_BTN_SECONDARY}>
+                <IconEditar className="w-4 h-4" />
+                <span>Modificar datos</span>
               </button>
               <button
                 type="button"
                 onClick={onNuevoCalculo}
-                className="min-h-[38px] px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:border-red-600 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition"
+                className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E] hover:border-[#9E3B33] text-[#3E5343] dark:text-[#D7D2C2] hover:text-[#8A2F28] dark:hover:text-[#EB8B83] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                Realizar otro cálculo
+                <IconReiniciar className="w-4 h-4" />
+                <span>Realizar otro cálculo</span>
               </button>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="min-h-[38px] px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:border-[#00277A] text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition"
+                className={AMANO_BTN_SECONDARY}
               >
-                <Printer className="w-3.5 h-3.5" />
-                Imprimir
+                <IconImpresora className="w-4 h-4" />
+                <span>Imprimir</span>
               </button>
               <button
                 type="button"
                 onClick={() => pdfInformeComparadorLegal(empresa, informeComparador)}
-                className="min-h-[38px] px-3.5 py-2 rounded-lg bg-[#00277A] hover:bg-[#001D5E] text-white text-xs font-semibold flex items-center gap-1.5 transition"
+                className={AMANO_BTN_PRIMARY}
               >
-                <Download className="w-3.5 h-3.5" />
-                Descargar PDF
+                <IconDescargar className="w-4 h-4" />
+                <span>Descargar PDF</span>
               </button>
               <button
                 type="button"
                 onClick={() => csvInformeComparadorLegal(informeComparador)}
-                className="min-h-[38px] px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:border-[#00277A] text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition"
+                className={AMANO_BTN_SECONDARY}
               >
-                <FileSpreadsheet className="w-3.5 h-3.5" />
-                Exportar CSV/Excel
+                <IconHojaCalculo className="w-4 h-4" />
+                <span>Exportar CSV/Excel</span>
               </button>
             </div>
           </footer>
@@ -830,28 +868,32 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
 
       {/* 6. MARCO JURÍDICO VENEZOLANO */}
       {subtab === 'marco_legal' && (
-        <section className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <div className="p-5 border-b border-slate-200">
-            <h2 className="text-sm sm:text-base font-bold text-slate-900">
+        <section className={`${AMANO_CARD_CLASS} overflow-hidden`}>
+          <div className="p-5 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+            <h2 className="text-sm sm:text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Marco Jurídico Laboral Venezolano Aplicado
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
               Normas oficiales que fundamentan las fórmulas y parámetros de esta calculadora.
             </p>
           </div>
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
             {MARCO_LEGAL_VENEZUELA.map((norma) => (
               <div key={norma.id} className="p-4 sm:px-5 space-y-1 text-xs">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <strong className="text-slate-900 font-semibold">
+                  <strong className="text-[#263B2B] dark:text-[#F5F1E5] font-bold">
                     {norma.nombre_norma} · {norma.articulo}
                   </strong>
-                  <span className="text-[11px] text-slate-500 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    {norma.fuente_oficial} · Vigente desde {norma.fecha_vigencia}
+                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] flex items-center gap-1">
+                    <IconCheckCirculo className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A]" />
+                    <span>
+                      {norma.fuente_oficial} · Vigente desde {norma.fecha_vigencia}
+                    </span>
                   </span>
                 </div>
-                <p className="text-slate-600 leading-relaxed">{norma.resumen_regla}</p>
+                <p className="text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+                  {norma.resumen_regla}
+                </p>
               </div>
             ))}
           </div>

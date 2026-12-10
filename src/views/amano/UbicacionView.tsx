@@ -6,22 +6,31 @@
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  Building2,
-  Compass,
-  Copy,
-  ExternalLink,
-  Loader2,
-  Mail,
-  MapPin,
-  Navigation,
-  PhoneCall,
-  Radar,
-  Radio,
-  Share2,
-} from 'lucide-react';
 import { VistaActiva } from '../../config/toolRegistry';
-import { FeedbackNotice, PageHeader } from '../../components/ui/DesignSystem';
+import {
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  AMANO_SUBCARD_CLASS,
+  FeedbackNotice,
+  PageHeader,
+  SegmentedTabs,
+} from '../../components/ui/DesignSystem';
+import {
+  IconCargando,
+  IconClimaSismos,
+  IconCompartir,
+  IconCopiar,
+  IconEmergencias,
+  IconEnlaceExterno,
+  IconGps,
+  IconMapa,
+  IconPostales,
+  IconServicios,
+  IconUbicacion,
+  IconUbicacionActual,
+} from '../../components/brand/AManoIcons';
 
 type TabUbicacion = 'gps' | 'distancia';
 
@@ -182,11 +191,11 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
     vista: VistaActiva;
     query?: string;
   }> = [
-    { titulo: 'Mapa y 25 Entidades', desc: 'Estados y 336 capitales municipales', icono: Compass, vista: 'territorio' },
-    { titulo: 'Códigos Postales', desc: 'Guía oficial IPOSTEL de 4 dígitos', icono: Mail, vista: 'territorio', query: 'tab=postal' },
-    { titulo: 'Directorio de Servicios', desc: 'Hospitales, escuelas y organismos', icono: Building2, vista: 'directorio' },
-    { titulo: 'Emergencias 911', desc: 'Líneas 24h y auxilio cercano', icono: PhoneCall, vista: 'emergencias' },
-    { titulo: 'Clima y Sismos', desc: 'Pronóstico actual y USGS en vivo', icono: Radio, vista: 'live' },
+    { titulo: 'Mapa y 25 Entidades', desc: 'Estados y 336 capitales municipales', icono: IconMapa, vista: 'territorio' },
+    { titulo: 'Códigos Postales', desc: 'Guía oficial IPOSTEL de 4 dígitos', icono: IconPostales, vista: 'territorio', query: 'tab=postal' },
+    { titulo: 'Directorio de Servicios', desc: 'Hospitales, escuelas y organismos', icono: IconServicios, vista: 'directorio' },
+    { titulo: 'Emergencias 911', desc: 'Líneas 24h y auxilio cercano', icono: IconEmergencias, vista: 'emergencias' },
+    { titulo: 'Clima y Sismos', desc: 'Pronóstico actual y USGS en vivo', icono: IconClimaSismos, vista: 'live' },
   ];
 
   return (
@@ -199,90 +208,78 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
 
       {aviso && <FeedbackNotice tipo={aviso.tipo} texto={aviso.texto} onCerrar={() => setAviso(null)} />}
 
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-2">
-        {[
-          { id: 'gps' as const, label: 'Radar GPS y DMS', icono: Radar },
-          { id: 'distancia' as const, label: 'Distancia entre 2 Puntos', icono: MapPin },
-        ].map((t) => {
-          const Icono = t.icono;
-          const activo = tab === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 border ${
-                activo
-                  ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white border-[#2563EB] dark:border-[#3B82F6]'
-                  : 'bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB]'
-              }`}
-            >
-              <Icono className="w-4 h-4" />
-              <span>{t.label}</span>
-            </button>
-          );
-        })}
-      </div>
+      <SegmentedTabs
+        items={[
+          { id: 'gps', label: 'Radar GPS y DMS', icono: IconGps },
+          { id: 'distancia', label: 'Distancia entre 2 Puntos', icono: IconUbicacion },
+        ]}
+        activeId={tab}
+        onChange={setTab}
+        ariaLabel="Herramientas de ubicación"
+      />
 
       {/* TAB 1: GPS */}
       {tab === 'gps' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div className="lg:col-span-7 bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-5 space-y-4">
+          <div className={`lg:col-span-7 ${AMANO_CARD_CLASS} p-5 space-y-4`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-black text-[#0F172A] dark:text-[#F8FAFC]">
+              <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 Coordenadas actuales o manuales
               </h3>
               <button
                 type="button"
                 onClick={obtenerGps}
                 disabled={buscandoGps}
-                className="min-h-[44px] px-4 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white text-xs font-black flex items-center gap-2 hover:bg-[#1D4ED8] dark:hover:bg-[#2563EB] transition"
+                className={AMANO_BTN_PRIMARY}
               >
-                {buscandoGps ? <Loader2 className="w-4 h-4 animate-spin" /> : <Navigation className="w-4 h-4" />}
+                {buscandoGps ? (
+                  <IconCargando className="w-4 h-4 animate-spin amano-icon-on-accent" />
+                ) : (
+                  <IconUbicacionActual className="w-4 h-4 amano-icon-on-accent" />
+                )}
                 <span>Obtener mi GPS</span>
               </button>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="space-y-1">
-                <span className="text-xs font-bold text-[#475569] dark:text-[#CBD5E1]">Latitud (Decimal)</span>
+                <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Latitud (Decimal)</span>
                 <input
                   type="number"
                   step="any"
                   value={latStr}
                   onChange={(e) => setLatStr(e.target.value)}
-                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} font-bold tabular-nums`}
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-xs font-bold text-[#475569] dark:text-[#CBD5E1]">Longitud (Decimal)</span>
+                <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Longitud (Decimal)</span>
                 <input
                   type="number"
                   step="any"
                   value={lngStr}
                   onChange={(e) => setLngStr(e.target.value)}
-                  className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} font-bold tabular-nums`}
                 />
               </label>
             </div>
 
             {coordsValidas && (
-              <div className="p-4 rounded-2xl bg-[#0F172A] dark:bg-[#0B1120] text-[#F8FAFC] border border-[#1E293B] dark:border-[#334155] space-y-2.5 tabular-nums">
+              <div className="p-4 rounded-2xl bg-[#263B2B] dark:bg-[#111B14] text-[#F5F1E5] border border-[#2F4736] space-y-2.5 tabular-nums">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[#60A5FA]">Formato Decimal</span>
+                  <span className="text-xs font-bold text-[#B7C77A]">Formato Decimal</span>
                   <span className="text-base sm:text-lg font-black">
                     {latNum.toFixed(6)}, {lngNum.toFixed(6)}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
-                  <span className="text-xs font-bold text-[#60A5FA]">Sexagesimal (DMS)</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/12">
+                  <span className="text-xs font-bold text-[#B7C77A]">Sexagesimal (DMS)</span>
                   <span className="text-sm font-bold">
                     {convertirADms(latNum, true)} · {convertirADms(lngNum, false)}
                   </span>
                 </div>
                 {(precisionM !== null || altitudM !== null) && (
-                  <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-white/10 text-xs text-white/80">
+                  <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-white/12 text-xs text-[#D7D2C2]">
                     {precisionM !== null && <span>Precisión: ±{precisionM} m</span>}
                     {altitudM !== null && <span>Altitud: {altitudM} m s.n.m.</span>}
                   </div>
@@ -295,9 +292,9 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
                 type="button"
                 onClick={copiarCoordenadas}
                 disabled={!coordsValidas}
-                className="min-h-[42px] px-3.5 rounded-xl border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#2563EB] flex items-center gap-1.5"
+                className={AMANO_BTN_SECONDARY}
               >
-                <Copy className="w-3.5 h-3.5" />
+                <IconCopiar className="w-3.5 h-3.5" />
                 <span>Copiar</span>
               </button>
 
@@ -307,18 +304,18 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
                     href={`https://www.google.com/maps?q=${latNum},${lngNum}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[42px] px-3.5 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white text-xs font-bold flex items-center gap-1.5"
+                    className={AMANO_BTN_PRIMARY}
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <IconEnlaceExterno className="w-3.5 h-3.5 amano-icon-on-accent" />
                     <span>Google Maps</span>
                   </a>
                   <a
                     href={`https://www.openstreetmap.org/?mlat=${latNum}&mlon=${lngNum}#map=15/${latNum}/${lngNum}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[42px] px-3.5 rounded-xl border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] flex items-center gap-1.5"
+                    className={AMANO_BTN_SECONDARY}
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <IconEnlaceExterno className="w-3.5 h-3.5" />
                     <span>OpenStreetMap</span>
                   </a>
                   <a
@@ -327,9 +324,9 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[42px] px-3.5 rounded-xl bg-[#2563EB] text-white text-xs font-bold flex items-center gap-1.5"
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#718653] hover:opacity-92 text-[#F5F1E5] text-xs font-black flex items-center gap-1.5 transition"
                   >
-                    <Share2 className="w-3.5 h-3.5" />
+                    <IconCompartir className="w-3.5 h-3.5 amano-icon-on-accent" />
                     <span>WhatsApp</span>
                   </a>
                 </>
@@ -337,11 +334,11 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-5 space-y-3">
-            <h3 className="text-sm font-black text-[#0F172A] dark:text-[#F8FAFC]">
+          <div className={`lg:col-span-5 ${AMANO_CARD_CLASS} p-5 space-y-3`}>
+            <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Puntos rápidos de referencia
             </h3>
-            <div className="divide-y divide-[#F1F5F9] dark:divide-[#334155]">
+            <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
               {PUNTOS_REFERENCIA.map((p) => (
                 <button
                   key={p.nombre}
@@ -352,12 +349,12 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
                     setPrecisionM(null);
                     setAltitudM(null);
                   }}
-                  className="w-full py-2.5 flex items-center justify-between text-left hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition"
+                  className="w-full py-2.5 flex items-center justify-between text-left group transition"
                 >
-                  <span className="text-xs sm:text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                  <span className="text-xs sm:text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A]">
                     {p.nombre}
                   </span>
-                  <span className="text-[11px] text-[#475569] dark:text-[#CBD5E1] tabular-nums">
+                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
                     {p.lat.toFixed(2)}, {p.lng.toFixed(2)}
                   </span>
                 </button>
@@ -369,18 +366,18 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
 
       {/* TAB 2: DISTANCIA ENTRE 2 PUNTOS */}
       {tab === 'distancia' && (
-        <div className="bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-5 space-y-5">
+        <div className={`${AMANO_CARD_CLASS} p-5 space-y-5`}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-black text-[#0F172A] dark:text-[#F8FAFC]">Punto A (Origen)</h3>
+                <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">Punto A (Origen)</h3>
                 <button
                   type="button"
                   onClick={() => {
                     setLatA(latStr);
                     setLngA(lngStr);
                   }}
-                  className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                  className="text-xs font-bold text-[#173F46] dark:text-[#B7C77A] hover:underline"
                 >
                   Usar mi GPS actual
                 </button>
@@ -392,7 +389,7 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
                   value={latA}
                   onChange={(e) => setLatA(e.target.value)}
                   placeholder="Latitud A"
-                  className="min-h-[44px] px-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} font-bold tabular-nums`}
                 />
                 <input
                   type="number"
@@ -400,7 +397,7 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
                   value={lngA}
                   onChange={(e) => setLngA(e.target.value)}
                   placeholder="Longitud A"
-                  className="min-h-[44px] px-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} font-bold tabular-nums`}
                 />
               </div>
               <select
@@ -412,7 +409,7 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
                   }
                 }}
                 defaultValue=""
-                className="w-full min-h-[40px] px-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#475569] dark:text-[#CBD5E1]"
+                className="w-full min-h-[40px] px-3 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]"
               >
                 <option value="">Elegir ciudad de referencia...</option>
                 {PUNTOS_REFERENCIA.map((p) => (
@@ -424,7 +421,7 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
             </div>
 
             <div className="space-y-2.5">
-              <h3 className="text-sm font-black text-[#0F172A] dark:text-[#F8FAFC]">Punto B (Destino)</h3>
+              <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">Punto B (Destino)</h3>
               <div className="grid grid-cols-2 gap-2">
                 <input
                   type="number"
@@ -432,7 +429,7 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
                   value={latB}
                   onChange={(e) => setLatB(e.target.value)}
                   placeholder="Latitud B"
-                  className="min-h-[44px] px-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} font-bold tabular-nums`}
                 />
                 <input
                   type="number"
@@ -440,7 +437,7 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
                   value={lngB}
                   onChange={(e) => setLngB(e.target.value)}
                   placeholder="Longitud B"
-                  className="min-h-[44px] px-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} font-bold tabular-nums`}
                 />
               </div>
               <select
@@ -452,7 +449,7 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
                   }
                 }}
                 defaultValue=""
-                className="w-full min-h-[40px] px-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#475569] dark:text-[#CBD5E1]"
+                className="w-full min-h-[40px] px-3 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]"
               >
                 <option value="">Elegir ciudad de referencia...</option>
                 {PUNTOS_REFERENCIA.map((p) => (
@@ -466,24 +463,24 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
 
           {resultadoDist && (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
-              <div className="p-4 rounded-xl bg-[#0F172A] dark:bg-[#0B1120] text-[#F8FAFC] border border-[#1E293B] dark:border-[#334155]">
-                <div className="text-[11px] font-bold text-[#60A5FA]">Línea recta</div>
+              <div className="p-4 rounded-xl bg-[#263B2B] dark:bg-[#111B14] text-[#F5F1E5] border border-[#2F4736]">
+                <div className="text-[11px] font-bold text-[#B7C77A]">Línea recta</div>
                 <div className="text-2xl font-black mt-0.5">{resultadoDist.km.toFixed(2)} km</div>
               </div>
-              <div className="p-4 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A]">
-                <div className="text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1]">Millas</div>
-                <div className="text-xl font-black text-[#0F172A] dark:text-[#F8FAFC] mt-0.5">
+              <div className={`p-4 ${AMANO_SUBCARD_CLASS}`}>
+                <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Millas</div>
+                <div className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
                   {resultadoDist.millas.toFixed(2)} mi
                 </div>
               </div>
-              <div className="p-4 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A]">
-                <div className="text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1]">Millas náuticas</div>
-                <div className="text-xl font-black text-[#0F172A] dark:text-[#F8FAFC] mt-0.5">
+              <div className={`p-4 ${AMANO_SUBCARD_CLASS}`}>
+                <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Millas náuticas</div>
+                <div className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
                   {resultadoDist.nauticas.toFixed(2)} nmi
                 </div>
               </div>
-              <div className="p-4 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white">
-                <div className="text-[11px] font-bold text-[#60A5FA]">Rumbo inicial</div>
+              <div className="p-4 rounded-xl bg-[#173F46] text-[#F5F1E5]">
+                <div className="text-[11px] font-bold text-[#9FD0D6]">Rumbo inicial</div>
                 <div className="text-xl font-black mt-0.5">
                   {Math.round(resultadoDist.azimut)}° {resultadoDist.cardinal}
                 </div>
@@ -495,7 +492,7 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
 
       {/* Herramientas territoriales integradas del módulo Ubicación */}
       <section className="space-y-2.5 pt-2">
-        <h2 className="text-sm font-black text-[#0F172A] dark:text-[#F8FAFC]">
+        <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
           Más herramientas de Ubicación y Territorio
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
@@ -506,16 +503,16 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
                 key={acc.titulo}
                 type="button"
                 onClick={() => onCambiarVista(acc.vista, acc.query)}
-                className="text-left p-3.5 rounded-2xl bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB] dark:hover:border-[#60A5FA] transition flex items-start gap-3 group"
+                className={`text-left p-3.5 ${AMANO_CARD_CLASS} hover:border-[#718653] dark:hover:border-[#B7C77A] transition flex items-start gap-3 group`}
               >
-                <div className="w-9 h-9 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#9E3B33]/12 dark:bg-[#9E3B33]/25 text-[#8A2F28] dark:text-[#EB8B83] flex items-center justify-center shrink-0">
                   <Icono className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-black text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] truncate">
+                  <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A] truncate">
                     {acc.titulo}
                   </div>
-                  <div className="text-[11px] text-[#475569] dark:text-[#CBD5E1] line-clamp-2 mt-0.5">
+                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] line-clamp-2 mt-0.5">
                     {acc.desc}
                   </div>
                 </div>

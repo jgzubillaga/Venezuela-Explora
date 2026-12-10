@@ -4,7 +4,7 @@
  *
  * Monograma geométrico personal "JGZ" (Juan Gerardo Zubillaga).
  * Vectorizado con cortes negativos limpios entre la J, la G y la Z,
- * adaptable vía `currentColor` para modo claro (#0F172A) y oscuro (#F8FAFC).
+ * adaptable vía `currentColor` para modo claro (#263B2B) y oscuro (#F5F1E5).
  */
 
 import React from 'react';
@@ -18,7 +18,7 @@ export const JgzLogo: React.FC<JgzLogoProps> = ({ className = 'w-8 h-8' }) => (
     viewBox="-4 126 500 248"
     fill="currentColor"
     xmlns="http://www.w3.org/2000/svg"
-    className={`text-[#0F172A] dark:text-[#F8FAFC] shrink-0 ${className}`}
+    className={`text-[#263B2B] dark:text-[#F5F1E5] shrink-0 ${className}`}
     aria-hidden="true"
   >
     {/* Trazo superior de la J separado por corte diagonal negativo */}

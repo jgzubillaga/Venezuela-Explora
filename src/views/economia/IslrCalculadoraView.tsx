@@ -3,8 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Calculadora de ISLR Venezuela — Tarifa N° 1 (Personas Naturales Residentes)
- * Basada en el motor puro @carlosreyesdev/islr-engine (MIT License, Carlos Reyes)
- * integrada con las tasas BCV en vivo de Venezuela Explora.
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
@@ -15,21 +13,27 @@ import {
   evaluateIslrSimulation,
 } from '../../services/islr';
 import {
-  BookmarkPlus,
-  Calculator,
-  CheckCircle2,
-  ChevronDown,
-  FileText,
-  Info,
-  Minus,
-  Plus,
-  Printer,
-  RotateCcw,
-  Scale,
-  SlidersHorizontal,
-  Trash2,
-  TrendingUp,
-} from 'lucide-react';
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  AMANO_SUBCARD_CLASS,
+} from '../../components/ui/DesignSystem';
+import {
+  IconAjustes,
+  IconCheckCirculo,
+  IconChevronAbajo,
+  IconDocumentos,
+  IconEliminar,
+  IconFavoritos,
+  IconGraficos,
+  IconImpresora,
+  IconInfo,
+  IconIslr,
+  IconMas,
+  IconMenos,
+  IconReiniciar,
+} from '../../components/brand/AManoIcons';
 
 type MonedaEntrada = 'USD' | 'Bs';
 type FrecuenciaIngreso = 'mensual' | 'anual';
@@ -91,14 +95,12 @@ function leerEscenarios(): EscenarioGuardado[] {
 }
 
 export const IslrCalculadoraView: React.FC = () => {
-  // Ingresos
   const [frecuencia, setFrecuencia] = useState<FrecuenciaIngreso>('mensual');
   const [monedaIngreso, setMonedaIngreso] = useState<MonedaEntrada>('USD');
   const [montoIngresoStr, setMontoIngresoStr] = useState<string>('800');
   const [tasaBcvStr, setTasaBcvStr] = useState<string>('372.45');
   const [tasaBcvFuente, setTasaBcvFuente] = useState<string>('Referencia inicial');
 
-  // Desgravámenes (Art. 59 vs Art. 60)
   const [regimen, setRegimen] = useState<DeductionRegimeSelection>('auto');
   const [monedaDed, setMonedaDed] = useState<MonedaEntrada>('USD');
   const [educacionStr, setEducacionStr] = useState<string>('');
@@ -107,25 +109,21 @@ export const IslrCalculadoraView: React.FC = () => {
   const [viviendaTipo, setViviendaTipo] = useState<HousingDeductionType>('none');
   const [viviendaStr, setViviendaStr] = useState<string>('');
 
-  // Rebajas y créditos fiscales
   const [cargasFamiliares, setCargasFamiliares] = useState<number>(0);
   const [monedaCred, setMonedaCred] = useState<MonedaEntrada>('Bs');
   const [retencionesStr, setRetencionesStr] = useState<string>('');
   const [anticiposStr, setAnticiposStr] = useState<string>('');
   const [creditosPreviosStr, setCreditosPreviosStr] = useState<string>('');
 
-  // Parámetros fiscales personalizables
   const [utPersonalizadaStr, setUtPersonalizadaStr] = useState<string>(
     String(OFFICIAL_FISCAL_PARAMETERS.utValueBs)
   );
   const [mostrarParams, setMostrarParams] = useState<boolean>(false);
   const [mostrarTarifa, setMostrarTarifa] = useState<boolean>(true);
 
-  // Escenarios guardados
   const [escenarios, setEscenarios] = useState<EscenarioGuardado[]>(() => leerEscenarios());
   const [nombreEscenario, setNombreEscenario] = useState<string>('');
 
-  // Cargar tasa BCV en vivo desde el backend de Venezuela Explora
   useEffect(() => {
     let cancelado = false;
     fetch('/api/servicios/bcv', { headers: { Accept: 'application/json' } })
@@ -133,6 +131,7 @@ export const IslrCalculadoraView: React.FC = () => {
       .then((data) => {
         if (cancelado || !data) return;
         const usd =
+          Number(data?.tasas?.USD?.tasa_bs) ||
           Number(data?.tasas?.USD?.valor) ||
           Number(data?.usd) ||
           Number(data?.rates?.USD) ||
@@ -142,9 +141,7 @@ export const IslrCalculadoraView: React.FC = () => {
           setTasaBcvFuente('Tasa oficial BCV en vivo');
         }
       })
-      .catch(() => {
-        // Conservar tasa de referencia inicial
-      });
+      .catch(() => {});
     return () => {
       cancelado = true;
     };
@@ -286,63 +283,62 @@ export const IslrCalculadoraView: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      {/* Encabezado de la calculadora ISLR */}
-      <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3">
+      {/* Encabezado */}
+      <section className={`${AMANO_CARD_CLASS} p-5 space-y-3`}>
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#0050B8]">
-              <Calculator className="w-4 h-4" />
+            <div className="flex items-center gap-2 text-xs font-black text-[#173F46] dark:text-[#B7C77A]">
+              <IconIslr className="w-4 h-4" />
               <span>ISLR Venezuela · Tarifa N° 1 (Personas Naturales Residentes)</span>
             </div>
-            <h2 className="font-marmelad text-xl sm:text-2xl font-bold text-[#00277A]">
+            <h2 className="text-xl sm:text-2xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Simulador de Declaración Definitiva de ISLR
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-3xl">
-              Calcula tu enriquecimiento gravable, compara automáticamente el Desgravamen Único (774 UT) frente al Desgravamen Detallado (Art. 59), aplica rebajas familiares (Art. 61) y verifica la obligatoriedad de declarar (Art. 77).
+            <p className="text-xs sm:text-sm text-[#3E5343] dark:text-[#D7D2C2] max-w-3xl">
+              Calcula tu enriquecimiento gravable, compara automáticamente el Desgravamen Único (774 UT) frente al Detallado (Art. 59), aplica rebajas familiares (Art. 61) y verifica la obligatoriedad de declarar (Art. 77).
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => window.print()}
-            className="min-h-[42px] px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#00277A] text-xs font-semibold text-slate-700 hover:text-[#00277A] inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 print:hidden"
+            className={`${AMANO_BTN_SECONDARY} shrink-0 print:hidden`}
           >
-            <Printer className="w-4 h-4" />
+            <IconImpresora className="w-4 h-4" />
             <span>Imprimir / PDF</span>
           </button>
         </div>
 
-        <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-slate-500 tabular-nums">
+        <div className="pt-2.5 border-t border-[#E2DDD0] dark:border-[#2F4736] flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
           <span>
-            <strong className="text-slate-700">Unidad Tributaria:</strong> {fmtBs(utValueBs)} ({OFFICIAL_FISCAL_PARAMETERS.utReference.gazetteReference})
+            <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Unidad Tributaria:</strong> {fmtBs(utValueBs)} ({OFFICIAL_FISCAL_PARAMETERS.utReference.gazetteReference})
           </span>
           <span>
-            <strong className="text-slate-700">Tasa BCV usada:</strong> Bs. {tasaBcv.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}/USD ({tasaBcvFuente})
+            <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Tasa BCV usada:</strong> Bs.{' '}
+            {tasaBcv.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}/USD ({tasaBcvFuente})
           </span>
         </div>
       </section>
 
-      {/* Grid principal: Entradas (izquierda) + Resultado & Liquidación (derecha) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* COLUMNA IZQUIERDA: ENTRADAS */}
+        {/* COLUMNA IZQUIERDA */}
         <div className="lg:col-span-5 space-y-4">
-          {/* 1. Ingresos y tasa de cambio */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3.5">
-            <h3 className="font-marmelad text-base font-bold text-[#00277A]">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-3.5`}>
+            <h3 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
               1. Ingresos y Tipo de Cambio BCV
             </h3>
 
             <div className="grid grid-cols-2 gap-2">
-              <div className="flex rounded-xl border border-slate-200 p-0.5 bg-slate-50">
+              <div className="flex rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] p-0.5 bg-[#F5F1E5] dark:bg-[#111B14]">
                 {(['mensual', 'anual'] as const).map((freq) => (
                   <button
                     key={freq}
                     type="button"
                     onClick={() => setFrecuencia(freq)}
-                    className={`flex-1 min-h-[38px] rounded-lg text-xs font-semibold transition capitalize ${
+                    className={`flex-1 min-h-[38px] rounded-lg text-xs font-bold transition capitalize ${
                       frecuencia === freq
-                        ? 'bg-[#00277A] text-white'
-                        : 'text-slate-600 hover:text-[#00277A]'
+                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14]'
+                        : 'text-[#3E5343] dark:text-[#D7D2C2]'
                     }`}
                   >
                     {freq === 'mensual' ? 'Mensual ×12' : 'Anual total'}
@@ -350,16 +346,16 @@ export const IslrCalculadoraView: React.FC = () => {
                 ))}
               </div>
 
-              <div className="flex rounded-xl border border-slate-200 p-0.5 bg-slate-50">
+              <div className="flex rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] p-0.5 bg-[#F5F1E5] dark:bg-[#111B14]">
                 {(['USD', 'Bs'] as const).map((mon) => (
                   <button
                     key={mon}
                     type="button"
                     onClick={() => setMonedaIngreso(mon)}
-                    className={`flex-1 min-h-[38px] rounded-lg text-xs font-semibold transition ${
+                    className={`flex-1 min-h-[38px] rounded-lg text-xs font-bold transition ${
                       monedaIngreso === mon
-                        ? 'bg-[#00277A] text-white'
-                        : 'text-slate-600 hover:text-[#00277A]'
+                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14]'
+                        : 'text-[#3E5343] dark:text-[#D7D2C2]'
                     }`}
                   >
                     {mon === 'USD' ? 'US$ (BCV)' : 'Bolívares (Bs.)'}
@@ -370,7 +366,7 @@ export const IslrCalculadoraView: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="block space-y-1 text-xs">
-                <span className="font-semibold text-slate-700">
+                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
                   Ingreso {frecuencia === 'mensual' ? 'mensual promedio' : 'anual neto'} ({monedaIngreso})
                 </span>
                 <input
@@ -379,12 +375,12 @@ export const IslrCalculadoraView: React.FC = () => {
                   value={montoIngresoStr}
                   onChange={(e) => setMontoIngresoStr(e.target.value)}
                   placeholder="0,00"
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold tabular-nums focus:border-[#00277A] focus:outline-none"
+                  className={`${AMANO_INPUT_CLASS} font-bold tabular-nums`}
                 />
               </label>
 
               <label className="block space-y-1 text-xs">
-                <span className="font-semibold text-slate-700">Tasa BCV (Bs./USD)</span>
+                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Tasa BCV (Bs./USD)</span>
                 <input
                   type="text"
                   inputMode="decimal"
@@ -393,37 +389,36 @@ export const IslrCalculadoraView: React.FC = () => {
                     setTasaBcvStr(e.target.value);
                     setTasaBcvFuente('Manual');
                   }}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold tabular-nums focus:border-[#00277A] focus:outline-none"
+                  className={`${AMANO_INPUT_CLASS} font-bold tabular-nums`}
                 />
               </label>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs flex flex-wrap items-center justify-between gap-2 tabular-nums">
-              <span className="text-slate-600">Enriquecimiento neto anual estimado:</span>
-              <span className="font-bold text-[#00277A]">
+            <div className={`${AMANO_SUBCARD_CLASS} p-3 text-xs flex flex-wrap items-center justify-between gap-2 tabular-nums`}>
+              <span className="text-[#5C6E5F] dark:text-[#A3B09A]">Enriquecimiento neto anual estimado:</span>
+              <span className="font-black text-[#173F46] dark:text-[#B7C77A]">
                 {fmtBs(result.annualNetEnrichmentBs)} ({fmtUt(result.annualNetEnrichmentUt)})
               </span>
             </div>
           </section>
 
-          {/* 2. Desgravámenes (Art. 59 vs Art. 60) */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3.5">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-3.5`}>
             <div className="flex items-center justify-between gap-2">
-              <h3 className="font-marmelad text-base font-bold text-[#00277A]">
+              <h3 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 2. Desgravámenes (Art. 59 y 60)
               </h3>
               <select
                 aria-label="Moneda de gastos deducibles"
                 value={monedaDed}
                 onChange={(e) => setMonedaDed(e.target.value as MonedaEntrada)}
-                className="min-h-[34px] px-2.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold"
+                className="min-h-[34px] px-2.5 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]"
               >
                 <option value="USD">En USD</option>
                 <option value="Bs">En Bs.</option>
               </select>
             </div>
 
-            <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 p-0.5 bg-slate-50">
+            <div className="grid grid-cols-3 gap-1 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] p-0.5 bg-[#F5F1E5] dark:bg-[#111B14]">
               {(
                 [
                   { id: 'auto', label: 'Automático' },
@@ -435,10 +430,10 @@ export const IslrCalculadoraView: React.FC = () => {
                   key={opt.id}
                   type="button"
                   onClick={() => setRegimen(opt.id)}
-                  className={`min-h-[38px] px-2 rounded-lg text-[11px] sm:text-xs font-semibold transition ${
+                  className={`min-h-[38px] px-2 rounded-lg text-[11px] sm:text-xs font-bold transition ${
                     regimen === opt.id
-                      ? 'bg-[#00277A] text-white'
-                      : 'text-slate-600 hover:text-[#00277A]'
+                      ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14]'
+                      : 'text-[#3E5343] dark:text-[#D7D2C2]'
                   }`}
                 >
                   {opt.label}
@@ -450,31 +445,31 @@ export const IslrCalculadoraView: React.FC = () => {
               <div className="space-y-2.5 pt-1">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <label className="block space-y-1 text-xs">
-                    <span className="font-semibold text-slate-700">Educación (sin tope)</span>
+                    <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Educación (sin tope)</span>
                     <input
                       type="text"
                       inputMode="decimal"
                       value={educacionStr}
                       onChange={(e) => setEducacionStr(e.target.value)}
                       placeholder="0,00"
-                      className="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs tabular-nums"
+                      className={`${AMANO_INPUT_CLASS} tabular-nums`}
                     />
                   </label>
                   <label className="block space-y-1 text-xs">
-                    <span className="font-semibold text-slate-700">Primas seguro HCM</span>
+                    <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Primas seguro HCM</span>
                     <input
                       type="text"
                       inputMode="decimal"
                       value={hcmStr}
                       onChange={(e) => setHcmStr(e.target.value)}
                       placeholder="0,00"
-                      className="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs tabular-nums"
+                      className={`${AMANO_INPUT_CLASS} tabular-nums`}
                     />
                   </label>
                 </div>
 
                 <label className="block space-y-1 text-xs">
-                  <span className="font-semibold text-slate-700">
+                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
                     Servicios médicos, odontológicos y hospitalización
                   </span>
                   <input
@@ -483,17 +478,17 @@ export const IslrCalculadoraView: React.FC = () => {
                     value={medicosStr}
                     onChange={(e) => setMedicosStr(e.target.value)}
                     placeholder="0,00"
-                    className="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs tabular-nums"
+                    className={`${AMANO_INPUT_CLASS} tabular-nums`}
                   />
                 </label>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <label className="block space-y-1 text-xs">
-                    <span className="font-semibold text-slate-700">Vivienda principal</span>
+                    <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Vivienda principal</span>
                     <select
                       value={viviendaTipo}
                       onChange={(e) => setViviendaTipo(e.target.value as HousingDeductionType)}
-                      className="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs"
+                      className={AMANO_INPUT_CLASS}
                     >
                       <option value="none">Sin gasto de vivienda</option>
                       <option value="rent">Alquiler (tope 800 UT)</option>
@@ -503,14 +498,14 @@ export const IslrCalculadoraView: React.FC = () => {
 
                   {viviendaTipo !== 'none' && (
                     <label className="block space-y-1 text-xs">
-                      <span className="font-semibold text-slate-700">Monto anual vivienda ({monedaDed})</span>
+                      <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Monto anual vivienda ({monedaDed})</span>
                       <input
                         type="text"
                         inputMode="decimal"
                         value={viviendaStr}
                         onChange={(e) => setViviendaStr(e.target.value)}
                         placeholder="0,00"
-                        className="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs tabular-nums"
+                        className={`${AMANO_INPUT_CLASS} tabular-nums`}
                       />
                     </label>
                   )}
@@ -518,20 +513,19 @@ export const IslrCalculadoraView: React.FC = () => {
               </div>
             )}
 
-            {/* Comparativa automática Único vs Detallado */}
-            <div className="p-3 rounded-xl bg-blue-50/70 border border-blue-200/70 text-xs space-y-1 tabular-nums">
-              <div className="flex items-center justify-between gap-2 font-semibold text-[#00277A]">
+            <div className="p-3 rounded-xl bg-[#173F46]/10 dark:bg-[#173F46]/30 border border-[#173F46]/25 text-xs space-y-1 tabular-nums">
+              <div className="flex items-center justify-between gap-2 font-black text-[#173F46] dark:text-[#F5F1E5]">
                 <span className="inline-flex items-center gap-1.5">
-                  <Scale className="w-3.5 h-3.5" />
+                  <IconDocumentos className="w-3.5 h-3.5" />
                   Régimen aplicado: {result.deductionRegime === 'single' ? 'Desgravamen Único' : 'Desgravamen Detallado'}
                 </span>
                 <span>{fmtUt(result.appliedDeductionUt)}</span>
               </div>
-              <div className="text-[11px] text-slate-600">
+              <div className="text-[11px] text-[#3E5343] dark:text-[#D7D2C2]">
                 Único: {fmtBs(comparison.singleResult.appliedDeductionBs)} vs. Detallado:{' '}
                 {fmtBs(comparison.itemizedResult.appliedDeductionBs)}
                 {comparison.savingsBs > 0 && (
-                  <strong className="text-emerald-700">
+                  <strong className="text-[#556B3A] dark:text-[#B7C77A]">
                     {' '}
                     · Ahorras {fmtBs(comparison.savingsBs)} con el régimen óptimo.
                   </strong>
@@ -540,16 +534,15 @@ export const IslrCalculadoraView: React.FC = () => {
             </div>
           </section>
 
-          {/* 3. Cargas familiares y Retenciones AR-C */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3.5">
-            <h3 className="font-marmelad text-base font-bold text-[#00277A]">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-3.5`}>
+            <h3 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
               3. Cargas Familiares y Retenciones (AR-C)
             </h3>
 
-            <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div className={`${AMANO_SUBCARD_CLASS} flex items-center justify-between gap-3 p-3`}>
               <div>
-                <div className="text-xs font-semibold text-slate-800">Cargas familiares (Art. 61)</div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]">Cargas familiares (Art. 61)</div>
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                   10 UT por titular + 10 UT por cónyuge, ascendientes o descendientes
                 </div>
               </div>
@@ -558,31 +551,31 @@ export const IslrCalculadoraView: React.FC = () => {
                   type="button"
                   aria-label="Restar carga familiar"
                   onClick={() => setCargasFamiliares((c) => Math.max(0, c - 1))}
-                  className="w-9 h-9 rounded-lg border border-slate-300 bg-white hover:border-[#00277A] flex items-center justify-center"
+                  className="w-9 h-9 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E] hover:border-[#718653] flex items-center justify-center"
                 >
-                  <Minus className="w-4 h-4" />
+                  <IconMenos className="w-4 h-4" />
                 </button>
-                <span className="w-7 text-center font-bold text-sm tabular-nums text-[#00277A]">
+                <span className="w-7 text-center font-black text-sm tabular-nums text-[#173F46] dark:text-[#B7C77A]">
                   {cargasFamiliares}
                 </span>
                 <button
                   type="button"
                   aria-label="Sumar carga familiar"
                   onClick={() => setCargasFamiliares((c) => Math.min(50, c + 1))}
-                  className="w-9 h-9 rounded-lg border border-slate-300 bg-white hover:border-[#00277A] flex items-center justify-center"
+                  className="w-9 h-9 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E] hover:border-[#718653] flex items-center justify-center"
                 >
-                  <Plus className="w-4 h-4" />
+                  <IconMas className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
             <div className="flex items-center justify-between gap-2 pt-1">
-              <span className="text-xs font-semibold text-slate-700">Retenciones y créditos</span>
+              <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">Retenciones y créditos</span>
               <select
                 aria-label="Moneda de créditos y retenciones"
                 value={monedaCred}
                 onChange={(e) => setMonedaCred(e.target.value as MonedaEntrada)}
-                className="min-h-[34px] px-2.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold"
+                className="min-h-[34px] px-2.5 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]"
               >
                 <option value="Bs">En Bs.</option>
                 <option value="USD">En USD</option>
@@ -591,72 +584,67 @@ export const IslrCalculadoraView: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <label className="block space-y-1 text-xs">
-                <span className="font-medium text-slate-600">Retenciones AR-C</span>
+                <span className="font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Retenciones AR-C</span>
                 <input
                   type="text"
                   inputMode="decimal"
                   value={retencionesStr}
                   onChange={(e) => setRetencionesStr(e.target.value)}
                   placeholder="0,00"
-                  className="w-full min-h-[40px] px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums`}
                 />
               </label>
               <label className="block space-y-1 text-xs">
-                <span className="font-medium text-slate-600">Anticipos pagados</span>
+                <span className="font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Anticipos pagados</span>
                 <input
                   type="text"
                   inputMode="decimal"
                   value={anticiposStr}
                   onChange={(e) => setAnticiposStr(e.target.value)}
                   placeholder="0,00"
-                  className="w-full min-h-[40px] px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums`}
                 />
               </label>
               <label className="block space-y-1 text-xs">
-                <span className="font-medium text-slate-600">Créditos previos</span>
+                <span className="font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Créditos previos</span>
                 <input
                   type="text"
                   inputMode="decimal"
                   value={creditosPreviosStr}
                   onChange={(e) => setCreditosPreviosStr(e.target.value)}
                   placeholder="0,00"
-                  className="w-full min-h-[40px] px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums`}
                 />
               </label>
             </div>
           </section>
 
-          {/* Parámetros fiscales avanzados (UT) */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs print:hidden">
+          <section className={`${AMANO_CARD_CLASS} overflow-hidden print:hidden`}>
             <button
               type="button"
               onClick={() => setMostrarParams((v) => !v)}
-              className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-2 hover:bg-slate-50 transition"
+              className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-2 hover:bg-[#F5F1E5]/60 dark:hover:bg-[#213326]/50 transition"
             >
-              <span className="text-xs font-bold text-slate-700 inline-flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-[#0050B8]" />
+              <span className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] inline-flex items-center gap-2">
+                <IconAjustes className="w-4 h-4" />
                 <span>Ajustar Unidad Tributaria (UT oficial: Bs. {OFFICIAL_FISCAL_PARAMETERS.utValueBs})</span>
               </span>
-              <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${mostrarParams ? 'rotate-180' : ''}`} />
+              <IconChevronAbajo className={`w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] transition-transform ${mostrarParams ? 'rotate-180' : ''}`} />
             </button>
             {mostrarParams && (
-              <div className="px-5 pb-4 pt-2 border-t border-slate-100 flex items-end gap-2.5">
+              <div className="px-5 pb-4 pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-end gap-2.5">
                 <label className="flex-1 space-y-1 text-xs">
-                  <span className="font-semibold text-slate-700">Valor de la Unidad Tributaria (Bs.)</span>
+                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Valor de la Unidad Tributaria (Bs.)</span>
                   <input
                     type="text"
                     inputMode="decimal"
                     value={utPersonalizadaStr}
                     onChange={(e) => setUtPersonalizadaStr(e.target.value)}
-                    className="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold tabular-nums"
+                    className={`${AMANO_INPUT_CLASS} font-bold tabular-nums`}
                   />
                 </label>
-                <button
-                  type="button"
-                  onClick={restaurarOficiales}
-                  className="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 hover:border-[#00277A] text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 whitespace-nowrap"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                <button type="button" onClick={restaurarOficiales} className={AMANO_BTN_SECONDARY}>
+                  <IconReiniciar className="w-3.5 h-3.5" />
                   <span>Oficial</span>
                 </button>
               </div>
@@ -664,22 +652,20 @@ export const IslrCalculadoraView: React.FC = () => {
           </section>
         </div>
 
-        {/* COLUMNA DERECHA: RESULTADOS, 8 PASOS Y TARIFA N° 1 */}
+        {/* COLUMNA DERECHA */}
         <div className="lg:col-span-7 space-y-4">
-          {/* Tarjeta principal de resultado */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-4">
-            {/* Obligatoriedad Art. 77 */}
+          <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-4`}>
             <div
-              className={`p-3 rounded-xl text-xs flex items-start gap-2.5 ${
+              className={`p-3 rounded-xl border text-xs flex items-start gap-2.5 ${
                 result.filingObligation.isMandatory
-                  ? 'bg-amber-50 border border-amber-200 text-amber-950'
-                  : 'bg-emerald-50 border border-emerald-200 text-emerald-900'
+                  ? 'bg-[#9A6324]/12 dark:bg-[#9A6324]/25 border-[#9A6324]/30 text-[#7C4D16] dark:text-[#F5F1E5]'
+                  : 'bg-[#718653]/15 dark:bg-[#718653]/25 border-[#718653]/35 text-[#263B2B] dark:text-[#F5F1E5]'
               }`}
             >
               {result.filingObligation.isMandatory ? (
-                <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                <IconInfo className="w-4 h-4 amano-icon-mono text-[#87551B] dark:text-[#E5B875] shrink-0 mt-0.5" />
               ) : (
-                <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                <IconCheckCirculo className="w-4 h-4 shrink-0 mt-0.5" />
               )}
               <div className="tabular-nums">
                 <strong className="block">
@@ -693,10 +679,9 @@ export const IslrCalculadoraView: React.FC = () => {
               </div>
             </div>
 
-            {/* Cifra principal */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1 tabular-nums">
               <div className="sm:col-span-2 space-y-1">
-                <div className="text-xs font-semibold text-slate-500">
+                <div className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
                   {result.outcome === 'tax-payable'
                     ? 'Impuesto definitivo estimado a pagar'
                     : result.outcome === 'tax-credit'
@@ -704,22 +689,22 @@ export const IslrCalculadoraView: React.FC = () => {
                     : 'Saldo definitivo estimado'}
                 </div>
                 <div
-                  className={`text-3xl sm:text-4xl font-bold tracking-tight ${
+                  className={`text-3xl sm:text-4xl font-black tracking-tight ${
                     result.outcome === 'tax-payable'
-                      ? 'text-[#00277A]'
+                      ? 'text-[#173F46] dark:text-[#B7C77A]'
                       : result.outcome === 'tax-credit'
-                      ? 'text-emerald-700'
-                      : 'text-slate-800'
+                      ? 'text-[#556B3A] dark:text-[#B7C77A]'
+                      : 'text-[#263B2B] dark:text-[#F5F1E5]'
                   }`}
                 >
                   {result.outcome === 'tax-credit'
                     ? fmtBs(result.taxCreditBs)
                     : fmtBs(result.taxPayableBs)}
                 </div>
-                <div className="text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
+                <div className="text-xs text-[#3E5343] dark:text-[#D7D2C2] flex flex-wrap gap-x-4 gap-y-1">
                   <span>
                     Ref. BCV:{' '}
-                    <strong className="text-slate-900">
+                    <strong className="text-[#263B2B] dark:text-[#F5F1E5]">
                       {result.outcome === 'tax-credit'
                         ? fmtUsd(result.taxCreditUsd)
                         : fmtUsd(result.taxPayableUsd)}
@@ -727,7 +712,7 @@ export const IslrCalculadoraView: React.FC = () => {
                   </span>
                   <span>
                     En UT:{' '}
-                    <strong className="text-slate-900">
+                    <strong className="text-[#263B2B] dark:text-[#F5F1E5]">
                       {result.outcome === 'tax-credit'
                         ? fmtUt(result.taxCreditUt)
                         : fmtUt(result.taxPayableUt)}
@@ -736,18 +721,18 @@ export const IslrCalculadoraView: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs">
+              <div className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-1.5 text-xs`}>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500">Tasa efectiva</span>
-                  <strong className="text-[#00277A]">{result.effectiveRatePercent.toFixed(2)}%</strong>
+                  <span className="text-[#5C6E5F] dark:text-[#A3B09A]">Tasa efectiva</span>
+                  <strong className="text-[#173F46] dark:text-[#B7C77A]">{result.effectiveRatePercent.toFixed(2)}%</strong>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500">Tasa marginal</span>
-                  <strong className="text-slate-800">{result.marginalRatePercent.toFixed(0)}%</strong>
+                  <span className="text-[#5C6E5F] dark:text-[#A3B09A]">Tasa marginal</span>
+                  <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{result.marginalRatePercent.toFixed(0)}%</strong>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500">Tramo Tarifa N° 1</span>
-                  <strong className="text-slate-800">
+                  <span className="text-[#5C6E5F] dark:text-[#A3B09A]">Tramo Tarifa N° 1</span>
+                  <strong className="text-[#263B2B] dark:text-[#F5F1E5]">
                     {result.matchedBracket ? `Tramo ${result.matchedBracket.id}` : 'Exento'}
                   </strong>
                 </div>
@@ -755,8 +740,8 @@ export const IslrCalculadoraView: React.FC = () => {
             </div>
 
             {breakdown.rates.nextBracketMargin && (
-              <div className="text-xs text-slate-600 flex items-center gap-1.5 pt-1 tabular-nums">
-                <TrendingUp className="w-3.5 h-3.5 text-[#0050B8] shrink-0" />
+              <div className="text-xs text-[#3E5343] dark:text-[#D7D2C2] flex items-center gap-1.5 pt-1 tabular-nums">
+                <IconGraficos className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A] shrink-0" />
                 <span>
                   Margen hasta el tramo {breakdown.rates.nextBracketMargin.nextBracketId} ({breakdown.rates.nextBracketMargin.nextBracketRatePercent}%):{' '}
                   <strong>{fmtUt(breakdown.rates.nextBracketMargin.remainingUt)}</strong> (
@@ -766,39 +751,42 @@ export const IslrCalculadoraView: React.FC = () => {
             )}
           </section>
 
-          {/* Liquidación paso a paso (8 pasos SENIAT) */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-3`}>
             <div className="flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#0050B8]" />
-              <h3 className="font-marmelad text-lg font-bold text-[#00277A]">
+              <IconDocumentos className="w-4 h-4" />
+              <h3 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 Liquidación Paso a Paso (8 Pasos SENIAT)
               </h3>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="border-b border-slate-200 text-[11px] text-slate-500 uppercase">
+                <thead className="border-b border-[#E2DDD0] dark:border-[#2F4736] text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] uppercase">
                   <tr>
-                    <th className="py-2 pr-2 font-semibold">Concepto</th>
-                    <th className="py-2 px-2 font-semibold text-right">UT</th>
-                    <th className="py-2 px-2 font-semibold text-right">Bolívares (Bs.)</th>
-                    <th className="py-2 pl-2 font-semibold text-right">USD Ref.</th>
+                    <th className="py-2 pr-2 font-bold">Concepto</th>
+                    <th className="py-2 px-2 font-bold text-right">UT</th>
+                    <th className="py-2 px-2 font-bold text-right">Bolívares (Bs.)</th>
+                    <th className="py-2 pl-2 font-bold text-right">USD Ref.</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 tabular-nums">
+                <tbody className="divide-y divide-[#E2DDD0]/60 dark:divide-[#2F4736] tabular-nums">
                   {breakdown.steps.map((step) => {
                     const meta = STEP_LABELS[step.id] || { titulo: step.id, refLegal: '' };
                     const esFinal = step.stepNumber === 8;
                     return (
                       <tr
                         key={step.id}
-                        className={esFinal ? 'bg-blue-50/60 font-bold text-[#00277A]' : 'hover:bg-slate-50/70'}
+                        className={
+                          esFinal
+                            ? 'bg-[#718653]/15 dark:bg-[#718653]/25 font-black text-[#263B2B] dark:text-[#F5F1E5]'
+                            : 'hover:bg-[#F5F1E5]/60 dark:hover:bg-[#213326]/40'
+                        }
                       >
                         <td className="py-2.5 pr-2">
-                          <div className={esFinal ? 'font-bold text-[#00277A]' : 'font-medium text-slate-800'}>
+                          <div className={esFinal ? 'font-black text-[#173F46] dark:text-[#B7C77A]' : 'font-bold text-[#263B2B] dark:text-[#F5F1E5]'}>
                             {step.stepNumber}. {meta.titulo}
                           </div>
-                          <div className="text-[10px] text-slate-500 font-normal">{meta.refLegal}</div>
+                          <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] font-normal">{meta.refLegal}</div>
                         </td>
                         <td className="py-2.5 px-2 text-right whitespace-nowrap">
                           {step.isSubtraction ? '− ' : ''}
@@ -808,7 +796,7 @@ export const IslrCalculadoraView: React.FC = () => {
                           {step.isSubtraction ? '− ' : ''}
                           {fmtBs(step.amountBs)}
                         </td>
-                        <td className="py-2.5 pl-2 text-right whitespace-nowrap text-slate-600">
+                        <td className="py-2.5 pl-2 text-right whitespace-nowrap text-[#3E5343] dark:text-[#D7D2C2]">
                           {fmtUsd(step.amountUsd)}
                         </td>
                       </tr>
@@ -819,38 +807,41 @@ export const IslrCalculadoraView: React.FC = () => {
             </div>
           </section>
 
-          {/* Tabla progresiva Tarifa N° 1 */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
+          <section className={`${AMANO_CARD_CLASS} overflow-hidden`}>
             <button
               type="button"
               onClick={() => setMostrarTarifa((v) => !v)}
-              className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-2 hover:bg-slate-50 transition"
+              className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-2 hover:bg-[#F5F1E5]/60 dark:hover:bg-[#213326]/40 transition"
             >
-              <span className="font-marmelad text-base font-bold text-[#00277A]">
+              <span className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 Tabla Progresiva — Tarifa N° 1 (Art. 50 LISLR)
               </span>
-              <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${mostrarTarifa ? 'rotate-180' : ''}`} />
+              <IconChevronAbajo className={`w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] transition-transform ${mostrarTarifa ? 'rotate-180' : ''}`} />
             </button>
             {mostrarTarifa && (
-              <div className="px-5 pb-4 overflow-x-auto border-t border-slate-100">
+              <div className="px-5 pb-4 overflow-x-auto border-t border-[#E2DDD0] dark:border-[#2F4736]">
                 <table className="w-full text-xs text-left mt-2">
-                  <thead className="border-b border-slate-200 text-[11px] text-slate-500 uppercase">
+                  <thead className="border-b border-[#E2DDD0] dark:border-[#2F4736] text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] uppercase">
                     <tr>
-                      <th className="py-2 pr-2 font-semibold">Tramo</th>
-                      <th className="py-2 px-2 font-semibold">Rango en UT</th>
-                      <th className="py-2 px-2 font-semibold text-right">Alícuota</th>
-                      <th className="py-2 pl-2 font-semibold text-right">Sustraendo</th>
+                      <th className="py-2 pr-2 font-bold">Tramo</th>
+                      <th className="py-2 px-2 font-bold">Rango en UT</th>
+                      <th className="py-2 px-2 font-bold text-right">Alícuota</th>
+                      <th className="py-2 pl-2 font-bold text-right">Sustraendo</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 tabular-nums">
+                  <tbody className="divide-y divide-[#E2DDD0]/60 dark:divide-[#2F4736] tabular-nums">
                     {breakdown.brackets.map((b) => (
                       <tr
                         key={b.id}
-                        className={b.isActive ? 'bg-blue-50/80 font-bold text-[#00277A]' : 'text-slate-600'}
+                        className={
+                          b.isActive
+                            ? 'bg-[#718653]/16 dark:bg-[#718653]/25 font-black text-[#173F46] dark:text-[#B7C77A]'
+                            : 'text-[#3E5343] dark:text-[#D7D2C2]'
+                        }
                       >
                         <td className="py-2 pr-2">
                           Tramo {b.id}
-                          {b.isActive && <span className="ml-1.5 text-[10px] text-[#0050B8]">(Activo)</span>}
+                          {b.isActive && <span className="ml-1.5 text-[10px]">(Activo)</span>}
                         </td>
                         <td className="py-2 px-2">
                           {b.upperBoundUt !== null
@@ -867,13 +858,12 @@ export const IslrCalculadoraView: React.FC = () => {
             )}
           </section>
 
-          {/* Guardar y comparar escenarios locales */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3 print:hidden">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-3 print:hidden`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-marmelad text-base font-bold text-[#00277A]">
+              <h3 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 Escenarios Guardados en tu Dispositivo
               </h3>
-              <span className="text-[11px] text-slate-500">100% local · Sin envío de datos fiscales</span>
+              <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">100% local · Sin envío de datos fiscales</span>
             </div>
 
             <div className="flex gap-2">
@@ -882,41 +872,37 @@ export const IslrCalculadoraView: React.FC = () => {
                 value={nombreEscenario}
                 onChange={(e) => setNombreEscenario(e.target.value)}
                 placeholder="Nombre del escenario (ej. Freelance 2026 con HCM)"
-                className="flex-1 min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs"
+                className={AMANO_INPUT_CLASS}
               />
-              <button
-                type="button"
-                onClick={guardarEscenario}
-                className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#00277A] hover:bg-[#001d5e] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
-              >
-                <BookmarkPlus className="w-4 h-4 text-[#F8D800]" />
+              <button type="button" onClick={guardarEscenario} className={`${AMANO_BTN_PRIMARY} shrink-0`}>
+                <IconFavoritos className="w-4 h-4" />
                 <span>Guardar</span>
               </button>
             </div>
 
             {escenarios.length > 0 && (
-              <div className="divide-y divide-slate-100 text-xs tabular-nums">
+              <div className="divide-y divide-[#E2DDD0]/60 dark:divide-[#2F4736] text-xs tabular-nums">
                 {escenarios.map((esc) => (
                   <div key={esc.id} className="py-2.5 flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="font-semibold text-slate-900 truncate">{esc.nombre}</div>
-                      <div className="text-[11px] text-slate-500">
+                      <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] truncate">{esc.nombre}</div>
+                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                         {esc.fecha} · {esc.regimenActivo === 'single' ? 'Único' : 'Detallado'} · Tasa ef.{' '}
                         {esc.tasaEfectiva.toFixed(2)}%
                       </div>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="text-right">
-                        <div className="font-bold text-[#00277A]">{fmtBs(esc.impuestoPagarBs)}</div>
-                        <div className="text-[11px] text-slate-500">{fmtUsd(esc.impuestoPagarUsd)}</div>
+                        <div className="font-black text-[#173F46] dark:text-[#B7C77A]">{fmtBs(esc.impuestoPagarBs)}</div>
+                        <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">{fmtUsd(esc.impuestoPagarUsd)}</div>
                       </div>
                       <button
                         type="button"
                         onClick={() => eliminarEscenario(esc.id)}
                         aria-label={`Eliminar ${esc.nombre}`}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50"
+                        className="p-1.5 rounded-lg text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#9E3B33] dark:hover:text-[#EB8B83]"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <IconEliminar className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
@@ -925,8 +911,8 @@ export const IslrCalculadoraView: React.FC = () => {
             )}
           </section>
 
-          <p className="text-[11px] text-slate-500 px-1 leading-relaxed">
-            Simulador informativo de ISLR Venezuela (Tarifa N° 1, Decreto con Rango, Valor y Fuerza de Ley de ISLR G.O. Ext. N° 6.210). No sustituye la declaración oficial en el portal del SENIAT ni asesoría de un contador público colegiado. Motor basado en <code className="text-slate-600">@carlosreyesdev/islr-engine</code> (MIT).
+          <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] px-1 leading-relaxed">
+            Simulador informativo de ISLR Venezuela (Tarifa N° 1, Decreto con Rango, Valor y Fuerza de Ley de ISLR G.O. Ext. N° 6.210). No sustituye la declaración oficial en el portal del SENIAT. Motor basado en <code>@carlosreyesdev/islr-engine</code> (MIT).
           </p>
         </div>
       </div>

@@ -6,7 +6,20 @@
 import React, { useState } from 'react';
 import { Producto, dataService } from '../services/dataService';
 import { esCodigoVenezolano } from '../services/productService';
-import { X, PlusCircle, AlertTriangle, Package, Tag, Layers, Check } from 'lucide-react';
+import {
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_INPUT_CLASS,
+  AMANO_SUBCARD_CLASS,
+} from './ui/DesignSystem';
+import {
+  IconAgregarCuadro,
+  IconAlimentos,
+  IconCerrar,
+  IconCheck,
+  IconComparadorPrecios,
+  IconHojaCalculo,
+} from './brand/AManoIcons';
 
 interface ModalCrearProductoProps {
   codigoInicial: string;
@@ -22,7 +35,7 @@ export const ModalCrearProducto: React.FC<ModalCrearProductoProps> = ({
   const [nombre, setNombre] = useState('');
   const [marca, setMarca] = useState('');
   const [cantidad, setCantidad] = useState('');
-  const [imagenUrl, setImagenUrl] = useState('');
+  const [imagenUrl] = useState('');
   const [guardando, setGuardando] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -58,40 +71,55 @@ export const ModalCrearProducto: React.FC<ModalCrearProductoProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4 max-h-[92vh] overflow-y-auto">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111B14]/65 backdrop-blur-xs amano-backdrop-enter"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Registrar producto"
+      onClick={onCerrar}
+    >
+      <div
+        className="bg-white dark:bg-[#1A291E] rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-[#E2DDD0] dark:border-[#2F4736] space-y-4 max-h-[92vh] overflow-y-auto vx-sheet-enter"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Cabecera */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-blue-50 text-[#00277A]">
-              <PlusCircle className="w-5 h-5" />
+        <div className="flex items-center justify-between pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 rounded-xl bg-[#F5F1E5] dark:bg-[#B7C77A]/16 text-[#263B2B] dark:text-[#B7C77A]">
+              <IconAgregarCuadro className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-slate-900">Registrar producto</h3>
-              <p className="text-[11px] font-mono text-slate-500">Código: {codigoInicial}</p>
+              <h3 className="font-black text-base text-[#263B2B] dark:text-[#F5F1E5]">
+                Registrar producto
+              </h3>
+              <p className="text-[11px] font-mono tabular-nums text-[#5C6E5F] dark:text-[#A3B09A]">
+                Código: {codigoInicial}
+              </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onCerrar}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"
+            aria-label="Cerrar"
+            className="min-h-[38px] min-w-[38px] rounded-xl text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5] hover:bg-[#F5F1E5] dark:hover:bg-[#213326] flex items-center justify-center transition"
           >
-            <X className="w-5 h-5" />
+            <IconCerrar className="w-5 h-5" />
           </button>
         </div>
 
         {/* Aviso especial para códigos venezolanos 759 */}
         {esVzla ? (
-          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs space-y-1">
-            <div className="flex items-center gap-1.5 font-bold text-amber-900">
+          <div className="p-3 rounded-xl bg-[#9A6324]/12 dark:bg-[#9A6324]/25 border border-[#9A6324]/30 text-[#7C4D16] dark:text-[#F5F1E5] text-xs space-y-1">
+            <div className="flex items-center gap-1.5 font-black">
               <span className="text-base">🇻🇪</span>
               <span>Código nacional venezolano (Prefijo 759)</span>
             </div>
-            <p className="text-[11px] text-amber-900/90 leading-relaxed">
+            <p className="text-[11px] leading-relaxed opacity-90">
               Es muy habitual que los productos de elaboración venezolana aún no figuren en bases de datos internacionales abiertas. Al registrarlo aquí, quedará disponible de inmediato para toda la comunidad.
             </p>
           </div>
         ) : (
-          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
+          <div className={`${AMANO_SUBCARD_CLASS} p-3 text-[11px] text-[#3E5343] dark:text-[#D7D2C2]`}>
             Este código de barras no fue hallado en bases públicas. Puedes crearlo para comenzar a registrar sus precios.
           </div>
         )}
@@ -99,8 +127,8 @@ export const ModalCrearProducto: React.FC<ModalCrearProductoProps> = ({
         {/* Formulario */}
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-              <Package className="w-3.5 h-3.5 text-[#0050B8]" />
+            <label className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
+              <IconAlimentos className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
               <span>Nombre del producto *</span>
             </label>
             <input
@@ -111,14 +139,14 @@ export const ModalCrearProducto: React.FC<ModalCrearProductoProps> = ({
                 setErrorMsg(null);
               }}
               placeholder="Ej: Harina de Maíz Amarillo, Café..."
-              className="w-full min-h-[44px] px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#00277A] focus:border-[#00277A] transition"
+              className={AMANO_INPUT_CLASS}
               autoFocus
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-              <Tag className="w-3.5 h-3.5 text-[#0050B8]" />
+            <label className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
+              <IconComparadorPrecios className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
               <span>Marca (opcional)</span>
             </label>
             <input
@@ -126,13 +154,13 @@ export const ModalCrearProducto: React.FC<ModalCrearProductoProps> = ({
               value={marca}
               onChange={(e) => setMarca(e.target.value)}
               placeholder="Ej: P.A.N., Primor, Mavesa..."
-              className="w-full min-h-[44px] px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#00277A] focus:border-[#00277A] transition"
+              className={AMANO_INPUT_CLASS}
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-[#0050B8]" />
+            <label className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
+              <IconHojaCalculo className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
               <span>Contenido o peso neto (opcional)</span>
             </label>
             <input
@@ -140,12 +168,12 @@ export const ModalCrearProducto: React.FC<ModalCrearProductoProps> = ({
               value={cantidad}
               onChange={(e) => setCantidad(e.target.value)}
               placeholder="Ej: 1 kg, 500 g, 900 ml..."
-              className="w-full min-h-[44px] px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#00277A] focus:border-[#00277A] transition"
+              className={AMANO_INPUT_CLASS}
             />
           </div>
 
           {errorMsg && (
-            <p className="text-xs text-rose-600 font-medium">{errorMsg}</p>
+            <p className="text-xs text-[#9E3B33] dark:text-[#EB8B83] font-bold">{errorMsg}</p>
           )}
 
           {/* Acciones */}
@@ -153,16 +181,16 @@ export const ModalCrearProducto: React.FC<ModalCrearProductoProps> = ({
             <button
               type="button"
               onClick={onCerrar}
-              className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+              className={AMANO_BTN_SECONDARY}
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={guardando}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#00277A] text-white text-xs font-semibold hover:bg-[#0050B8] transition shadow-xs flex items-center justify-center gap-1.5"
+              className={AMANO_BTN_PRIMARY}
             >
-              <Check className="w-4 h-4 text-[#F8D800]" />
+              <IconCheck className="w-4 h-4" />
               <span>{guardando ? 'Guardando...' : 'Crear y continuar'}</span>
             </button>
           </div>

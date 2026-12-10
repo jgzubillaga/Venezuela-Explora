@@ -1,20 +1,12 @@
 import React, { useState } from 'react';
 import {
-  ShieldCheck,
-  Server,
-  Key,
-  AlertCircle,
-  CheckCircle2,
-  Lock,
-  ExternalLink,
-  Info,
-} from 'lucide-react';
-import {
   EstadoConexionServicio,
   InfoEstadoServicioModal,
   ServicioEstadoModal,
   getBadgeConfig,
 } from './ServicioEstadoModal';
+import { AMANO_CARD_CLASS, AMANO_SUBCARD_CLASS } from './ui/DesignSystem';
+import { IconInfo, IconLlave } from './brand/AManoIcons';
 
 interface ServicioPreparadoCardProps {
   nombreServicio: string;
@@ -43,7 +35,6 @@ export const ServicioPreparadoCard: React.FC<ServicioPreparadoCardProps> = ({
 }) => {
   const [modalAbierto, setModalAbierto] = useState(false);
 
-  // Mapear compatibilidad de estados legados a los 8 estados oficiales
   const normalizarEstado = (est: string): EstadoConexionServicio => {
     switch (est) {
       case 'disponible':
@@ -103,65 +94,67 @@ export const ServicioPreparadoCard: React.FC<ServicioPreparadoCardProps> = ({
     <>
       <div
         onClick={() => setModalAbierto(true)}
-        className="group bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs hover:border-[#0050B8]/40 hover:shadow-md transition cursor-pointer space-y-5"
+        className={`group ${AMANO_CARD_CLASS} p-5 sm:p-6 hover:border-[#718653] dark:hover:border-[#B7C77A] hover:shadow-md transition cursor-pointer space-y-5`}
       >
         {/* Cabecera del Servicio */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E2DDD0] dark:border-[#2F4736]">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <span
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${badgeConfig.bg}`}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border ${badgeConfig.bg}`}
               >
                 <span className={`w-2 h-2 rounded-full ${badgeConfig.dot}`}></span>
-                <IconoBadge className="w-3.5 h-3.5" />
+                <IconoBadge className="w-3.5 h-3.5 amano-icon-mono" />
                 <span>{badgeConfig.texto}</span>
               </span>
-              <span className="text-[11px] text-slate-400 font-medium hidden sm:inline">
+              <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] font-medium hidden sm:inline">
                 {badgeConfig.subtexto}
               </span>
             </div>
 
-            <h3 className="font-marmelad text-xl sm:text-2xl font-bold text-[#00277A] mt-2 group-hover:text-[#0050B8] transition">
+            <h3 className="text-xl sm:text-2xl font-black text-[#263B2B] dark:text-[#F5F1E5] mt-2 group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A] transition">
               {nombreServicio}
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Proveedor Oficial: <strong className="text-slate-700">{proveedorOficial}</strong>
+            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
+              Proveedor Oficial:{' '}
+              <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{proveedorOficial}</strong>
             </p>
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-auto">
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 setModalAbierto(true);
               }}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0050B8] bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-xl border border-blue-200 transition"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#173F46] dark:text-[#B7C77A] bg-[#F5F1E5] dark:bg-[#111B14] hover:border-[#718653] px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] transition"
             >
-              <Info className="w-3.5 h-3.5" />
+              <IconInfo className="w-3.5 h-3.5" />
               <span>Ver ficha y planes</span>
             </button>
           </div>
         </div>
 
         {/* Descripción Funcional */}
-        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-600 leading-relaxed">
+        <div className={`${AMANO_SUBCARD_CLASS} p-3.5 text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed`}>
           <p>{descripcion}</p>
         </div>
 
         {/* Especificaciones Técnicas Preparadas */}
         {especificaciones.length > 0 && (
           <div className="space-y-2">
-            <h4 className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+            <h4 className="text-[11px] font-black text-[#5C6E5F] dark:text-[#A3B09A] uppercase tracking-wider">
               Capacidades y Parámetros del Adaptador
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {especificaciones.map((spec, i) => (
                 <div
                   key={i}
-                  className="p-2.5 rounded-lg bg-white border border-slate-200 flex items-center justify-between"
+                  className={`${AMANO_SUBCARD_CLASS} p-2.5 flex items-center justify-between gap-2`}
                 >
-                  <span className="text-slate-500">{spec.etiqueta}:</span>
-                  <span className="font-semibold text-slate-900 font-mono text-[11px]">
+                  <span className="text-[#5C6E5F] dark:text-[#A3B09A]">{spec.etiqueta}:</span>
+                  <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5] font-mono text-[11px] truncate">
                     {spec.valor}
                   </span>
                 </div>
@@ -171,17 +164,17 @@ export const ServicioPreparadoCard: React.FC<ServicioPreparadoCardProps> = ({
         )}
 
         {/* Garantía de Seguridad e Integridad */}
-        <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
+        <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
           <div className="flex items-center gap-2">
-            <Key className="w-4 h-4 text-[#0050B8] shrink-0" />
+            <IconLlave className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A] shrink-0" />
             <span>
               Variable en servidor:{' '}
-              <code className="font-mono text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded text-[11px]">
+              <code className="font-mono text-[#263B2B] dark:text-[#F5F1E5] bg-[#F5F1E5] dark:bg-[#111B14] px-1.5 py-0.5 rounded text-[11px]">
                 {variableRequerida}
               </code>
             </span>
           </div>
-          <span className="text-[11px] text-[#0050B8] font-medium group-hover:underline">
+          <span className="text-[11px] text-[#173F46] dark:text-[#B7C77A] font-bold group-hover:underline">
             Tocar para ver diagnóstico y opciones de conexión →
           </span>
         </div>

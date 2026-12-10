@@ -1,25 +1,33 @@
 import React, { useState, useEffect } from 'react';
-import {
-  DollarSign,
-  Calendar,
-  ArrowRightLeft,
-  Download,
-  AlertCircle,
-  Clock,
-  ShieldCheck,
-  Search,
-  ExternalLink,
-  Info,
-  CheckCircle2,
-  RefreshCw,
-  TrendingUp,
-  Copy,
-  Check,
-} from 'lucide-react';
 import { generarPdfReporteBcv, DatosReporteBcvPdf } from '../../services/pdfService';
 import { ServicioPreparadoCard } from '../../components/ServicioPreparadoCard';
 import { FEATURE_FLAGS } from '../../config/features';
 import { mostrarToast } from '../../components/ui/ToastProvider';
+import {
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  AMANO_SUBCARD_CLASS,
+  FeedbackNotice,
+} from '../../components/ui/DesignSystem';
+import {
+  IconBuscar,
+  IconCalendarioOrg,
+  IconCargando,
+  IconCheck,
+  IconCheckCirculo,
+  IconCopiar,
+  IconDescargar,
+  IconDivisas,
+  IconEnlaceExterno,
+  IconEscudo,
+  IconGraficos,
+  IconInfo,
+  IconIntercambiar,
+  IconReloj,
+  IconTasasBcv,
+} from '../../components/brand/AManoIcons';
 
 interface TasaMoneda {
   codigo: 'USD' | 'EUR' | 'CNY' | 'TRY' | 'RUB';
@@ -70,7 +78,6 @@ export const BcvTasasView: React.FC = () => {
   const [consultandoFecha, setConsultandoFecha] = useState<boolean>(false);
   const [mensajeError, setMensajeError] = useState<string | null>(null);
 
-  // Conversor Monetario
   const [montoConversor, setMontoConversor] = useState<string>('100');
   const [monedaOrigen, setMonedaOrigen] = useState<string>('USD');
   const [monedaDestino, setMonedaDestino] = useState<string>('VES');
@@ -97,7 +104,6 @@ export const BcvTasasView: React.FC = () => {
     }
   };
 
-  // Cargar tasas oficiales vigentes
   const cargarTasas = async () => {
     setCargando(true);
     setMensajeError(null);
@@ -106,7 +112,7 @@ export const BcvTasasView: React.FC = () => {
       if (!res.ok) throw new Error('Respuesta fallida del servicio BCV');
       const data: DatosBcvResponse = await res.json();
       setDatosBcv(data);
-    } catch (err: any) {
+    } catch {
       setMensajeError('No fue posible conectar con el servicio de tasas del BCV en este momento.');
     } finally {
       setCargando(false);
@@ -121,7 +127,6 @@ export const BcvTasasView: React.FC = () => {
       .catch(() => {});
   }, []);
 
-  // Lógica del Conversor en tiempo real
   useEffect(() => {
     if (!datosBcv || !datosBcv.tasas) return;
     const monto = parseFloat(montoConversor.replace(/,/g, '.'));
@@ -169,7 +174,6 @@ export const BcvTasasView: React.FC = () => {
       return;
     }
 
-    // Cruzada Divisa -> Divisa
     if (tasas[monedaOrigen] && tasas[monedaDestino]) {
       const tasaDe = tasas[monedaOrigen].tasa_bs;
       const tasaA = tasas[monedaDestino].tasa_bs;
@@ -191,7 +195,6 @@ export const BcvTasasView: React.FC = () => {
     setMonedaDestino(temp);
   };
 
-  // Consulta por fecha histórica
   const handleConsultarFecha = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fechaConsulta) return;
@@ -202,7 +205,7 @@ export const BcvTasasView: React.FC = () => {
       const res = await fetch(`/api/servicios/bcv?fecha=${encodeURIComponent(fechaConsulta)}`);
       const data = await res.json();
       setResultadoFecha(data);
-    } catch (err: any) {
+    } catch {
       setResultadoFecha({
         encontrada: false,
         mensaje: 'Error de conexión al consultar el histórico de la fecha.',
@@ -212,7 +215,6 @@ export const BcvTasasView: React.FC = () => {
     }
   };
 
-  // Exportar Boletín Oficial PDF
   const handleExportarPdf = () => {
     if (!datosBcv) return;
     setGenerandoPdf(true);
@@ -244,175 +246,171 @@ export const BcvTasasView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Cabecera del Módulo */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+      {/* Cabecera */}
+      <div className={`${AMANO_CARD_CLASS} p-5`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold text-[#00277A] uppercase tracking-wider mb-1">
-              <span className="w-2 h-2 rounded-full bg-[#F8D800]"></span>
+            <div className="flex items-center gap-2 text-xs font-black text-[#173F46] dark:text-[#B7C77A] uppercase tracking-wider mb-1">
+              <IconTasasBcv className="w-4 h-4" />
               <span>Banco Central de Venezuela (BCV)</span>
-              <span className="text-slate-300">·</span>
-              <span className="text-slate-500 font-medium">Mesas de Cambio Oficiales</span>
+              <span className="opacity-40">·</span>
+              <span className="text-[#5C6E5F] dark:text-[#A3B09A] font-medium">Mesas de Cambio Oficiales</span>
             </div>
-            <h2 className="font-marmelad text-2xl sm:text-3xl font-bold text-[#00277A]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Tasas Oficiales y Cotización de Referencia
             </h2>
-            <p className="text-xs text-slate-500 mt-1 max-w-2xl">
-              Información cambiaria regulada por el Banco Central de Venezuela. Fuente verificable,
-              gratuita y comunitaria basada en la publicación original de las mesas cambiarias.
+            <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-1 max-w-2xl">
+              Información cambiaria regulada por el Banco Central de Venezuela. Fuente verificable, gratuita y comunitaria basada en la publicación original de las mesas cambiarias.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
+              type="button"
               onClick={cargarTasas}
               disabled={cargando}
-              className="min-h-[44px] flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition disabled:opacity-50"
+              className={AMANO_BTN_SECONDARY}
               title="Refrescar cotización"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${cargando ? 'animate-spin' : ''}`} />
+              <IconCargando className={`w-3.5 h-3.5 ${cargando ? 'animate-spin' : ''}`} />
               <span>Actualizar</span>
             </button>
 
             <button
+              type="button"
               onClick={handleExportarPdf}
               disabled={generandoPdf || !datosBcv}
-              className="min-h-[44px] flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-[#00277A] text-white hover:bg-[#001D5C] transition shadow-xs disabled:opacity-50"
+              className={AMANO_BTN_PRIMARY}
             >
-              <Download className="w-3.5 h-3.5 text-[#F8D800]" />
+              <IconDescargar className="w-3.5 h-3.5" />
               <span>{generandoPdf ? 'Generando...' : 'Exportar Boletín PDF'}</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Aviso de degradación si la fuente principal no respondió */}
-      {datosBcv?.aviso_estado && (
-        <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-4 text-xs flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <div className="font-bold">Aviso de Actualización Cambiaria</div>
-            <p>{datosBcv.aviso_estado}</p>
-          </div>
-        </div>
-      )}
+      {mensajeError && <FeedbackNotice tipo="error" texto={mensajeError} />}
+      {datosBcv?.aviso_estado && <FeedbackNotice tipo="alerta" texto={datosBcv.aviso_estado} />}
 
       {/* Tarjetas Principales de Cotización: USD y EUR */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Tarjeta Dólar Oficial */}
-        <div className="bg-white rounded-2xl border-2 border-[#00277A]/15 p-5 shadow-xs relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#F8D800]"></div>
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div className={`${AMANO_CARD_CLASS} p-5 relative overflow-hidden`}>
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#718653] dark:bg-[#B7C77A]" />
+          <div className="flex items-center justify-between pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center font-bold text-amber-800 text-base font-mono">
+              <div className="w-10 h-10 rounded-xl bg-[#718653]/16 dark:bg-[#718653]/28 border border-[#718653]/30 flex items-center justify-center font-black text-[#46592E] dark:text-[#B7C77A] text-base">
                 $
               </div>
               <div>
-                <h3 className="font-bold text-base text-[#00277A]">Dólar Oficial (USD)</h3>
-                <p className="text-[11px] text-slate-500">Banco Central de Venezuela</p>
+                <h3 className="font-black text-base text-[#263B2B] dark:text-[#F5F1E5]">Dólar Oficial (USD)</h3>
+                <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Banco Central de Venezuela</p>
               </div>
             </div>
-            <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-lg bg-[#718653]/18 text-[#556B3A] dark:text-[#B7C77A]">
               Vigente
             </span>
           </div>
 
           <div className="py-4">
-            <div className="text-[11px] font-medium text-slate-500 mb-1">
+            <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] mb-1">
               Cotización Oficial Ponderada:
             </div>
             {tasaUsd ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-[#00277A] font-mono tracking-tight">
+                <div className="flex items-baseline gap-2 tabular-nums">
+                  <span className="text-3xl sm:text-4xl font-black text-[#263B2B] dark:text-[#F5F1E5] tracking-tight">
                     {tasaUsd.tasa_bs_str}
                   </span>
-                  <span className="text-sm font-bold text-slate-600">Bs. / USD</span>
+                  <span className="text-sm font-bold text-[#3E5343] dark:text-[#D7D2C2]">Bs. / USD</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => copiarAlPortapapeles('usd', `${tasaUsd.tasa_bs_str} Bs./USD`)}
-                  className="min-h-[36px] px-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-[#00277A] text-xs font-bold inline-flex items-center gap-1.5 transition active:scale-[0.98]"
+                  className="min-h-[38px] px-3 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] text-[#173F46] dark:text-[#B7C77A] text-xs font-bold inline-flex items-center gap-1.5 transition"
                 >
-                  {copiadoKey === 'usd' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiadoKey === 'usd' ? <IconCheck className="w-3.5 h-3.5 amano-icon-mono text-[#556B3A] dark:text-[#B7C77A]" /> : <IconCopiar className="w-3.5 h-3.5" />}
                   <span>{copiadoKey === 'usd' ? 'Copiado' : 'Copiar tasa'}</span>
                 </button>
               </div>
             ) : (
-              <div className="text-lg font-bold text-slate-400 font-mono">
+              <div className="text-lg font-bold text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
                 {cargando ? 'Cargando cotización...' : 'Cotización no disponible'}
               </div>
             )}
           </div>
 
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+          <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
             <div className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-slate-400" />
+              <IconCalendarioOrg className="w-3.5 h-3.5" />
               <span>
-                Fecha Efectiva: <strong className="text-slate-800">{datosBcv?.fecha_efectiva || 'Cargando...'}</strong>
+                Fecha Efectiva: <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{datosBcv?.fecha_efectiva || 'Cargando...'}</strong>
               </span>
             </div>
-            <span className="text-emerald-700 font-semibold flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5" /> Oficial BCV
+            <span className="text-[#556B3A] dark:text-[#B7C77A] font-bold flex items-center gap-1">
+              <IconEscudo className="w-3.5 h-3.5" /> Oficial BCV
             </span>
           </div>
         </div>
 
         {/* Tarjeta Euro Oficial */}
-        <div className="bg-white rounded-2xl border-2 border-[#00277A]/15 p-5 shadow-xs relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#00277A]"></div>
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div className={`${AMANO_CARD_CLASS} p-5 relative overflow-hidden`}>
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#173F46] dark:bg-[#9FD0D6]" />
+          <div className="flex items-center justify-between pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center font-bold text-blue-800 text-base font-mono">
+              <div className="w-10 h-10 rounded-xl bg-[#173F46]/12 dark:bg-[#173F46]/45 border border-[#173F46]/25 flex items-center justify-center font-black text-[#173F46] dark:text-[#9FD0D6] text-base">
                 €
               </div>
               <div>
-                <h3 className="font-bold text-base text-[#00277A]">Euro Oficial (EUR)</h3>
-                <p className="text-[11px] text-slate-500">Banco Central de Venezuela</p>
+                <h3 className="font-black text-base text-[#263B2B] dark:text-[#F5F1E5]">Euro Oficial (EUR)</h3>
+                <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Banco Central de Venezuela</p>
               </div>
             </div>
-            <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-lg bg-[#718653]/18 text-[#556B3A] dark:text-[#B7C77A]">
               Vigente
             </span>
           </div>
 
           <div className="py-4">
-            <div className="text-[11px] font-medium text-slate-500 mb-1">
+            <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] mb-1">
               Cotización Oficial Ponderada:
             </div>
             {tasaEur ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-[#00277A] font-mono tracking-tight">
+                <div className="flex items-baseline gap-2 tabular-nums">
+                  <span className="text-3xl sm:text-4xl font-black text-[#173F46] dark:text-[#9FD0D6] tracking-tight">
                     {tasaEur.tasa_bs_str}
                   </span>
-                  <span className="text-sm font-bold text-slate-600">Bs. / EUR</span>
+                  <span className="text-sm font-bold text-[#3E5343] dark:text-[#D7D2C2]">Bs. / EUR</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => copiarAlPortapapeles('eur', `${tasaEur.tasa_bs_str} Bs./EUR`)}
-                  className="min-h-[36px] px-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-[#00277A] text-xs font-bold inline-flex items-center gap-1.5 transition active:scale-[0.98]"
+                  className="min-h-[38px] px-3 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] text-[#173F46] dark:text-[#B7C77A] text-xs font-bold inline-flex items-center gap-1.5 transition"
                 >
-                  {copiadoKey === 'eur' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiadoKey === 'eur' ? <IconCheck className="w-3.5 h-3.5 amano-icon-mono text-[#556B3A] dark:text-[#B7C77A]" /> : <IconCopiar className="w-3.5 h-3.5" />}
                   <span>{copiadoKey === 'eur' ? 'Copiado' : 'Copiar tasa'}</span>
                 </button>
               </div>
             ) : (
-              <div className="text-lg font-bold text-slate-400 font-mono">
+              <div className="text-lg font-bold text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
                 {cargando ? 'Cargando cotización...' : 'Cotización no disponible'}
               </div>
             )}
           </div>
 
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+          <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
             <div className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
+              <IconReloj className="w-3.5 h-3.5" />
               <span>
-                Actualización: <strong className="text-slate-800">{datosBcv ? new Date(datosBcv.fecha_actualizacion_fuente).toLocaleTimeString('es-VE') : '...'}</strong>
+                Actualización:{' '}
+                <strong className="text-[#263B2B] dark:text-[#F5F1E5]">
+                  {datosBcv ? new Date(datosBcv.fecha_actualizacion_fuente).toLocaleTimeString('es-VE') : '...'}
+                </strong>
               </span>
             </div>
-            <span className="text-emerald-700 font-semibold flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5" /> Oficial BCV
+            <span className="text-[#556B3A] dark:text-[#B7C77A] font-bold flex items-center gap-1">
+              <IconEscudo className="w-3.5 h-3.5" /> Oficial BCV
             </span>
           </div>
         </div>
@@ -420,9 +418,9 @@ export const BcvTasasView: React.FC = () => {
 
       {/* Otras Divisas Publicadas por el BCV */}
       {datosBcv && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
-          <div className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-[#0050B8]" />
+        <div className={`${AMANO_CARD_CLASS} p-4 space-y-3`}>
+          <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] uppercase tracking-wider flex items-center gap-2">
+            <IconGraficos className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
             <span>Otras Divisas Publicadas por el Banco Central de Venezuela</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -430,13 +428,13 @@ export const BcvTasasView: React.FC = () => {
               const moneda = datosBcv.tasas[cod];
               if (!moneda) return null;
               return (
-                <div key={cod} className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+                <div key={cod} className={`${AMANO_SUBCARD_CLASS} p-3 space-y-1`}>
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-[#00277A]">{moneda.codigo}</span>
-                    <span className="text-[10px] text-slate-500">{moneda.nombre}</span>
+                    <span className="font-black text-xs text-[#173F46] dark:text-[#B7C77A]">{moneda.codigo}</span>
+                    <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">{moneda.nombre}</span>
                   </div>
-                  <div className="text-lg font-bold font-mono text-slate-900">
-                    {moneda.tasa_bs_str} <span className="text-xs font-normal text-slate-500">Bs.</span>
+                  <div className="text-lg font-black tabular-nums text-[#263B2B] dark:text-[#F5F1E5]">
+                    {moneda.tasa_bs_str} <span className="text-xs font-medium text-[#5C6E5F] dark:text-[#A3B09A]">Bs.</span>
                   </div>
                 </div>
               );
@@ -446,25 +444,25 @@ export const BcvTasasView: React.FC = () => {
       )}
 
       {/* Conversor de Divisas Oficial */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+      <div className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
+        <div className="flex items-center justify-between pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
           <div>
-            <h3 className="font-bold text-sm text-[#00277A] flex items-center gap-2">
-              <ArrowRightLeft className="w-4 h-4 text-[#F8D800]" />
+            <h3 className="font-black text-sm text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
+              <IconDivisas className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
               <span>Conversor Oficial de Bolívares y Divisas</span>
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
               Cálculo inmediato según la cotización oficial del BCV vigente.
             </p>
           </div>
-          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#F5F1E5] dark:bg-[#213326] text-[#3E5343] dark:text-[#D7D2C2]">
             Aritmética Exacta
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
           <div className="sm:col-span-5">
-            <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider mb-1">
               Monto a Convertir
             </label>
             <div className="relative">
@@ -475,13 +473,13 @@ export const BcvTasasView: React.FC = () => {
                 min="0"
                 value={montoConversor}
                 onChange={(e) => setMontoConversor(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold text-slate-800 focus:ring-2 focus:ring-[#00277A] bg-white pr-24"
+                className={`${AMANO_INPUT_CLASS} font-black tabular-nums pr-24`}
               />
               <div className="absolute right-1 top-1 bottom-1">
                 <select
                   value={monedaOrigen}
                   onChange={(e) => setMonedaOrigen(e.target.value)}
-                  className="h-full min-h-[38px] px-2 rounded-lg bg-slate-100 text-xs font-bold text-slate-700 border-0 cursor-pointer"
+                  className="h-full min-h-[36px] px-2 rounded-lg bg-[#F5F1E5] dark:bg-[#213326] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] border-0 cursor-pointer"
                 >
                   <option value="USD">USD ($)</option>
                   <option value="EUR">EUR (€)</option>
@@ -496,70 +494,69 @@ export const BcvTasasView: React.FC = () => {
             <button
               type="button"
               onClick={handleInvertirMonedas}
-              className="min-h-[44px] min-w-[44px] p-2.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[#00277A] transition flex items-center justify-center"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-full border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] hover:border-[#718653] text-[#173F46] dark:text-[#B7C77A] transition flex items-center justify-center"
               title="Invertir monedas"
+              aria-label="Invertir monedas"
             >
-              <ArrowRightLeft className="w-4 h-4" />
+              <IconIntercambiar className="w-4 h-4" />
             </button>
           </div>
 
           <div className="sm:col-span-5">
-            <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider mb-1">
               Moneda de Destino
             </label>
-            <div className="relative">
-              <select
-                value={monedaDestino}
-                onChange={(e) => setMonedaDestino(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-[#00277A] bg-white"
-              >
-                <option value="VES">Bolívares (VES - Bs.)</option>
-                <option value="USD">Dólar Estadounidense (USD - $)</option>
-                <option value="EUR">Euro (EUR - €)</option>
-                <option value="CNY">Yuan Chino (CNY - ¥)</option>
-              </select>
-            </div>
+            <select
+              value={monedaDestino}
+              onChange={(e) => setMonedaDestino(e.target.value)}
+              className={`${AMANO_INPUT_CLASS} font-bold`}
+            >
+              <option value="VES">Bolívares (VES - Bs.)</option>
+              <option value="USD">Dólar Estadounidense (USD - $)</option>
+              <option value="EUR">Euro (EUR - €)</option>
+              <option value="CNY">Yuan Chino (CNY - ¥)</option>
+            </select>
           </div>
         </div>
 
         {/* Resultado del Conversor */}
-        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+        <div className={`${AMANO_SUBCARD_CLASS} p-4`}>
           {resultadoConversion ? (
             <div className="space-y-2">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#5C6E5F] dark:text-[#A3B09A]">
                 Resultado de Conversión Oficial:
               </div>
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#00277A] font-mono">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 tabular-nums">
+                <div className="text-2xl sm:text-3xl font-black text-[#173F46] dark:text-[#B7C77A]">
                   {resultadoConversion.montoDestino.toLocaleString('es-VE', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 4,
                   })}{' '}
-                  <span className="text-sm font-bold text-slate-600">{monedaDestino}</span>
+                  <span className="text-sm font-bold text-[#3E5343] dark:text-[#D7D2C2]">{monedaDestino}</span>
                 </div>
-                <div className="text-xs font-mono text-slate-600">
+                <div className="text-xs text-[#3E5343] dark:text-[#D7D2C2]">
                   Tasa aplicada: <strong>{resultadoConversion.tasaStr} Bs.</strong>
                 </div>
               </div>
-              <div className="text-[11px] text-slate-500 pt-2 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-2">
-                <span>{resultadoConversion.formula}</span>
+              <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex flex-wrap items-center justify-between gap-2">
+                <span className="tabular-nums">{resultadoConversion.formula}</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => copiarAlPortapapeles('conv', resultadoConversion.formula)}
-                    className="min-h-[34px] px-3 rounded-lg bg-[#00277A] hover:bg-[#001D5C] text-white text-xs font-bold inline-flex items-center gap-1.5 transition active:scale-[0.98]"
+                    className="min-h-[36px] px-3 rounded-lg bg-[#173F46] dark:bg-[#B7C77A] hover:opacity-92 text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent text-xs font-bold inline-flex items-center gap-1.5 transition"
                   >
-                    {copiadoKey === 'conv' ? <Check className="w-3.5 h-3.5 text-[#F8D800]" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiadoKey === 'conv' ? <IconCheck className="w-3.5 h-3.5" /> : <IconCopiar className="w-3.5 h-3.5" />}
                     <span>{copiadoKey === 'conv' ? 'Copiado' : 'Copiar resultado'}</span>
                   </button>
-                  <span className="text-emerald-700 font-semibold flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Tasa Oficial BCV
+                  <span className="text-[#556B3A] dark:text-[#B7C77A] font-bold flex items-center gap-1">
+                    <IconCheckCirculo className="w-3.5 h-3.5" /> Tasa Oficial BCV
                   </span>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="text-center py-2 text-xs text-slate-500">
+            <div className="text-center py-2 text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
               Ingrese un monto válido para calcular la conversión.
             </div>
           )}
@@ -567,32 +564,32 @@ export const BcvTasasView: React.FC = () => {
       </div>
 
       {/* Consulta de Tasa Histórica por Fecha */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+      <div className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
+        <div className="flex items-center justify-between pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
           <div>
-            <h3 className="font-bold text-sm text-[#00277A] flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#0050B8]" />
+            <h3 className="font-black text-sm text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
+              <IconCalendarioOrg className="w-4 h-4" />
               <span>Consultar Tasa Oficial para una Fecha Determinada</span>
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
               Valida la cotización aplicable a facturas o transacciones conforme al Art. 25 de la Ley del IVA.
             </p>
           </div>
-          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#F5F1E5] dark:bg-[#213326] text-[#3E5343] dark:text-[#D7D2C2]">
             Histórico Verificable
           </span>
         </div>
 
         <form onSubmit={handleConsultarFecha} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="flex-1">
-            <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider mb-1">
               Fecha de la Operación
             </label>
             <input
               type="date"
               value={fechaConsulta}
               onChange={(e) => setFechaConsulta(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono focus:ring-2 focus:ring-[#00277A] bg-white"
+              className={`${AMANO_INPUT_CLASS} tabular-nums`}
             />
           </div>
 
@@ -600,71 +597,75 @@ export const BcvTasasView: React.FC = () => {
             <button
               type="submit"
               disabled={consultandoFecha}
-              className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-xl bg-[#00277A] text-white text-xs font-semibold hover:bg-[#001D5C] transition flex items-center justify-center gap-2 disabled:opacity-50 shadow-xs"
+              className={`w-full sm:w-auto ${AMANO_BTN_PRIMARY}`}
             >
-              <Search className="w-3.5 h-3.5 text-[#F8D800]" />
+              <IconBuscar className="w-3.5 h-3.5" />
               <span>{consultandoFecha ? 'Consultando...' : 'Consultar Fecha'}</span>
             </button>
           </div>
         </form>
 
         {resultadoFecha && (
-          <div className={`p-4 rounded-xl border text-xs space-y-2 ${resultadoFecha.encontrada ? 'bg-blue-50 border-blue-200 text-blue-950' : 'bg-amber-50 border-amber-200 text-amber-950'}`}>
-            <div className="font-bold flex items-center gap-1.5">
-              <Info className="w-4 h-4 text-[#0050B8]" />
+          <div
+            className={`p-4 rounded-xl border text-xs space-y-2 ${
+              resultadoFecha.encontrada
+                ? 'bg-[#173F46]/10 dark:bg-[#173F46]/30 border-[#173F46]/25 text-[#263B2B] dark:text-[#F5F1E5]'
+                : 'bg-[#9A6324]/12 dark:bg-[#9A6324]/25 border-[#9A6324]/30 text-[#7C4D16] dark:text-[#F5F1E5]'
+            }`}
+          >
+            <div className="font-black flex items-center gap-1.5">
+              <IconInfo className="w-4 h-4" />
               <span>Resultado para la fecha: {fechaConsulta}</span>
             </div>
             {resultadoFecha.registro && (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                <div className="p-2 bg-white rounded-lg border border-blue-200">
-                  <div className="text-[10px] text-slate-500 font-bold">USD (Dólar)</div>
-                  <div className="text-base font-extrabold font-mono text-[#00277A]">{resultadoFecha.registro.tasas.USD.toFixed(4)} Bs.</div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 tabular-nums">
+                <div className="p-2.5 bg-white dark:bg-[#1A291E] rounded-lg border border-[#E2DDD0] dark:border-[#2F4736]">
+                  <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] font-bold">USD (Dólar)</div>
+                  <div className="text-base font-black text-[#173F46] dark:text-[#B7C77A]">{resultadoFecha.registro.tasas.USD.toFixed(4)} Bs.</div>
                 </div>
-                <div className="p-2 bg-white rounded-lg border border-blue-200">
-                  <div className="text-[10px] text-slate-500 font-bold">EUR (Euro)</div>
-                  <div className="text-base font-extrabold font-mono text-[#00277A]">{resultadoFecha.registro.tasas.EUR.toFixed(4)} Bs.</div>
+                <div className="p-2.5 bg-white dark:bg-[#1A291E] rounded-lg border border-[#E2DDD0] dark:border-[#2F4736]">
+                  <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] font-bold">EUR (Euro)</div>
+                  <div className="text-base font-black text-[#173F46] dark:text-[#B7C77A]">{resultadoFecha.registro.tasas.EUR.toFixed(4)} Bs.</div>
                 </div>
-                <div className="p-2 bg-white rounded-lg border border-blue-200">
-                  <div className="text-[10px] text-slate-500 font-bold">Fecha Efectiva</div>
-                  <div className="text-sm font-bold font-mono text-slate-800">{resultadoFecha.registro.fecha_efectiva}</div>
+                <div className="p-2.5 bg-white dark:bg-[#1A291E] rounded-lg border border-[#E2DDD0] dark:border-[#2F4736]">
+                  <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] font-bold">Fecha Efectiva</div>
+                  <div className="text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5]">{resultadoFecha.registro.fecha_efectiva}</div>
                 </div>
-                <div className="p-2 bg-white rounded-lg border border-blue-200">
-                  <div className="text-[10px] text-slate-500 font-bold">Fecha Calendario</div>
-                  <div className="text-sm font-bold font-mono text-slate-800">{resultadoFecha.registro.fecha_calendario}</div>
+                <div className="p-2.5 bg-white dark:bg-[#1A291E] rounded-lg border border-[#E2DDD0] dark:border-[#2F4736]">
+                  <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] font-bold">Fecha Calendario</div>
+                  <div className="text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5]">{resultadoFecha.registro.fecha_calendario}</div>
                 </div>
               </div>
             )}
             {resultadoFecha.mensaje && (
-              <p className="text-[11px] leading-relaxed pt-1 text-slate-700">{resultadoFecha.mensaje}</p>
+              <p className="text-[11px] leading-relaxed pt-1">{resultadoFecha.mensaje}</p>
             )}
           </div>
         )}
       </div>
 
-      {/* Especificaciones de Fuentes y Rigor Metodológico */}
-      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-2">
-        <div className="font-bold text-[#00277A] flex items-center justify-between">
+      {/* Transparencia de Fuentes */}
+      <div className={`${AMANO_SUBCARD_CLASS} p-4 text-xs space-y-2`}>
+        <div className="font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <IconEscudo className="w-4 h-4" />
             <span>Transparencia de Fuentes y Rigor Metodológico</span>
           </div>
           <a
             href="https://bcv.today"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[11px] text-[#0050B8] hover:underline flex items-center gap-1"
+            className="text-[11px] text-[#173F46] dark:text-[#B7C77A] hover:underline flex items-center gap-1"
           >
             <span>Ver servicio comunitario BCV Today</span>
-            <ExternalLink className="w-3 h-3" />
+            <IconEnlaceExterno className="w-3 h-3" />
           </a>
         </div>
-        <p className="text-[11px] text-slate-600 leading-relaxed">
-          A mano obtiene las tasas a través de servicios comunitarios abiertos basados directamente en la publicación oficial del <strong>Banco Central de Venezuela (BCV)</strong>.
-          La <strong>fecha efectiva</strong> representa el momento de exigibilidad legal de la cotización según la normativa bancaria venezolana. En caso de fallas temporales de conexión, la plataforma conserva y exhibe con total transparencia la última tasa verificada para garantizar continuidad operativa sin distorsiones.
+        <p className="text-[11px] text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+          A mano obtiene las tasas a través de servicios comunitarios abiertos basados directamente en la publicación oficial del <strong>Banco Central de Venezuela (BCV)</strong>. La <strong>fecha efectiva</strong> representa el momento de exigibilidad legal de la cotización según la normativa bancaria venezolana.
         </p>
       </div>
 
-      {/* Proveedor Cambiario Complementario: CotizaVE v2 (Oculto mientras se mantenga deshabilitado por directriz) */}
       {FEATURE_FLAGS.COTIZAVE && (
         <ServicioPreparadoCard
           nombreServicio="CotizaVE (Cotizaciones de Divisas y Criptoactivos v2)"
@@ -686,14 +687,13 @@ export const BcvTasasView: React.FC = () => {
         />
       )}
 
-      {/* Descargo de Responsabilidad Contextual Obligatorio */}
-      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
-        <div className="font-bold text-slate-800 flex items-center gap-1.5">
-          <ShieldCheck className="w-4 h-4 text-[#00277A]" />
+      <div className={`${AMANO_SUBCARD_CLASS} p-4 text-[11px] text-[#3E5343] dark:text-[#D7D2C2] space-y-1`}>
+        <div className="font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
+          <IconEscudo className="w-4 h-4" />
           <span>Aviso Importante y Descargo de Responsabilidad Financiera</span>
         </div>
         <p className="leading-relaxed">
-          Las tasas y conversiones mostradas son de carácter referencial e informativo conforme a las publicaciones del Banco Central de Venezuela. No constituyen asesoría cambiaria, jurídica ni bancaria. Antes de realizar transacciones, balances contables o pagos oficiales, verifique las cotizaciones directamente en los boletines oficiales del BCV.
+          Las tasas y conversiones mostradas son de carácter referencial e informativo conforme a las publicaciones del Banco Central de Venezuela. No constituyen asesoría cambiaria, jurídica ni bancaria.
         </p>
       </div>
     </div>

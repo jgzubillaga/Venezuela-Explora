@@ -9,7 +9,13 @@
  */
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Info, RotateCcw, X } from 'lucide-react';
+import {
+  IconAlerta,
+  IconCerrar,
+  IconCheckCirculo,
+  IconInfo,
+  IconReiniciar,
+} from '../brand/AManoIcons';
 
 export type ToastTipo = 'exito' | 'info' | 'alerta';
 
@@ -88,19 +94,17 @@ export const ToastContainer: React.FC = () => {
     >
       {toasts.map((t) => {
         const Icono =
-          t.tipo === 'alerta' ? AlertCircle : t.tipo === 'info' ? Info : CheckCircle2;
+          t.tipo === 'alerta' ? IconAlerta : t.tipo === 'info' ? IconInfo : IconCheckCirculo;
         const iconClass =
           t.tipo === 'alerta'
-            ? 'text-amber-400'
-            : t.tipo === 'info'
-            ? 'text-[#60A5FA]'
-            : 'text-[#34D399]';
+            ? 'text-[#E8C568] amano-icon-mono'
+            : 'text-[#F5F1E5] amano-icon-on-accent';
 
         return (
           <div
             key={t.id}
             role="status"
-            className="pointer-events-auto amano-toast-enter bg-[#0F172A] dark:bg-[#1E293B] text-[#F8FAFC] border border-[#334155] dark:border-[#475569] rounded-2xl shadow-xl shadow-[#0B1120]/30 px-3.5 py-2.5 flex items-center justify-between gap-2.5"
+            className="pointer-events-auto amano-toast-enter bg-[#263B2B] dark:bg-[#1A291E] text-[#F5F1E5] border border-[#3E5343] dark:border-[#2F4736] rounded-2xl shadow-xl shadow-[#111B14]/35 px-3.5 py-2.5 flex items-center justify-between gap-2.5"
           >
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
               <Icono className={`w-4 h-4 shrink-0 ${iconClass}`} />
@@ -117,9 +121,9 @@ export const ToastContainer: React.FC = () => {
                     t.deshacer?.();
                     cerrarToast(t.id);
                   }}
-                  className="min-h-[34px] px-2.5 py-1 rounded-xl bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-black inline-flex items-center gap-1 transition active:scale-95 whitespace-nowrap"
+                  className="min-h-[34px] px-2.5 py-1 rounded-xl bg-[#B7C77A] hover:opacity-90 text-[#111B14] amano-icon-mono text-xs font-black inline-flex items-center gap-1 transition active:scale-95 whitespace-nowrap"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <IconReiniciar className="w-3.5 h-3.5" />
                   <span>{t.etiquetaDeshacer || 'Deshacer'}</span>
                 </button>
               )}
@@ -127,10 +131,10 @@ export const ToastContainer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => cerrarToast(t.id)}
-                className="min-h-[34px] min-w-[34px] rounded-xl text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/10 flex items-center justify-center transition active:scale-95"
+                className="min-h-[34px] min-w-[34px] rounded-xl text-[#D7D2C2] hover:text-[#F5F1E5] hover:bg-white/10 amano-icon-mono flex items-center justify-center transition active:scale-95"
                 aria-label="Cerrar notificación"
               >
-                <X className="w-3.5 h-3.5" />
+                <IconCerrar className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>

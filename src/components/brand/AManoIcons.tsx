@@ -1,23 +1,29 @@
 /**
- * Identidad Vectorial Oficial de A MANO — Sistema Grafito & Cobalto.
- * - Logotipo: símbolo A construido con una cinta continua en tonos Azul Cobalto (#2563EB y #60A5FA)
- *   con terminaciones redondeadas suaves sobre grafito profundo (#0F172A / #1E293B).
- * - Iconografía propia de los 7 módulos en cinta geométrica adaptable vía `currentColor`
- *   para brillar en la identidad cromática asignada a cada módulo.
+ * Identidad Vectorial Oficial de A MANO — Bosque, Oliva, Marfil & Petróleo.
+ * - Logotipo oficial: símbolo A de cinta continua en dos tonos verdes (#718653 y #B7C77A)
+ *   sobre fondo Verde Bosque (#263B2B) con remate Marfil (#F5F1E5), fiel a /public/icon.svg.
+ * - Familia completa de iconos propios en cinta continua de dos trazos + punto focal,
+ *   adaptable vía `currentColor` en la identidad cromática armónica de cada módulo.
  */
 
 import React from 'react';
 import type { ModuloAManoId } from '../../config/toolRegistry';
+import {
+  IconCalculadora,
+  IconComida,
+  IconDeportes,
+  IconFinanzas,
+  IconOrganizacion,
+  IconUbicacion,
+  IconViajes,
+} from './amanoIconSet';
 
-interface IconProps {
-  className?: string;
-  size?: number;
-}
+export * from './amanoIconSet';
 
 export type ClaveCromaticaModulo = ModuloAManoId | 'favoritos';
 
 export interface EstiloModulo {
-  /** Clases del contenedor cuadrado redondeado (fondo suave 12-15% + color vibrante del icono) */
+  /** Clases del contenedor redondeado suave con tinte armónico */
   badgeClass: string;
   /** Color de texto sutil para acentos del módulo */
   textClass: string;
@@ -28,60 +34,61 @@ export interface EstiloModulo {
 export const MODULO_ESTILOS: Record<ClaveCromaticaModulo, EstiloModulo> = {
   calculadora: {
     badgeClass:
-      'bg-[#2563EB]/12 dark:bg-[#3B82F6]/18 text-[#2563EB] dark:text-[#60A5FA] ring-1 ring-inset ring-[#2563EB]/15 dark:ring-[#60A5FA]/20',
-    textClass: 'text-[#2563EB] dark:text-[#60A5FA]',
-    hex: '#2563EB',
+      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#E2DDD0] dark:ring-[#2F4736]',
+    textClass: 'text-[#173F46] dark:text-[#B7C77A]',
+    hex: '#263B2B',
   },
   finanzas: {
     badgeClass:
-      'bg-[#10B981]/12 dark:bg-[#10B981]/18 text-[#10B981] dark:text-[#34D399] ring-1 ring-inset ring-[#10B981]/15 dark:ring-[#34D399]/20',
-    textClass: 'text-[#059669] dark:text-[#34D399]',
-    hex: '#10B981',
+      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#718653]/30 dark:ring-[#B7C77A]/25',
+    textClass: 'text-[#556B3A] dark:text-[#B7C77A]',
+    hex: '#718653',
   },
   deportes: {
     badgeClass:
-      'bg-[#06B6D4]/12 dark:bg-[#06B6D4]/18 text-[#06B6D4] dark:text-[#22D3EE] ring-1 ring-inset ring-[#06B6D4]/15 dark:ring-[#22D3EE]/20',
-    textClass: 'text-[#0891B2] dark:text-[#22D3EE]',
-    hex: '#06B6D4',
+      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#173F46]/20 dark:ring-[#B7C77A]/25',
+    textClass: 'text-[#173F46] dark:text-[#B7C77A]',
+    hex: '#173F46',
   },
   comida: {
     badgeClass:
-      'bg-[#F59E0B]/14 dark:bg-[#F59E0B]/18 text-[#F59E0B] dark:text-[#FBBF24] ring-1 ring-inset ring-[#F59E0B]/20 dark:ring-[#FBBF24]/20',
-    textClass: 'text-[#D97706] dark:text-[#FBBF24]',
-    hex: '#F59E0B',
+      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#718653]/30 dark:ring-[#B7C77A]/25',
+    textClass: 'text-[#556B3A] dark:text-[#B7C77A]',
+    hex: '#718653',
   },
   ubicacion: {
     badgeClass:
-      'bg-[#EF4444]/12 dark:bg-[#EF4444]/18 text-[#EF4444] dark:text-[#F87171] ring-1 ring-inset ring-[#EF4444]/15 dark:ring-[#F87171]/20',
-    textClass: 'text-[#DC2626] dark:text-[#F87171]',
-    hex: '#EF4444',
+      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#E2DDD0] dark:ring-[#2F4736]',
+    textClass: 'text-[#173F46] dark:text-[#B7C77A]',
+    hex: '#263B2B',
   },
   organizacion: {
     badgeClass:
-      'bg-[#8B5CF6]/12 dark:bg-[#8B5CF6]/18 text-[#8B5CF6] dark:text-[#A78BFA] ring-1 ring-inset ring-[#8B5CF6]/15 dark:ring-[#A78BFA]/20',
-    textClass: 'text-[#7C3AED] dark:text-[#A78BFA]',
-    hex: '#8B5CF6',
+      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#E2DDD0] dark:ring-[#2F4736]',
+    textClass: 'text-[#263B2B] dark:text-[#B7C77A]',
+    hex: '#263B2B',
   },
   viajes: {
     badgeClass:
-      'bg-[#6366F1]/12 dark:bg-[#6366F1]/18 text-[#6366F1] dark:text-[#818CF8] ring-1 ring-inset ring-[#6366F1]/15 dark:ring-[#818CF8]/20',
-    textClass: 'text-[#4F46E5] dark:text-[#818CF8]',
-    hex: '#6366F1',
+      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#173F46]/20 dark:ring-[#B7C77A]/25',
+    textClass: 'text-[#173F46] dark:text-[#B7C77A]',
+    hex: '#173F46',
   },
   favoritos: {
     badgeClass:
-      'bg-[#EAB308]/14 dark:bg-[#EAB308]/18 text-[#EAB308] dark:text-[#FACC15] ring-1 ring-inset ring-[#EAB308]/20 dark:ring-[#FACC15]/20',
-    textClass: 'text-[#CA8A04] dark:text-[#FACC15]',
-    hex: '#EAB308',
+      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#718653]/35 dark:ring-[#B7C77A]/30',
+    textClass: 'text-[#556B3A] dark:text-[#B7C77A]',
+    hex: '#718653',
   },
 };
 
+/** Logotipo oficial A MANO — Símbolo A de cinta continua en dos tonos verdes (/public/icon.svg) */
 export const AManoLogo: React.FC<{ className?: string; showBadge?: boolean }> = ({
   className = 'w-9 h-9',
   showBadge = true,
 }) => (
   <svg
-    viewBox="0 0 64 64"
+    viewBox="0 0 128 128"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
@@ -89,206 +96,29 @@ export const AManoLogo: React.FC<{ className?: string; showBadge?: boolean }> = 
   >
     {showBadge && (
       <rect
-        width="64"
-        height="64"
-        rx="16"
-        className="fill-[#0F172A] dark:fill-[#1E293B] stroke-[#2563EB]/35 dark:stroke-[#60A5FA]/35"
-        strokeWidth="1.5"
+        width="128"
+        height="128"
+        rx="32"
+        fill="#263B2B"
+        className="stroke-[#718653]/35 dark:stroke-[#B7C77A]/35"
+        strokeWidth="2.5"
       />
     )}
-    {/* Cinta izquierda + vértice superior (Azul Cobalto #2563EB) */}
     <path
-      d="M16 48 L29.8 16.4 C30.6 14.5 33.4 14.5 34.2 16.4 L40 29.6"
-      stroke="#2563EB"
-      strokeWidth="7.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    {/* Continuación de cinta derecha + barra curva interior (Cobalto claro #60A5FA) */}
-    <path
-      d="M32.8 17.2 L47.6 48 C44.6 48 38.2 37.2 26.2 37.2 L21.4 37.2"
-      stroke="#60A5FA"
-      strokeWidth="7.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <circle cx="32" cy="17" r="2.8" fill="#F8FAFC" />
-  </svg>
-);
-
-/** 1. Deportes A MANO — Cinta en forma de cronómetro deportivo */
-export const IconDeportes: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
-  <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M12 4.5 H20 M16 4.5 V8"
-      stroke="currentColor"
-      strokeWidth="2.8"
-      strokeLinecap="round"
-    />
-    <path
-      d="M16 8 C10.4 8 6 12.4 6 18 C6 23.6 10.4 28 16 28 C18.8 28 21.3 26.9 23.1 25.1"
-      stroke="currentColor"
-      strokeWidth="3.2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M23.1 25.1 C24.9 23.3 26 20.8 26 18 C26 12.4 21.6 8 16 8 L16 18 L21.5 14.5"
-      stroke="currentColor"
-      strokeOpacity="0.62"
-      strokeWidth="3.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-/** 2. Finanzas y Economía — Cinta ascendente con pulso de balance */
-export const IconFinanzas: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
-  <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M5.5 23.5 L12.5 16.5 L17.5 21 L26.5 10.5"
-      stroke="currentColor"
-      strokeWidth="3.2"
+      d="M32 96 L59.5 32.5 C61.2 28.6 66.8 28.6 68.5 32.5 L80 59"
+      stroke="#718653"
+      strokeWidth="14"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     <path
-      d="M20.5 10.5 H26.5 V16.5"
-      stroke="currentColor"
-      strokeOpacity="0.62"
-      strokeWidth="3.2"
+      d="M65.5 34 L95 96 C90 96 76 74 52 74 L43 74"
+      stroke="#B7C77A"
+      strokeWidth="14"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    <path
-      d="M6.5 27 H25.5"
-      stroke="currentColor"
-      strokeOpacity="0.55"
-      strokeWidth="2.8"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-/** 3. Comida A MANO — Bol cálido y hoja de cinta continua */
-export const IconComida: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
-  <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M5.5 16.5 H26.5 C26.5 22.8 22 27 16 27 C10 27 5.5 22.8 5.5 16.5 Z"
-      stroke="currentColor"
-      strokeWidth="3.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M15.5 12.5 C15.5 7.5 20.5 5 25 5.5 C24.5 10 21 13 15.5 12.5 Z"
-      stroke="currentColor"
-      strokeOpacity="0.62"
-      strokeWidth="2.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M11 11.5 C11 9.2 12.5 7.5 12.5 6"
-      stroke="currentColor"
-      strokeOpacity="0.55"
-      strokeWidth="2.6"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-/** 4. Calculadora A MANO — Signos geométricos en cinta redondeada */
-export const IconCalculadora: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
-  <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M9.5 6.5 V14.5 M5.5 10.5 H13.5"
-      stroke="currentColor"
-      strokeWidth="3.2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M18.5 10.5 H26.5"
-      stroke="currentColor"
-      strokeOpacity="0.62"
-      strokeWidth="3.2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M6.5 19.5 L12.5 25.5 M12.5 19.5 L6.5 25.5"
-      stroke="currentColor"
-      strokeOpacity="0.62"
-      strokeWidth="3"
-      strokeLinecap="round"
-    />
-    <path
-      d="M18.5 20.5 H26.5 M18.5 25 H26.5"
-      stroke="currentColor"
-      strokeWidth="3.2"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-/** 5. Ubicación y Coordenadas — Pin continuo con retícula GPS */
-export const IconUbicacion: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
-  <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M16 28 C16 28 7.5 20.6 7.5 13.5 C7.5 8.8 11.3 5 16 5 C20.7 5 24.5 8.8 24.5 13.5 C24.5 17.8 21.1 22.3 18.4 25.4"
-      stroke="currentColor"
-      strokeWidth="3.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <circle
-      cx="16"
-      cy="13.5"
-      r="3.8"
-      stroke="currentColor"
-      strokeOpacity="0.62"
-      strokeWidth="3"
-    />
-  </svg>
-);
-
-/** 6. Organización y Herramientas Personales — Libreta / marca continua */
-export const IconOrganizacion: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
-  <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M7 9.5 C7 7 9 5 11.5 5 H22.5 C25 5 27 7 27 9.5 V22.5 C27 25 25 27 22.5 27 H11.5 C9 27 7 25 7 22.5 V18"
-      stroke="currentColor"
-      strokeWidth="3.1"
-      strokeLinecap="round"
-    />
-    <path
-      d="M11.5 15.5 L15 19 L22.5 11.5"
-      stroke="currentColor"
-      strokeOpacity="0.65"
-      strokeWidth="3.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-/** 7. Viajes y Transporte — Ruta curva y brújula en cinta */
-export const IconViajes: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
-  <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M6 24 C6 18 11 18 16 18 C21 18 26 18 26 11.5 C26 7.8 23.2 6 20 6"
-      stroke="currentColor"
-      strokeWidth="3.2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M16.5 9.5 L20.5 6 L16.5 2.8"
-      stroke="currentColor"
-      strokeOpacity="0.65"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <circle cx="8" cy="24" r="3" stroke="currentColor" strokeOpacity="0.65" strokeWidth="3" />
+    <circle cx="64" cy="34" r="6" fill="#F5F1E5" fillOpacity="0.94" />
   </svg>
 );
 

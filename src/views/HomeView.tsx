@@ -2,20 +2,18 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Inicio A MANO — Sistema Visual "Grafito & Cobalto".
- * - Buscador inteligente directo arriba con chips de acceso instantáneo (incluido Escanear producto)
- * - Sección "Más usados" priorizada arriba con widget BCV en vivo + iconos unificados
- * - Cuadrícula de los 7 módulos reales con iconos en contenedores cromáticos suaves (48×48px)
+ * Inicio A MANO — Centro Inteligente de Herramientas (Fase 1).
+ * Sistema visual unificado: Tipografía Overlock + Bosque (#263B2B), Oliva (#718653),
+ * Verde Claro (#B7C77A), Marfil (#F5F1E5) y Azul Petróleo (#173F46).
+ * - A. Encabezado compacto con identidad clara y tasa BCV en vivo
+ * - B. Buscador central inteligente (herramientas, módulos, acciones e información)
+ * - C. Accesos rápidos personalizables y compactos
+ * - D. Favoritos en franja horizontal de acceso inmediato
+ * - E. Herramientas más utilizadas en formato compacto
+ * - F. Exploración por módulos en galería de iconos reconocibles y descripción breve
  */
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  ScanBarcode,
-  Star,
-} from 'lucide-react';
 import { ConsultaCedulaResultado, UsuarioActual } from '../types';
 import {
   HERRAMIENTAS_AMANO,
@@ -23,27 +21,47 @@ import {
   MODULOS_AMANO,
   ModuloAManoId,
   VistaActiva,
+  obtenerHerramientaPorId,
   obtenerHerramientasPorModulo,
   obtenerModuloMeta,
 } from '../config/toolRegistry';
 import {
   ClaveCromaticaModulo,
+  IconAjustes,
+  IconCerrar,
+  IconCheck,
+  IconCopiar,
+  IconEscaner,
+  IconFavoritos,
+  IconFlechaAbajo,
+  IconFlechaArriba,
+  IconFlechaDerecha,
+  IconMas,
+  IconReiniciar,
   MODULO_ESTILOS,
   ModuleRibbonIcon,
 } from '../components/brand/AManoIcons';
 import { UnifiedSearchBar } from '../components/UnifiedSearchBar';
-import { OfflineStatusPill } from '../components/ui/DesignSystem';
+import { BottomSheetModal, OfflineStatusPill } from '../components/ui/DesignSystem';
 import { mostrarToast } from '../components/ui/ToastProvider';
 import {
   ItemFavorito,
+  alternarFavorito,
   guardarTasasOffline,
   obtenerFavoritos,
   obtenerTasasOffline,
   suscribirFavoritos,
 } from '../services/favoritosService';
 import {
-  obtenerHerramientasRecientes,
+  ACCESOS_RAPIDOS_POR_DEFECTO,
+  guardarAccesosRapidosIds,
+  moverAccesoRapido,
+  obtenerAccesosRapidosIds,
+  obtenerHerramientasMasUsadas,
+  obtenerSugeridasPorDefecto,
   registrarUsoHerramientaPorId,
+  restablecerAccesosRapidos,
+  suscribirAccesosRapidos,
   suscribirRecientes,
 } from '../services/recientesService';
 
@@ -55,119 +73,17 @@ interface HomeViewProps {
   onAbrirCedulaCompleta?: (resultado: ConsultaCedulaResultado) => void;
 }
 
-interface AccionPrioritaria {
-  id: string;
-  titulo: string;
-  detalle: string;
-  vista: VistaActiva;
-  query?: string;
-  herramientaId?: string;
-  moduloColor: ClaveCromaticaModulo;
-  esFijada?: boolean;
-  esBcv?: boolean;
-}
-
-interface ChipAccesoRapido {
-  id: string;
-  etiqueta: string;
-  vista: VistaActiva;
-  query?: string;
-  herramientaId?: string;
-  moduloColor: ClaveCromaticaModulo;
-  esEscaner?: boolean;
-  esBcv?: boolean;
-}
-
-const CHIPS_ACCESO_RAPIDO: ChipAccesoRapido[] = [
-  {
-    id: 'chip-escaner',
-    etiqueta: 'Escanear producto',
-    vista: 'comida',
-    query: 'tab=nutricion&escaner=1',
-    herramientaId: 'com-nutricion',
-    moduloColor: 'comida',
-    esEscaner: true,
-  },
-  {
-    id: 'chip-bcv',
-    etiqueta: 'Tasa BCV',
-    vista: 'economia',
-    query: 'tab=bcv',
-    herramientaId: 'fin-bcv',
-    moduloColor: 'finanzas',
-    esBcv: true,
-  },
-  {
-    id: 'chip-calc',
-    etiqueta: 'Calculadora rápida',
-    vista: 'calculadora',
-    query: 'tab=cientifica',
-    herramientaId: 'calc-cientifica',
-    moduloColor: 'calculadora',
-  },
-  {
-    id: 'chip-favoritos',
-    etiqueta: 'Favoritos',
-    vista: 'favoritos',
-    moduloColor: 'favoritos',
-  },
-  {
-    id: 'chip-emergencias',
-    etiqueta: 'Emergencias 911',
-    vista: 'emergencias',
-    herramientaId: 'ubi-emergencias',
-    moduloColor: 'ubicacion',
-  },
-];
-
-const ACCIONES_BASE_PRIORITARIAS: AccionPrioritaria[] = [
-  {
-    id: 'top-bcv',
-    titulo: 'Tasas BCV',
-    detalle: 'Finanzas · Disponible offline',
-    vista: 'economia',
-    query: 'tab=bcv',
-    herramientaId: 'fin-bcv',
-    moduloColor: 'finanzas',
-    esBcv: true,
-  },
-  {
-    id: 'top-calculadora',
-    titulo: 'Calculadoras',
-    detalle: 'Calculadoras · Disponible offline',
-    vista: 'calculadora',
-    query: 'tab=cientifica',
-    herramientaId: 'calc-cientifica',
-    moduloColor: 'calculadora',
-  },
-  {
-    id: 'top-deportes',
-    titulo: 'Deportes LVBP',
-    detalle: 'Deportes',
-    vista: 'deportes',
-    query: 'tab=marcadores',
-    herramientaId: 'dep-marcadores',
-    moduloColor: 'deportes',
-  },
-  {
-    id: 'top-notas',
-    titulo: 'Notas y Tareas',
-    detalle: 'Organización · Disponible offline',
-    vista: 'notas',
-    herramientaId: 'org-notas',
-    moduloColor: 'organizacion',
-  },
-];
-
-const RESUMEN_CORTO_MODULO: Record<ModuloAManoId, string> = {
-  calculadora: 'Científica · Conversor · IVA',
-  finanzas: 'BCV · Pago Móvil',
-  deportes: 'LVBP · en vivo',
-  comida: 'Escáner · Recetas · Lista',
-  ubicacion: 'GPS · mapa VE',
-  organizacion: 'Notas · trámites',
-  viajes: 'Rutas · hoteles',
+const DESCRIPCION_BREVE_MODULO: Record<ModuloAManoId, string> = {
+  calculadora: 'Científica, conversor total, vuelto mixto, IVA e ISLR',
+  finanzas: 'Tasas BCV en vivo, Pago Móvil QR, P2P y calendario',
+  deportes: 'LVBP, marcadores en vivo y cronómetro HIIT',
+  comida: 'Escáner nutricional, recetas y lista de compras',
+  ubicacion: 'GPS y distancias, mapa VE, directorio y 911',
+  organizacion: 'Notas rápidas, docs PDF, trámites, cédula y Pulso VE',
+  viajes: 'Asistente del conductor, rutas, hoteles y patrimonio',
 };
+
+const SUGERENCIAS_PIN_INICIAL = ['fin-bcv', 'calc-vuelto', 'com-recetas', 'org-notas'];
 
 function formatearTasaCorta(valor: number): string {
   return valor.toLocaleString('es-VE', {
@@ -197,34 +113,44 @@ function resolverHerramientaDesdeFavorito(fav: ItemFavorito): HerramientaAMano |
   );
 }
 
-const BotonCopiarBcv: React.FC<{
-  copiado: boolean;
-  onClick: (e: React.MouseEvent) => void;
-  variante: 'chip' | 'tarjeta';
-}> = ({ copiado, onClick, variante }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    title="Copiar tasa BCV"
-    aria-label="Copiar tasas USD y EUR BCV al portapapeles"
-    className={
-      variante === 'chip'
-        ? 'h-full min-w-[34px] px-2 border-l border-[#E2E8F0] dark:border-[#334155] text-[#475569] dark:text-[#CBD5E1] hover:bg-[#10B981]/15 hover:text-[#059669] dark:hover:text-[#34D399] flex items-center justify-center transition'
-        : 'min-h-[34px] min-w-[34px] px-2 mr-3 rounded-xl bg-[#10B981]/12 hover:bg-[#10B981]/22 text-[#059669] dark:text-[#34D399] inline-flex items-center justify-center text-[11px] font-black transition active:scale-95 shrink-0'
-    }
-  >
-    {copiado ? <Check className="w-3.5 h-3.5 text-[#10B981]" /> : <Copy className="w-3.5 h-3.5" />}
-  </button>
-);
+function obtenerModuloColorDeFavorito(fav: ItemFavorito): ClaveCromaticaModulo {
+  const herr = resolverHerramientaDesdeFavorito(fav);
+  if (herr) return herr.moduloId;
+  if (fav.tipo === 'estado' || fav.tipo === 'municipio' || fav.tipo === 'emergencia') {
+    return 'ubicacion';
+  }
+  if (fav.tipo === 'calendario') return 'finanzas';
+  if (fav.tipo === 'vuelto') return 'calculadora';
+  if (fav.tipo === 'tramite') return 'organizacion';
+  return 'favoritos';
+}
+
+function obtenerEtiquetaTipoFavorito(fav: ItemFavorito): string {
+  const herr = resolverHerramientaDesdeFavorito(fav);
+  if (herr) return obtenerModuloMeta(herr.moduloId).nombreCorto;
+  const etiquetas: Record<ItemFavorito['tipo'], string> = {
+    estado: 'Territorio',
+    municipio: 'Municipio',
+    tramite: 'Trámite',
+    emergencia: 'Auxilio',
+    calendario: 'Bancos',
+    vuelto: 'Cálculo',
+    herramienta: 'Herramienta',
+  };
+  return etiquetas[fav.tipo] || 'Guardado';
+}
 
 export const HomeView: React.FC<HomeViewProps> = ({
   onCambiarVista,
   onSeleccionarEstado,
 }) => {
   const [favoritos, setFavoritos] = useState<ItemFavorito[]>(() => obtenerFavoritos());
-  const [recientes, setRecientes] = useState<HerramientaAMano[]>(() =>
-    obtenerHerramientasRecientes()
+  const [masUsadas, setMasUsadas] = useState<HerramientaAMano[]>(() =>
+    obtenerHerramientasMasUsadas(6)
   );
+  const [accesosIds, setAccesosIds] = useState<string[]>(() => obtenerAccesosRapidosIds());
+  const [modalPersonalizarAbierto, setModalPersonalizarAbierto] = useState(false);
+
   const [tasasBcv, setTasasBcv] = useState<{ usd: number; eur: number; fecha: string }>(() => {
     const cache = obtenerTasasOffline();
     return {
@@ -238,10 +164,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   useEffect(() => {
     const unsubFav = suscribirFavoritos(() => setFavoritos(obtenerFavoritos()));
-    const unsubRec = suscribirRecientes(() => setRecientes(obtenerHerramientasRecientes()));
+    const unsubRec = suscribirRecientes(() => setMasUsadas(obtenerHerramientasMasUsadas(6)));
+    const unsubAcc = suscribirAccesosRapidos(() => setAccesosIds(obtenerAccesosRapidosIds()));
     return () => {
       unsubFav();
       unsubRec();
+      unsubAcc();
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
       }
@@ -304,183 +232,241 @@ export const HomeView: React.FC<HomeViewProps> = ({
     }
   };
 
-  // Combina herramientas fijadas (favoritos) + recientes + esenciales diarios sin duplicados
-  const accionesPrioritarias = useMemo<AccionPrioritaria[]>(() => {
-    const resultado: AccionPrioritaria[] = [];
-    const idsIncluidos = new Set<string>();
+  // Accesos rápidos resueltos desde el registro
+  const accesosRapidos = useMemo<HerramientaAMano[]>(() => {
+    return accesosIds
+      .map((id) => obtenerHerramientaPorId(id))
+      .filter((h): h is HerramientaAMano => Boolean(h));
+  }, [accesosIds]);
+
+  const idsFavoritosSet = useMemo(() => new Set(favoritos.map((f) => f.id)), [favoritos]);
+
+  // Herramientas más utilizadas en formato compacto (sin duplicar las ya fijadas arriba en Favoritos)
+  const herramientasFrecuentes = useMemo<HerramientaAMano[]>(() => {
+    const favoritasToolIds = new Set(
+      favoritos
+        .map(resolverHerramientaDesdeFavorito)
+        .filter((h): h is HerramientaAMano => Boolean(h))
+        .map((h) => h.id)
+    );
+
+    const resultado: HerramientaAMano[] = [];
+    const incluidas = new Set<string>();
     const rutasIncluidas = new Set<string>();
 
-    const yaIncluida = (herramientaId: string | undefined, vista: VistaActiva, query?: string) => {
-      const rutaClave = `${vista}:${query || ''}`;
-      if (rutasIncluidas.has(rutaClave)) return true;
-      if (herramientaId && idsIncluidos.has(herramientaId)) return true;
-      return false;
+    const intentarAgregar = (h: HerramientaAMano, evitarFavoritas: boolean) => {
+      const rutaClave = `${h.vista}:${h.query || ''}`;
+      if (incluidas.has(h.id) || rutasIncluidas.has(rutaClave)) return;
+      if (evitarFavoritas && favoritasToolIds.has(h.id)) return;
+      incluidas.add(h.id);
+      rutasIncluidas.add(rutaClave);
+      resultado.push(h);
     };
 
-    const agregarAccion = (accion: AccionPrioritaria) => {
-      resultado.push(accion);
-      rutasIncluidas.add(`${accion.vista}:${accion.query || ''}`);
-      if (accion.herramientaId) {
-        idsIncluidos.add(accion.herramientaId);
+    for (const h of masUsadas) {
+      if (resultado.length >= 4) break;
+      intentarAgregar(h, true);
+    }
+
+    for (const h of obtenerSugeridasPorDefecto()) {
+      if (resultado.length >= 4) break;
+      intentarAgregar(h, true);
+    }
+
+    if (resultado.length < 4) {
+      for (const h of HERRAMIENTAS_AMANO) {
+        if (resultado.length >= 4) break;
+        intentarAgregar(h, false);
       }
-    };
-
-    // 1. Herramientas fijadas con estrella por el usuario
-    const herramientasFijadas = favoritos
-      .filter((f) => f.tipo === 'herramienta' || f.id.startsWith('tool-'))
-      .map(resolverHerramientaDesdeFavorito)
-      .filter((h): h is HerramientaAMano => h !== null);
-
-    for (const h of herramientasFijadas) {
-      if (yaIncluida(h.id, h.vista, h.query)) continue;
-      const nombreModulo = obtenerModuloMeta(h.moduloId).nombreCorto;
-      agregarAccion({
-        id: `pin-${h.id}`,
-        titulo: h.tituloCorto,
-        detalle: h.offline ? `${nombreModulo} · Offline` : nombreModulo,
-        vista: h.vista,
-        query: h.query,
-        herramientaId: h.id,
-        moduloColor: h.moduloId,
-        esFijada: true,
-        esBcv: h.id === 'fin-bcv',
-      });
-    }
-
-    // 2. Recientes del usuario (hasta completar 4)
-    for (const h of recientes) {
-      if (resultado.length >= 4) break;
-      if (yaIncluida(h.id, h.vista, h.query)) continue;
-      const nombreModulo = obtenerModuloMeta(h.moduloId).nombreCorto;
-      agregarAccion({
-        id: `rec-${h.id}`,
-        titulo: h.tituloCorto,
-        detalle: h.offline ? `${nombreModulo} · Offline` : nombreModulo,
-        vista: h.vista,
-        query: h.query,
-        herramientaId: h.id,
-        moduloColor: h.moduloId,
-        esBcv: h.id === 'fin-bcv',
-      });
-    }
-
-    // 3. Base prioritaria (Tasas BCV y herramientas esenciales si hay espacio)
-    for (const base of ACCIONES_BASE_PRIORITARIAS) {
-      if (resultado.length >= 4) break;
-      if (yaIncluida(base.herramientaId, base.vista, base.query)) continue;
-      agregarAccion(base);
     }
 
     return resultado;
-  }, [favoritos, recientes]);
+  }, [masUsadas, favoritos]);
 
-  const tieneFijadas = useMemo(
-    () => accionesPrioritarias.some((a) => a.esFijada),
-    [accionesPrioritarias]
-  );
-
-  const abrirAccionPrioritaria = (acc: AccionPrioritaria) => {
-    if (acc.herramientaId) {
-      registrarUsoHerramientaPorId(acc.herramientaId);
+  const abrirHerramienta = (h: HerramientaAMano) => {
+    registrarUsoHerramientaPorId(h.id);
+    if (h.id === 'com-nutricion') {
+      onCambiarVista('comida', 'tab=nutricion&escaner=1');
+      return;
     }
-    onCambiarVista(acc.vista, acc.query);
+    onCambiarVista(h.vista, h.query);
   };
 
-  const abrirChip = (chip: ChipAccesoRapido) => {
-    if (chip.herramientaId) {
-      registrarUsoHerramientaPorId(chip.herramientaId);
+  const abrirFavorito = (fav: ItemFavorito) => {
+    const herr = resolverHerramientaDesdeFavorito(fav);
+    if (herr) registrarUsoHerramientaPorId(herr.id);
+    const limpio = fav.rutaHash.replace(/^#/, '');
+    const [vista, query] = limpio.split('?');
+    if (vista) {
+      onCambiarVista(vista as VistaActiva, query);
     }
-    onCambiarVista(chip.vista, chip.query);
+  };
+
+  const togglePinHerramienta = (h: HerramientaAMano) => {
+    const favId = `tool-${h.id}`;
+    const payload = {
+      id: favId,
+      tipo: 'herramienta' as const,
+      titulo: h.titulo,
+      subtitulo: h.subtitulo,
+      rutaHash: h.query ? `#${h.vista}?${h.query}` : `#${h.vista}`,
+    };
+    const guardado = alternarFavorito(payload);
+    if (guardado) {
+      mostrarToast(`«${h.tituloCorto}» fijado en Favoritos`);
+    } else {
+      mostrarToast({
+        mensaje: `«${h.tituloCorto}» quitado de Favoritos`,
+        tipo: 'alerta',
+        deshacer: () => {
+          alternarFavorito(payload);
+          mostrarToast('Herramienta fijada nuevamente');
+        },
+      });
+    }
+  };
+
+  const toggleAccesoPersonalizado = (toolId: string) => {
+    const existe = accesosIds.includes(toolId);
+    let siguientes: string[];
+    if (existe) {
+      if (accesosIds.length <= 1) {
+        mostrarToast({ mensaje: 'Mantén al menos un acceso rápido activo', tipo: 'alerta' });
+        return;
+      }
+      siguientes = accesosIds.filter((id) => id !== toolId);
+    } else {
+      if (accesosIds.length >= 8) {
+        mostrarToast({ mensaje: 'Máximo 8 accesos rápidos en la barra', tipo: 'alerta' });
+        return;
+      }
+      siguientes = [...accesosIds, toolId];
+    }
+    const guardados = guardarAccesosRapidosIds(siguientes);
+    setAccesosIds(guardados);
   };
 
   return (
-    <div className="space-y-7 sm:space-y-8">
-      {/* Encabezado con respiro + Indicador Offline + Buscador inteligente + Chips de acceso instantáneo */}
-      <section className="pt-1 sm:pt-2 space-y-4" aria-label="Búsqueda rápida">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-6">
-          <h1 className="text-2xl sm:text-[28px] font-black text-[#0F172A] dark:text-[#F8FAFC] tracking-tight leading-snug">
-            Todo lo que necesitas, en un solo lugar.
-          </h1>
-          <div className="flex flex-wrap items-center gap-2 shrink-0 sm:pb-0.5">
-            <OfflineStatusPill compacto />
-            <span className="text-xs sm:text-[13px] font-bold text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
-              Acceso libre · Sin registro
-            </span>
+    <div className="space-y-6">
+      {/* A + B + C: Centro Inteligente Superior (Encabezado compacto + Buscador + Accesos rápidos personalizables) */}
+      <section
+        aria-label="Centro de comandos A MANO"
+        className="rounded-3xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] p-4 sm:p-5 shadow-xs space-y-4"
+      >
+        {/* A. Encabezado compacto con identidad clara y tasa BCV en vivo */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          <div className="space-y-0.5 min-w-0">
+            <h1 className="text-xl sm:text-[26px] font-black text-[#263B2B] dark:text-[#F5F1E5] tracking-tight leading-snug">
+              Todo lo que necesitas, en un solo lugar.
+            </h1>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+              <span>Acceso libre</span>
+              <span aria-hidden="true">·</span>
+              <span>Sin registro</span>
+              <span aria-hidden="true">·</span>
+              <OfflineStatusPill compacto />
+            </div>
+          </div>
+
+          {/* Tasa BCV compacta de acceso en 1 toque */}
+          <div className="inline-flex items-center self-start lg:self-auto rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] overflow-hidden shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                registrarUsoHerramientaPorId('fin-bcv');
+                onCambiarVista('economia', 'tab=bcv');
+              }}
+              className="min-h-[38px] px-3 py-1.5 text-left flex items-center gap-2 hover:bg-[#E2DDD0]/50 dark:hover:bg-[#213326] transition"
+            >
+              <span className="text-[#263B2B] dark:text-[#F5F1E5]">
+                <ModuleRibbonIcon moduloId="finanzas" className="w-4 h-4 shrink-0" />
+              </span>
+              <span className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums whitespace-nowrap">
+                {tasasBcv.usd > 0 ? (
+                  <>
+                    BCV $ {formatearTasaCorta(tasasBcv.usd)}
+                    {tasasBcv.eur > 0 ? ` · € ${formatearTasaCorta(tasasBcv.eur)}` : ''}
+                  </>
+                ) : (
+                  'Tasas BCV en vivo'
+                )}
+              </span>
+              {tasasBcv.fecha && (
+                <span className="hidden sm:inline text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                  ({tasasBcv.fecha})
+                </span>
+              )}
+            </button>
+            {tasasBcv.usd > 0 && (
+              <button
+                type="button"
+                onClick={copiarTasaBcv}
+                title="Copiar tasa BCV"
+                aria-label="Copiar tasas USD y EUR BCV al portapapeles"
+                className="min-h-[38px] min-w-[38px] px-2 border-l border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#D7D2C2] hover:bg-[#718653]/15 hover:text-[#263B2B] dark:hover:text-[#B7C77A] flex items-center justify-center transition"
+              >
+                {copiadoBcv ? (
+                  <IconCheck className="w-3.5 h-3.5 text-[#718653] dark:text-[#B7C77A]" />
+                ) : (
+                  <IconCopiar className="w-3.5 h-3.5" />
+                )}
+              </button>
+            )}
           </div>
         </div>
 
-        <div className="space-y-3">
-          <UnifiedSearchBar
-            inputId="amano-home-search-input"
-            onCambiarVista={onCambiarVista}
-            onSeleccionarEstado={onSeleccionarEstado}
-            tamano="compact"
-            mostrarBotonEscaner
-          />
+        {/* B. Buscador central más inteligente */}
+        <UnifiedSearchBar
+          inputId="amano-home-search-input"
+          onCambiarVista={onCambiarVista}
+          onSeleccionarEstado={onSeleccionarEstado}
+          tamano="compact"
+          mostrarBotonEscaner
+        />
 
-          {/* Chips clicables de acceso instantáneo */}
+        {/* C. Accesos rápidos personalizables y compactos */}
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+              Accesos rápidos
+            </span>
+            <button
+              type="button"
+              onClick={() => setModalPersonalizarAbierto(true)}
+              className="text-[11px] font-bold text-[#173F46] dark:text-[#B7C77A] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
+            >
+              <IconAjustes className="w-3.5 h-3.5" />
+              <span>Personalizar</span>
+            </button>
+          </div>
+
           <div
-            className="flex flex-wrap items-center gap-2"
+            className="flex items-center gap-2 overflow-x-auto sm:flex-wrap scrollbar-none pb-0.5"
             role="group"
-            aria-label="Accesos instantáneos"
+            aria-label="Accesos rápidos personalizables"
           >
-            {CHIPS_ACCESO_RAPIDO.map((chip) => {
-              const estiloChip = MODULO_ESTILOS[chip.moduloColor];
-              const esEscaner = Boolean(chip.esEscaner);
-              const esBcvConDatos = Boolean(chip.esBcv && tasasBcv.usd > 0);
-
-              if (esBcvConDatos) {
-                return (
-                  <div
-                    key={chip.id}
-                    title={tasasBcv.fecha ? `Tasa BCV (${tasasBcv.fecha})` : 'Tasa BCV vigente'}
-                    className="min-h-[38px] sm:min-h-[36px] rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] hover:border-[#10B981]/60 transition-all duration-200 inline-flex items-center overflow-hidden"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => abrirChip(chip)}
-                      className="h-full pl-3 pr-2 py-1.5 text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] hover:text-[#10B981] dark:hover:text-[#34D399] inline-flex items-center gap-1.5 whitespace-nowrap tabular-nums"
-                    >
-                      <span className={estiloChip.textClass}>
-                        <ModuleRibbonIcon moduloId="finanzas" className="w-3.5 h-3.5 shrink-0" />
-                      </span>
-                      <span>
-                        BCV ${formatearTasaCorta(tasasBcv.usd)}
-                        {tasasBcv.eur > 0 ? ` · €${formatearTasaCorta(tasasBcv.eur)}` : ''}
-                      </span>
-                    </button>
-                    <BotonCopiarBcv copiado={copiadoBcv} onClick={copiarTasaBcv} variante="chip" />
-                  </div>
-                );
-              }
-
+            {accesosRapidos.map((h) => {
+              const esEscaner = h.id === 'com-nutricion';
+              const Icono = h.icono;
               return (
                 <button
-                  key={chip.id}
+                  key={h.id}
                   type="button"
-                  onClick={() => abrirChip(chip)}
-                  className={`min-h-[38px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl border text-xs font-bold active:scale-[0.98] transition-all duration-200 inline-flex items-center gap-1.5 whitespace-nowrap group ${
+                  onClick={() => abrirHerramienta(h)}
+                  className={`min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all duration-150 ${
                     esEscaner
-                      ? 'bg-[#F59E0B]/12 dark:bg-[#F59E0B]/16 border-[#F59E0B]/35 text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/20 dark:hover:bg-[#F59E0B]/24 hover:border-[#F59E0B]'
-                      : 'bg-[#F1F5F9] dark:bg-[#0F172A] border-[#E2E8F0] dark:border-[#334155] text-[#475569] dark:text-[#CBD5E1] hover:bg-[#EFF6FF] dark:hover:bg-[#3B82F6]/16 hover:border-[#93C5FD] dark:hover:border-[#60A5FA] hover:text-[#2563EB] dark:hover:text-[#60A5FA]'
+                      ? 'bg-[#173F46] dark:bg-[#B7C77A] border-transparent text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent shadow-2xs hover:opacity-92'
+                      : 'bg-[#F5F1E5] dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A]'
                   }`}
                 >
-                  <span
-                    className={
-                      esEscaner
-                        ? 'text-[#F59E0B] dark:text-[#FBBF24]'
-                        : `${estiloChip.textClass} group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors`
-                    }
-                  >
+                  <span className={esEscaner ? '' : 'text-[#263B2B] dark:text-[#F5F1E5]'}>
                     {esEscaner ? (
-                      <ScanBarcode className="w-3.5 h-3.5 shrink-0" />
-                    ) : chip.moduloColor === 'favoritos' ? (
-                      <Star className="w-3.5 h-3.5 shrink-0" />
+                      <IconEscaner className="w-4 h-4 shrink-0" />
                     ) : (
-                      <ModuleRibbonIcon moduloId={chip.moduloColor} className="w-3.5 h-3.5 shrink-0" />
+                      <Icono className="w-3.5 h-3.5 shrink-0" />
                     )}
                   </span>
-                  <span>{chip.etiqueta}</span>
+                  <span>{esEscaner ? 'Escanear producto' : h.tituloCorto}</span>
                 </button>
               );
             })}
@@ -488,135 +474,342 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 1. PRIORIDAD ARRIBA: Más usados y favoritos con widget vivo BCV + iconos unificados */}
-      <section aria-label="Acciones más usadas y favoritas" className="space-y-3">
+      {/* D. Favoritos en una sección horizontal de acceso inmediato */}
+      <section aria-label="Favoritos de acceso inmediato" className="space-y-2.5">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-sm sm:text-base font-black text-[#0F172A] dark:text-[#F8FAFC]">
-            {tieneFijadas
-              ? 'Más usados y favoritos'
-              : recientes.length > 0
-              ? 'Más usados y recientes'
-              : 'Más usados'}
+          <h2 className="text-sm sm:text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            Favoritos
           </h2>
-          <span className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] shrink-0">
-            Acceso en 1 toque
+          <button
+            type="button"
+            onClick={() => onCambiarVista('favoritos')}
+            className="text-xs font-bold text-[#173F46] dark:text-[#B7C77A] hover:underline inline-flex items-center gap-1 shrink-0"
+          >
+            <span>{favoritos.length > 0 ? `Ver todos (${favoritos.length})` : 'Gestionar'}</span>
+            <IconFlechaDerecha className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {favoritos.length > 0 ? (
+          <div className="flex items-stretch gap-2.5 overflow-x-auto scrollbar-none snap-x pb-1">
+            {favoritos.map((fav) => {
+              const colorKey = obtenerModuloColorDeFavorito(fav);
+              const estilo = MODULO_ESTILOS[colorKey];
+              const herr = resolverHerramientaDesdeFavorito(fav);
+              const IconoHerr = herr?.icono;
+              return (
+                <div
+                  key={fav.id}
+                  className="min-w-[172px] max-w-[225px] shrink-0 snap-start rounded-2xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] transition-all duration-150 flex items-center overflow-hidden shadow-2xs group"
+                >
+                  <button
+                    type="button"
+                    onClick={() => abrirFavorito(fav)}
+                    className="min-w-0 flex-1 p-3 text-left flex items-center gap-2.5"
+                  >
+                    <div
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${estilo.badgeClass}`}
+                    >
+                      {IconoHerr ? (
+                        <IconoHerr className="w-4 h-4" />
+                      ) : colorKey !== 'favoritos' ? (
+                        <ModuleRibbonIcon moduloId={colorKey} className="w-5 h-5" />
+                      ) : (
+                        <IconFavoritos className="w-4 h-4" filled />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs sm:text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] truncate leading-tight">
+                        {herr ? herr.tituloCorto : fav.titulo}
+                      </div>
+                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] truncate">
+                        {obtenerEtiquetaTipoFavorito(fav)}
+                      </div>
+                    </div>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-0.5">
+            {SUGERENCIAS_PIN_INICIAL.map((id) => {
+              const h = obtenerHerramientaPorId(id);
+              if (!h) return null;
+              return (
+                <button
+                  key={`pin-sug-${h.id}`}
+                  type="button"
+                  onClick={() => togglePinHerramienta(h)}
+                  className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white dark:bg-[#1A291E] border border-dashed border-[#C7BFA9] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition"
+                >
+                  <IconMas className="w-3.5 h-3.5 text-[#718653] dark:text-[#B7C77A]" />
+                  <span>Fijar {h.tituloCorto}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* E. Herramientas más utilizadas en formato compacto */}
+      <section aria-label="Herramientas más utilizadas" className="space-y-2.5">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="text-sm sm:text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            Más utilizadas
+          </h2>
+          <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] shrink-0">
+            Acceso directo
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {accionesPrioritarias.map((acc) => {
-            const estilo = MODULO_ESTILOS[acc.moduloColor];
-            const mostrarWidgetBcv = Boolean(acc.esBcv && tasasBcv.usd > 0);
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          {herramientasFrecuentes.map((h) => {
+            const estilo = MODULO_ESTILOS[h.moduloId];
+            const Icono = h.icono;
+            const esFav = idsFavoritosSet.has(`tool-${h.id}`);
+            const nombreModulo = obtenerModuloMeta(h.moduloId).nombreCorto;
 
             return (
               <div
-                key={acc.id}
-                className="min-w-0 w-full min-h-[84px] sm:min-h-[88px] rounded-2xl bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-[#2563EB] dark:hover:border-[#60A5FA] transition-all duration-200 flex items-center group overflow-hidden"
+                key={`freq-${h.id}`}
+                className="min-w-0 rounded-2xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] shadow-2xs hover:shadow-sm transition-all duration-150 flex items-center overflow-hidden group"
               >
                 <button
                   type="button"
-                  onClick={() => abrirAccionPrioritaria(acc)}
-                  className="min-w-0 flex-1 h-full p-4 text-left flex items-center gap-3.5 active:scale-[0.99] transition-transform"
+                  onClick={() => abrirHerramienta(h)}
+                  className="min-w-0 flex-1 p-3 text-left flex items-center gap-3"
                 >
                   <div
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${estilo.badgeClass}`}
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${estilo.badgeClass}`}
                   >
-                    {acc.moduloColor === 'favoritos' ? (
-                      <Star className={`w-6 h-6 ${favoritos.length > 0 ? 'fill-current' : ''}`} />
-                    ) : (
-                      <ModuleRibbonIcon moduloId={acc.moduloColor} className="w-7 h-7" />
-                    )}
+                    <Icono className="w-5 h-5" />
                   </div>
-
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className="text-sm sm:text-[15px] font-black text-[#0F172A] dark:text-[#F8FAFC] truncate leading-tight inline-flex items-center gap-1">
-                        <span className="truncate">{acc.titulo}</span>
-                        {acc.esFijada && (
-                          <Star
-                            className="w-3.5 h-3.5 text-[#EAB308] fill-current shrink-0"
-                            aria-label="Fijado en favoritos"
-                          />
-                        )}
-                      </span>
-                      {!mostrarWidgetBcv && (
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] shrink-0 transition-colors"
-                        />
-                      )}
+                  <div className="min-w-0">
+                    <div className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] truncate leading-tight">
+                      {h.tituloCorto}
                     </div>
-
-                    {mostrarWidgetBcv ? (
-                      <div className="space-y-0.5 min-w-0">
-                        <p className="text-xs font-black text-[#059669] dark:text-[#34D399] truncate tabular-nums">
-                          $ {formatearTasaCorta(tasasBcv.usd)}
-                          {tasasBcv.eur > 0 ? ` · € ${formatearTasaCorta(tasasBcv.eur)}` : ' Bs.'}
-                        </p>
-                        {tasasBcv.fecha && (
-                          <p className="text-[10px] font-bold text-[#64748B] dark:text-[#94A3B8] truncate tabular-nums">
-                            Act. {tasasBcv.fecha}
-                          </p>
-                        )}
-                      </div>
-                    ) : (
-                      <p className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8] truncate">
-                        {acc.detalle}
-                      </p>
-                    )}
+                    <div className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] truncate">
+                      {nombreModulo} · {h.offline ? 'Offline' : 'En vivo'}
+                    </div>
                   </div>
                 </button>
 
-                {mostrarWidgetBcv && (
-                  <BotonCopiarBcv copiado={copiadoBcv} onClick={copiarTasaBcv} variante="tarjeta" />
-                )}
+                <button
+                  type="button"
+                  onClick={() => togglePinHerramienta(h)}
+                  aria-pressed={esFav}
+                  aria-label={
+                    esFav
+                      ? `Quitar ${h.tituloCorto} de favoritos`
+                      : `Fijar ${h.tituloCorto} en favoritos`
+                  }
+                  title={esFav ? 'Quitar de favoritos' : 'Fijar en favoritos'}
+                  className={`min-h-[40px] min-w-[40px] mr-1.5 rounded-xl flex items-center justify-center transition shrink-0 ${
+                    esFav
+                      ? 'text-[#718653] dark:text-[#B7C77A]'
+                      : 'text-[#8C9889] hover:text-[#718653] dark:hover:text-[#B7C77A] hover:bg-[#F5F1E5] dark:hover:bg-[#213326]'
+                  }`}
+                >
+                  <IconFavoritos className="w-4 h-4" filled={esFav} />
+                </button>
               </div>
             );
           })}
         </div>
       </section>
 
-      {/* 2. TODOS LOS MÓDULOS: Exactamente los 7 módulos temáticos reales */}
-      <section aria-label="Todos los módulos A MANO" className="space-y-3">
+      {/* F. Exploración por módulos mediante galería de iconos reconocibles y descripción breve */}
+      <section aria-label="Explorar por módulo" className="space-y-2.5">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-sm sm:text-base font-black text-[#0F172A] dark:text-[#F8FAFC]">
+          <h2 className="text-sm sm:text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
             Explorar por módulo
           </h2>
-          <span className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8] tabular-nums shrink-0">
+          <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums shrink-0">
             {MODULOS_AMANO.length} módulos
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
           {MODULOS_AMANO.map((mod) => {
             const cantidad = obtenerHerramientasPorModulo(mod.id).length;
             const estilo = MODULO_ESTILOS[mod.id];
+
             return (
               <button
                 key={mod.id}
                 type="button"
                 onClick={() => onCambiarVista(mod.vistaPrincipal, mod.queryPrincipal)}
-                className="min-w-0 w-full min-h-[128px] sm:min-h-[138px] p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:scale-[1.02] hover:border-[#2563EB] dark:hover:border-[#60A5FA] active:scale-[0.99] transition-all duration-200 flex flex-col items-center justify-center text-center gap-3 group"
+                className="min-w-0 w-full p-3.5 rounded-2xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] shadow-2xs hover:shadow-sm hover:-translate-y-0.5 hover:border-[#718653] dark:hover:border-[#B7C77A] transition-all duration-150 flex items-start gap-3 text-left group"
               >
                 <div
-                  className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${estilo.badgeClass}`}
+                  className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${estilo.badgeClass}`}
                 >
-                  <ModuleRibbonIcon moduloId={mod.id} className="w-7 h-7" />
+                  <ModuleRibbonIcon moduloId={mod.id} className="w-6 h-6" />
                 </div>
 
-                <div className="space-y-0.5 min-w-0 w-full">
-                  <div className="text-sm sm:text-base font-black text-[#0F172A] dark:text-[#F8FAFC] leading-tight truncate">
-                    {mod.nombreCorto}
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-sm sm:text-[15px] font-black text-[#263B2B] dark:text-[#F5F1E5] leading-tight truncate">
+                      {mod.nombreCorto}
+                    </span>
+                    <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums shrink-0">
+                      {cantidad}
+                    </span>
                   </div>
-                  <div className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8] truncate tabular-nums">
-                    {RESUMEN_CORTO_MODULO[mod.id] || `${cantidad} herramientas`}
-                  </div>
+                  <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] leading-snug line-clamp-2">
+                    {DESCRIPCION_BREVE_MODULO[mod.id]}
+                  </p>
                 </div>
               </button>
             );
           })}
         </div>
       </section>
+
+      {/* Modal para personalizar los accesos rápidos del Inicio */}
+      <BottomSheetModal
+        abierto={modalPersonalizarAbierto}
+        onCerrar={() => setModalPersonalizarAbierto(false)}
+        titulo="Personalizar accesos rápidos"
+        subtitulo={`Elige hasta 8 herramientas visibles en tu barra superior (${accesosIds.length}/8)`}
+        maxWidthClass="sm:max-w-xl"
+      >
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+            <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+              Activa hasta 8 accesos y ordénalos como prefieras.
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                const def = restablecerAccesosRapidos();
+                setAccesosIds(def);
+                mostrarToast('Accesos rápidos restablecidos');
+              }}
+              className="text-xs font-bold text-[#173F46] dark:text-[#B7C77A] hover:underline inline-flex items-center gap-1 shrink-0"
+            >
+              <IconReiniciar className="w-3.5 h-3.5" />
+              <span>Restablecer ({ACCESOS_RAPIDOS_POR_DEFECTO.length})</span>
+            </button>
+          </div>
+
+          {/* Orden actual editable */}
+          <div className="space-y-2 p-3 rounded-2xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736]">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                Orden en tu barra superior ({accesosRapidos.length}/8)
+              </span>
+              <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                Usa ↑ / ↓ para mover
+              </span>
+            </div>
+            <div className="space-y-1.5">
+              {accesosRapidos.map((h, idx) => {
+                const Icono = h.icono;
+                return (
+                  <div
+                    key={`ord-${h.id}`}
+                    className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736]"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-[11px] font-black text-[#5C6E5F] dark:text-[#A3B09A] w-4 text-center tabular-nums shrink-0">
+                        {idx + 1}
+                      </span>
+                      <span className="shrink-0 text-[#263B2B] dark:text-[#F5F1E5]">
+                        <Icono className="w-4 h-4" />
+                      </span>
+                      <span className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] truncate">
+                        {h.tituloCorto}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() => setAccesosIds(moverAccesoRapido(h.id, 'subir'))}
+                        aria-label={`Subir ${h.tituloCorto}`}
+                        className="w-8 h-8 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-center text-[#3E5343] dark:text-[#D7D2C2] hover:border-[#718653] dark:hover:border-[#B7C77A] disabled:opacity-35"
+                      >
+                        <IconFlechaArriba className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === accesosRapidos.length - 1}
+                        onClick={() => setAccesosIds(moverAccesoRapido(h.id, 'bajar'))}
+                        aria-label={`Bajar ${h.tituloCorto}`}
+                        className="w-8 h-8 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-center text-[#3E5343] dark:text-[#D7D2C2] hover:border-[#718653] dark:hover:border-[#B7C77A] disabled:opacity-35"
+                      >
+                        <IconFlechaAbajo className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={accesosRapidos.length <= 1}
+                        onClick={() => toggleAccesoPersonalizado(h.id)}
+                        aria-label={`Quitar ${h.tituloCorto}`}
+                        className="w-8 h-8 rounded-lg border border-transparent flex items-center justify-center text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#9E3B33] dark:hover:text-[#EB8B83] disabled:opacity-35"
+                      >
+                        <IconCerrar className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {MODULOS_AMANO.map((mod) => {
+              const lista = obtenerHerramientasPorModulo(mod.id);
+              return (
+                <div key={`cust-${mod.id}`} className="space-y-1.5">
+                  <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
+                    <span className="text-[#263B2B] dark:text-[#F5F1E5]">
+                      <ModuleRibbonIcon moduloId={mod.id} className="w-4 h-4" />
+                    </span>
+                    <span>{mod.nombreCorto}</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    {lista.map((h) => {
+                      const activa = accesosIds.includes(h.id);
+                      const Icono = h.icono;
+                      return (
+                        <button
+                          key={`opt-${h.id}`}
+                          type="button"
+                          onClick={() => toggleAccesoPersonalizado(h.id)}
+                          aria-pressed={activa}
+                          className={`min-h-[42px] px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition ${
+                            activa
+                              ? 'bg-[#F5F1E5] dark:bg-[#B7C77A]/18 border-[#718653] dark:border-[#B7C77A] text-[#263B2B] dark:text-[#F5F1E5]'
+                              : 'bg-white dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#3E5343] dark:text-[#D7D2C2] hover:border-[#718653]'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="text-[#263B2B] dark:text-[#F5F1E5]">
+                              <Icono className="w-4 h-4 shrink-0" />
+                            </span>
+                            <span className="text-xs font-bold truncate">{h.tituloCorto}</span>
+                          </div>
+                          <span
+                            className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${
+                              activa
+                                ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent'
+                                : 'border border-[#C7BFA9] dark:border-[#2F4736]'
+                            }`}
+                          >
+                            {activa && <IconCheck className="w-3.5 h-3.5" />}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </BottomSheetModal>
     </div>
   );
 };

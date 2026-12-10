@@ -1,17 +1,24 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Phone,
-  PhoneCall,
-  Package,
-  Search,
-  Copy,
-  Check,
-  ExternalLink,
-  Star,
-  Headphones,
-  CheckCircle2,
-} from 'lucide-react';
-import { PageHeader } from '../components/ui/DesignSystem';
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  EmptyState,
+  PageHeader,
+  SegmentedTabs,
+} from '../components/ui/DesignSystem';
+import {
+  IconBuscar,
+  IconCheck,
+  IconCheckCirculo,
+  IconComunicaciones,
+  IconCopiar,
+  IconEnlaceExterno,
+  IconTelefono,
+  IconTransporte,
+} from '../components/brand/AManoIcons';
+import { mostrarToast } from '../components/ui/ToastProvider';
 import {
   CODIGOS_AREA_VE,
   LINEAS_ATENCION_VE,
@@ -19,7 +26,6 @@ import {
   CodigoAreaVE,
 } from '../data/comunicacionesData';
 import { PREFIJOS_MOVILES_VE } from '../data/bancosVenezuelaData';
-import { useFavoritos } from '../hooks/useFavoritos';
 
 type RegionFiltro = 'Todas' | CodigoAreaVE['region'];
 
@@ -27,19 +33,31 @@ export const ComunicacionesView: React.FC = () => {
   const [tab, setTab] = useState<'codigos' | 'atencion' | 'couriers'>('codigos');
   const [busqueda, setBusqueda] = useState('');
   const [region, setRegion] = useState<RegionFiltro>('Todas');
-  const [categoriaAtencion, setCategoriaAtencion] = useState<'Todas' | 'Telecomunicaciones' | 'Aerolínea'>('Todas');
+  const [categoriaAtencion, setCategoriaAtencion] = useState<
+    'Todas' | 'Telecomunicaciones' | 'Aerolínea'
+  >('Todas');
   const [copiado, setCopiado] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
-  const { estaGuardado, toggle: toggleFavorito } = useFavoritos();
-  const favId = 'herr:comunicaciones';
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const copiarCodigo = async (codigo: string) => {
     try {
       await navigator.clipboard.writeText(codigo);
       setCopiado(codigo);
-      setTimeout(() => setCopiado(null), 1600);
+      mostrarToast(`Código ${codigo} copiado al portapapeles`);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopiado(null), 1600);
     } catch {
-      // ignorar
+      mostrarToast({ mensaje: 'No se pudo copiar el código', tipo: 'alerta' });
     }
   };
 
@@ -74,223 +92,228 @@ export const ComunicacionesView: React.FC = () => {
       <PageHeader
         titulo="Códigos de Área, Operadoras y Encomiendas"
         descripcion="Consulta los códigos telefónicos fijos de toda Venezuela (+58), prefijos móviles, líneas de atención al cliente y guía de couriers nacionales."
-        accion={
-          <button
-            type="button"
-            onClick={() =>
-              toggleFavorito({
-                id: favId,
-                tipo: 'herramienta',
-                titulo: 'Códigos de Área y Encomiendas',
-                subtitulo: 'Prefijos 02XX, operadoras y MRW/ZOOM/TEALCA',
-                rutaHash: '#comunicaciones',
-              })
-            }
-            className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-semibold transition inline-flex items-center gap-2 whitespace-nowrap shrink-0 ${
-              estaGuardado(favId)
-                ? 'bg-amber-50 border-amber-200 text-amber-800'
-                : 'bg-white border-slate-200 text-slate-700 hover:border-[#00277A] hover:text-[#00277A]'
-            }`}
-          >
-            <Star className={`w-4 h-4 ${estaGuardado(favId) ? 'fill-amber-500 text-amber-500' : ''}`} />
-            <span>{estaGuardado(favId) ? 'Guardado' : 'Guardar acceso'}</span>
-          </button>
-        }
+        herramientaId="org-comunicaciones"
+        estadisticas={[
+          { valor: CODIGOS_AREA_VE.length, etiqueta: 'códigos 02XX', acento: true },
+          { valor: LINEAS_ATENCION_VE.length, etiqueta: 'líneas de atención' },
+          { valor: COURIERS_VENEZUELA.length, etiqueta: 'couriers nacionales' },
+        ]}
       />
 
-      {/* Pestañas */}
-      <div className="inline-flex flex-wrap p-1 bg-slate-200/70 rounded-xl gap-1">
-        <button
-          type="button"
-          onClick={() => setTab('codigos')}
-          className={`min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition inline-flex items-center gap-2 whitespace-nowrap ${
-            tab === 'codigos' ? 'bg-white text-[#00277A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
-          }`}
-        >
-          <Phone className="w-4 h-4" />
-          <span>Códigos de Área ({CODIGOS_AREA_VE.length})</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab('atencion')}
-          className={`min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition inline-flex items-center gap-2 whitespace-nowrap ${
-            tab === 'atencion' ? 'bg-white text-[#00277A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
-          }`}
-        >
-          <Headphones className="w-4 h-4" />
-          <span>Operadoras y Aerolíneas</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab('couriers')}
-          className={`min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition inline-flex items-center gap-2 whitespace-nowrap ${
-            tab === 'couriers' ? 'bg-white text-[#00277A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
-          }`}
-        >
-          <Package className="w-4 h-4" />
-          <span>Encomiendas y Couriers</span>
-        </button>
-      </div>
+      <SegmentedTabs
+        ariaLabel="Secciones de comunicaciones y encomiendas"
+        activeId={tab}
+        onChange={setTab}
+        items={[
+          {
+            id: 'codigos',
+            label: 'Códigos de Área',
+            icono: IconComunicaciones,
+            badge: CODIGOS_AREA_VE.length,
+          },
+          { id: 'atencion', label: 'Operadoras y Aerolíneas', icono: IconTelefono },
+          { id: 'couriers', label: 'Encomiendas y Couriers', icono: IconTransporte },
+        ]}
+      />
 
       {tab === 'codigos' && (
         <div className="space-y-4">
           {/* Prefijos móviles y marcación internacional */}
-          <section className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <section
+            className={`${AMANO_CARD_CLASS} p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
+          >
             <div>
-              <h2 className="text-xs font-bold text-[#00277A]">Prefijos móviles de Venezuela (+58)</h2>
-              <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
-                Para llamar desde el exterior: marca <strong>+58</strong> seguido del código sin el cero inicial (ej. +58 212 ó +58 414).
+              <h2 className="text-xs font-black text-[#173F46] dark:text-[#9FD0D6]">
+                Prefijos móviles de Venezuela (+58)
+              </h2>
+              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5 tabular-nums">
+                Para llamar desde el exterior: marca <strong>+58</strong> seguido del código sin el
+                cero inicial (ej. +58 212 ó +58 414).
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums">
               {PREFIJOS_MOVILES_VE.map((m) => (
-                <span key={m.prefijo} className="text-slate-700">
-                  <strong className="font-mono text-[#00277A]">{m.prefijo}</strong> {m.operadora}
+                <span key={m.prefijo} className="text-[#3E5343] dark:text-[#D7D2C2]">
+                  <strong className="font-mono text-[#173F46] dark:text-[#B7C77A]">
+                    {m.prefijo}
+                  </strong>{' '}
+                  {m.operadora}
                 </span>
               ))}
             </div>
           </section>
 
           {/* Buscador y filtro de códigos fijos */}
-          <section className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <section className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
             <div className="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
               <div className="relative flex-1 max-w-md">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <IconBuscar className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={busqueda}
                   onChange={(e) => setBusqueda(e.target.value)}
                   placeholder="Busca por código (0251), ciudad (Barquisimeto) o estado..."
-                  className="w-full min-h-[44px] pl-9 pr-3 rounded-xl border border-slate-300 text-sm"
+                  className={`${AMANO_INPUT_CLASS} pl-10`}
                 />
               </div>
 
-              <div className="flex flex-wrap gap-1">
-                {(['Todas', 'Capital', 'Central', 'Occidente', 'Andes', 'Oriente', 'Llanos', 'Guayana', 'Insular'] as RegionFiltro[]).map(
-                  (r) => (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() => setRegion(r)}
-                      className={`min-h-[36px] px-2.5 rounded-lg text-xs font-semibold transition ${
-                        region === r
-                          ? 'bg-[#00277A] text-white'
-                          : 'bg-slate-100 text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      {r}
-                    </button>
-                  )
-                )}
-              </div>
+              <SegmentedTabs
+                ariaLabel="Filtrar por región"
+                activeId={region}
+                onChange={setRegion}
+                items={(
+                  [
+                    'Todas',
+                    'Capital',
+                    'Central',
+                    'Occidente',
+                    'Andes',
+                    'Oriente',
+                    'Llanos',
+                    'Guayana',
+                    'Insular',
+                  ] as RegionFiltro[]
+                ).map((r) => ({ id: r, label: r }))}
+              />
             </div>
 
-            <div className="divide-y divide-slate-100">
-              {codigosFiltrados.map((item) => (
-                <div
-                  key={item.codigo}
-                  className="py-3 flex items-center justify-between gap-3"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-baseline gap-2">
-                      <span className="font-mono text-base font-bold text-[#00277A] tabular-nums">
-                        {item.codigo}
-                      </span>
-                      <span className="text-sm font-semibold text-slate-900">{item.estado}</span>
-                      <span className="text-xs text-slate-400">· Región {item.region}</span>
-                    </div>
-                    <p className="text-xs text-slate-600 mt-0.5">{item.ciudades}</p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => copiarCodigo(item.codigo)}
-                    className="min-h-[40px] px-3 rounded-xl border border-slate-200 hover:border-[#00277A] text-xs font-semibold text-slate-700 hover:text-[#00277A] inline-flex items-center gap-1.5 shrink-0 transition"
+            {codigosFiltrados.length === 0 ? (
+              <EmptyState
+                compacto
+                titulo={`Sin códigos para «${busqueda}»`}
+                descripcion="Prueba buscando por otro estado, ciudad o prefijo 02XX."
+                etiquetaAccion="Limpiar filtros"
+                onAccion={() => {
+                  setBusqueda('');
+                  setRegion('Todas');
+                }}
+              />
+            ) : (
+              <div className="divide-y divide-[#E2DDD0]/70 dark:divide-[#2F4736]">
+                {codigosFiltrados.map((item) => (
+                  <div
+                    key={item.codigo}
+                    className="py-3 flex items-center justify-between gap-3"
                   >
-                    {copiado === item.codigo ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    ) : (
-                      <Copy className="w-3.5 h-3.5" />
-                    )}
-                    <span className="tabular-nums">{copiado === item.codigo ? 'Copiado' : item.codigo}</span>
-                  </button>
-                </div>
-              ))}
-              {codigosFiltrados.length === 0 && (
-                <p className="py-6 text-center text-sm text-slate-500">
-                  No se encontraron códigos de área para «{busqueda}».
-                </p>
-              )}
-            </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span className="font-mono text-base font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                          {item.codigo}
+                        </span>
+                        <span className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                          {item.estado}
+                        </span>
+                        <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                          · Región {item.region}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">
+                        {item.ciudades}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => copiarCodigo(item.codigo)}
+                      className={`${AMANO_BTN_SECONDARY} min-h-[40px] px-3 py-1.5 text-xs shrink-0`}
+                    >
+                      {copiado === item.codigo ? (
+                        <IconCheck className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A]" />
+                      ) : (
+                        <IconCopiar className="w-3.5 h-3.5" />
+                      )}
+                      <span className="tabular-nums">
+                        {copiado === item.codigo ? 'Copiado' : item.codigo}
+                      </span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
         </div>
       )}
 
       {tab === 'atencion' && (
-        <section className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+        <section className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
           <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
             <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <IconBuscar className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
                 placeholder="Buscar operadora o aerolínea (CANTV, Digitel, Laser...)"
-                className="w-full min-h-[44px] pl-9 pr-3 rounded-xl border border-slate-300 text-sm"
+                className={`${AMANO_INPUT_CLASS} pl-10`}
               />
             </div>
 
-            <div className="inline-flex p-1 bg-slate-100 rounded-xl gap-1">
-              {(['Todas', 'Telecomunicaciones', 'Aerolínea'] as const).map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategoriaAtencion(cat)}
-                  className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold transition ${
-                    categoriaAtencion === cat ? 'bg-white text-[#00277A] shadow-2xs' : 'text-slate-600'
-                  }`}
+            <SegmentedTabs
+              ariaLabel="Categoría de atención"
+              activeId={categoriaAtencion}
+              onChange={setCategoriaAtencion}
+              items={[
+                { id: 'Todas', label: 'Todas' },
+                { id: 'Telecomunicaciones', label: 'Telecomunicaciones' },
+                { id: 'Aerolínea', label: 'Aerolínea' },
+              ]}
+            />
+          </div>
+
+          {lineasFiltradas.length === 0 ? (
+            <EmptyState
+              compacto
+              titulo="Sin líneas de atención coincidentes"
+              descripcion="Ajusta el filtro o limpia el buscador para ver todas las empresas."
+              etiquetaAccion="Ver todas"
+              onAccion={() => {
+                setBusqueda('');
+                setCategoriaAtencion('Todas');
+              }}
+            />
+          ) : (
+            <div className="divide-y divide-[#E2DDD0]/70 dark:divide-[#2F4736]">
+              {lineasFiltradas.map((l) => (
+                <div
+                  key={l.nombre}
+                  className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
-                  {cat}
-                </button>
+                  <div className="min-w-0">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                        {l.nombre}
+                      </span>
+                      <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                        · {l.categoria}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">
+                      {l.canalAlterno}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href={`tel:${l.telefono.replace(/[^0-9+]/g, '')}`}
+                      className={`${AMANO_BTN_PRIMARY} min-h-[40px] px-3.5 py-1.5 text-xs tabular-nums`}
+                    >
+                      <IconTelefono className="w-3.5 h-3.5 amano-icon-on-accent" />
+                      <span>{l.telefono}</span>
+                    </a>
+                    <a
+                      href={l.web}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${AMANO_BTN_SECONDARY} min-h-[40px] px-3 py-1.5 text-xs`}
+                    >
+                      <span>Portal</span>
+                      <IconEnlaceExterno className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
               ))}
             </div>
-          </div>
-
-          <div className="divide-y divide-slate-100">
-            {lineasFiltradas.map((l) => (
-              <div
-                key={l.nombre}
-                className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-sm font-bold text-slate-900">{l.nombre}</span>
-                    <span className="text-xs text-slate-500">· {l.categoria}</span>
-                  </div>
-                  <p className="text-xs text-slate-500 mt-0.5">{l.canalAlterno}</p>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <a
-                    href={`tel:${l.telefono.replace(/[^0-9+]/g, '')}`}
-                    className="min-h-[40px] px-3.5 rounded-xl bg-[#00277A] hover:bg-[#001d5c] text-white text-xs font-semibold inline-flex items-center gap-1.5 tabular-nums transition"
-                  >
-                    <PhoneCall className="w-3.5 h-3.5 text-[#F8D800]" />
-                    <span>{l.telefono}</span>
-                  </a>
-                  <a
-                    href={l.web}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[40px] px-3 rounded-xl border border-slate-200 hover:border-[#00277A] text-xs font-semibold text-slate-700 hover:text-[#00277A] inline-flex items-center gap-1.5 transition"
-                  >
-                    <span>Portal</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
+          )}
         </section>
       )}
 
@@ -299,44 +322,50 @@ export const ComunicacionesView: React.FC = () => {
           {COURIERS_VENEZUELA.map((c) => (
             <article
               key={c.id}
-              className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4"
+              className={`${AMANO_CARD_CLASS} p-5 flex flex-col justify-between gap-4`}
             >
               <div className="space-y-2.5">
                 <div>
-                  <h3 className="font-marmelad text-lg font-bold text-[#00277A]">{c.nombre}</h3>
-                  <p className="text-xs text-slate-600 mt-0.5">{c.cobertura}</p>
+                  <h3 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                    {c.nombre}
+                  </h3>
+                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">{c.cobertura}</p>
                 </div>
 
-                <p className="text-xs text-slate-500">
-                  <strong className="text-slate-700">Modalidades:</strong> {c.modalidad}
+                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Modalidades:</strong>{' '}
+                  {c.modalidad}
                 </p>
 
-                <ul className="space-y-1.5 pt-2 border-t border-slate-100">
+                <ul className="space-y-1.5 pt-2 border-t border-[#E2DDD0]/70 dark:border-[#2F4736]">
                   {c.consejos.map((tip) => (
-                    <li key={tip} className="text-xs text-slate-600 flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    <li
+                      key={tip}
+                      className="text-xs text-[#3E5343] dark:text-[#D7D2C2] flex items-start gap-2"
+                    >
+                      <IconCheckCirculo className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A] shrink-0 mt-0.5" />
                       <span>{tip}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E2DDD0]/70 dark:border-[#2F4736]">
                 <a
                   href={`tel:${c.telefono.replace(/[^0-9+]/g, '')}`}
-                  className="min-h-[42px] px-3.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-xs font-semibold text-[#00277A] inline-flex items-center gap-1.5 tabular-nums transition"
+                  className={`${AMANO_BTN_SECONDARY} min-h-[42px] px-3.5 py-2 text-xs tabular-nums`}
                 >
-                  <PhoneCall className="w-3.5 h-3.5" />
+                  <IconTelefono className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
                   <span>{c.telefono}</span>
                 </a>
                 <a
                   href={c.webRastreo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[42px] px-3.5 rounded-xl bg-[#00277A] hover:bg-[#001d5c] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition"
+                  className={`${AMANO_BTN_PRIMARY} min-h-[42px] px-3.5 py-2 text-xs`}
                 >
                   <span>Rastrear envío</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#F8D800]" />
+                  <IconEnlaceExterno className="w-3.5 h-3.5 amano-icon-on-accent" />
                 </a>
               </div>
             </article>

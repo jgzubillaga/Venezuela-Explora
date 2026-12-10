@@ -9,7 +9,7 @@
  */
 
 import React, { useRef, useState } from 'react';
-import { Check, Trash2 } from 'lucide-react';
+import { IconCheck, IconEliminar } from '../brand/AManoIcons';
 
 interface SwipeableRowProps {
   children: React.ReactNode;
@@ -109,8 +109,8 @@ export const SwipeableRow: React.FC<SwipeableRowProps> = ({
             }}
           >
             {onSwipeRight && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#10B981] text-white">
-                <Check className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#718653] text-[#F5F1E5] amano-icon-mono">
+                <IconCheck className="w-3.5 h-3.5" />
                 <span>{etiquetaDerecha}</span>
               </span>
             )}
@@ -123,8 +123,8 @@ export const SwipeableRow: React.FC<SwipeableRowProps> = ({
             }}
           >
             {onSwipeLeft && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EF4444] text-white">
-                <Trash2 className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#9E3B33] text-[#F5F1E5] amano-icon-mono">
+                <IconEliminar className="w-3.5 h-3.5" />
                 <span>{etiquetaIzquierda}</span>
               </span>
             )}
@@ -144,7 +144,7 @@ export const SwipeableRow: React.FC<SwipeableRowProps> = ({
             ? 'none'
             : 'transform 200ms cubic-bezier(0.16, 1, 0.3, 1)',
         }}
-        className="relative bg-white dark:bg-[#1E293B]"
+        className="relative bg-white dark:bg-[#1A291E]"
       >
         {children}
       </div>

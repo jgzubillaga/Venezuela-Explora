@@ -8,34 +8,6 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertTriangle,
-  ArrowLeftRight,
-  ArrowRight,
-  Camera,
-  Check,
-  ChefHat,
-  Clock,
-  Copy,
-  History,
-  Loader2,
-  Minus,
-  Pause,
-  Pencil,
-  Play,
-  Plus,
-  RotateCcw,
-  Scale,
-  ScanBarcode,
-  Search,
-  ShoppingBasket,
-  Timer,
-  Trash2,
-  UtensilsCrossed,
-  Video,
-  Wheat,
-  X,
-} from 'lucide-react';
-import {
   INGREDIENTES_FILTRO,
   RECETAS_AMANO,
   RecetaAMano,
@@ -44,12 +16,43 @@ import { VistaActiva } from '../../config/toolRegistry';
 import { ScannerController } from '../../services/scannerService';
 import { buscarProducto, normalizarCodigoBarras } from '../../services/productService';
 import {
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  AMANO_SUBCARD_CLASS,
   BottomSheetModal,
   EmptyState,
   FeedbackNotice,
   OfflineStatusPill,
   PageHeader,
 } from '../../components/ui/DesignSystem';
+import {
+  IconAlerta,
+  IconAlimentos,
+  IconBuscar,
+  IconCamara,
+  IconCargando,
+  IconCerrar,
+  IconCheck,
+  IconComida,
+  IconComidaEscaner,
+  IconConversor,
+  IconCopiar,
+  IconEditar,
+  IconEliminar,
+  IconFlechaDerecha,
+  IconHistorial,
+  IconListaCompras,
+  IconMas,
+  IconMenos,
+  IconPausa,
+  IconPlay,
+  IconRecetas,
+  IconRecientes,
+  IconReiniciar,
+  IconReloj,
+} from '../../components/brand/AManoIcons';
 import { SwipeableRow } from '../../components/ui/SwipeableRow';
 import { mostrarToast } from '../../components/ui/ToastProvider';
 
@@ -541,9 +544,9 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
   };
 
   const tabs: Array<{ id: TabComida; label: string; icono: React.ComponentType<{ className?: string }> }> = [
-    { id: 'nutricion', label: 'Escáner', icono: ScanBarcode },
-    { id: 'recetas', label: 'Recetas', icono: UtensilsCrossed },
-    { id: 'lista', label: `Lista (${listaCompras.filter((i) => !i.comprado).length})`, icono: ShoppingBasket },
+    { id: 'nutricion', label: 'Escáner', icono: IconComidaEscaner },
+    { id: 'recetas', label: 'Recetas', icono: IconRecetas },
+    { id: 'lista', label: `Lista (${listaCompras.filter((i) => !i.comprado).length})`, icono: IconListaCompras },
   ];
 
   const nombresEnLista = useMemo(
@@ -592,11 +595,11 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                 onClick={() => setTab(t.id)}
                 className={`min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 border ${
                   activo
-                    ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white border-[#2563EB] dark:border-[#3B82F6]'
-                    : 'bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB]'
+                    ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent shadow-xs'
+                    : 'bg-white dark:bg-[#1A291E] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
                 }`}
               >
-                <Icono className="w-4 h-4" />
+                <Icono className={`w-4 h-4 ${activo ? 'amano-icon-on-accent' : ''}`} />
                 <span>{t.label}</span>
               </button>
             );
@@ -607,11 +610,11 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
           <button
             type="button"
             onClick={() => onCambiarVista('calculadora', 'tab=unidades')}
-            className="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold border border-[#E2E8F0] dark:border-[#334155] bg-[#F1F5F9] dark:bg-[#0F172A] text-[#2563EB] dark:text-[#60A5FA] hover:border-[#2563EB] inline-flex items-center gap-1.5 transition"
+            className="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-[#173F46] dark:text-[#B7C77A] hover:border-[#718653] dark:hover:border-[#B7C77A] inline-flex items-center gap-1.5 transition"
           >
-            <Scale className="w-3.5 h-3.5" />
+            <IconConversor className="w-3.5 h-3.5" />
             <span>Conversor cocina y horno</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <IconFlechaDerecha className="w-3.5 h-3.5" />
           </button>
         )}
       </div>
@@ -619,16 +622,16 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
       {/* TAB 1: RECETARIO POR INGREDIENTES */}
       {tab === 'recetas' && (
         <div className="space-y-4">
-          <div className="bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-4 space-y-3">
+          <div className={`${AMANO_CARD_CLASS} p-4 space-y-3`}>
             <div className="flex flex-col sm:flex-row gap-2.5">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#2563EB] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <IconBuscar className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="search"
                   value={busquedaReceta}
                   onChange={(e) => setBusquedaReceta(e.target.value)}
                   placeholder="Busca una receta o ingrediente (ej. arepa, pollo, pasta)..."
-                  className="w-full min-h-[44px] pl-10 pr-4 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm text-[#0F172A] dark:text-[#F8FAFC]"
+                  className={`${AMANO_INPUT_CLASS} pl-10`}
                 />
               </div>
 
@@ -640,8 +643,8 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                     onClick={() => setCategoriaReceta(cat)}
                     className={`min-h-[44px] px-3 rounded-xl text-xs font-bold border transition ${
                       categoriaReceta === cat
-                        ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white border-[#2563EB]'
-                        : 'bg-[#F1F5F9] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F8FAFC] border-[#E2E8F0] dark:border-[#334155]'
+                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
+                        : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736]'
                     }`}
                   >
                     {cat}
@@ -652,14 +655,14 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#475569] dark:text-[#CBD5E1]">
+                <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
                   ¿Qué ingredientes tienes a mano? (toca para filtrar)
                 </span>
                 {ingredientesActivos.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setIngredientesActivos([])}
-                    className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                    className="text-xs font-bold text-[#173F46] dark:text-[#B7C77A] hover:underline"
                   >
                     Limpiar ({ingredientesActivos.length})
                   </button>
@@ -675,8 +678,8 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                       onClick={() => toggleIngrediente(ing.clave)}
                       className={`min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold border transition ${
                         sel
-                          ? 'bg-[#2563EB] text-white border-[#2563EB]'
-                          : 'bg-transparent text-[#0F172A] dark:text-[#F8FAFC] border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB]'
+                          ? 'bg-[#718653] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
+                          : 'bg-transparent text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
                       }`}
                     >
                       {ing.etiqueta}
@@ -689,6 +692,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
 
           {recetasFiltradas.length === 0 ? (
             <EmptyState
+              icono={IconRecetas}
               titulo="No hay recetas con esa combinación"
               descripcion="Prueba quitando algún filtro de ingrediente o categoría."
               etiquetaAccion="Ver todas las recetas"
@@ -705,34 +709,34 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                   key={receta.id}
                   type="button"
                   onClick={() => abrirReceta(receta)}
-                  className="text-left bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB] dark:hover:border-[#60A5FA] p-4 transition flex flex-col justify-between gap-3 group"
+                  className={`text-left ${AMANO_CARD_CLASS} hover:border-[#718653] dark:hover:border-[#B7C77A] p-4 transition flex flex-col justify-between gap-3 group`}
                 >
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-[#2563EB] dark:text-[#60A5FA]">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-[#87551B] dark:text-[#E5B875]">
                       <span>{receta.categoria}</span>
                       <span className="inline-flex items-center gap-1 tabular-nums">
-                        <Clock className="w-3.5 h-3.5" />
+                        <IconReloj className="w-3.5 h-3.5" />
                         {receta.tiempoMin} min
                       </span>
                     </div>
-                    <h3 className="text-base font-black text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">
+                    <h3 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A] transition-colors">
                       {receta.nombre}
                     </h3>
-                    <p className="text-xs text-[#475569] dark:text-[#CBD5E1] leading-relaxed line-clamp-2">
+                    <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed line-clamp-2">
                       {receta.resumen}
                     </p>
                   </div>
 
-                  <div className="pt-2.5 border-t border-[#F1F5F9] dark:border-[#334155] flex items-center justify-between text-xs text-[#475569] dark:text-[#CBD5E1] tabular-nums">
+                  <div className="pt-2.5 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between text-xs text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
                     <span>
                       {receta.porcionesBase} porc. · ~{receta.caloriasPorcion} kcal
                     </span>
                     {coincidencias > 0 ? (
-                      <span className="font-bold text-[#2563EB] dark:text-[#60A5FA]">
+                      <span className="font-bold text-[#173F46] dark:text-[#B7C77A]">
                         {coincidencias}/{receta.ingredientes.length} ing.
                       </span>
                     ) : (
-                      <span className="font-bold text-[#2563EB] dark:text-[#60A5FA]">Cocinar →</span>
+                      <span className="font-bold text-[#173F46] dark:text-[#B7C77A]">Cocinar →</span>
                     )}
                   </div>
                 </button>
@@ -746,20 +750,20 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
       {tab === 'nutricion' && (
         <div className="space-y-4">
           {/* Tarjeta principal destacada del Escáner */}
-          <div className="bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] shadow-sm p-4 sm:p-5 space-y-4">
+          <div className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#F59E0B]/15 text-[#D97706] dark:text-[#FBBF24] flex items-center justify-center shrink-0">
-                  <ScanBarcode className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-2xl bg-[#9A6324]/14 dark:bg-[#9A6324]/28 text-[#7C4D16] dark:text-[#E5B875] flex items-center justify-center shrink-0">
+                  <IconComidaEscaner className="w-6 h-6" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-base sm:text-lg font-black text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
+                    <h2 className="text-base sm:text-lg font-black text-[#263B2B] dark:text-[#F5F1E5] leading-tight">
                       Escáner de productos
                     </h2>
                     <OfflineStatusPill compacto />
                   </div>
-                  <p className="text-xs sm:text-sm text-[#475569] dark:text-[#CBD5E1] mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">
                     Escanea un código de barras con la cámara o escribe el nombre para ver ingredientes, calorías y Nutri-Score.
                   </p>
                 </div>
@@ -770,18 +774,18 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                 onClick={() => (escaneandoCamara ? detenerCamara() : iniciarCamara())}
                 className={`min-h-[46px] px-4 py-2.5 rounded-xl font-black text-sm inline-flex items-center justify-center gap-2 shrink-0 active:scale-[0.98] transition-all duration-150 ${
                   escaneandoCamara
-                    ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                    : 'bg-[#F59E0B] hover:bg-[#D97706] text-slate-950 shadow-sm'
+                    ? 'bg-[#9E3B33] hover:opacity-92 text-[#F5F1E5]'
+                    : 'bg-[#173F46] dark:bg-[#B7C77A] hover:opacity-92 text-[#F5F1E5] dark:text-[#111B14] shadow-xs'
                 }`}
               >
                 {escaneandoCamara ? (
                   <>
-                    <X className="w-4 h-4" />
+                    <IconCerrar className="w-4 h-4 amano-icon-on-accent" />
                     <span>Detener cámara</span>
                   </>
                 ) : (
                   <>
-                    <Camera className="w-4 h-4" />
+                    <IconCamara className="w-4 h-4 amano-icon-on-accent" />
                     <span>Escanear con cámara</span>
                   </>
                 )}
@@ -790,14 +794,14 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
 
             {/* Visor de cámara en vivo (BarcodeDetector + html5-qrcode) */}
             {escaneandoCamara && (
-              <div className="rounded-2xl overflow-hidden border border-[#F59E0B]/40 bg-[#0F172A] space-y-2 p-3">
-                <div className="flex items-center justify-between text-xs text-slate-200 px-1">
+              <div className="rounded-2xl overflow-hidden border border-[#718653]/45 bg-[#263B2B] dark:bg-[#111B14] space-y-2 p-3">
+                <div className="flex items-center justify-between text-xs text-[#F5F1E5] px-1">
                   <span className="inline-flex items-center gap-1.5 font-bold">
-                    <Video className="w-3.5 h-3.5 text-[#FBBF24]" />
+                    <IconCamara className="w-3.5 h-3.5 amano-icon-on-accent" />
                     <span>Apunta al código de barras del empaque</span>
                   </span>
                   {motorCamara && (
-                    <span className="text-[11px] font-bold text-slate-400">{motorCamara}</span>
+                    <span className="text-[11px] font-bold text-[#D7D2C2]">{motorCamara}</span>
                   )}
                 </div>
                 <div
@@ -808,8 +812,8 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
             )}
 
             {errorCamara && (
-              <div className="rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#92400E] dark:text-[#FDE68A] flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" />
+              <div className="rounded-xl border border-[#9A6324]/35 bg-[#9A6324]/12 p-3 text-xs text-[#7C4D16] dark:text-[#E5B875] flex items-start gap-2">
+                <IconAlerta className="w-4 h-4 text-[#9A6324] dark:text-[#E5B875] shrink-0 mt-0.5" />
                 <span>{errorCamara}</span>
               </div>
             )}
@@ -823,35 +827,39 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
               className="flex flex-col sm:flex-row gap-2"
             >
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <IconBuscar className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   ref={inputFoodRef}
                   type="search"
                   value={queryFood}
                   onChange={(e) => setQueryFood(e.target.value)}
                   placeholder="Código de barras o nombre (ej. Harina PAN, 7591011000045)..."
-                  className="w-full min-h-[46px] pl-10 pr-4 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:outline-none text-base sm:text-sm text-[#0F172A] dark:text-[#F8FAFC]"
+                  className={`${AMANO_INPUT_CLASS} min-h-[46px] pl-10`}
                 />
               </div>
               <button
                 type="submit"
                 disabled={buscandoFood || queryFood.trim().length < 2}
-                className="min-h-[46px] px-5 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] hover:bg-[#1D4ED8] text-white font-black text-sm flex items-center justify-center gap-2 disabled:opacity-50 active:scale-[0.98] transition"
+                className={`${AMANO_BTN_PRIMARY} min-h-[46px] px-5`}
               >
-                {buscandoFood ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+                {buscandoFood ? (
+                  <IconCargando className="w-4 h-4 animate-spin amano-icon-on-accent" />
+                ) : (
+                  <IconBuscar className="w-4 h-4 amano-icon-on-accent" />
+                )}
                 <span>Consultar</span>
               </button>
             </form>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#F1F5F9] dark:border-[#334155]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#E2DDD0] dark:border-[#2F4736]">
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="text-[#475569] dark:text-[#CBD5E1] font-bold">Pruebas rápidas:</span>
+                <span className="text-[#5C6E5F] dark:text-[#A3B09A] font-bold">Pruebas rápidas:</span>
                 {['Harina PAN', 'Avena', 'Atún', 'Yogurt', 'Chocolate'].map((ej) => (
                   <button
                     key={ej}
                     type="button"
                     onClick={() => buscarAlimentos(ej)}
-                    className="min-h-[34px] px-2.5 rounded-lg bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] font-bold text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#2563EB] transition"
+                    className="min-h-[34px] px-2.5 rounded-lg bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] font-bold text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A] transition"
                   >
                     {ej}
                   </button>
@@ -862,10 +870,10 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                 <button
                   type="button"
                   onClick={() => onCambiarVista('economia', 'tab=comparador&seccion=escaner')}
-                  className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-bold text-[#173F46] dark:text-[#B7C77A] hover:underline inline-flex items-center gap-1"
                 >
                   <span>Comparar precios comunitarios</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <IconFlechaDerecha className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
@@ -873,11 +881,11 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
 
           {/* Historial offline de los últimos 5 productos escaneados + comparador rápido */}
           {historialEscaneados.length > 0 && (
-            <section className="bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-4 space-y-3">
+            <section className={`${AMANO_CARD_CLASS} p-4 space-y-3`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <History className="w-4 h-4 text-[#D97706] dark:text-[#FBBF24]" />
-                  <h3 className="text-xs sm:text-sm font-black text-[#0F172A] dark:text-[#F8FAFC]">
+                  <IconHistorial className="w-4 h-4 text-[#87551B] dark:text-[#E5B875]" />
+                  <h3 className="text-xs sm:text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
                     Últimos escaneados ({historialEscaneados.length}/{MAX_HISTORIAL_ESCANER} · offline)
                   </h3>
                 </div>
@@ -891,11 +899,11 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                       }}
                       className={`min-h-[32px] px-2.5 rounded-lg text-[11px] font-bold border inline-flex items-center gap-1 transition active:scale-[0.98] ${
                         modoComparar
-                          ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white border-transparent'
-                          : 'bg-[#F1F5F9] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F8FAFC] border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB]'
+                          ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
+                          : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
                       }`}
                     >
-                      <ArrowLeftRight className="w-3.5 h-3.5" />
+                      <IconConversor className={`w-3.5 h-3.5 ${modoComparar ? 'amano-icon-on-accent' : ''}`} />
                       <span>{modoComparar ? 'Cerrar comparador' : 'Comparar 2'}</span>
                     </button>
                   )}
@@ -914,9 +922,9 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                         },
                       });
                     }}
-                    className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8] hover:text-rose-600 inline-flex items-center gap-1"
+                    className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#8A2F28] dark:hover:text-[#EB8B83] inline-flex items-center gap-1"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <IconEliminar className="w-3.5 h-3.5" />
                     <span>Limpiar</span>
                   </button>
                 </div>
@@ -926,7 +934,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                 {historialEscaneados.map((item, idx) => (
                   <div
                     key={`${item.codigo}-${item.nombre}-${idx}`}
-                    className="min-w-[180px] max-w-[220px] shrink-0 p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB] dark:hover:border-[#60A5FA] transition flex items-start justify-between gap-2"
+                    className={`min-w-[180px] max-w-[220px] shrink-0 p-2.5 ${AMANO_SUBCARD_CLASS} hover:border-[#718653] dark:hover:border-[#B7C77A] transition flex items-start justify-between gap-2`}
                   >
                     <button
                       type="button"
@@ -937,18 +945,18 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                       }}
                       className="text-left min-w-0 flex-1"
                     >
-                      <div className="text-xs font-black text-[#0F172A] dark:text-[#F8FAFC] truncate">
+                      <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] truncate">
                         {item.nombre}
                       </div>
-                      <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
+                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] truncate">
                         {item.marca}
                       </div>
                       <div className="mt-1 flex items-center gap-1.5 text-[10px] font-bold tabular-nums">
-                        <span className="text-[#2563EB] dark:text-[#60A5FA]">
+                        <span className="text-[#173F46] dark:text-[#B7C77A]">
                           {item.por100g.kcal ?? '—'} kcal
                         </span>
                         {item.nutriscore && (
-                          <span className="px-1.5 py-0.2 rounded bg-[#E2E8F0] dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC]">
+                          <span className="px-1.5 py-0.2 rounded bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5]">
                             NS {item.nutriscore}
                           </span>
                         )}
@@ -969,10 +977,10 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                           },
                         });
                       }}
-                      className="w-6 h-6 rounded-md text-[#94A3B8] hover:text-rose-600 flex items-center justify-center shrink-0"
+                      className="w-6 h-6 rounded-md text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#8A2F28] dark:hover:text-[#EB8B83] flex items-center justify-center shrink-0"
                       aria-label={`Quitar ${item.nombre} del historial`}
                     >
-                      <X className="w-3.5 h-3.5" />
+                      <IconCerrar className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 ))}
@@ -983,14 +991,14 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                 const prodA = historialEscaneados[indicesComparar[0]] || historialEscaneados[0];
                 const prodB = historialEscaneados[indicesComparar[1]] || historialEscaneados[1];
                 return (
-                  <div className="pt-3 border-t border-[#F1F5F9] dark:border-[#334155] space-y-3">
+                  <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] space-y-3">
                     <div className="grid grid-cols-2 gap-2">
                       <select
                         value={indicesComparar[0]}
                         onChange={(e) =>
                           setIndicesComparar([Number(e.target.value), indicesComparar[1]])
                         }
-                        className="min-h-[38px] px-2.5 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]"
+                        className="min-h-[38px] px-2.5 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]"
                         aria-label="Primer producto a comparar"
                       >
                         {historialEscaneados.map((p, i) => (
@@ -1004,7 +1012,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                         onChange={(e) =>
                           setIndicesComparar([indicesComparar[0], Number(e.target.value)])
                         }
-                        className="min-h-[38px] px-2.5 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]"
+                        className="min-h-[38px] px-2.5 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]"
                         aria-label="Segundo producto a comparar"
                       >
                         {historialEscaneados.map((p, i) => (
@@ -1015,7 +1023,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                       </select>
                     </div>
 
-                    <div className="rounded-xl border border-[#E2E8F0] dark:border-[#334155] overflow-hidden text-xs tabular-nums">
+                    <div className="rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] overflow-hidden text-xs tabular-nums">
                       {[
                         { label: 'Calorías (100g)', a: prodA.por100g.kcal !== null ? `${prodA.por100g.kcal} kcal` : '—', b: prodB.por100g.kcal !== null ? `${prodB.por100g.kcal} kcal` : '—' },
                         { label: 'Proteínas', a: prodA.por100g.proteinas !== null ? `${prodA.por100g.proteinas} g` : '—', b: prodB.por100g.proteinas !== null ? `${prodB.por100g.proteinas} g` : '—' },
@@ -1027,15 +1035,15 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                       ].map((fila) => (
                         <div
                           key={fila.label}
-                          className="grid grid-cols-3 border-b last:border-b-0 border-[#E2E8F0] dark:border-[#334155]"
+                          className="grid grid-cols-3 border-b last:border-b-0 border-[#E2DDD0] dark:border-[#2F4736]"
                         >
-                          <div className="px-3 py-2 bg-[#F8FAFC] dark:bg-[#0F172A] font-bold text-[#475569] dark:text-[#CBD5E1]">
+                          <div className="px-3 py-2 bg-[#F5F1E5] dark:bg-[#111B14] font-bold text-[#3E5343] dark:text-[#D7D2C2]">
                             {fila.label}
                           </div>
-                          <div className="px-3 py-2 text-center font-black text-[#0F172A] dark:text-[#F8FAFC]">
+                          <div className="px-3 py-2 text-center font-black text-[#263B2B] dark:text-[#F5F1E5]">
                             {fila.a}
                           </div>
-                          <div className="px-3 py-2 text-center font-black text-[#2563EB] dark:text-[#60A5FA]">
+                          <div className="px-3 py-2 text-center font-black text-[#173F46] dark:text-[#B7C77A]">
                             {fila.b}
                           </div>
                         </div>
@@ -1051,7 +1059,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
 
           {!yaBuscoFood && !escaneandoCamara && historialEscaneados.length === 0 && (
             <EmptyState
-              icono={ChefHat}
+              icono={IconComida}
               variante="explorar"
               titulo="Escanea o busca un producto"
               descripcion="Usa tu cámara sobre el código de barras o escribe cualquier alimento para ver sus ingredientes, calorías, proteínas, carbohidratos, grasas y Nutri-Score."
@@ -1062,7 +1070,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
 
           {yaBuscoFood && !buscandoFood && productosFood.length === 0 && !errorFood && (
             <EmptyState
-              icono={Wheat}
+              icono={IconAlimentos}
               variante="buscar"
               titulo="Sin productos encontrados"
               descripcion="Intenta escaneando de nuevo o buscando con un nombre más general (ej. arroz, leche, avena o marca)."
@@ -1076,25 +1084,25 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
               {productosFood.map((p) => (
                 <article
                   key={`${p.codigo}-${p.nombre}`}
-                  className="bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] shadow-sm p-4 space-y-3"
+                  className={`${AMANO_CARD_CLASS} p-4 space-y-3`}
                 >
                   <div className="flex items-start gap-3">
                     {p.imagen ? (
                       <img
                         src={p.imagen}
                         alt={p.nombre}
-                        className="w-14 h-14 rounded-xl object-cover bg-[#F1F5F9] shrink-0"
+                        className="w-14 h-14 rounded-xl object-cover bg-[#F5F1E5] shrink-0"
                         loading="lazy"
                       />
                     ) : (
-                      <div className="w-14 h-14 rounded-xl bg-[#F59E0B]/14 text-[#D97706] dark:text-[#FBBF24] flex items-center justify-center shrink-0">
-                        <Wheat className="w-5 h-5" />
+                      <div className="w-14 h-14 rounded-xl bg-[#9A6324]/14 text-[#7C4D16] dark:text-[#E5B875] flex items-center justify-center shrink-0">
+                        <IconAlimentos className="w-5 h-5" />
                       </div>
                     )}
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-sm font-black text-[#0F172A] dark:text-[#F8FAFC] line-clamp-2">
+                        <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] line-clamp-2">
                           {p.nombre}
                         </h3>
                         <div className="flex items-center gap-1 shrink-0">
@@ -1103,10 +1111,10 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                               title={`Nutri-Score ${p.nutriscore}`}
                               className={`w-7 h-7 rounded-lg font-black text-xs flex items-center justify-center ${
                                 p.nutriscore === 'A' || p.nutriscore === 'B'
-                                  ? 'bg-[#10B981] text-white'
+                                  ? 'bg-[#718653] text-[#F5F1E5]'
                                   : p.nutriscore === 'C'
-                                  ? 'bg-[#F59E0B] text-slate-950'
-                                  : 'bg-rose-600 text-white'
+                                  ? 'bg-[#9A6324] text-[#F5F1E5]'
+                                  : 'bg-[#9E3B33] text-[#F5F1E5]'
                               }`}
                             >
                               {p.nutriscore}
@@ -1115,58 +1123,58 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                           {p.nova && (
                             <span
                               title={`Grupo NOVA ${p.nova}`}
-                              className="px-1.5 h-7 rounded-lg bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-[10px] font-black text-[#475569] dark:text-[#CBD5E1] flex items-center justify-center"
+                              className="px-1.5 h-7 rounded-lg bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-[10px] font-black text-[#3E5343] dark:text-[#D7D2C2] flex items-center justify-center"
                             >
                               N{p.nova}
                             </span>
                           )}
                         </div>
                       </div>
-                      <p className="text-xs text-[#475569] dark:text-[#CBD5E1] truncate">
+                      <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] truncate">
                         {p.marca} {p.cantidad ? `· ${p.cantidad}` : ''}
                       </p>
                       {p.codigo && (
-                        <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] font-mono">
+                        <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] font-mono">
                           EAN: {p.codigo}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center bg-[#F1F5F9] dark:bg-[#0F172A] rounded-xl p-2.5 tabular-nums">
+                  <div className={`grid grid-cols-3 sm:grid-cols-6 gap-2 text-center ${AMANO_SUBCARD_CLASS} p-2.5 tabular-nums`}>
                     <div>
-                      <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">Kcal</div>
-                      <div className="text-xs font-black text-[#0F172A] dark:text-[#F8FAFC]">
+                      <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">Kcal</div>
+                      <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5]">
                         {p.por100g.kcal ?? '—'}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">Prot.</div>
-                      <div className="text-xs font-black text-[#2563EB] dark:text-[#60A5FA]">
+                      <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">Prot.</div>
+                      <div className="text-xs font-black text-[#173F46] dark:text-[#B7C77A]">
                         {p.por100g.proteinas !== null ? `${p.por100g.proteinas}g` : '—'}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">Carb.</div>
-                      <div className="text-xs font-black text-[#0F172A] dark:text-[#F8FAFC]">
+                      <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">Carb.</div>
+                      <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5]">
                         {p.por100g.carbohidratos !== null ? `${p.por100g.carbohidratos}g` : '—'}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">Azúc.</div>
-                      <div className="text-xs font-black text-[#0F172A] dark:text-[#F8FAFC]">
+                      <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">Azúc.</div>
+                      <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5]">
                         {p.por100g.azucares !== null ? `${p.por100g.azucares}g` : '—'}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">Grasas</div>
-                      <div className="text-xs font-black text-[#0F172A] dark:text-[#F8FAFC]">
+                      <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">Grasas</div>
+                      <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5]">
                         {p.por100g.grasas !== null ? `${p.por100g.grasas}g` : '—'}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">Sal</div>
-                      <div className="text-xs font-black text-[#0F172A] dark:text-[#F8FAFC]">
+                      <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">Sal</div>
+                      <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5]">
                         {p.por100g.sal !== null ? `${p.por100g.sal}g` : '—'}
                       </div>
                     </div>
@@ -1174,19 +1182,19 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
 
                   {/* Ingredientes y alérgenos */}
                   {(p.ingredientes || p.alergenos) && (
-                    <div className="rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A]/70 p-3 space-y-1.5">
+                    <div className={`${AMANO_SUBCARD_CLASS} p-3 space-y-1.5`}>
                       {p.ingredientes && (
                         <div>
-                          <div className="text-[11px] font-black text-[#0F172A] dark:text-[#F8FAFC]">
+                          <div className="text-[11px] font-black text-[#263B2B] dark:text-[#F5F1E5]">
                             Ingredientes
                           </div>
-                          <p className="text-xs text-[#475569] dark:text-[#CBD5E1] leading-relaxed line-clamp-4">
+                          <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed line-clamp-4">
                             {p.ingredientes}
                           </p>
                         </div>
                       )}
                       {p.alergenos && (
-                        <div className="text-[11px] font-bold text-amber-700 dark:text-amber-300">
+                        <div className="text-[11px] font-bold text-[#87551B] dark:text-[#E5B875]">
                           Alérgenos: {p.alergenos}
                         </div>
                       )}
@@ -1200,9 +1208,9 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                         registrarEnHistorialEscaner(p);
                         mostrarToast(`«${p.nombre}» guardado en tu historial offline`);
                       }}
-                      className="w-full min-h-[42px] rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB] dark:hover:border-[#60A5FA] text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
+                      className="w-full min-h-[42px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
                     >
-                      <History className="w-3.5 h-3.5 text-[#D97706] dark:text-[#FBBF24]" />
+                      <IconHistorial className="w-3.5 h-3.5 text-[#87551B] dark:text-[#E5B875]" />
                       <span>Guardar offline</span>
                     </button>
                     <button
@@ -1213,9 +1221,9 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                         ]);
                         mostrarAviso(`«${p.nombre}» añadido a tu lista de compras.`);
                       }}
-                      className="w-full min-h-[42px] rounded-xl border border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB] dark:hover:border-[#60A5FA] text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
+                      className="w-full min-h-[42px] rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
                     >
-                      <Plus className="w-3.5 h-3.5" />
+                      <IconMas className="w-3.5 h-3.5" />
                       <span>A Lista de Compras</span>
                     </button>
                   </div>
@@ -1229,7 +1237,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
       {/* TAB 3: LISTA DE COMPRAS CON BÁSICOS EN 1 TOQUE */}
       {tab === 'lista' && (
         <div className="space-y-4">
-          <div className="bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-4 space-y-3">
+          <div className={`${AMANO_CARD_CLASS} p-4 space-y-3`}>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -1250,19 +1258,19 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                 value={nuevoItemNombre}
                 onChange={(e) => setNuevoItemNombre(e.target.value)}
                 placeholder="Ej. Tomates, pechuga de pollo, harina..."
-                className="sm:col-span-5 min-h-[44px] px-3.5 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm text-[#0F172A] dark:text-[#F8FAFC]"
+                className={`${AMANO_INPUT_CLASS} sm:col-span-5`}
               />
               <input
                 type="text"
                 value={nuevoItemCantidad}
                 onChange={(e) => setNuevoItemCantidad(e.target.value)}
                 placeholder="Cantidad (ej. 1 kg)"
-                className="sm:col-span-2 min-h-[44px] px-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm text-[#0F172A] dark:text-[#F8FAFC]"
+                className={`${AMANO_INPUT_CLASS} sm:col-span-2`}
               />
               <select
                 value={nuevoItemCat}
                 onChange={(e) => setNuevoItemCat(e.target.value)}
-                className="sm:col-span-3 min-h-[44px] px-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm text-[#0F172A] dark:text-[#F8FAFC]"
+                className={`${AMANO_INPUT_CLASS} sm:col-span-3`}
               >
                 {CATEGORIAS_COMPRA.map((c) => (
                   <option key={c} value={c}>
@@ -1272,16 +1280,16 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
               </select>
               <button
                 type="submit"
-                className="sm:col-span-2 min-h-[44px] rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white font-black text-sm flex items-center justify-center gap-1.5"
+                className={`${AMANO_BTN_PRIMARY} sm:col-span-2`}
               >
-                <Plus className="w-4 h-4" />
+                <IconMas className="w-4 h-4 amano-icon-on-accent" />
                 <span>Añadir</span>
               </button>
             </form>
 
             {/* Básicos del mercado en 1 toque */}
-            <div className="space-y-1.5 pt-1 border-t border-[#F1F5F9] dark:border-[#334155]">
-              <span className="text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1]">
+            <div className="space-y-1.5 pt-1 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+              <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
                 Añadir básicos en 1 toque:
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -1298,11 +1306,11 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                       }}
                       className={`min-h-[34px] px-2.5 rounded-lg text-xs font-bold border inline-flex items-center gap-1 transition ${
                         yaEsta
-                          ? 'bg-[#EFF6FF] dark:bg-[#3B82F6]/16 border-[#BFDBFE] dark:border-[#3B82F6]/30 text-[#2563EB] dark:text-[#60A5FA] opacity-75'
-                          : 'bg-[#F1F5F9] dark:bg-[#0F172A] border-[#E2E8F0] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#2563EB]'
+                          ? 'bg-[#718653]/15 dark:bg-[#B7C77A]/16 border-[#718653]/30 dark:border-[#B7C77A]/30 text-[#556B3A] dark:text-[#B7C77A] opacity-80'
+                          : 'bg-[#F5F1E5] dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A]'
                       }`}
                     >
-                      {yaEsta ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                      {yaEsta ? <IconCheck className="w-3 h-3" /> : <IconMas className="w-3 h-3" />}
                       <span>{b.nombre}</span>
                     </button>
                   );
@@ -1315,22 +1323,22 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
           {listaCompras.length > 0 && (
             <div className="space-y-2.5">
               <div className="relative">
-                <Search className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <IconBuscar className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={busquedaLista}
                   onChange={(e) => setBusquedaLista(e.target.value)}
                   placeholder="Filtrar lista de compras mientras escribes..."
-                  className="w-full min-h-[42px] pl-10 pr-9 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] text-sm text-[#0F172A] dark:text-[#F8FAFC]"
+                  className="w-full min-h-[42px] pl-10 pr-9 rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] text-sm text-[#263B2B] dark:text-[#F5F1E5] placeholder:text-[#5C6E5F] dark:placeholder:text-[#A3B09A] focus:border-[#173F46] dark:focus:border-[#B7C77A] focus:outline-none"
                 />
                 {busquedaLista && (
                   <button
                     type="button"
                     onClick={() => setBusquedaLista('')}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-[#475569] dark:text-[#CBD5E1]"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-[#5C6E5F] dark:text-[#A3B09A]"
                     aria-label="Limpiar búsqueda"
                   >
-                    <X className="w-3.5 h-3.5" />
+                    <IconCerrar className="w-3.5 h-3.5" />
                   </button>
                 )}
               </div>
@@ -1354,10 +1362,10 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                       key={f.id}
                       type="button"
                       onClick={() => setFiltroLista(f.id)}
-                      className={`min-h-[36px] px-3 rounded-xl text-xs font-bold border tabular-nums ${
+                      className={`min-h-[36px] px-3 rounded-xl text-xs font-bold border tabular-nums transition ${
                         filtroLista === f.id
-                          ? 'bg-[#2563EB] text-white border-[#2563EB]'
-                          : 'bg-white dark:bg-[#1E293B] text-[#475569] dark:text-[#CBD5E1] border-[#E2E8F0] dark:border-[#334155]'
+                          ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
+                          : 'bg-white dark:bg-[#1A291E] text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736]'
                       }`}
                     >
                       {f.label}
@@ -1369,9 +1377,9 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                   <button
                     type="button"
                     onClick={copiarListaTexto}
-                    className="min-h-[36px] px-3 rounded-xl border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] flex items-center gap-1.5"
+                    className="min-h-[36px] px-3 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5 hover:border-[#718653] dark:hover:border-[#B7C77A]"
                   >
-                    <Copy className="w-3.5 h-3.5" />
+                    <IconCopiar className="w-3.5 h-3.5" />
                     <span>Copiar</span>
                   </button>
                   {listaCompras.some((i) => i.comprado) && (
@@ -1390,7 +1398,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                           },
                         });
                       }}
-                      className="min-h-[36px] px-3 rounded-xl border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-rose-700 dark:text-rose-400"
+                      className="min-h-[36px] px-3 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#8A2F28] dark:text-[#EB8B83]"
                     >
                       Limpiar marcados
                     </button>
@@ -1418,7 +1426,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
             if (listaCompras.length === 0) {
               return (
                 <EmptyState
-                  icono={ShoppingBasket}
+                  icono={IconListaCompras}
                   variante="crear"
                   titulo="Tu lista de compras está vacía"
                   descripcion="Agrega tu primer producto, carga los básicos del mercado en un toque o envía ingredientes desde cualquier receta."
@@ -1441,7 +1449,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
             if (itemsVisibles.length === 0) {
               return (
                 <EmptyState
-                  icono={ShoppingBasket}
+                  icono={IconListaCompras}
                   variante="buscar"
                   titulo="Sin productos en este filtro"
                   descripcion="No hay elementos que coincidan con tu búsqueda o estado seleccionado."
@@ -1455,7 +1463,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
             }
 
             return (
-              <div className="bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] divide-y divide-[#F1F5F9] dark:divide-[#334155] overflow-hidden">
+              <div className={`${AMANO_CARD_CLASS} divide-y divide-[#E2DDD0] dark:divide-[#2F4736] overflow-hidden`}>
                 {itemsVisibles.map((item) => {
                   const editando = editandoItemId === item.id;
                   const toggleItem = () =>
@@ -1514,28 +1522,28 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                               autoFocus
                               value={edicionItemNombre}
                               onChange={(e) => setEdicionItemNombre(e.target.value)}
-                              className="flex-1 min-w-[120px] min-h-[40px] px-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#2563EB] text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]"
+                              className="flex-1 min-w-[120px] min-h-[40px] px-3 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#173F46] dark:border-[#B7C77A] text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5]"
                             />
                             <input
                               type="text"
                               value={edicionItemCant}
                               onChange={(e) => setEdicionItemCant(e.target.value)}
                               placeholder="Cantidad"
-                              className="w-24 min-h-[40px] px-2.5 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]"
+                              className="w-24 min-h-[40px] px-2.5 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]"
                             />
                             <button
                               type="submit"
-                              className="min-h-[40px] px-3 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white text-xs font-black"
+                              className="min-h-[40px] px-3 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] text-xs font-black"
                             >
                               Guardar
                             </button>
                             <button
                               type="button"
                               onClick={() => setEditandoItemId(null)}
-                              className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] text-[#475569] dark:text-[#CBD5E1] flex items-center justify-center"
+                              className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] flex items-center justify-center"
                               aria-label="Cancelar"
                             >
-                              <X className="w-4 h-4" />
+                              <IconCerrar className="w-4 h-4" />
                             </button>
                           </form>
                         ) : (
@@ -1548,23 +1556,23 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                               <span
                                 className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition ${
                                   item.comprado
-                                    ? 'bg-[#2563EB] border-[#2563EB] text-white amano-check-pop'
-                                    : 'border-[#C7C1AE] dark:border-[#4C6552]'
+                                    ? 'bg-[#718653] dark:bg-[#B7C77A] border-[#718653] dark:border-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-check-pop'
+                                    : 'border-[#C7BFA9] dark:border-[#4C6552]'
                                 }`}
                               >
-                                {item.comprado && <Check className="w-3.5 h-3.5" />}
+                                {item.comprado && <IconCheck className="w-3.5 h-3.5 amano-icon-on-accent" />}
                               </span>
                               <div className="min-w-0">
                                 <div
                                   className={`text-sm font-bold truncate ${
                                     item.comprado
-                                      ? 'line-through text-[#475569]/60 dark:text-[#B6C3B3]/50'
-                                      : 'text-[#0F172A] dark:text-[#F8FAFC]'
+                                      ? 'line-through text-[#5C6E5F]/65 dark:text-[#A3B09A]/50'
+                                      : 'text-[#263B2B] dark:text-[#F5F1E5]'
                                   }`}
                                 >
                                   {item.nombre}
                                 </div>
-                                <div className="text-[11px] text-[#475569] dark:text-[#CBD5E1]">
+                                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                                   {item.categoria} {item.cantidad ? `· ${item.cantidad}` : ''}
                                 </div>
                               </div>
@@ -1578,18 +1586,18 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                                   setEdicionItemNombre(item.nombre);
                                   setEdicionItemCant(item.cantidad);
                                 }}
-                                className="min-h-[38px] min-w-[38px] rounded-lg text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-white flex items-center justify-center"
+                                className="min-h-[38px] min-w-[38px] rounded-lg text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5] flex items-center justify-center"
                                 aria-label={`Editar ${item.nombre}`}
                               >
-                                <Pencil className="w-3.5 h-3.5" />
+                                <IconEditar className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 type="button"
                                 onClick={eliminarItem}
-                                className="min-h-[38px] min-w-[38px] rounded-lg text-[#475569] dark:text-[#CBD5E1] hover:text-rose-600 flex items-center justify-center"
+                                className="min-h-[38px] min-w-[38px] rounded-lg text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#8A2F28] dark:hover:text-[#EB8B83] flex items-center justify-center"
                                 aria-label={`Eliminar ${item.nombre}`}
                               >
-                                <Trash2 className="w-3.5 h-3.5" />
+                                <IconEliminar className="w-3.5 h-3.5" />
                               </button>
                             </div>
                           </>
@@ -1620,36 +1628,36 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
           <div className="space-y-4">
             {/* Barra interactiva: Porciones + Temporizador de cocina */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A]">
-                <span className="text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+              <div className={`flex items-center justify-between gap-2 p-3 ${AMANO_SUBCARD_CLASS}`}>
+                <span className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]">
                   Porciones
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => setPorcionesDetalle((p) => Math.max(1, p - 1))}
-                    className="w-9 h-9 rounded-lg bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] flex items-center justify-center text-[#0F172A] dark:text-[#F8FAFC]"
+                    className="w-9 h-9 rounded-lg bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-center text-[#263B2B] dark:text-[#F5F1E5]"
                     aria-label="Restar porción"
                   >
-                    <Minus className="w-4 h-4" />
+                    <IconMenos className="w-4 h-4" />
                   </button>
-                  <span className="w-8 text-center text-base font-black text-[#2563EB] dark:text-[#60A5FA] tabular-nums">
+                  <span className="w-8 text-center text-base font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
                     {porcionesDetalle}
                   </span>
                   <button
                     type="button"
                     onClick={() => setPorcionesDetalle((p) => Math.min(20, p + 1))}
-                    className="w-9 h-9 rounded-lg bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] flex items-center justify-center text-[#0F172A] dark:text-[#F8FAFC]"
+                    className="w-9 h-9 rounded-lg bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-center text-[#263B2B] dark:text-[#F5F1E5]"
                     aria-label="Sumar porción"
                   >
-                    <Plus className="w-4 h-4" />
+                    <IconMas className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#0F172A] dark:bg-[#0B1120] text-[#F8FAFC] border border-[#1E293B] dark:border-[#334155]">
+              <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#263B2B] dark:bg-[#111B14] text-[#F5F1E5] border border-[#2F4736]">
                 <div className="flex items-center gap-2 min-w-0">
-                  <Timer className="w-4 h-4 text-[#60A5FA] shrink-0" />
+                  <IconRecientes className="w-4 h-4 text-[#B7C77A] shrink-0" />
                   <span className="text-lg font-black tabular-nums">
                     {formatearTimer(timerSeg)}
                   </span>
@@ -1658,7 +1666,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                   <button
                     type="button"
                     onClick={() => setTimerSeg((s) => s + 60)}
-                    className="h-8 px-2 rounded-lg bg-[#2563EB] text-[11px] font-bold text-white"
+                    className="h-8 px-2 rounded-lg bg-[#718653] text-[11px] font-bold text-[#F5F1E5]"
                     title="Añadir 1 minuto"
                   >
                     +1m
@@ -1666,10 +1674,10 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                   <button
                     type="button"
                     onClick={() => setTimerActivo((a) => !a)}
-                    className="w-8 h-8 rounded-lg bg-[#2563EB] text-white flex items-center justify-center"
+                    className="w-8 h-8 rounded-lg bg-[#B7C77A] text-[#111B14] flex items-center justify-center"
                     aria-label={timerActivo ? 'Pausar temporizador' : 'Iniciar temporizador'}
                   >
-                    {timerActivo ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                    {timerActivo ? <IconPausa className="w-4 h-4" /> : <IconPlay className="w-4 h-4" />}
                   </button>
                   <button
                     type="button"
@@ -1677,10 +1685,10 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                       setTimerActivo(false);
                       setTimerSeg(recetaDetalle.tiempoMin * 60);
                     }}
-                    className="w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center"
+                    className="w-8 h-8 rounded-lg bg-white/12 text-[#F5F1E5] flex items-center justify-center"
                     aria-label="Reiniciar temporizador"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
+                    <IconReiniciar className="w-3.5 h-3.5 amano-icon-on-accent" />
                   </button>
                 </div>
               </div>
@@ -1689,14 +1697,14 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
             {/* Ingredientes interactivos (tocar para marcar listo) */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-black uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]">
+                <h4 className="text-xs font-black uppercase tracking-wider text-[#173F46] dark:text-[#B7C77A]">
                   Ingredientes (toca para tachar)
                 </h4>
-                <span className="text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1] tabular-nums">
+                <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
                   {ingMarcados.size}/{recetaDetalle.ingredientes.length}
                 </span>
               </div>
-              <ul className="divide-y divide-[#F1F5F9] dark:divide-[#334155]">
+              <ul className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
                 {recetaDetalle.ingredientes.map((ing) => {
                   const factor = porcionesDetalle / recetaDetalle.porcionesBase;
                   const cant = Number((ing.cantidad * factor).toFixed(1));
@@ -1719,23 +1727,23 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                           <span
                             className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
                               listo
-                                ? 'bg-[#2563EB] border-[#2563EB] text-white'
-                                : 'border-[#C7C1AE] dark:border-[#4C6552]'
+                                ? 'bg-[#718653] dark:bg-[#B7C77A] border-[#718653] dark:border-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14]'
+                                : 'border-[#C7BFA9] dark:border-[#4C6552]'
                             }`}
                           >
-                            {listo && <Check className="w-3 h-3" />}
+                            {listo && <IconCheck className="w-3 h-3 amano-icon-on-accent" />}
                           </span>
                           <span
                             className={
                               listo
-                                ? 'line-through text-[#475569]/60 dark:text-[#B6C3B3]/50'
-                                : 'text-[#0F172A] dark:text-[#F8FAFC]'
+                                ? 'line-through text-[#5C6E5F]/65 dark:text-[#A3B09A]/50'
+                                : 'text-[#263B2B] dark:text-[#F5F1E5]'
                             }
                           >
                             {ing.nombre}
                           </span>
                         </span>
-                        <span className="font-bold text-[#2563EB] dark:text-[#60A5FA] tabular-nums shrink-0">
+                        <span className="font-bold text-[#173F46] dark:text-[#B7C77A] tabular-nums shrink-0">
                           {cant} {ing.unidad}
                         </span>
                       </button>
@@ -1748,10 +1756,10 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
             {/* Pasos interactivos */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-black uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]">
+                <h4 className="text-xs font-black uppercase tracking-wider text-[#173F46] dark:text-[#B7C77A]">
                   Preparación paso a paso
                 </h4>
-                <span className="text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1] tabular-nums">
+                <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
                   {pasosMarcados.size}/{recetaDetalle.pasos.length} hechos
                 </span>
               </div>
@@ -1772,18 +1780,18 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                         }
                         className={`w-full p-2.5 rounded-xl border text-left flex items-start gap-2.5 text-sm transition ${
                           hecho
-                            ? 'bg-[#EFF6FF] dark:bg-[#3B82F6]/16 border-[#BFDBFE] dark:border-[#3B82F6]/30 text-[#475569] dark:text-[#CBD5E1]'
-                            : 'bg-white dark:bg-[#1E293B] border-[#F1F5F9] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC]'
+                            ? 'bg-[#718653]/14 dark:bg-[#B7C77A]/14 border-[#718653]/30 dark:border-[#B7C77A]/30 text-[#3E5343] dark:text-[#D7D2C2]'
+                            : 'bg-white dark:bg-[#1A291E] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5]'
                         }`}
                       >
                         <span
                           className={`w-6 h-6 rounded-lg text-xs font-black flex items-center justify-center shrink-0 mt-0.5 tabular-nums ${
                             hecho
-                              ? 'bg-[#2563EB] text-white'
-                              : 'bg-[#2563EB] dark:bg-[#3B82F6] text-white'
+                              ? 'bg-[#718653] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14]'
+                              : 'bg-[#173F46] dark:bg-[#2F4736] text-[#F5F1E5]'
                           }`}
                         >
-                          {hecho ? <Check className="w-3.5 h-3.5" /> : idx + 1}
+                          {hecho ? <IconCheck className="w-3.5 h-3.5 amano-icon-on-accent" /> : idx + 1}
                         </span>
                         <span className={`leading-relaxed ${hecho ? 'line-through opacity-75' : ''}`}>
                           {paso}
@@ -1809,9 +1817,9 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                 cerrarReceta();
                 mostrarAviso(`Ingredientes de «${recetaDetalle.nombre}» agregados a tu Lista de Compras.`);
               }}
-              className="w-full min-h-[48px] rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white font-black text-sm flex items-center justify-center gap-2"
+              className={`${AMANO_BTN_PRIMARY} w-full min-h-[48px]`}
             >
-              <ShoppingBasket className="w-4 h-4" />
+              <IconListaCompras className="w-4 h-4 amano-icon-on-accent" />
               <span>Enviar ingredientes a Lista de Compras</span>
             </button>
           </div>

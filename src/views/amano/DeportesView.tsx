@@ -8,21 +8,34 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Activity,
-  Dumbbell,
-  Flag,
-  Flame,
-  Pause,
-  Play,
-  RefreshCw,
-  RotateCcw,
-  Star,
-  Timer,
-  Trophy,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
-import { EmptyState, FeedbackNotice, PageHeader, SkeletonCardGrid } from '../../components/ui/DesignSystem';
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  AMANO_SUBCARD_CLASS,
+  EmptyState,
+  FeedbackNotice,
+  PageHeader,
+  SkeletonCardGrid,
+} from '../../components/ui/DesignSystem';
+import {
+  IconBaloncesto,
+  IconBandera,
+  IconBeisbol,
+  IconCargando,
+  IconCompeticiones,
+  IconDeportes,
+  IconFavoritos,
+  IconFutbol,
+  IconHiit,
+  IconPausa,
+  IconPlay,
+  IconRecientes,
+  IconReiniciar,
+  IconRitmo,
+  IconSilencio,
+  IconVolumen,
+} from '../../components/brand/AManoIcons';
 
 type TabDeportes = 'marcadores' | 'cronometro' | 'hiit' | 'ritmo';
 
@@ -149,32 +162,12 @@ function SportIcon({
   className?: string;
 }) {
   if (cat === 'Béisbol VE' || cat === 'Béisbol MLB') {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className={className} aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M6.5 6.8c2.2 2.4 2.2 8 0 10.4" />
-        <path d="M17.5 6.8c-2.2 2.4-2.2 8 0 10.4" />
-      </svg>
-    );
+    return <IconBeisbol className={className} />;
   }
   if (cat === 'Baloncesto') {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className={className} aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18" />
-        <path d="M12 3v18" />
-        <path d="M5.6 5.6c2.6 2.6 2.6 10.2 0 12.8" />
-        <path d="M18.4 5.6c-2.6 2.6-2.6 10.2 0 12.8" />
-      </svg>
-    );
+    return <IconBaloncesto className={className} />;
   }
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <polygon points="12 7.5 15.8 10.3 14.3 14.8 9.7 14.8 8.2 10.3" />
-      <path d="M12 3v4.5M20.5 9.2l-4.7 1.1M17.3 19.3l-3-4.5M6.7 19.3l3-4.5M3.5 9.2l4.7 1.1" />
-    </svg>
-  );
+  return <IconFutbol className={className} />;
 }
 
 const KEY_PARTIDOS_FIJADOS = 'amano_dep_fijados_v1';
@@ -514,9 +507,9 @@ export const DeportesView: React.FC = () => {
     label: string;
     icono: React.ComponentType<{ className?: string }>;
   }> = [
-    { id: 'cronometro', label: 'Cronómetro', icono: Timer },
-    { id: 'hiit', label: 'HIIT / Tabata', icono: Flame },
-    { id: 'ritmo', label: 'Ritmo Running', icono: Activity },
+    { id: 'cronometro', label: 'Cronómetro', icono: IconRecientes },
+    { id: 'hiit', label: 'HIIT / Tabata', icono: IconHiit },
+    { id: 'ritmo', label: 'Ritmo Running', icono: IconRitmo },
   ];
 
   const ligaSeleccionadaMeta = useMemo(
@@ -544,11 +537,11 @@ export const DeportesView: React.FC = () => {
             onClick={() => setTab('marcadores')}
             className={`min-h-[46px] px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 border ${
               tab === 'marcadores'
-                ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white border-[#2563EB] dark:border-[#3B82F6]'
-                : 'bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB]'
+                ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent shadow-xs'
+                : 'bg-white dark:bg-[#1A291E] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
             }`}
           >
-            <Trophy className="w-4 h-4" />
+            <IconCompeticiones className="w-4 h-4" />
             <span>Marcadores en Vivo</span>
           </button>
 
@@ -559,11 +552,11 @@ export const DeportesView: React.FC = () => {
             }}
             className={`min-h-[46px] px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 border ${
               esEntrenamiento
-                ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white border-[#2563EB] dark:border-[#3B82F6]'
-                : 'bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB]'
+                ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent shadow-xs'
+                : 'bg-white dark:bg-[#1A291E] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
             }`}
           >
-            <Dumbbell className="w-4 h-4" />
+            <IconDeportes className="w-4 h-4" />
             <span>Entrenamiento (Crono · HIIT · Ritmo)</span>
           </button>
         </div>
@@ -580,8 +573,8 @@ export const DeportesView: React.FC = () => {
                   onClick={() => setTab(st.id)}
                   className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
                     activo
-                      ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white border-[#2563EB]'
-                      : 'bg-[#F1F5F9] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F8FAFC] border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB]'
+                      ? 'bg-[#1F635C] dark:bg-[#86D1C8] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
+                      : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
                   }`}
                 >
                   <Icono className="w-3.5 h-3.5" />
@@ -596,7 +589,7 @@ export const DeportesView: React.FC = () => {
       {/* TAB 1: MARCADORES EN VIVO */}
       {tab === 'marcadores' && (
         <div className="space-y-4">
-          <div className="bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-4 space-y-3.5">
+          <div className={`${AMANO_CARD_CLASS} p-4 space-y-3.5`}>
             {/* Iconos de ligas ordenados: LVBP primero, luego deportes en acción, receso al final */}
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
               {ligasOrdenadas.map((l) => {
@@ -608,20 +601,20 @@ export const DeportesView: React.FC = () => {
                     onClick={() => setLigaActiva(l.id)}
                     className={`min-h-[76px] p-2.5 rounded-2xl border transition flex flex-col items-center justify-center text-center gap-1 ${
                       activa
-                        ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white border-transparent shadow-xs'
+                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent shadow-xs'
                         : l.enTemporada
-                        ? 'bg-[#F1F5F9] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F8FAFC] border-[#E2E8F0] dark:border-[#334155] hover:border-[#2563EB]'
-                        : 'bg-transparent text-[#475569]/70 dark:text-[#B6C3B3]/60 border-[#E2E8F0]/75 dark:border-[#334155]/70 hover:border-[#2563EB]'
+                        ? 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                        : 'bg-transparent text-[#5C6E5F]/75 dark:text-[#A3B09A]/60 border-[#E2DDD0]/70 dark:border-[#2F4736]/70 hover:border-[#718653]'
                     }`}
                   >
                     <SportIcon
                       cat={l.cat}
                       className={`w-5 h-5 ${
                         activa
-                          ? 'text-[#60A5FA] dark:text-white'
+                          ? 'text-[#B7C77A] dark:text-[#173F46]'
                           : l.enTemporada
-                          ? 'text-[#2563EB] dark:text-[#60A5FA]'
-                          : 'text-[#475569]/50 dark:text-[#B6C3B3]/50'
+                          ? 'text-[#1F635C] dark:text-[#86D1C8]'
+                          : 'text-[#5C6E5F]/55 dark:text-[#A3B09A]/50'
                       }`}
                     />
                     <span className="text-xs font-black leading-tight truncate max-w-full">
@@ -630,10 +623,10 @@ export const DeportesView: React.FC = () => {
                     <span
                       className={`text-[10px] font-bold leading-none ${
                         activa
-                          ? 'text-[#60A5FA] dark:text-[#0F172A]'
+                          ? 'text-[#B7C77A] dark:text-[#173F46]'
                           : l.enTemporada
-                          ? 'text-[#2563EB] dark:text-[#60A5FA]'
-                          : 'text-[#475569]/65 dark:text-[#B6C3B3]/55'
+                          ? 'text-[#19534D] dark:text-[#86D1C8]'
+                          : 'text-[#5C6E5F]/70 dark:text-[#A3B09A]/55'
                       }`}
                     >
                       {l.enTemporada ? l.sub : 'Receso'}
@@ -643,15 +636,15 @@ export const DeportesView: React.FC = () => {
               })}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F1F5F9] dark:border-[#334155]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
               {actualizadoEn ? (
-                <p className="text-[11px] text-[#475569] dark:text-[#CBD5E1] tabular-nums">
+                <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
                   {fuenteActiva} ·{' '}
                   {new Date(actualizadoEn).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' })}
                   {usandoRespaldoLocal ? ' (caché local)' : ''}
                 </p>
               ) : (
-                <span className="text-[11px] text-[#475569] dark:text-[#CBD5E1]">
+                <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                   Ordenado automáticamente por temporada activa
                 </span>
               )}
@@ -668,8 +661,8 @@ export const DeportesView: React.FC = () => {
                     onClick={() => setOffsetDia(d.offset)}
                     className={`min-h-[38px] px-3 py-1 rounded-xl text-xs font-bold border transition ${
                       offsetDia === d.offset
-                        ? 'bg-[#2563EB] text-white border-[#2563EB]'
-                        : 'bg-transparent text-[#475569] dark:text-[#CBD5E1] border-[#E2E8F0] dark:border-[#334155]'
+                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
+                        : 'bg-transparent text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736]'
                     }`}
                   >
                     {d.label}
@@ -680,8 +673,8 @@ export const DeportesView: React.FC = () => {
                   onClick={() => setAutoActualizar((a) => !a)}
                   className={`min-h-[38px] px-2.5 rounded-xl text-xs font-bold border transition ${
                     autoActualizar
-                      ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white border-transparent'
-                      : 'bg-transparent text-[#475569] dark:text-[#CBD5E1] border-[#E2E8F0] dark:border-[#334155]'
+                      ? 'bg-[#718653] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
+                      : 'bg-transparent text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736]'
                   }`}
                   title="Actualizar marcadores automáticamente cada 60 segundos"
                 >
@@ -691,10 +684,10 @@ export const DeportesView: React.FC = () => {
                   type="button"
                   onClick={() => cargarMarcadores(ligaActiva, offsetDia)}
                   disabled={cargando}
-                  className="min-h-[38px] min-w-[38px] rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC] flex items-center justify-center hover:border-[#2563EB] transition"
+                  className="min-h-[38px] min-w-[38px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] flex items-center justify-center hover:border-[#718653] dark:hover:border-[#B7C77A] transition"
                   aria-label="Actualizar marcadores"
                 >
-                  <RefreshCw className={`w-4 h-4 ${cargando ? 'animate-spin' : ''}`} />
+                  <IconCargando className={`w-4 h-4 ${cargando ? 'animate-spin' : ''}`} />
                 </button>
               </div>
             </div>
@@ -715,6 +708,7 @@ export const DeportesView: React.FC = () => {
             <SkeletonCardGrid count={6} columns={2} />
           ) : eventosOrdenados.length === 0 ? (
             <EmptyState
+              icono={IconCompeticiones}
               titulo="Sin partidos programados para esta fecha"
               descripcion="No hay encuentros registrados en esta liga para el día seleccionado. Prueba cambiando a Ayer, Mañana o elige otra liga activa."
               etiquetaAccion={ligaActiva === 'lvbp' ? 'Ver LVBP ayer' : 'Ver LVBP hoy'}
@@ -734,27 +728,27 @@ export const DeportesView: React.FC = () => {
                 return (
                   <article
                     key={ev.id}
-                    className={`bg-white dark:bg-[#1E293B] rounded-2xl border p-4 space-y-3 transition ${
+                    className={`bg-white dark:bg-[#1A291E] rounded-2xl border p-4 space-y-3 transition shadow-xs ${
                       fijado
-                        ? 'border-[#2563EB] dark:border-[#60A5FA]'
-                        : 'border-[#E2E8F0] dark:border-[#334155]'
+                        ? 'border-[#173F46] dark:border-[#B7C77A]'
+                        : 'border-[#E2DDD0] dark:border-[#2F4736]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span
                         className={`font-bold ${
                           ev.estado === 'en_vivo'
-                            ? 'text-rose-600 dark:text-rose-400'
+                            ? 'text-[#8A2F28] dark:text-[#EB8B83]'
                             : ev.estado === 'finalizado'
-                            ? 'text-[#2563EB] dark:text-[#60A5FA]'
-                            : 'text-[#2563EB] dark:text-[#B6C3B3]'
+                            ? 'text-[#173F46] dark:text-[#B7C77A]'
+                            : 'text-[#5C6E5F] dark:text-[#A3B09A]'
                         }`}
                       >
                         {ev.estado === 'en_vivo' ? 'EN VIVO · ' : ''}
                         {ev.estadoTexto}
                       </span>
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="text-[11px] text-[#475569] dark:text-[#CBD5E1] truncate max-w-[150px]">
+                        <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] truncate max-w-[150px]">
                           {ev.estadio || ev.ligaNombre}
                         </span>
                         <button
@@ -762,13 +756,13 @@ export const DeportesView: React.FC = () => {
                           onClick={() => toggleFijarPartido(ev.id)}
                           className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition ${
                             fijado
-                              ? 'text-[#2563EB] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#3B82F6]/16'
-                              : 'text-[#475569]/45 dark:text-[#B6C3B3]/45 hover:text-[#2563EB]'
+                              ? 'text-[#8B600D] dark:text-[#E8C568] bg-[#B5821C]/15'
+                              : 'text-[#5C6E5F]/55 dark:text-[#A3B09A]/50 hover:text-[#173F46] dark:hover:text-[#B7C77A]'
                           }`}
                           aria-label={fijado ? 'Quitar partido fijado' : 'Fijar partido arriba'}
                           title={fijado ? 'Partido fijado' : 'Fijar partido arriba'}
                         >
-                          <Star className={`w-3.5 h-3.5 ${fijado ? 'fill-current' : ''}`} />
+                          <IconFavoritos className="w-3.5 h-3.5" filled={fijado} />
                         </button>
                       </div>
                     </div>
@@ -785,7 +779,7 @@ export const DeportesView: React.FC = () => {
                                 loading="lazy"
                               />
                             ) : (
-                              <div className="w-7 h-7 rounded-lg bg-[#0F172A] dark:bg-[#1E293B] text-[#60A5FA] text-[10px] font-black flex items-center justify-center shrink-0">
+                              <div className="w-7 h-7 rounded-lg bg-[#263B2B] dark:bg-[#111B14] text-[#B7C77A] text-[10px] font-black flex items-center justify-center shrink-0">
                                 {eq.sigla.slice(0, 3)}
                               </div>
                             )}
@@ -793,14 +787,14 @@ export const DeportesView: React.FC = () => {
                               <div
                                 className={`text-sm truncate ${
                                   eq.ganador
-                                    ? 'font-black text-[#0F172A] dark:text-[#F8FAFC]'
-                                    : 'font-bold text-[#0F172A]/85 dark:text-[#F8FAFC]/90'
+                                    ? 'font-black text-[#263B2B] dark:text-[#F5F1E5]'
+                                    : 'font-bold text-[#3E5343] dark:text-[#D7D2C2]'
                                 }`}
                               >
                                 {eq.nombre}
                               </div>
                               {eq.record && (
-                                <div className="text-[11px] text-[#475569] dark:text-[#CBD5E1] tabular-nums">
+                                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
                                   {eq.record}
                                 </div>
                               )}
@@ -809,8 +803,8 @@ export const DeportesView: React.FC = () => {
                           <span
                             className={`text-xl tabular-nums shrink-0 ${
                               eq.ganador
-                                ? 'font-black text-[#2563EB] dark:text-[#60A5FA]'
-                                : 'font-bold text-[#475569] dark:text-[#CBD5E1]'
+                                ? 'font-black text-[#173F46] dark:text-[#B7C77A]'
+                                : 'font-bold text-[#5C6E5F] dark:text-[#A3B09A]'
                             }`}
                           >
                             {ev.estado === 'programado' ? '—' : eq.marcador}
@@ -828,12 +822,12 @@ export const DeportesView: React.FC = () => {
 
       {/* TAB 2: CRONÓMETRO DEPORTIVO */}
       {tab === 'cronometro' && (
-        <div className="bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-6 space-y-6">
-          <div className="text-center space-y-2 py-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]">
+        <div className={`${AMANO_CARD_CLASS} p-6 space-y-6`}>
+          <div className="text-center space-y-2 py-4 rounded-2xl bg-[#263B2B] dark:bg-[#111B14] text-[#F5F1E5] border border-[#2F4736]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#B7C77A]">
               Tiempo transcurrido
             </p>
-            <div className="text-5xl sm:text-6xl font-black text-[#0F172A] dark:text-[#F8FAFC] tabular-nums tracking-tight">
+            <div className="text-5xl sm:text-6xl font-black tabular-nums tracking-tight">
               {formatearMs(cronoMs)}
             </div>
           </div>
@@ -842,9 +836,9 @@ export const DeportesView: React.FC = () => {
             <button
               type="button"
               onClick={toggleCrono}
-              className="min-h-[48px] px-6 py-3 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white font-black text-sm flex items-center gap-2 hover:bg-[#1D4ED8] dark:hover:bg-[#2563EB] transition active:scale-[0.98]"
+              className="min-h-[48px] px-6 py-3 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] font-black text-sm flex items-center gap-2 hover:opacity-92 transition active:scale-[0.98]"
             >
-              {cronoCorriendo ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              {cronoCorriendo ? <IconPausa className="w-4 h-4 amano-icon-on-accent" /> : <IconPlay className="w-4 h-4 amano-icon-on-accent" />}
               <span>{cronoCorriendo ? 'Pausar' : cronoMs > 0 ? 'Reanudar' : 'Iniciar'}</span>
             </button>
 
@@ -852,36 +846,36 @@ export const DeportesView: React.FC = () => {
               type="button"
               onClick={registrarVuelta}
               disabled={!cronoCorriendo && cronoMs === 0}
-              className="min-h-[48px] px-5 py-3 rounded-xl bg-[#2563EB] text-white font-bold text-sm flex items-center gap-2 disabled:opacity-40 transition"
+              className="min-h-[48px] px-5 py-3 rounded-xl bg-[#718653] text-[#F5F1E5] font-bold text-sm flex items-center gap-2 disabled:opacity-40 transition"
             >
-              <Flag className="w-4 h-4" />
+              <IconBandera className="w-4 h-4 amano-icon-on-accent" />
               <span>Vuelta</span>
             </button>
 
             <button
               type="button"
               onClick={reiniciarCrono}
-              className="min-h-[48px] px-5 py-3 rounded-xl border border-[#E2E8F0] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC] font-bold text-sm flex items-center gap-2 hover:border-[#2563EB] transition"
+              className={AMANO_BTN_SECONDARY}
             >
-              <RotateCcw className="w-4 h-4" />
+              <IconReiniciar className="w-4 h-4" />
               <span>Reiniciar</span>
             </button>
           </div>
 
           {vueltas.length > 0 && (
-            <div className="pt-4 border-t border-[#E2E8F0] dark:border-[#334155]">
-              <h3 className="text-xs font-bold text-[#475569] dark:text-[#CBD5E1] mb-2">
+            <div className="pt-4 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+              <h3 className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A] mb-2">
                 Registro de vueltas ({vueltas.length})
               </h3>
-              <div className="divide-y divide-[#F1F5F9] dark:divide-[#334155] max-h-64 overflow-y-auto">
+              <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] max-h-64 overflow-y-auto">
                 {vueltas.map((v) => (
                   <div
                     key={v.num}
                     className="py-2.5 flex items-center justify-between text-sm tabular-nums"
                   >
-                    <span className="font-bold text-[#2563EB] dark:text-[#60A5FA]">Vuelta #{v.num}</span>
-                    <span className="text-[#475569] dark:text-[#CBD5E1]">+{formatearMs(v.parcialMs)}</span>
-                    <span className="font-black text-[#0F172A] dark:text-[#F8FAFC]">
+                    <span className="font-bold text-[#173F46] dark:text-[#B7C77A]">Vuelta #{v.num}</span>
+                    <span className="text-[#5C6E5F] dark:text-[#A3B09A]">+{formatearMs(v.parcialMs)}</span>
+                    <span className="font-black text-[#263B2B] dark:text-[#F5F1E5]">
                       {formatearMs(v.totalMs)}
                     </span>
                   </div>
@@ -895,15 +889,15 @@ export const DeportesView: React.FC = () => {
       {/* TAB 3: HIIT / TABATA */}
       {tab === 'hiit' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div className="lg:col-span-7 bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-6 flex flex-col justify-between space-y-5">
+          <div className={`lg:col-span-7 ${AMANO_CARD_CLASS} p-6 flex flex-col justify-between space-y-5`}>
             <div className="flex items-center justify-between">
               <span
                 className={`text-xs font-black uppercase tracking-wider ${
                   hiitFase === 'trabajo'
-                    ? 'text-[#2563EB] dark:text-[#60A5FA]'
+                    ? 'text-[#173F46] dark:text-[#B7C77A]'
                     : hiitFase === 'descanso'
-                    ? 'text-[#2563EB] dark:text-[#86C4CE]'
-                    : 'text-[#475569] dark:text-[#CBD5E1]'
+                    ? 'text-[#1F635C] dark:text-[#86D1C8]'
+                    : 'text-[#5C6E5F] dark:text-[#A3B09A]'
                 }`}
               >
                 {hiitFase === 'trabajo'
@@ -917,27 +911,27 @@ export const DeportesView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setHiitSonido((s) => !s)}
-                className="min-h-[38px] px-3 rounded-xl border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold flex items-center gap-1.5 text-[#0F172A] dark:text-[#F8FAFC]"
+                className="min-h-[38px] px-3 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-xs font-bold flex items-center gap-1.5 text-[#263B2B] dark:text-[#F5F1E5]"
               >
-                {hiitSonido ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                {hiitSonido ? <IconVolumen className="w-4 h-4" /> : <IconSilencio className="w-4 h-4" />}
                 <span>{hiitSonido ? 'Sonido' : 'Silencio'}</span>
               </button>
             </div>
 
             <div className="text-center py-4 space-y-1">
-              <div className="text-6xl sm:text-7xl font-black text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
+              <div className="text-6xl sm:text-7xl font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
                 {String(hiitRestante).padStart(2, '0')}s
               </div>
-              <p className="text-sm font-bold text-[#475569] dark:text-[#CBD5E1] tabular-nums">
+              <p className="text-sm font-bold text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
                 Ronda {hiitRondaActual} de {hiitRondas}
               </p>
             </div>
 
             {/* Barra de progreso del intervalo actual */}
-            <div className="h-2.5 w-full rounded-full bg-[#E2E8F0] dark:bg-[#334155] overflow-hidden">
+            <div className="h-2.5 w-full rounded-full bg-[#F5F1E5] dark:bg-[#213326] overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 ${
-                  hiitFase === 'descanso' ? 'bg-[#2563EB]' : 'bg-[#2563EB] dark:bg-[#3B82F6]'
+                  hiitFase === 'descanso' ? 'bg-[#1F635C] dark:bg-[#86D1C8]' : 'bg-[#718653] dark:bg-[#B7C77A]'
                 }`}
                 style={{
                   width: `${
@@ -961,18 +955,18 @@ export const DeportesView: React.FC = () => {
                 <button
                   type="button"
                   onClick={iniciarHiit}
-                  className="min-h-[48px] px-6 py-3 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white font-black text-sm flex items-center gap-2"
+                  className={AMANO_BTN_PRIMARY}
                 >
-                  <Play className="w-4 h-4" />
+                  <IconPlay className="w-4 h-4 amano-icon-on-accent" />
                   <span>{hiitFase === 'listo' || hiitFase === 'fin' ? 'Iniciar rutina' : 'Continuar'}</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => setHiitActivo(false)}
-                  className="min-h-[48px] px-6 py-3 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white font-black text-sm flex items-center gap-2"
+                  className={AMANO_BTN_PRIMARY}
                 >
-                  <Pause className="w-4 h-4" />
+                  <IconPausa className="w-4 h-4 amano-icon-on-accent" />
                   <span>Pausar</span>
                 </button>
               )}
@@ -980,16 +974,16 @@ export const DeportesView: React.FC = () => {
               <button
                 type="button"
                 onClick={reiniciarHiit}
-                className="min-h-[48px] px-5 py-3 rounded-xl border border-[#E2E8F0] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC] font-bold text-sm flex items-center gap-2"
+                className={AMANO_BTN_SECONDARY}
               >
-                <RotateCcw className="w-4 h-4" />
+                <IconReiniciar className="w-4 h-4" />
                 <span>Reiniciar</span>
               </button>
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-5 space-y-4">
-            <h3 className="text-sm font-black text-[#0F172A] dark:text-[#F8FAFC]">
+          <div className={`lg:col-span-5 ${AMANO_CARD_CLASS} p-5 space-y-4`}>
+            <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Ajustes rápidos y personalizados
             </h3>
 
@@ -997,21 +991,21 @@ export const DeportesView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => aplicarPresetHiit(20, 10, 8)}
-                className="min-h-[44px] p-2 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#2563EB]"
+                className="min-h-[44px] p-2 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A]"
               >
                 Tabata 20/10
               </button>
               <button
                 type="button"
                 onClick={() => aplicarPresetHiit(40, 20, 6)}
-                className="min-h-[44px] p-2 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#2563EB]"
+                className="min-h-[44px] p-2 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A]"
               >
                 HIIT 40/20
               </button>
               <button
                 type="button"
                 onClick={() => aplicarPresetHiit(50, 10, 10)}
-                className="min-h-[44px] p-2 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#2563EB]"
+                className="min-h-[44px] p-2 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A]"
               >
                 EMOM 50/10
               </button>
@@ -1024,7 +1018,7 @@ export const DeportesView: React.FC = () => {
                 { label: 'Rondas totales', val: hiitRondas, set: setHiitRondas },
               ].map((ctrl) => (
                 <label key={ctrl.label} className="block space-y-1">
-                  <span className="text-xs font-bold text-[#475569] dark:text-[#CBD5E1]">{ctrl.label}</span>
+                  <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">{ctrl.label}</span>
                   <input
                     type="number"
                     min={1}
@@ -1032,7 +1026,7 @@ export const DeportesView: React.FC = () => {
                     disabled={hiitActivo}
                     value={ctrl.val}
                     onChange={(e) => ctrl.set(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                    className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums"
+                    className={`${AMANO_INPUT_CLASS} font-bold tabular-nums`}
                   />
                 </label>
               ))}
@@ -1044,8 +1038,8 @@ export const DeportesView: React.FC = () => {
       {/* TAB 4: CALCULADORA DE RITMO RUNNING */}
       {tab === 'ritmo' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div className="lg:col-span-6 bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-5 space-y-4">
-            <h3 className="text-sm font-black text-[#0F172A] dark:text-[#F8FAFC]">
+          <div className={`lg:col-span-6 ${AMANO_CARD_CLASS} p-5 space-y-4`}>
+            <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Distancia y tiempo objetivo
             </h3>
 
@@ -1062,8 +1056,8 @@ export const DeportesView: React.FC = () => {
                   onClick={() => setDistanciaKm(p.val)}
                   className={`min-h-[38px] px-3 rounded-xl text-xs font-bold border ${
                     distanciaKm === p.val
-                      ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white border-transparent'
-                      : 'bg-[#F1F5F9] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F8FAFC] border-[#E2E8F0] dark:border-[#334155]'
+                      ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
+                      : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736]'
                   }`}
                 >
                   {p.label}
@@ -1072,14 +1066,14 @@ export const DeportesView: React.FC = () => {
             </div>
 
             <label className="block space-y-1">
-              <span className="text-xs font-bold text-[#475569] dark:text-[#CBD5E1]">Distancia (km)</span>
+              <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Distancia (km)</span>
               <input
                 type="number"
                 step="0.1"
                 min="0.1"
                 value={distanciaKm}
                 onChange={(e) => setDistanciaKm(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums"
+                className={`${AMANO_INPUT_CLASS} font-bold tabular-nums`}
               />
             </label>
 
@@ -1090,52 +1084,52 @@ export const DeportesView: React.FC = () => {
                 { label: 'Segundos', val: segundos, set: setSegundos },
               ].map((t) => (
                 <label key={t.label} className="block space-y-1">
-                  <span className="text-xs font-bold text-[#475569] dark:text-[#CBD5E1]">{t.label}</span>
+                  <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">{t.label}</span>
                   <input
                     type="number"
                     min="0"
                     value={t.val}
                     onChange={(e) => t.set(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums"
+                    className={`${AMANO_INPUT_CLASS} font-bold tabular-nums`}
                   />
                 </label>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-6 bg-white dark:bg-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-5 space-y-4">
-            <h3 className="text-sm font-black text-[#0F172A] dark:text-[#F8FAFC]">
+          <div className={`lg:col-span-6 ${AMANO_CARD_CLASS} p-5 space-y-4`}>
+            <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Ritmo y tiempos proyectados
             </h3>
 
             {calculoRitmo ? (
               <>
                 <div className="grid grid-cols-3 gap-2.5">
-                  <div className="p-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A]">
-                    <div className="text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1]">Pace / km</div>
-                    <div className="text-xl font-black text-[#2563EB] dark:text-[#60A5FA] tabular-nums mt-0.5">
+                  <div className={`p-3 ${AMANO_SUBCARD_CLASS}`}>
+                    <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Pace / km</div>
+                    <div className="text-xl font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums mt-0.5">
                       {formatearRitmo(calculoRitmo.segPorKm)}
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A]">
-                    <div className="text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1]">Pace / mi</div>
-                    <div className="text-xl font-black text-[#0F172A] dark:text-[#F8FAFC] tabular-nums mt-0.5">
+                  <div className={`p-3 ${AMANO_SUBCARD_CLASS}`}>
+                    <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Pace / mi</div>
+                    <div className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums mt-0.5">
                       {formatearRitmo(calculoRitmo.segPorMilla)}
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#F1F5F9] dark:bg-[#0F172A]">
-                    <div className="text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1]">Velocidad</div>
-                    <div className="text-xl font-black text-[#2563EB] dark:text-[#86C4CE] tabular-nums mt-0.5">
+                  <div className={`p-3 ${AMANO_SUBCARD_CLASS}`}>
+                    <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Velocidad</div>
+                    <div className="text-xl font-black text-[#19534D] dark:text-[#86D1C8] tabular-nums mt-0.5">
                       {calculoRitmo.kmPorHora.toFixed(1)} km/h
                     </div>
                   </div>
                 </div>
 
-                <div className="divide-y divide-[#F1F5F9] dark:divide-[#334155]">
+                <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
                   {calculoRitmo.proyecciones.map((p) => (
                     <div key={p.label} className="py-2.5 flex items-center justify-between text-sm">
-                      <span className="font-bold text-[#475569] dark:text-[#CBD5E1]">{p.label}</span>
-                      <span className="font-black text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
+                      <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">{p.label}</span>
+                      <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
                         {p.tiempo}
                       </span>
                     </div>
@@ -1143,7 +1137,7 @@ export const DeportesView: React.FC = () => {
                 </div>
               </>
             ) : (
-              <p className="text-xs text-[#475569] dark:text-[#CBD5E1]">
+              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                 Ingresa una distancia y tiempo mayores a cero para ver tu ritmo.
               </p>
             )}

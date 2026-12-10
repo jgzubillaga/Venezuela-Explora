@@ -3,18 +3,21 @@
 
 @layer base {
   :root {
-    /* Paleta Oficial A MANO — Grafito & Cobalto (Modo Claro por defecto) */
-    --bg-app: #F8FAFC;
+    /* Paleta Oficial A MANO — Blanco Puro, Marfil, Bosque, Oliva & Azul Petróleo (Modo Claro) */
+    --bg-app: #FFFFFF;
     --bg-card: #FFFFFF;
-    --bg-subtle: #F1F5F9;
-    --border-default: #E2E8F0;
-    --border-hover: #93C5FD;
-    --text-primary: #0F172A;
-    --text-secondary: #475569;
-    --text-muted: #64748B;
-    --accent-primary: #2563EB;
-    --accent-hover: #1D4ED8;
-    --accent-soft: #EFF6FF;
+    --bg-subtle: #F5F1E5;
+    --border-default: #E2DDD0;
+    --border-hover: #718653;
+    --text-primary: #263B2B;
+    --text-secondary: #3E5343;
+    --text-muted: #5C6E5F;
+    --accent-primary: #173F46;
+    --accent-hover: #263B2B;
+    --accent-olive: #718653;
+    --accent-lime: #B7C77A;
+    --accent-soft: rgba(113, 134, 83, 0.14);
+    --amano-icon-secondary: #718653;
 
     /* Tokens Semánticos compatibles */
     --amano-bg: var(--bg-app);
@@ -30,10 +33,10 @@
     --font-body: 'Overlock', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
     /* Compatibilidad para sub-vistas integradas */
-    --vzla-blue: #2563EB;
-    --vzla-blue-light: #1D4ED8;
-    --vzla-yellow: #EAB308;
-    --vzla-red: #EF4444;
+    --vzla-blue: #173F46;
+    --vzla-blue-light: #718653;
+    --vzla-yellow: #B7C77A;
+    --vzla-red: #9E3B33;
     --vzla-bg: var(--bg-app);
     --vzla-surface: var(--bg-card);
     --vzla-text: var(--text-primary);
@@ -42,18 +45,21 @@
   }
 
   .dark {
-    /* Paleta Oficial A MANO — Grafito & Cobalto (Modo Oscuro) */
-    --bg-app: #0B1120;
-    --bg-card: #1E293B;
-    --bg-subtle: #0F172A;
-    --border-default: #334155;
-    --border-hover: #60A5FA;
-    --text-primary: #F8FAFC;
-    --text-secondary: #CBD5E1;
-    --text-muted: #94A3B8;
-    --accent-primary: #3B82F6;
-    --accent-hover: #2563EB;
-    --accent-soft: rgba(59, 130, 246, 0.16);
+    /* Paleta Oficial A MANO — Verde Bosque Profundo & Marfil (Modo Oscuro intacto) */
+    --bg-app: #111B14;
+    --bg-card: #1A291E;
+    --bg-subtle: #213326;
+    --border-default: #2F4736;
+    --border-hover: #B7C77A;
+    --text-primary: #F5F1E5;
+    --text-secondary: #D7D2C2;
+    --text-muted: #A3B09A;
+    --accent-primary: #B7C77A;
+    --accent-hover: #C8D78F;
+    --accent-olive: #718653;
+    --accent-lime: #B7C77A;
+    --accent-soft: rgba(183, 199, 122, 0.16);
+    --amano-icon-secondary: #B7C77A;
 
     --amano-bg: var(--bg-app);
     --amano-surface: var(--bg-card);
@@ -87,6 +93,13 @@
     text-rendering: optimizeLegibility;
   }
 
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-body);
+  }
+
   h1,
   h2,
   h3,
@@ -104,7 +117,7 @@
     }
   }
 
-  /* Accesibilidad: foco visible claro en Azul Cobalto */
+  /* Accesibilidad: foco visible claro en Azul Petróleo / Verde Claro */
   *:focus-visible {
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
@@ -116,71 +129,25 @@
   select,
   input,
   textarea {
-    -webkit-tap-highlight-color: rgba(37, 99, 235, 0.14);
+    -webkit-tap-highlight-color: rgba(113, 134, 83, 0.18);
   }
 }
 
 /* Clases tipográficas unificadas en Overlock */
-.font-marmelad,
-.font-voltaire,
 .font-overlock,
 .font-body {
   font-family: var(--font-display);
 }
 
-/* Adaptación limpia en modo oscuro (Grafito & Cobalto) para sub-vistas integradas */
-.dark .amano-legacy-view .bg-white {
-  background-color: #1E293B;
+/* Control de segundo tono para iconografía propia A MANO */
+.amano-icon-on-accent {
+  --amano-icon-secondary: #B7C77A;
 }
-.dark .amano-legacy-view .bg-slate-50,
-.dark .amano-legacy-view .bg-slate-50\/70,
-.dark .amano-legacy-view .bg-slate-50\/80,
-.dark .amano-legacy-view .bg-\[\#F6F8FB\],
-.dark .amano-legacy-view .bg-\[\#F5F8FC\] {
-  background-color: #0F172A;
+.dark .amano-icon-on-accent {
+  --amano-icon-secondary: #263B2B;
 }
-.dark .amano-legacy-view .bg-slate-100 {
-  background-color: #162033;
-}
-.dark .amano-legacy-view .border-slate-200,
-.dark .amano-legacy-view .border-slate-200\/90,
-.dark .amano-legacy-view .border-slate-200\/80,
-.dark .amano-legacy-view .border-slate-100,
-.dark .amano-legacy-view .border-slate-300 {
-  border-color: #334155;
-}
-.dark .amano-legacy-view .text-slate-900,
-.dark .amano-legacy-view .text-slate-800,
-.dark .amano-legacy-view .text-\[\#17243A\],
-.dark .amano-legacy-view .text-\[\#00277A\] {
-  color: #F8FAFC;
-}
-.dark .amano-legacy-view .text-slate-700,
-.dark .amano-legacy-view .text-slate-600 {
-  color: #CBD5E1;
-}
-.dark .amano-legacy-view .text-slate-500,
-.dark .amano-legacy-view .text-slate-400 {
-  color: #94A3B8;
-}
-.dark .amano-legacy-view .text-\[\#0050B8\] {
-  color: #60A5FA;
-}
-.dark .amano-legacy-view .bg-blue-50,
-.dark .amano-legacy-view .bg-blue-50\/80,
-.dark .amano-legacy-view .bg-blue-50\/70,
-.dark .amano-legacy-view .bg-blue-50\/50 {
-  background-color: rgba(59, 130, 246, 0.16);
-}
-.dark .amano-legacy-view .bg-\[\#00277A\] {
-  background-color: #2563EB;
-}
-.dark .amano-legacy-view input,
-.dark .amano-legacy-view select,
-.dark .amano-legacy-view textarea {
-  background-color: #0F172A;
-  color: #F8FAFC;
-  border-color: #334155;
+.amano-icon-mono {
+  --amano-icon-secondary: currentColor;
 }
 
 /* Soporte para áreas seguras en dispositivos móviles (iOS/Android PWA) */
@@ -347,15 +314,15 @@ button:not(:disabled):active {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #C7BFA9;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #718653;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #2F4736;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #718653;
 }

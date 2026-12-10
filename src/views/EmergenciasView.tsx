@@ -1,21 +1,31 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  PhoneCall,
-  MapPin,
-  ShieldAlert,
-  HeartPulse,
-  Flame,
-  Navigation,
-  Star,
-  AlertTriangle,
-  ExternalLink,
-  Loader2,
-  LocateFixed,
-  Car,
-  Zap,
-  CheckCircle2,
-} from 'lucide-react';
-import { PageHeader } from '../components/ui/DesignSystem';
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  AMANO_SUBCARD_CLASS,
+  EmptyState,
+  FeedbackNotice,
+  PageHeader,
+  SegmentedTabs,
+  SkeletonCardGrid,
+} from '../components/ui/DesignSystem';
+import {
+  IconAlerta,
+  IconCargando,
+  IconCheckCirculo,
+  IconDestello,
+  IconEmergencias,
+  IconEnlaceExterno,
+  IconEscudo,
+  IconFavoritos,
+  IconGps,
+  IconTelefono,
+  IconUbicacion,
+  IconUbicacionActual,
+  IconVehiculos,
+} from '../components/brand/AManoIcons';
 import { ESTADOS_VENEZUELA } from '../data/venezuelaData';
 import {
   LINEAS_EMERGENCIA_NACIONALES,
@@ -158,7 +168,6 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
         const { latitude, longitude } = pos.coords;
         setUbicacionGps({ lat: latitude, lng: longitude });
 
-        // Encontrar el estado más cercano según coordenadas oficiales
         let mejor = ESTADOS_VENEZUELA[0];
         let minDist = Infinity;
         for (const est of ESTADOS_VENEZUELA) {
@@ -182,17 +191,17 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
   const iconoCategoria = (cat: LineaEmergencia['categoria']) => {
     switch (cat) {
       case 'integral':
-        return ShieldAlert;
+        return IconEscudo;
       case 'medica':
-        return HeartPulse;
+        return IconEmergencias;
       case 'rescate':
-        return Flame;
+        return IconAlerta;
       case 'vial':
-        return Car;
+        return IconVehiculos;
       case 'servicios':
-        return Zap;
+        return IconDestello;
       default:
-        return PhoneCall;
+        return IconTelefono;
     }
   };
 
@@ -201,6 +210,7 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
       <PageHeader
         titulo="Emergencias y Auxilio Rápido"
         descripcion="Líneas nacionales de llamada directa en un toque, centros médicos y organismos de rescate cercanos por estado."
+        herramientaId="ubi-emergencias"
         accion={
           <button
             type="button"
@@ -213,14 +223,14 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
                 rutaHash: `#emergencias?estado=${estadoActual.id}`,
               })
             }
-            className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-semibold transition flex items-center gap-2 whitespace-nowrap shrink-0 ${
+            className={`min-h-[40px] px-3.5 py-2 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               guardado
-                ? 'bg-[#00277A] text-white border-[#00277A]'
-                : 'bg-white text-slate-700 border-slate-200 hover:border-[#00277A] hover:text-[#00277A]'
+                ? 'bg-[#B5821C]/15 border-[#B5821C]/40 text-[#8B600D] dark:text-[#E8C568]'
+                : 'bg-white dark:bg-[#1A291E] text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
             }`}
           >
-            <Star className={`w-4 h-4 ${guardado ? 'fill-[#F8D800] text-[#F8D800]' : ''}`} />
-            <span>{guardado ? 'Guardado en favoritos' : 'Guardar estado'}</span>
+            <IconFavoritos className="w-4 h-4 shrink-0" filled={guardado} />
+            <span>{guardado ? 'Estado guardado' : 'Guardar estado'}</span>
           </button>
         }
       />
@@ -234,31 +244,33 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
             <a
               key={linea.id}
               href={linea.telefonoHref}
-              className={`min-h-[84px] p-4 rounded-2xl border transition flex items-center justify-between gap-3 group ${
+              className={`min-h-[84px] p-4 rounded-2xl border transition flex items-center justify-between gap-3 group shadow-xs ${
                 esPrincipal
-                  ? 'bg-[#C80010] text-white border-[#C80010] hover:bg-[#A6000D]'
-                  : 'bg-white text-slate-900 border-slate-200 hover:border-[#00277A]'
+                  ? 'bg-[#9E3B33] dark:bg-[#8A2F28] text-[#F5F1E5] border-[#8A2F28] hover:opacity-95'
+                  : `${AMANO_CARD_CLASS} text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#9E3B33] dark:hover:border-[#EB8B83]`
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div
                   className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
-                    esPrincipal ? 'bg-white/15 text-white' : 'bg-red-50 text-[#C80010]'
+                    esPrincipal
+                      ? 'bg-[#F5F1E5]/15 text-[#F5F1E5]'
+                      : 'bg-[#9E3B33]/12 dark:bg-[#9E3B33]/25 text-[#9E3B33] dark:text-[#EB8B83]'
                   }`}
                 >
-                  <Icono className="w-5 h-5" />
+                  <Icono className={`w-5 h-5 ${esPrincipal ? 'amano-icon-on-accent' : ''}`} />
                 </div>
                 <div className="min-w-0">
                   <div
-                    className={`text-sm font-bold truncate ${
-                      esPrincipal ? 'text-white' : 'text-slate-900'
+                    className={`text-sm font-black truncate ${
+                      esPrincipal ? 'text-[#F5F1E5]' : 'text-[#263B2B] dark:text-[#F5F1E5]'
                     }`}
                   >
                     {linea.nombre}
                   </div>
                   <div
                     className={`text-xs truncate ${
-                      esPrincipal ? 'text-white/85' : 'text-slate-500'
+                      esPrincipal ? 'text-[#F5F1E5]/85' : 'text-[#5C6E5F] dark:text-[#A3B09A]'
                     }`}
                   >
                     {linea.disponibilidad}
@@ -267,15 +279,15 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
               </div>
               <div className="text-right shrink-0">
                 <div
-                  className={`font-mono tabular-nums text-base sm:text-lg font-bold ${
-                    esPrincipal ? 'text-[#F8D800]' : 'text-[#00277A]'
+                  className={`tabular-nums text-base sm:text-lg font-black ${
+                    esPrincipal ? 'text-[#E5B875]' : 'text-[#9E3B33] dark:text-[#EB8B83]'
                   }`}
                 >
                   {linea.telefono}
                 </div>
                 <span
-                  className={`text-[11px] font-medium ${
-                    esPrincipal ? 'text-white/90' : 'text-[#0050B8]'
+                  className={`text-[11px] font-bold ${
+                    esPrincipal ? 'text-[#F5F1E5]/90' : 'text-[#173F46] dark:text-[#9FD0D6]'
                   }`}
                 >
                   Llamar ahora
@@ -288,13 +300,13 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
 
       {/* Selector de Estado + GPS + Centros Cercanos Reales */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <section className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+        <section className={`lg:col-span-7 ${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="font-marmelad text-lg font-bold text-[#00277A]">
+              <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 Centros de salud y rescate cercanos
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                 {ubicacionGps
                   ? `Resultados ordenados por distancia real desde tu GPS · Estado ${estadoActual.nombre}`
                   : `Hospitales, ambulatorios, bomberos y cuerpos de seguridad en ${estadoActual.nombre}`}
@@ -305,28 +317,26 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
               type="button"
               onClick={handleDetectarUbicacion}
               disabled={buscandoGps}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#00277A] hover:bg-[#001D5C] text-white text-xs font-semibold transition flex items-center justify-center gap-2 whitespace-nowrap shrink-0 disabled:opacity-60"
+              className={`${AMANO_BTN_PRIMARY} whitespace-nowrap shrink-0`}
             >
               {buscandoGps ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <IconCargando className="w-4 h-4 animate-spin amano-icon-on-accent" />
               ) : (
-                <LocateFixed className="w-4 h-4 text-[#F8D800]" />
+                <IconGps className="w-4 h-4 amano-icon-on-accent" />
               )}
               <span>{ubicacionGps ? 'Actualizar GPS' : 'Detectar mi ubicación'}</span>
             </button>
           </div>
 
-          {errorGps && (
-            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0 text-amber-700" />
-              <span>{errorGps}</span>
-            </div>
-          )}
+          {errorGps && <FeedbackNotice tipo="alerta" texto={errorGps} onCerrar={() => setErrorGps(null)} />}
 
           {/* Controles de filtrado */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
             <div>
-              <label htmlFor="sel-estado-emerg" className="block text-xs font-semibold text-slate-700 mb-1">
+              <label
+                htmlFor="sel-estado-emerg"
+                className="block text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] mb-1"
+              >
                 Entidad federal
               </label>
               <select
@@ -336,7 +346,7 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
                   setEstadoId(e.target.value);
                   setUbicacionGps(null);
                 }}
-                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-slate-800 focus:border-[#00277A] focus:ring-2 focus:ring-[#00277A]/15"
+                className={AMANO_INPUT_CLASS}
               >
                 {ESTADOS_VENEZUELA.map((est) => (
                   <option key={est.id} value={est.id}>
@@ -347,70 +357,63 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
             </div>
 
             <div>
-              <span className="block text-xs font-semibold text-slate-700 mb-1">Tipo de centro</span>
-              <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl">
-                <button
-                  type="button"
-                  onClick={() => setFiltroCentro('salud')}
-                  className={`min-h-[38px] rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
-                    filtroCentro === 'salud'
-                      ? 'bg-white text-[#00277A] shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <HeartPulse className="w-3.5 h-3.5" />
-                  <span>Salud y hospitales</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFiltroCentro('seguridad')}
-                  className={`min-h-[38px] rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
-                    filtroCentro === 'seguridad'
-                      ? 'bg-white text-[#00277A] shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <ShieldAlert className="w-3.5 h-3.5" />
-                  <span>Bomberos y policía</span>
-                </button>
-              </div>
+              <span className="block text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] mb-1">
+                Tipo de centro
+              </span>
+              <SegmentedTabs
+                ariaLabel="Tipo de centro de emergencia"
+                activeId={filtroCentro}
+                onChange={setFiltroCentro}
+                items={[
+                  { id: 'salud', label: 'Salud y hospitales', icono: IconEmergencias },
+                  { id: 'seguridad', label: 'Bomberos y policía', icono: IconEscudo },
+                ]}
+              />
             </div>
           </div>
 
           {/* Ficha de referencia rápida del estado */}
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
-            <div className="font-semibold text-[#00277A]">
+          <div className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-2 text-xs`}>
+            <div className="font-black text-[#173F46] dark:text-[#B7C77A]">
               Referencia de auxilio · Estado {estadoActual.nombre}
             </div>
             {referenciaEstatal ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-700">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#3E5343] dark:text-[#D7D2C2]">
                 <div>
-                  <span className="text-slate-500 block">Red hospitalaria principal</span>
-                  <span className="font-medium text-slate-900">{referenciaEstatal.centroPrincipal}</span>
+                  <span className="text-[#5C6E5F] dark:text-[#A3B09A] block">Red hospitalaria principal</span>
+                  <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                    {referenciaEstatal.centroPrincipal}
+                  </span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block">Bomberos y Protección Civil</span>
-                  <span className="font-medium text-slate-900">{referenciaEstatal.comandoBomberos}</span>
+                  <span className="text-[#5C6E5F] dark:text-[#A3B09A] block">Bomberos y Protección Civil</span>
+                  <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                    {referenciaEstatal.comandoBomberos}
+                  </span>
                 </div>
                 <div className="sm:col-span-2">
-                  <span className="text-slate-500 block">Corredor vial clave</span>
-                  <span className="font-medium text-slate-900">{referenciaEstatal.troncalVialClave}</span>
-                  <p className="text-[11px] text-slate-500 mt-0.5">{referenciaEstatal.notaLocal}</p>
+                  <span className="text-[#5C6E5F] dark:text-[#A3B09A] block">Corredor vial clave</span>
+                  <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                    {referenciaEstatal.troncalVialClave}
+                  </span>
+                  <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
+                    {referenciaEstatal.notaLocal}
+                  </p>
                 </div>
               </div>
             ) : (
-              <p className="text-slate-600">
-                Capital: <strong className="text-slate-900">{estadoActual.capital}</strong> · Marca{' '}
-                <strong className="font-mono text-[#00277A]">911</strong> o{' '}
-                <strong className="font-mono text-[#00277A]">171</strong> para despacho inmediato de ambulancias,
+              <p className="text-[#3E5343] dark:text-[#D7D2C2]">
+                Capital: <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{estadoActual.capital}</strong> · Marca{' '}
+                <strong className="tabular-nums text-[#9E3B33] dark:text-[#EB8B83]">911</strong> o{' '}
+                <strong className="tabular-nums text-[#9E3B33] dark:text-[#EB8B83]">171</strong> para despacho inmediato de ambulancias,
                 bomberos y Protección Civil en los {estadoActual.total_municipios} municipios de {estadoActual.nombre}.
               </p>
             )}
           </div>
 
           {/* Lista de centros del Directorio Nacional */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
               <span>
                 {modoOfflineCentros
                   ? 'Mostrando copia guardada sin conexión'
@@ -422,7 +425,7 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
                   onClick={() =>
                     onAbrirDirectorio(`estado=${encodeURIComponent(estadoId)}&categoria=${filtroCentro}`)
                   }
-                  className="text-[#0050B8] font-semibold hover:underline"
+                  className="text-[#173F46] dark:text-[#9FD0D6] font-bold hover:underline"
                 >
                   Ver todos en el Directorio
                 </button>
@@ -430,16 +433,17 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
             </div>
 
             {cargandoCentros ? (
-              <div className="py-8 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
-                <Loader2 className="w-4 h-4 animate-spin text-[#00277A]" />
-                <span>Consultando establecimientos cercanos...</span>
-              </div>
+              <SkeletonCardGrid count={4} columns={2} />
             ) : centros.length === 0 ? (
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                No se encontraron registros con este filtro ahora mismo. Usa las líneas directas 911 o 0800-PCIVIL-1.
-              </div>
+              <EmptyState
+                compacto
+                icono={IconEmergencias}
+                variante="buscar"
+                titulo="Sin establecimientos con este filtro"
+                descripcion="No se encontraron registros con este filtro ahora mismo. Usa las líneas directas 911 o 0800-PCIVIL-1."
+              />
             ) : (
-              <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+              <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] border border-[#E2DDD0] dark:border-[#2F4736] rounded-xl overflow-hidden">
                 {centros.map((c) => {
                   const mapsUrl =
                     c.latitud && c.longitud
@@ -448,13 +452,13 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
                   return (
                     <div
                       key={c.id}
-                      className="p-3 bg-white hover:bg-slate-50/70 transition flex items-center justify-between gap-3"
+                      className="p-3 bg-white dark:bg-[#1A291E] hover:bg-[#F5F1E5] dark:hover:bg-[#213326] transition flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <div className="text-xs sm:text-sm font-semibold text-slate-900 truncate">
+                        <div className="text-xs sm:text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5] truncate">
                           {c.nombre}
                         </div>
-                        <div className="text-[11px] text-slate-500 flex flex-wrap items-center gap-1.5 mt-0.5">
+                        <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] flex flex-wrap items-center gap-1.5 mt-0.5">
                           <span>{c.ciudad_localidad || estadoActual.capital}</span>
                           {c.subcategoria_id && (
                             <>
@@ -465,7 +469,7 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
                           {typeof c.distancia_km === 'number' && (
                             <>
                               <span>·</span>
-                              <span className="font-mono tabular-nums text-[#00277A] font-semibold">
+                              <span className="tabular-nums text-[#173F46] dark:text-[#B7C77A] font-bold">
                                 {c.distancia_km.toFixed(1)} km
                               </span>
                             </>
@@ -477,9 +481,9 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
                         {c.telefono && (
                           <a
                             href={`tel:${c.telefono.replace(/[^\d+]/g, '')}`}
-                            className="min-h-[38px] px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold flex items-center gap-1"
+                            className="min-h-[40px] px-2.5 py-1.5 rounded-lg bg-[#718653]/15 dark:bg-[#718653]/25 text-[#556B3A] dark:text-[#B7C77A] hover:opacity-85 text-xs font-bold flex items-center gap-1"
                           >
-                            <PhoneCall className="w-3.5 h-3.5" />
+                            <IconTelefono className="w-3.5 h-3.5" />
                             <span className="hidden sm:inline">Llamar</span>
                           </a>
                         )}
@@ -488,11 +492,11 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
                             href={mapsUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:border-[#00277A] hover:text-[#00277A] text-xs font-semibold flex items-center gap-1"
+                            className={`${AMANO_BTN_SECONDARY} !min-h-[40px] !px-2.5 !py-1.5 !text-xs`}
                           >
-                            <Navigation className="w-3.5 h-3.5" />
+                            <IconUbicacionActual className="w-3.5 h-3.5" />
                             <span>Cómo llegar</span>
-                            <ExternalLink className="w-3 h-3 opacity-60" />
+                            <IconEnlaceExterno className="w-3 h-3 opacity-60" />
                           </a>
                         )}
                       </div>
@@ -506,31 +510,32 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
 
         {/* Columna derecha: Todas las líneas nacionales + Protocolo 911 */}
         <aside className="lg:col-span-5 space-y-4">
-          <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3">
-            <h2 className="font-marmelad text-lg font-bold text-[#00277A]">
-              Directorio nacional de líneas 24h
-            </h2>
-            <div className="divide-y divide-slate-100">
+          <div className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-3`}>
+            <div className="flex items-center gap-2 text-[#263B2B] dark:text-[#F5F1E5]">
+              <IconEmergencias className="w-5 h-5 text-[#9E3B33] dark:text-[#EB8B83] shrink-0" />
+              <h2 className="text-lg font-black">Directorio nacional de líneas 24h</h2>
+            </div>
+            <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
               {LINEAS_EMERGENCIA_NACIONALES.slice(3).map((linea) => {
                 const Icono = iconoCategoria(linea.categoria);
                 return (
                   <div key={linea.id} className="py-3 first:pt-1 last:pb-1 flex items-start justify-between gap-3">
                     <div className="flex items-start gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-lg bg-slate-100 text-[#00277A] flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-8 h-8 rounded-lg bg-[#F5F1E5] dark:bg-[#213326] text-[#173F46] dark:text-[#9FD0D6] flex items-center justify-center shrink-0 mt-0.5">
                         <Icono className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs sm:text-sm font-semibold text-slate-900">
+                        <div className="text-xs sm:text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5]">
                           {linea.nombre}
                         </div>
-                        <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                        <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5 leading-snug">
                           {linea.descripcion}
                         </p>
                       </div>
                     </div>
                     <a
                       href={linea.telefonoHref}
-                      className="min-h-[40px] px-3 py-1.5 rounded-xl bg-blue-50 text-[#00277A] hover:bg-[#00277A] hover:text-white text-xs font-mono font-bold tabular-nums transition whitespace-nowrap shrink-0 flex items-center"
+                      className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#173F46]/10 dark:bg-[#173F46]/35 text-[#173F46] dark:text-[#9FD0D6] hover:bg-[#173F46] hover:text-[#F5F1E5] dark:hover:bg-[#B7C77A] dark:hover:text-[#111B14] text-xs font-black tabular-nums transition whitespace-nowrap shrink-0 flex items-center"
                     >
                       {linea.telefono}
                     </a>
@@ -540,15 +545,15 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3">
-            <div className="flex items-center gap-2 text-[#00277A]">
-              <MapPin className="w-4 h-4 shrink-0" />
-              <h3 className="text-sm font-bold">Qué indicar al llamar al VEN-911</h3>
+          <div className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-3`}>
+            <div className="flex items-center gap-2 text-[#173F46] dark:text-[#B7C77A]">
+              <IconUbicacion className="w-4 h-4 shrink-0" />
+              <h3 className="text-sm font-black">Qué indicar al llamar al VEN-911</h3>
             </div>
-            <ul className="space-y-2 text-xs text-slate-700">
+            <ul className="space-y-2 text-xs text-[#3E5343] dark:text-[#D7D2C2]">
               {PROTOCOLO_LLAMADA_911.map((paso, i) => (
                 <li key={i} className="flex items-start gap-2 leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <IconCheckCirculo className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A] shrink-0 mt-0.5" />
                   <span>{paso}</span>
                 </li>
               ))}

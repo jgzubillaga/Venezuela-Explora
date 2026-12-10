@@ -1,16 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowLeftRight,
-  Copy,
-  Check,
-  RefreshCw,
-  RotateCcw,
-  Save,
-  Trash2,
-  Star,
-  AlertCircle,
-} from 'lucide-react';
-import {
   obtenerTasasOffline,
   guardarTasasOffline,
   obtenerHistorialVuelto,
@@ -20,6 +9,21 @@ import {
 } from '../../services/favoritosService';
 import { useFavoritos } from '../../hooks/useFavoritos';
 import { mostrarToast } from '../../components/ui/ToastProvider';
+import {
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  FeedbackNotice,
+} from '../../components/ui/DesignSystem';
+import {
+  IconCargando,
+  IconCheck,
+  IconCopiar,
+  IconDescargar,
+  IconEliminar,
+  IconFavoritos,
+  IconReiniciar,
+  IconVuelto,
+} from '../../components/brand/AManoIcons';
 
 type MonedaBase = 'USD' | 'EUR' | 'VES';
 type ModoTasa = 'bcv' | 'p2p' | 'manual';
@@ -42,19 +46,16 @@ export const VueltoMixtoView: React.FC = () => {
   const [cargandoTasas, setCargandoTasas] = useState(false);
   const [avisoTasa, setAvisoTasa] = useState<string | null>(null);
 
-  // Inputs de la cuenta
   const [montoCuenta, setMontoCuenta] = useState<string>('25');
   const [monedaCuenta, setMonedaCuenta] = useState<MonedaBase>('USD');
   const [agregarIva, setAgregarIva] = useState<boolean>(false);
   const [aplicarIgtf, setAplicarIgtf] = useState<boolean>(false);
 
-  // Pagos combinados recibidos del cliente
   const [pagoUsdEfectivo, setPagoUsdEfectivo] = useState<string>('20');
   const [pagoEurEfectivo, setPagoEurEfectivo] = useState<string>('');
   const [pagoVes, setPagoVes] = useState<string>('');
   const [pagoDigitalUsd, setPagoDigitalUsd] = useState<string>('');
 
-  // Cuánto del vuelto se entrega en efectivo USD (el resto sale exacto por Pago Móvil en Bs.)
   const [vueltoEfectivoUsd, setVueltoEfectivoUsd] = useState<string>('0');
 
   const [copiado, setCopiado] = useState(false);
@@ -120,7 +121,6 @@ export const VueltoMixtoView: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Tasa USD/VES activa según el modo elegido
   const tasaActivaUsdVes = useMemo(() => {
     if (modoTasa === 'bcv') return tasaUsdBcv > 0 ? tasaUsdBcv : parseFloat(tasaManual) || 0;
     if (modoTasa === 'p2p') return tasaUsdtP2p > 0 ? tasaUsdtP2p : tasaUsdBcv || 0;
@@ -139,7 +139,6 @@ export const VueltoMixtoView: React.FC = () => {
     return null;
   }, [tasaUsdBcv, tasaUsdtP2p]);
 
-  // Cálculos principales
   const calculo = useMemo(() => {
     const base = Math.max(0, parseFloat(montoCuenta) || 0);
     const tasa = tasaActivaUsdVes;
@@ -158,7 +157,6 @@ export const VueltoMixtoView: React.FC = () => {
     const digUsd = Math.max(0, parseFloat(pagoDigitalUsd) || 0);
 
     const pagadoDivisaEfectivoUsd = usdEf + eurEf * factorEurEnUsd;
-    // IGTF 3% recae sobre la porción efectivamente pagada en divisas (hasta el total de la factura)
     const baseImponibleIgtfUsd = aplicarIgtf
       ? Math.min(totalSinIgtfUsd, pagadoDivisaEfectivoUsd + digUsd)
       : 0;
@@ -169,7 +167,7 @@ export const VueltoMixtoView: React.FC = () => {
 
     const pagadoVesEnUsd = tasa > 0 ? vesPagado / tasa : 0;
     const totalPagadoUsd = pagadoDivisaEfectivoUsd + digUsd + pagadoVesEnUsd;
-    const diferenciaUsd = totalPagadoUsd - totalFinalUsd; // >0 = vuelto, <0 = faltante
+    const diferenciaUsd = totalPagadoUsd - totalFinalUsd;
     const diferenciaVes = diferenciaUsd * tasa;
     const diferenciaEur = factorEurEnUsd > 0 ? diferenciaUsd / factorEurEnUsd : 0;
 
@@ -263,14 +261,14 @@ export const VueltoMixtoView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Cabecera de herramienta y barra de tasas */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+      {/* Cabecera */}
+      <section className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="font-marmelad text-xl font-bold text-[#00277A]">
+            <h2 className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Calculadora de Vuelto Mixto y Cobros
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
               Combina pagos en bolívares, dólares, euros y USDT, calcula IGTF 3% y reparte el vuelto exacto en efectivo + Pago Móvil.
             </p>
           </div>
@@ -280,9 +278,9 @@ export const VueltoMixtoView: React.FC = () => {
               type="button"
               onClick={cargarTasasEnVivo}
               disabled={cargandoTasas}
-              className="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 text-slate-700 hover:border-[#00277A] hover:text-[#00277A] text-xs font-semibold flex items-center gap-1.5 transition"
+              className="min-h-[40px] px-3 py-1.5 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] text-xs font-bold flex items-center gap-1.5 transition"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${cargandoTasas ? 'animate-spin' : ''}`} />
+              <IconCargando className={`w-3.5 h-3.5 ${cargandoTasas ? 'animate-spin' : ''}`} />
               <span>Actualizar tasas</span>
             </button>
             <button
@@ -296,40 +294,35 @@ export const VueltoMixtoView: React.FC = () => {
                   rutaHash: '#economia?tab=vuelto',
                 })
               }
-              className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition ${
+              className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition ${
                 guardado
-                  ? 'bg-[#00277A] text-white border-[#00277A]'
-                  : 'bg-white text-slate-700 border-slate-200 hover:border-[#00277A]'
+                  ? 'bg-[#B5821C]/15 border-[#B5821C]/40 text-[#8B600D] dark:text-[#E8C568]'
+                  : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653]'
               }`}
             >
-              <Star className={`w-3.5 h-3.5 ${guardado ? 'fill-[#F8D800] text-[#F8D800]' : ''}`} />
+              <IconFavoritos className="w-3.5 h-3.5" filled={guardado} />
               <span className="hidden sm:inline">{guardado ? 'Guardada' : 'Favorito'}</span>
             </button>
           </div>
         </div>
 
-        {avisoTasa && (
-          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{avisoTasa}</span>
-          </div>
-        )}
+        {avisoTasa && <FeedbackNotice tipo="alerta" texto={avisoTasa} />}
 
-        {/* Selector de tasa de referencia */}
+        {/* Selector de tasa */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <button
             type="button"
             onClick={() => setModoTasa('bcv')}
             className={`min-h-[56px] p-3 rounded-xl border text-left transition ${
               modoTasa === 'bcv'
-                ? 'bg-[#00277A] text-white border-[#00277A]'
-                : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-[#00277A]'
+                ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
+                : 'bg-[#F5F1E5] dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653]'
             }`}
           >
-            <div className={`text-[11px] font-medium ${modoTasa === 'bcv' ? 'text-white/80' : 'text-slate-500'}`}>
+            <div className={`text-[11px] font-bold ${modoTasa === 'bcv' ? 'opacity-80' : 'text-[#5C6E5F] dark:text-[#A3B09A]'}`}>
               Tasa Oficial BCV {fechaTasa ? `· ${fechaTasa}` : ''}
             </div>
-            <div className="font-mono tabular-nums text-sm sm:text-base font-bold mt-0.5">
+            <div className="tabular-nums text-sm sm:text-base font-black mt-0.5">
               {tasaUsdBcv > 0 ? `Bs. ${fmt(tasaUsdBcv)} / USD` : 'Cargando...'}
             </div>
           </button>
@@ -339,14 +332,14 @@ export const VueltoMixtoView: React.FC = () => {
             onClick={() => setModoTasa('p2p')}
             className={`min-h-[56px] p-3 rounded-xl border text-left transition ${
               modoTasa === 'p2p'
-                ? 'bg-[#00277A] text-white border-[#00277A]'
-                : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-[#00277A]'
+                ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
+                : 'bg-[#F5F1E5] dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653]'
             }`}
           >
-            <div className={`text-[11px] font-medium ${modoTasa === 'p2p' ? 'text-white/80' : 'text-slate-500'}`}>
+            <div className={`text-[11px] font-bold ${modoTasa === 'p2p' ? 'opacity-80' : 'text-[#5C6E5F] dark:text-[#A3B09A]'}`}>
               Promedio Binance P2P {brechaPct !== null ? `· Brecha ${brechaPct >= 0 ? '+' : ''}${brechaPct.toFixed(1)}%` : ''}
             </div>
-            <div className="font-mono tabular-nums text-sm sm:text-base font-bold mt-0.5">
+            <div className="tabular-nums text-sm sm:text-base font-black mt-0.5">
               {tasaUsdtP2p > 0 ? `Bs. ${fmt(tasaUsdtP2p)} / USDT` : 'No disponible'}
             </div>
           </button>
@@ -355,11 +348,11 @@ export const VueltoMixtoView: React.FC = () => {
             onClick={() => setModoTasa('manual')}
             className={`min-h-[56px] p-3 rounded-xl border text-left transition cursor-pointer ${
               modoTasa === 'manual'
-                ? 'bg-blue-50/70 border-[#00277A]'
-                : 'bg-slate-50 border-slate-200 hover:border-[#00277A]'
+                ? 'bg-[#718653]/18 dark:bg-[#718653]/25 border-[#718653] dark:border-[#B7C77A]'
+                : 'bg-[#F5F1E5] dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653]'
             }`}
           >
-            <label htmlFor="tasa-manual-vuelto" className="text-[11px] font-medium text-slate-600 block">
+            <label htmlFor="tasa-manual-vuelto" className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] block">
               Tasa personalizada (Bs./USD)
             </label>
             <input
@@ -374,26 +367,24 @@ export const VueltoMixtoView: React.FC = () => {
                 setTasaManual(e.target.value);
               }}
               placeholder="Ej. 65.50"
-              className="w-full mt-0.5 bg-transparent font-mono tabular-nums text-sm sm:text-base font-bold text-[#00277A] focus:outline-none"
+              className="w-full mt-0.5 bg-transparent tabular-nums text-sm sm:text-base font-black text-[#173F46] dark:text-[#B7C77A] focus:outline-none"
             />
           </div>
         </div>
       </section>
 
-      {/* Cuerpo principal: entradas izquierda + resultado en vivo derecha */}
+      {/* Cuerpo principal */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Entradas */}
-        <section className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-5">
-          {/* 1. Total a cobrar */}
+        <section className={`lg:col-span-7 ${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-5`}>
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900">1. Monto de la compra o factura</h3>
+              <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">1. Monto de la compra o factura</h3>
               <button
                 type="button"
                 onClick={handleLimpiar}
-                className="text-xs text-slate-500 hover:text-[#00277A] inline-flex items-center gap-1 font-medium"
+                className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#173F46] dark:hover:text-[#B7C77A] inline-flex items-center gap-1 font-bold"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <IconReiniciar className="w-3.5 h-3.5" />
                 <span>Limpiar</span>
               </button>
             </div>
@@ -407,18 +398,18 @@ export const VueltoMixtoView: React.FC = () => {
                 value={montoCuenta}
                 onChange={(e) => setMontoCuenta(e.target.value)}
                 placeholder="0.00"
-                className="flex-1 min-h-[48px] px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono tabular-nums text-lg font-bold text-[#00277A] focus:border-[#00277A] focus:ring-2 focus:ring-[#00277A]/15"
+                className={`${AMANO_INPUT_CLASS} flex-1 min-h-[48px] text-lg font-black tabular-nums text-[#173F46] dark:text-[#B7C77A]`}
               />
-              <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl shrink-0">
+              <div className="grid grid-cols-3 gap-1 p-1 bg-[#F5F1E5] dark:bg-[#213326] rounded-xl shrink-0">
                 {(['USD', 'EUR', 'VES'] as MonedaBase[]).map((m) => (
                   <button
                     key={m}
                     type="button"
                     onClick={() => setMonedaCuenta(m)}
-                    className={`min-h-[40px] px-3 rounded-lg text-xs font-bold transition ${
+                    className={`min-h-[40px] px-3 rounded-lg text-xs font-black transition ${
                       monedaCuenta === m
-                        ? 'bg-white text-[#00277A] shadow-2xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white dark:bg-[#1A291E] text-[#173F46] dark:text-[#B7C77A] shadow-2xs'
+                        : 'text-[#3E5343] dark:text-[#D7D2C2]'
                     }`}
                   >
                     {m}
@@ -427,15 +418,15 @@ export const VueltoMixtoView: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 text-xs">
+            <div className="flex flex-wrap gap-4 text-xs">
               <label className="inline-flex items-center gap-2 cursor-pointer select-none min-h-[38px]">
                 <input
                   type="checkbox"
                   checked={agregarIva}
                   onChange={(e) => setAgregarIva(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-300 text-[#00277A]"
+                  className="w-4 h-4 rounded accent-[#173F46] dark:accent-[#B7C77A]"
                 />
-                <span className="text-slate-700 font-medium">Sumar IVA (16%)</span>
+                <span className="text-[#263B2B] dark:text-[#F5F1E5] font-bold">Sumar IVA (16%)</span>
               </label>
 
               <label className="inline-flex items-center gap-2 cursor-pointer select-none min-h-[38px]">
@@ -443,22 +434,21 @@ export const VueltoMixtoView: React.FC = () => {
                   type="checkbox"
                   checked={aplicarIgtf}
                   onChange={(e) => setAplicarIgtf(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-300 text-[#00277A]"
+                  className="w-4 h-4 rounded accent-[#173F46] dark:accent-[#B7C77A]"
                 />
-                <span className="text-slate-700 font-medium">Aplicar IGTF (3% sobre divisas)</span>
+                <span className="text-[#263B2B] dark:text-[#F5F1E5] font-bold">Aplicar IGTF (3% sobre divisas)</span>
               </label>
             </div>
           </div>
 
-          {/* 2. Pagos combinados del cliente */}
-          <div className="space-y-3 pt-4 border-t border-slate-100">
-            <h3 className="text-sm font-bold text-slate-900">
+          <div className="space-y-3 pt-4 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+            <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
               2. Cómo paga el cliente (puedes combinar varios)
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="pago-usd" className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="pago-usd" className="block text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] mb-1">
                   Efectivo USD ($)
                 </label>
                 <input
@@ -470,12 +460,12 @@ export const VueltoMixtoView: React.FC = () => {
                   value={pagoUsdEfectivo}
                   onChange={(e) => setPagoUsdEfectivo(e.target.value)}
                   placeholder="0.00"
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 font-mono tabular-nums text-sm font-semibold text-slate-900 focus:border-[#00277A]"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
                 />
               </div>
 
               <div>
-                <label htmlFor="pago-ves" className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="pago-ves" className="block text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] mb-1">
                   Pago Móvil / Punto / Efectivo (Bs.)
                 </label>
                 <input
@@ -487,12 +477,12 @@ export const VueltoMixtoView: React.FC = () => {
                   value={pagoVes}
                   onChange={(e) => setPagoVes(e.target.value)}
                   placeholder="0.00"
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 font-mono tabular-nums text-sm font-semibold text-slate-900 focus:border-[#00277A]"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
                 />
               </div>
 
               <div>
-                <label htmlFor="pago-eur" className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="pago-eur" className="block text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] mb-1">
                   Efectivo Euros (€)
                 </label>
                 <input
@@ -504,12 +494,12 @@ export const VueltoMixtoView: React.FC = () => {
                   value={pagoEurEfectivo}
                   onChange={(e) => setPagoEurEfectivo(e.target.value)}
                   placeholder="0.00"
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 font-mono tabular-nums text-sm font-semibold text-slate-900 focus:border-[#00277A]"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
                 />
               </div>
 
               <div>
-                <label htmlFor="pago-dig" className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="pago-dig" className="block text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] mb-1">
                   Zelle / Binance USDT ($)
                 </label>
                 <input
@@ -521,20 +511,19 @@ export const VueltoMixtoView: React.FC = () => {
                   value={pagoDigitalUsd}
                   onChange={(e) => setPagoDigitalUsd(e.target.value)}
                   placeholder="0.00"
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 font-mono tabular-nums text-sm font-semibold text-slate-900 focus:border-[#00277A]"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
                 />
               </div>
             </div>
           </div>
 
-          {/* 3. Reparto de vuelto mixto (solo cuando hay vuelto) */}
           {esVuelto && calculo.vueltoUsdTotal > 0.005 && (
-            <div className="space-y-3 pt-4 border-t border-slate-100">
+            <div className="space-y-3 pt-4 border-t border-[#E2DDD0] dark:border-[#2F4736]">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-bold text-slate-900">
+                <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
                   3. Repartir vuelto en efectivo USD + Pago Móvil Bs.
                 </h3>
-                <span className="text-xs font-mono tabular-nums text-slate-500">
+                <span className="text-xs font-bold tabular-nums text-[#5C6E5F] dark:text-[#A3B09A]">
                   Máx. ${fmt(calculo.vueltoUsdTotal)}
                 </span>
               </div>
@@ -546,10 +535,10 @@ export const VueltoMixtoView: React.FC = () => {
                     type="button"
                     disabled={billete > calculo.vueltoUsdTotal + 0.001}
                     onClick={() => setVueltoEfectivoUsd(String(billete))}
-                    className={`min-h-[38px] px-3 rounded-lg border text-xs font-mono font-semibold transition disabled:opacity-35 ${
+                    className={`min-h-[38px] px-3 rounded-xl border text-xs tabular-nums font-bold transition disabled:opacity-35 ${
                       Number(vueltoEfectivoUsd) === billete
-                        ? 'bg-[#00277A] text-white border-[#00277A]'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#00277A]'
+                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
+                        : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653]'
                     }`}
                   >
                     ${billete} ef.
@@ -562,7 +551,7 @@ export const VueltoMixtoView: React.FC = () => {
                   max={Math.floor(calculo.vueltoUsdTotal * 100) / 100}
                   value={vueltoEfectivoUsd}
                   onChange={(e) => setVueltoEfectivoUsd(e.target.value)}
-                  className="w-24 min-h-[38px] px-2.5 rounded-lg border border-slate-200 font-mono tabular-nums text-xs font-semibold text-slate-900"
+                  className="w-24 min-h-[38px] px-2.5 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] tabular-nums text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]"
                   aria-label="Monto personalizado de vuelto en dólares efectivo"
                 />
               </div>
@@ -573,36 +562,36 @@ export const VueltoMixtoView: React.FC = () => {
         {/* Resultado en vivo */}
         <aside className="lg:col-span-5 space-y-4">
           <div
-            className={`rounded-2xl border p-5 space-y-4 ${
+            className={`rounded-2xl border p-5 space-y-4 shadow-xs ${
               esVuelto
-                ? 'bg-[#00277A] text-white border-[#00277A]'
-                : 'bg-white text-slate-900 border-red-200'
+                ? 'bg-[#263B2B] dark:bg-[#1A291E] text-[#F5F1E5] border-[#263B2B] dark:border-[#718653]/40'
+                : 'bg-[#9E3B33]/12 dark:bg-[#9E3B33]/25 text-[#263B2B] dark:text-[#F5F1E5] border-[#9E3B33]/35'
             }`}
           >
             <div className="flex items-center justify-between text-xs">
-              <span className={esVuelto ? 'text-white/80 font-medium' : 'text-red-700 font-semibold'}>
+              <span className={esVuelto ? 'text-[#D7D2C2] font-bold' : 'text-[#8A2F28] dark:text-[#EB8B83] font-black'}>
                 {esVuelto
                   ? calculo.vueltoUsdTotal < 0.005
                     ? 'Cuenta cuadrada exacta'
                     : 'Vuelto a entregar al cliente'
                   : 'Saldo faltante por cobrar'}
               </span>
-              <span className={`font-mono tabular-nums ${esVuelto ? 'text-[#F8D800]' : 'text-slate-500'}`}>
+              <span className={`tabular-nums font-bold ${esVuelto ? 'text-[#B7C77A]' : 'text-[#5C6E5F] dark:text-[#A3B09A]'}`}>
                 Tasa Bs. {fmt(calculo.tasa)}
               </span>
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1 tabular-nums">
               <div
-                className={`font-mono tabular-nums text-3xl font-bold tracking-tight ${
-                  esVuelto ? 'text-[#F8D800]' : 'text-[#C80010]'
+                className={`text-3xl font-black tracking-tight ${
+                  esVuelto ? 'text-[#B7C77A]' : 'text-[#8A2F28] dark:text-[#EB8B83]'
                 }`}
               >
                 Bs. {fmt(Math.abs(calculo.diferenciaVes))}
               </div>
               <div
-                className={`font-mono tabular-nums text-sm font-semibold ${
-                  esVuelto ? 'text-white/90' : 'text-slate-700'
+                className={`text-sm font-bold ${
+                  esVuelto ? 'text-[#F5F1E5]' : 'text-[#3E5343] dark:text-[#D7D2C2]'
                 }`}
               >
                 USD {fmt(Math.abs(calculo.diferenciaUsd))} · EUR {fmt(Math.abs(calculo.diferenciaEur))}
@@ -611,8 +600,8 @@ export const VueltoMixtoView: React.FC = () => {
 
             {esVuelto && calculo.vueltoUsdTotal > 0.005 && (
               <div className="p-3 rounded-xl bg-white/10 text-xs space-y-1">
-                <div className="text-white/80 font-medium">Entrega mixta sugerida</div>
-                <div className="font-semibold text-white font-mono tabular-nums">
+                <div className="text-[#D7D2C2] font-bold">Entrega mixta sugerida</div>
+                <div className="font-black text-[#F5F1E5] tabular-nums">
                   ${fmt(calculo.entregarEfUsd)} efectivo + Bs. {fmt(calculo.vueltoRestanteVes)} Pago Móvil
                 </div>
               </div>
@@ -620,34 +609,30 @@ export const VueltoMixtoView: React.FC = () => {
 
             <div
               className={`pt-3 border-t text-xs space-y-1.5 ${
-                esVuelto ? 'border-white/15 text-white/85' : 'border-slate-100 text-slate-600'
+                esVuelto ? 'border-white/15 text-[#D7D2C2]' : 'border-[#9E3B33]/25 text-[#3E5343] dark:text-[#D7D2C2]'
               }`}
             >
               <div className="flex justify-between">
                 <span>Total factura {agregarIva ? '(con IVA 16%)' : ''}</span>
-                <span className="font-mono tabular-nums font-semibold">
+                <span className="tabular-nums font-bold">
                   ${fmt(calculo.subtotalUsd + calculo.ivaUsd)}
                 </span>
               </div>
               {calculo.igtfUsd > 0 && (
                 <div className="flex justify-between">
                   <span>IGTF (3% divisas)</span>
-                  <span className="font-mono tabular-nums font-semibold">
-                    +${fmt(calculo.igtfUsd)}
-                  </span>
+                  <span className="tabular-nums font-bold">+${fmt(calculo.igtfUsd)}</span>
                 </div>
               )}
-              <div className="flex justify-between font-bold">
+              <div className="flex justify-between font-black">
                 <span>Total a pagar</span>
-                <span className="font-mono tabular-nums">
+                <span className="tabular-nums">
                   ${fmt(calculo.totalFinalUsd)} · Bs. {fmt(calculo.totalFinalVes)}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span>Total recibido</span>
-                <span className="font-mono tabular-nums font-semibold">
-                  ${fmt(calculo.totalPagadoUsd)}
-                </span>
+                <span className="tabular-nums font-bold">${fmt(calculo.totalPagadoUsd)}</span>
               </div>
             </div>
 
@@ -655,36 +640,35 @@ export const VueltoMixtoView: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopiarResumen}
-                className={`min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
+                className={`min-h-[42px] px-3 py-2 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 ${
                   esVuelto
-                    ? 'bg-white text-[#00277A] hover:bg-slate-100'
-                    : 'bg-[#00277A] text-white hover:bg-[#001D5C]'
+                    ? 'bg-[#B7C77A] text-[#111B14] hover:opacity-92 amano-icon-mono'
+                    : 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] hover:opacity-92 amano-icon-on-accent'
                 }`}
               >
-                {copiado ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiado ? <IconCheck className="w-3.5 h-3.5" /> : <IconCopiar className="w-3.5 h-3.5" />}
                 <span>{copiado ? 'Copiado' : 'Copiar resultado'}</span>
               </button>
               <button
                 type="button"
                 onClick={handleGuardarEnHistorial}
-                className={`min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
+                className={`min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   esVuelto
-                    ? 'bg-white/15 text-white hover:bg-white/25'
-                    : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
+                    ? 'bg-white/15 text-[#F5F1E5] hover:bg-white/25 amano-icon-on-accent'
+                    : 'bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5]'
                 }`}
               >
-                <Save className="w-3.5 h-3.5" />
+                <IconDescargar className="w-3.5 h-3.5" />
                 <span>Guardar cobro</span>
               </button>
             </div>
           </div>
 
-          {/* Historial rápido local */}
           {historial.length > 0 && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
+            <div className={`${AMANO_CARD_CLASS} p-4 space-y-2.5`}>
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <ArrowLeftRight className="w-3.5 h-3.5 text-[#00277A]" />
+                <h3 className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
+                  <IconVuelto className="w-4 h-4" />
                   <span>Cobros recientes guardados ({historial.length})</span>
                 </h3>
                 <button
@@ -693,24 +677,24 @@ export const VueltoMixtoView: React.FC = () => {
                     limpiarHistorialVuelto();
                     setHistorial([]);
                   }}
-                  className="text-[11px] text-slate-400 hover:text-red-600 inline-flex items-center gap-1"
+                  className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#9E3B33] dark:hover:text-[#EB8B83] inline-flex items-center gap-1"
                 >
-                  <Trash2 className="w-3 h-3" />
+                  <IconEliminar className="w-3 h-3" />
                   <span>Borrar</span>
                 </button>
               </div>
-              <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">
+              <div className="divide-y divide-[#E2DDD0]/60 dark:divide-[#2F4736] max-h-48 overflow-y-auto">
                 {historial.map((h) => (
                   <div key={h.id} className="py-2 flex items-center justify-between text-xs gap-2">
                     <div>
-                      <div className="font-mono tabular-nums font-semibold text-slate-900">
+                      <div className="tabular-nums font-bold text-[#263B2B] dark:text-[#F5F1E5]">
                         Total ${fmt(h.totalUsd)} · Tasa {fmt(h.tasaUsada)}
                       </div>
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                         {h.fecha} · Pagado ${fmt(h.pagadoUsd)}
                       </div>
                     </div>
-                    <div className="text-right font-mono tabular-nums text-[#00277A] font-bold">
+                    <div className="text-right tabular-nums text-[#173F46] dark:text-[#B7C77A] font-black">
                       Vuelto ${fmt(h.vueltoUsd)}
                     </div>
                   </div>

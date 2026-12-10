@@ -27,34 +27,40 @@ import {
   obtenerDetalleEstablecimiento,
 } from '../../services/hotelesService';
 import {
-  ArrowLeft,
-  Award,
-  BedDouble,
-  Building2,
-  Calendar,
-  Check,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  Compass,
-  Copy,
-  ExternalLink,
-  Globe,
-  Info,
-  Instagram,
-  Loader2,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Minus,
-  Phone,
-  Plus,
-  Scale,
-  ShieldCheck,
-  Star,
-  Users,
-} from 'lucide-react';
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  AMANO_SUBCARD_CLASS,
+  BackLinkButton,
+  FeedbackNotice,
+} from '../../components/ui/DesignSystem';
+import {
+  IconCalendarioOrg,
+  IconCamara,
+  IconCargando,
+  IconCheck,
+  IconCheckCirculo,
+  IconChevronDerecha,
+  IconChevronIzquierda,
+  IconComunicaciones,
+  IconCopiar,
+  IconCorreo,
+  IconDocumentos,
+  IconEnlaceExterno,
+  IconEscudo,
+  IconFavoritos,
+  IconHoteles,
+  IconInfo,
+  IconMapa,
+  IconMas,
+  IconMenos,
+  IconPersonas,
+  IconReloj,
+  IconTelefono,
+  IconUbicacion,
+  IconWeb,
+} from '../../components/brand/AManoIcons';
 
 interface HotelDetalleViewProps {
   slugOId: string | number;
@@ -81,11 +87,11 @@ const FotoEstablecimiento: React.FC<{
   if (!src || error) {
     return (
       <div
-        className={`bg-gradient-to-br from-[#00277A] via-[#0A3D91] to-[#1354B8] flex flex-col items-center justify-center text-white/90 p-6 text-center ${className}`}
+        className={`bg-gradient-to-br from-[#173F46] via-[#263B2B] to-[#3E5343] flex flex-col items-center justify-center text-[#F5F1E5] p-6 text-center ${className}`}
       >
-        <Building2 className="w-10 h-10 text-[#F8D800] mb-2" />
-        <span className="text-sm font-semibold line-clamp-2 max-w-xs">{alt}</span>
-        <span className="text-[11px] text-white/70 mt-1">Hoteles de Venezuela</span>
+        <IconHoteles className="w-10 h-10 text-[#B7C77A] mb-2" />
+        <span className="text-sm font-bold line-clamp-2 max-w-xs">{alt}</span>
+        <span className="text-[11px] text-[#D7D2C2] mt-1">Hoteles de Venezuela</span>
       </div>
     );
   }
@@ -116,7 +122,6 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
   const [errorCarga, setErrorCarga] = useState<string | null>(null);
   const [fotoActivaIdx, setFotoActivaIdx] = useState(0);
 
-  // Estado del formulario de solicitud directa por WhatsApp
   const [cantidadesHabitacion, setCantidadesHabitacion] = useState<Record<string, number>>({});
   const [adultos, setAdultos] = useState(2);
   const [ninos, setNinos] = useState(0);
@@ -160,13 +165,21 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
 
   const fotos = useMemo(() => {
     if (!est) return [];
-    const lista = est.imagenes && est.imagenes.length > 0 ? est.imagenes : est.imagenPrincipal ? [est.imagenPrincipal] : [];
+    const lista =
+      est.imagenes && est.imagenes.length > 0
+        ? est.imagenes
+        : est.imagenPrincipal
+        ? [est.imagenPrincipal]
+        : [];
     return Array.from(new Set(lista));
   }, [est]);
 
   const ajustarCantidadHabitacion = (hab: HotelHabitacion, delta: number) => {
     const key = String(hab.id);
-    const maxUnidades = hab.unidadesDisponibles && hab.unidadesDisponibles > 0 ? Math.min(hab.unidadesDisponibles, 10) : 10;
+    const maxUnidades =
+      hab.unidadesDisponibles && hab.unidadesDisponibles > 0
+        ? Math.min(hab.unidadesDisponibles, 10)
+        : 10;
     setCantidadesHabitacion((prev) => {
       const actual = prev[key] || 0;
       const siguiente = Math.max(0, Math.min(maxUnidades, actual + delta));
@@ -276,27 +289,24 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
 
   if (cargando && !est) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
-        <Loader2 className="w-7 h-7 animate-spin text-[#00277A] mx-auto" />
-        <p className="text-sm text-slate-600">Cargando ficha y habitaciones verificadas...</p>
+      <div className={`${AMANO_CARD_CLASS} p-10 text-center space-y-3`}>
+        <IconCargando className="w-7 h-7 animate-spin text-[#173F46] dark:text-[#B7C77A] mx-auto" />
+        <p className="text-sm text-[#3E5343] dark:text-[#D7D2C2]">
+          Cargando ficha y habitaciones verificadas...
+        </p>
       </div>
     );
   }
 
   if (!est) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-4">
-        <p className="text-sm font-semibold text-slate-900">
+      <div className={`${AMANO_CARD_CLASS} p-8 text-center space-y-4`}>
+        <p className="text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5]">
           {errorCarga || 'No se encontró el establecimiento solicitado.'}
         </p>
-        <button
-          type="button"
-          onClick={onVolver}
-          className="min-h-[44px] px-4 py-2 rounded-xl bg-[#00277A] text-white text-sm font-semibold inline-flex items-center gap-2"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Volver al catálogo</span>
-        </button>
+        <div className="flex justify-center">
+          <BackLinkButton onClick={onVolver} etiqueta="Volver al catálogo" />
+        </div>
       </div>
     );
   }
@@ -306,32 +316,23 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
   const mapsUrl =
     est.latitud && est.longitud
       ? `https://www.google.com/maps/search/?api=1&query=${est.latitud},${est.longitud}`
-      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${est.nombre} ${est.estado} Venezuela`)}`;
+      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+          `${est.nombre} ${est.estado} Venezuela`
+        )}`;
 
   return (
     <div className="space-y-5">
       {/* Barra superior de retorno y acciones rápidas */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onVolver}
-          className="min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#00277A] text-slate-800 hover:text-[#00277A] text-sm font-semibold transition inline-flex items-center gap-2 whitespace-nowrap"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Volver a alojamientos</span>
-        </button>
+        <BackLinkButton onClick={onVolver} etiqueta="Volver a alojamientos" />
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => onToggleComparador(est.id)}
-            className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold border transition inline-flex items-center gap-1.5 whitespace-nowrap ${
-              enComparador
-                ? 'bg-[#00277A] text-white border-[#00277A]'
-                : 'bg-white text-slate-700 border-slate-200 hover:border-[#00277A]'
-            }`}
+            className={enComparador ? AMANO_BTN_PRIMARY : AMANO_BTN_SECONDARY}
           >
-            <Scale className="w-4 h-4" />
+            <IconDocumentos className="w-4 h-4 shrink-0" />
             <span>{enComparador ? 'En comparador' : 'Comparar'}</span>
           </button>
 
@@ -339,9 +340,9 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
             <button
               type="button"
               onClick={() => onAbrirTerritorio(est.estadoId!)}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#00277A] text-slate-700 hover:text-[#00277A] text-xs font-semibold transition inline-flex items-center gap-1.5 whitespace-nowrap"
+              className={AMANO_BTN_SECONDARY}
             >
-              <Compass className="w-4 h-4" />
+              <IconMapa className="w-4 h-4 shrink-0 text-[#173F46] dark:text-[#B7C77A]" />
               <span>Explorar {est.estado}</span>
             </button>
           )}
@@ -352,9 +353,9 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Columna izquierda: Galería + Descripción + Habitaciones reales + Contacto */}
         <div className="lg:col-span-7 xl:col-span-8 space-y-5">
-          {/* Galería fotográfica limpia */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
-            <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+          {/* Galería fotográfica */}
+          <div className={`${AMANO_CARD_CLASS} overflow-hidden`}>
+            <div className="relative aspect-[16/10] bg-[#F5F1E5] dark:bg-[#213326] overflow-hidden">
               <FotoEstablecimiento
                 src={fotos[fotoActivaIdx] || est.imagenPrincipal}
                 alt={est.nombre}
@@ -367,19 +368,19 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                     type="button"
                     onClick={() => setFotoActivaIdx((i) => (i === 0 ? fotos.length - 1 : i - 1))}
                     aria-label="Foto anterior"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-md flex items-center justify-center transition"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/92 dark:bg-[#111B14]/88 hover:bg-white dark:hover:bg-[#1A291E] text-[#263B2B] dark:text-[#F5F1E5] shadow-md flex items-center justify-center transition"
                   >
-                    <ChevronLeft className="w-5 h-5" />
+                    <IconChevronIzquierda className="w-5 h-5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setFotoActivaIdx((i) => (i === fotos.length - 1 ? 0 : i + 1))}
                     aria-label="Foto siguiente"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-md flex items-center justify-center transition"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/92 dark:bg-[#111B14]/88 hover:bg-white dark:hover:bg-[#1A291E] text-[#263B2B] dark:text-[#F5F1E5] shadow-md flex items-center justify-center transition"
                   >
-                    <ChevronRight className="w-5 h-5" />
+                    <IconChevronDerecha className="w-5 h-5" />
                   </button>
-                  <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/75 text-white text-xs font-medium tabular-nums">
+                  <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-[#111B14]/82 text-[#F5F1E5] text-xs font-bold tabular-nums">
                     {fotoActivaIdx + 1} / {fotos.length}
                   </div>
                 </>
@@ -387,14 +388,16 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
             </div>
 
             {fotos.length > 1 && (
-              <div className="p-3 bg-slate-50/70 border-t border-slate-100 flex gap-2 overflow-x-auto">
+              <div className="p-3 bg-[#F5F1E5] dark:bg-[#111B14] border-t border-[#E2DDD0] dark:border-[#2F4736] flex gap-2 overflow-x-auto">
                 {fotos.slice(0, 10).map((imgUrl, idx) => (
                   <button
                     key={imgUrl}
                     type="button"
                     onClick={() => setFotoActivaIdx(idx)}
                     className={`w-16 h-12 rounded-lg overflow-hidden shrink-0 border-2 transition ${
-                      idx === fotoActivaIdx ? 'border-[#00277A] ring-2 ring-[#00277A]/20' : 'border-transparent opacity-75 hover:opacity-100'
+                      idx === fotoActivaIdx
+                        ? 'border-[#173F46] dark:border-[#B7C77A] ring-2 ring-[#718653]/25'
+                        : 'border-transparent opacity-75 hover:opacity-100'
                     }`}
                     aria-label={`Ver imagen ${idx + 1}`}
                   >
@@ -412,36 +415,38 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
             {/* Cabecera informativa del establecimiento */}
             <div className="p-5 sm:p-6 space-y-4">
               <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
-                  <span className="font-semibold text-[#0050B8]">{est.categoriaNombre}</span>
-                  <span>·</span>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <span className="font-bold text-[#173F46] dark:text-[#9FD0D6]">
+                    {est.categoriaNombre}
+                  </span>
+                  <span aria-hidden="true">·</span>
                   <span>{ubicacionLabel}</span>
                   {est.calificacion > 0 && (
                     <>
-                      <span>·</span>
-                      <span className="inline-flex items-center gap-1 font-semibold text-slate-800 tabular-nums">
-                        <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
+                      <span aria-hidden="true">·</span>
+                      <span className="inline-flex items-center gap-1 font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                        <IconFavoritos filled className="w-3.5 h-3.5 text-[#9A6324] dark:text-[#E5B875] amano-icon-mono" />
                         {est.calificacion.toFixed(1)}
                       </span>
                     </>
                   )}
                 </div>
 
-                <h1 className="font-marmelad text-2xl sm:text-3xl font-bold text-[#00277A] leading-tight">
+                <h1 className="text-2xl sm:text-3xl font-black text-[#263B2B] dark:text-[#F5F1E5] leading-tight">
                   {est.nombre}
                 </h1>
 
                 {(est.tieneSelloHDV || est.esCircuitoExcelencia) && (
-                  <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold">
+                  <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-bold">
                     {est.tieneSelloHDV && (
-                      <span className="inline-flex items-center gap-1.5 text-emerald-700">
-                        <ShieldCheck className="w-4 h-4 shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 text-[#556B3A] dark:text-[#B7C77A]">
+                        <IconEscudo className="w-4 h-4 shrink-0" />
                         Sello Verificado Hoteles de Venezuela
                       </span>
                     )}
                     {est.esCircuitoExcelencia && (
-                      <span className="inline-flex items-center gap-1.5 text-amber-700">
-                        <Award className="w-4 h-4 shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 text-[#87551B] dark:text-[#E5B875]">
+                        <IconFavoritos className="w-4 h-4 amano-icon-mono shrink-0" />
                         Circuito de la Excelencia
                       </span>
                     )}
@@ -450,40 +455,40 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
               </div>
 
               {est.descripcion && (
-                <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                <p className="text-sm text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed whitespace-pre-line">
                   {est.descripcion}
                 </p>
               )}
 
-              {/* Dirección, horario y enlaces externos */}
-              <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
+              {/* Dirección, horario y enlaces */}
+              <div className="pt-4 border-t border-[#E2DDD0] dark:border-[#2F4736] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#3E5343] dark:text-[#D7D2C2]">
                 {est.direccion && (
                   <div className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-[#0050B8] shrink-0 mt-0.5" />
+                    <IconUbicacion className="w-4 h-4 text-[#173F46] dark:text-[#9FD0D6] shrink-0 mt-0.5" />
                     <span>{est.direccion}</span>
                   </div>
                 )}
                 {est.horario && (
                   <div className="flex items-start gap-2">
-                    <Clock className="w-4 h-4 text-[#0050B8] shrink-0 mt-0.5" />
+                    <IconReloj className="w-4 h-4 text-[#173F46] dark:text-[#9FD0D6] shrink-0 mt-0.5" />
                     <span>{est.horario}</span>
                   </div>
                 )}
                 {est.telefono && (
                   <a
                     href={`tel:${est.telefono.replace(/[^\d+]/g, '')}`}
-                    className="flex items-center gap-2 text-slate-700 hover:text-[#00277A] font-medium"
+                    className="flex items-center gap-2 text-[#263B2B] dark:text-[#F5F1E5] hover:text-[#173F46] dark:hover:text-[#B7C77A] font-bold"
                   >
-                    <Phone className="w-4 h-4 text-[#0050B8] shrink-0" />
+                    <IconTelefono className="w-4 h-4 text-[#173F46] dark:text-[#9FD0D6] shrink-0" />
                     <span className="tabular-nums">{est.telefono}</span>
                   </a>
                 )}
                 {est.email && (
                   <a
                     href={`mailto:${est.email}`}
-                    className="flex items-center gap-2 text-slate-700 hover:text-[#00277A] font-medium truncate"
+                    className="flex items-center gap-2 text-[#263B2B] dark:text-[#F5F1E5] hover:text-[#173F46] dark:hover:text-[#B7C77A] font-bold truncate"
                   >
-                    <Mail className="w-4 h-4 text-[#0050B8] shrink-0" />
+                    <IconCorreo className="w-4 h-4 text-[#173F46] dark:text-[#9FD0D6] shrink-0" />
                     <span className="truncate">{est.email}</span>
                   </a>
                 )}
@@ -494,11 +499,11 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[40px] px-3 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-[#00277A] text-xs font-semibold transition inline-flex items-center gap-1.5"
+                  className={AMANO_BTN_SECONDARY}
                 >
-                  <MapPin className="w-3.5 h-3.5" />
+                  <IconUbicacion className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
                   <span>Abrir en Google Maps</span>
-                  <ExternalLink className="w-3 h-3 opacity-60" />
+                  <IconEnlaceExterno className="w-3 h-3 opacity-60" />
                 </a>
 
                 {webUrl && (
@@ -506,11 +511,11 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                     href={webUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[40px] px-3 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-[#00277A] text-xs font-semibold transition inline-flex items-center gap-1.5"
+                    className={AMANO_BTN_SECONDARY}
                   >
-                    <Globe className="w-3.5 h-3.5" />
+                    <IconWeb className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
                     <span>Sitio web</span>
-                    <ExternalLink className="w-3 h-3 opacity-60" />
+                    <IconEnlaceExterno className="w-3 h-3 opacity-60" />
                   </a>
                 )}
 
@@ -519,11 +524,11 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                     href={instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[40px] px-3 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-[#00277A] text-xs font-semibold transition inline-flex items-center gap-1.5"
+                    className={AMANO_BTN_SECONDARY}
                   >
-                    <Instagram className="w-3.5 h-3.5" />
+                    <IconCamara className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
                     <span>{est.instagram}</span>
-                    <ExternalLink className="w-3 h-3 opacity-60" />
+                    <IconEnlaceExterno className="w-3 h-3 opacity-60" />
                   </a>
                 )}
               </div>
@@ -532,14 +537,14 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
 
           {/* Servicios e infraestructura real */}
           {est.servicios.length > 0 && (
-            <section className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 space-y-3 shadow-2xs">
-              <h2 className="font-marmelad text-lg font-bold text-[#00277A]">
+            <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-3`}>
+              <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 Servicios y comodidades declaradas
               </h2>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-slate-700">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-[#3E5343] dark:text-[#D7D2C2]">
                 {est.servicios.map((srv) => (
                   <li key={srv} className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <IconCheck className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A] shrink-0 mt-0.5" />
                     <span>{srv}</span>
                   </li>
                 ))}
@@ -547,25 +552,29 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
             </section>
           )}
 
-          {/* Habitaciones reales registradas por el establecimiento */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 space-y-4 shadow-2xs">
+          {/* Habitaciones reales registradas */}
+          <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-4`}>
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="font-marmelad text-lg font-bold text-[#00277A]">
+                <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                   Habitaciones y tarifas registradas
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
                   Selecciona una o más habitaciones para incluirlas en tu solicitud directa por WhatsApp.
                 </p>
               </div>
-              {cargando && <Loader2 className="w-4 h-4 animate-spin text-[#0050B8]" />}
+              {cargando && (
+                <IconCargando className="w-4 h-4 animate-spin text-[#173F46] dark:text-[#B7C77A]" />
+              )}
             </div>
 
             {habitaciones.length === 0 ? (
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 flex items-start gap-2.5">
-                <Info className="w-4 h-4 text-[#0050B8] shrink-0 mt-0.5" />
+              <div
+                className={`${AMANO_SUBCARD_CLASS} p-4 text-xs text-[#3E5343] dark:text-[#D7D2C2] flex items-start gap-2.5`}
+              >
+                <IconInfo className="w-4 h-4 text-[#173F46] dark:text-[#9FD0D6] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <p className="font-semibold text-slate-800">
+                  <p className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">
                     Este establecimiento gestiona tarifas y tipos de habitación directamente por WhatsApp.
                   </p>
                   <p>
@@ -574,13 +583,17 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="divide-y divide-slate-100 border border-slate-200/80 rounded-xl overflow-hidden">
+              <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] border border-[#E2DDD0] dark:border-[#2F4736] rounded-xl overflow-hidden">
                 {habitaciones.map((hab) => {
                   const cant = cantidadesHabitacion[String(hab.id)] || 0;
                   return (
                     <div
                       key={hab.id}
-                      className={`p-4 transition ${cant > 0 ? 'bg-blue-50/40' : 'bg-white'}`}
+                      className={`p-4 transition ${
+                        cant > 0
+                          ? 'bg-[#718653]/12 dark:bg-[#B7C77A]/12'
+                          : 'bg-white dark:bg-[#1A291E]'
+                      }`}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="flex items-start gap-3.5 min-w-0">
@@ -589,38 +602,43 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                               src={hab.imagenPrincipal}
                               alt={hab.nombre}
                               referrerPolicy="no-referrer"
-                              className="w-20 h-16 rounded-lg object-cover shrink-0 bg-slate-100"
+                              className="w-20 h-16 rounded-lg object-cover shrink-0 bg-[#F5F1E5] dark:bg-[#213326]"
                             />
                           ) : (
-                            <div className="w-14 h-14 rounded-lg bg-slate-100 text-[#00277A] flex items-center justify-center shrink-0">
-                              <BedDouble className="w-6 h-6" />
+                            <div className="w-14 h-14 rounded-lg bg-[#F5F1E5] dark:bg-[#213326] text-[#173F46] dark:text-[#B7C77A] flex items-center justify-center shrink-0">
+                              <IconHoteles className="w-6 h-6" />
                             </div>
                           )}
 
                           <div className="min-w-0 space-y-1">
-                            <h3 className="text-sm font-bold text-slate-900">{hab.nombre}</h3>
-                            <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500 tabular-nums">
+                            <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                              {hab.nombre}
+                            </h3>
+                            <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
                               {hab.capacidad && (
                                 <span className="inline-flex items-center gap-1">
-                                  <Users className="w-3.5 h-3.5" />
-                                  Hasta {hab.capacidad} {hab.capacidad === 1 ? 'persona' : 'personas'}
+                                  <IconPersonas className="w-3.5 h-3.5" />
+                                  Hasta {hab.capacidad}{' '}
+                                  {hab.capacidad === 1 ? 'persona' : 'personas'}
                                 </span>
                               )}
                               {hab.codigoONumero && (
                                 <>
-                                  <span>·</span>
+                                  <span aria-hidden="true">·</span>
                                   <span>Cód. {hab.codigoONumero}</span>
                                 </>
                               )}
                               {hab.categoria && (
                                 <>
-                                  <span>·</span>
+                                  <span aria-hidden="true">·</span>
                                   <span>{hab.categoria}</span>
                                 </>
                               )}
                             </div>
                             {hab.descripcion && (
-                              <p className="text-xs text-slate-600 line-clamp-2">{hab.descripcion}</p>
+                              <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] line-clamp-2">
+                                {hab.descripcion}
+                              </p>
                             )}
                           </div>
                         </div>
@@ -628,14 +646,17 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                         <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
                           <div className="text-left sm:text-right">
                             {hab.precioPorNoche ? (
-                              <>
-                                <div className="text-lg font-bold text-[#00277A] tabular-nums">
-                                  ${hab.precioPorNoche.toLocaleString('es-VE')}
-                                  <span className="text-xs font-normal text-slate-500"> {hab.moneda}/noche</span>
-                                </div>
-                              </>
+                              <div className="text-lg font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                                ${hab.precioPorNoche.toLocaleString('es-VE')}
+                                <span className="text-xs font-normal text-[#5C6E5F] dark:text-[#A3B09A]">
+                                  {' '}
+                                  {hab.moneda}/noche
+                                </span>
+                              </div>
                             ) : (
-                              <div className="text-xs font-semibold text-slate-500">Consultar tarifa</div>
+                              <div className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+                                Consultar tarifa
+                              </div>
                             )}
                           </div>
 
@@ -645,20 +666,20 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                               onClick={() => ajustarCantidadHabitacion(hab, -1)}
                               disabled={cant === 0}
                               aria-label={`Quitar una unidad de ${hab.nombre}`}
-                              className="w-9 h-9 rounded-lg border border-slate-200 bg-white hover:border-[#00277A] disabled:opacity-40 flex items-center justify-center text-slate-700"
+                              className="w-10 h-10 sm:w-9 sm:h-9 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] hover:border-[#718653] dark:hover:border-[#B7C77A] disabled:opacity-40 flex items-center justify-center text-[#263B2B] dark:text-[#F5F1E5] transition"
                             >
-                              <Minus className="w-4 h-4" />
+                              <IconMenos className="w-4 h-4" />
                             </button>
-                            <span className="w-7 text-center text-sm font-bold text-slate-900 tabular-nums">
+                            <span className="w-7 text-center text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
                               {cant}
                             </span>
                             <button
                               type="button"
                               onClick={() => ajustarCantidadHabitacion(hab, 1)}
                               aria-label={`Añadir una unidad de ${hab.nombre}`}
-                              className="w-9 h-9 rounded-lg bg-[#00277A] hover:bg-[#001d5c] text-white flex items-center justify-center"
+                              className="w-10 h-10 sm:w-9 sm:h-9 rounded-lg bg-[#173F46] dark:bg-[#B7C77A] hover:opacity-92 text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent flex items-center justify-center transition"
                             >
-                              <Plus className="w-4 h-4" />
+                              <IconMas className="w-4 h-4" />
                             </button>
                           </div>
                         </div>
@@ -673,7 +694,7 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
           {/* Otros alojamientos en la misma zona */}
           {relacionados.length > 0 && (
             <section className="space-y-3">
-              <h2 className="font-marmelad text-lg font-bold text-[#00277A] px-0.5">
+              <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5] px-0.5">
                 Otras opciones en {est.destinoNombre || est.estado}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -682,9 +703,9 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                     key={rel.id}
                     type="button"
                     onClick={() => onSeleccionarRelacionado(rel.slug)}
-                    className="bg-white rounded-xl border border-slate-200/90 hover:border-[#00277A] overflow-hidden text-left transition group"
+                    className={`${AMANO_CARD_CLASS} hover:border-[#718653] dark:hover:border-[#B7C77A] overflow-hidden text-left transition group`}
                   >
-                    <div className="aspect-[16/10] bg-slate-100 overflow-hidden">
+                    <div className="aspect-[16/10] bg-[#F5F1E5] dark:bg-[#213326] overflow-hidden">
                       <FotoEstablecimiento
                         src={rel.imagenPrincipal}
                         alt={rel.nombre}
@@ -692,10 +713,10 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                       />
                     </div>
                     <div className="p-3 space-y-1">
-                      <div className="text-xs font-bold text-slate-900 group-hover:text-[#00277A] truncate">
+                      <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A] truncate">
                         {rel.nombre}
                       </div>
-                      <div className="text-[11px] text-slate-500 truncate">
+                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] truncate">
                         {rel.categoriaNombre} · {rel.estado}
                       </div>
                     </div>
@@ -708,22 +729,22 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
 
         {/* Columna derecha: Panel Sticky de Solicitud Directa por WhatsApp (0% comisiones) */}
         <aside className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-20">
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
-            <div className="space-y-1 pb-3 border-b border-slate-100">
+          <div className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
+            <div className="space-y-1 pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#556B3A] dark:text-[#B7C77A]">
                   Trato directo · 0% comisiones
                 </span>
                 {solicitudActual && (
-                  <span className="text-[11px] font-mono text-slate-500 tabular-nums">
+                  <span className="text-[11px] font-mono text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
                     {solicitudActual.codigoSolicitud}
                   </span>
                 )}
               </div>
-              <h2 className="font-marmelad text-xl font-bold text-[#00277A]">
+              <h2 className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 Solicitar disponibilidad
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                 Envía tu solicitud directamente al WhatsApp oficial del establecimiento.
               </p>
             </div>
@@ -731,8 +752,8 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
             {/* Fechas */}
             <div className="grid grid-cols-2 gap-2.5">
               <label className="space-y-1 block">
-                <span className="text-[11px] font-semibold text-slate-600 flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-[#0050B8]" />
+                <span className="text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] flex items-center gap-1">
+                  <IconCalendarioOrg className="w-3.5 h-3.5 text-[#173F46] dark:text-[#9FD0D6]" />
                   Check-in
                 </span>
                 <input
@@ -740,13 +761,13 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                   min={hoyIso}
                   value={fechaEntrada}
                   onChange={(e) => setFechaEntrada(e.target.value)}
-                  className="w-full min-h-[42px] px-2.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 focus:border-[#00277A] focus:outline-none tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} !px-2.5 !py-2 !text-xs tabular-nums`}
                 />
               </label>
 
               <label className="space-y-1 block">
-                <span className="text-[11px] font-semibold text-slate-600 flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-[#0050B8]" />
+                <span className="text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] flex items-center gap-1">
+                  <IconCalendarioOrg className="w-3.5 h-3.5 text-[#173F46] dark:text-[#9FD0D6]" />
                   Check-out
                 </span>
                 <input
@@ -754,61 +775,69 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                   min={fechaEntrada || hoyIso}
                   value={fechaSalida}
                   onChange={(e) => setFechaSalida(e.target.value)}
-                  className="w-full min-h-[42px] px-2.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 focus:border-[#00277A] focus:outline-none tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} !px-2.5 !py-2 !text-xs tabular-nums`}
                 />
               </label>
             </div>
 
             {/* Huéspedes */}
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+              <div className={`${AMANO_SUBCARD_CLASS} p-2.5 flex items-center justify-between`}>
                 <div>
-                  <div className="text-[11px] font-semibold text-slate-700">Adultos</div>
-                  <div className="text-[10px] text-slate-500">12+ años</div>
+                  <div className="text-[11px] font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                    Adultos
+                  </div>
+                  <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">12+ años</div>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => setAdultos((a) => Math.max(1, a - 1))}
                     aria-label="Restar adulto"
-                    className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700"
+                    className="w-8 h-8 rounded-lg bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-center text-[#263B2B] dark:text-[#F5F1E5]"
                   >
-                    <Minus className="w-3.5 h-3.5" />
+                    <IconMenos className="w-3.5 h-3.5" />
                   </button>
-                  <span className="w-5 text-center text-xs font-bold tabular-nums">{adultos}</span>
+                  <span className="w-5 text-center text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                    {adultos}
+                  </span>
                   <button
                     type="button"
                     onClick={() => setAdultos((a) => Math.min(20, a + 1))}
                     aria-label="Sumar adulto"
-                    className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700"
+                    className="w-8 h-8 rounded-lg bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-center text-[#263B2B] dark:text-[#F5F1E5]"
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                    <IconMas className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+              <div className={`${AMANO_SUBCARD_CLASS} p-2.5 flex items-center justify-between`}>
                 <div>
-                  <div className="text-[11px] font-semibold text-slate-700">Niños</div>
-                  <div className="text-[10px] text-slate-500">0–11 años</div>
+                  <div className="text-[11px] font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                    Niños
+                  </div>
+                  <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">0–11 años</div>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => setNinos((n) => Math.max(0, n - 1))}
                     aria-label="Restar niño"
-                    className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700"
+                    className="w-8 h-8 rounded-lg bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-center text-[#263B2B] dark:text-[#F5F1E5]"
                   >
-                    <Minus className="w-3.5 h-3.5" />
+                    <IconMenos className="w-3.5 h-3.5" />
                   </button>
-                  <span className="w-5 text-center text-xs font-bold tabular-nums">{ninos}</span>
+                  <span className="w-5 text-center text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                    {ninos}
+                  </span>
                   <button
                     type="button"
                     onClick={() => setNinos((n) => Math.min(15, n + 1))}
                     aria-label="Sumar niño"
-                    className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700"
+                    className="w-8 h-8 rounded-lg bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-center text-[#263B2B] dark:text-[#F5F1E5]"
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                    <IconMas className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
@@ -821,50 +850,54 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                 value={nombreHuesped}
                 onChange={(e) => setNombreHuesped(e.target.value)}
                 placeholder="Tu nombre (opcional)"
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#00277A] focus:outline-none"
+                className={`${AMANO_INPUT_CLASS} !text-xs`}
               />
               <input
                 type="tel"
                 value={telefonoHuesped}
                 onChange={(e) => setTelefonoHuesped(e.target.value)}
                 placeholder="Tu teléfono / WhatsApp (opcional)"
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#00277A] focus:outline-none"
+                className={`${AMANO_INPUT_CLASS} !text-xs`}
               />
               <textarea
                 rows={2}
                 value={notas}
                 onChange={(e) => setNotas(e.target.value)}
                 placeholder="Notas: hora de llegada, traslados, cuna, mascota..."
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#00277A] focus:outline-none resize-none"
+                className={`${AMANO_INPUT_CLASS} !min-h-[68px] !text-xs resize-none`}
               />
             </div>
 
             {/* Resumen real de selección */}
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs">
-              <div className="flex items-center justify-between text-slate-600">
+            <div className={`${AMANO_SUBCARD_CLASS} p-3 space-y-1.5 text-xs`}>
+              <div className="flex items-center justify-between text-[#3E5343] dark:text-[#D7D2C2]">
                 <span>Huéspedes</span>
-                <span className="font-semibold text-slate-900 tabular-nums">
+                <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
                   {adultos + ninos} ({adultos} ad.{ninos > 0 ? `, ${ninos} niños` : ''})
                 </span>
               </div>
               {solicitudActual?.noches && (
-                <div className="flex items-center justify-between text-slate-600">
+                <div className="flex items-center justify-between text-[#3E5343] dark:text-[#D7D2C2]">
                   <span>Estancia</span>
-                  <span className="font-semibold text-slate-900 tabular-nums">
+                  <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
                     {solicitudActual.noches} {solicitudActual.noches === 1 ? 'noche' : 'noches'}
                   </span>
                 </div>
               )}
               {habitacionesSeleccionadas.length > 0 && (
-                <div className="pt-1 border-t border-slate-200/70 space-y-1">
+                <div className="pt-1 border-t border-[#E2DDD0] dark:border-[#2F4736] space-y-1">
                   {habitacionesSeleccionadas.map((item) => (
-                    <div key={item.habitacion.id} className="flex items-center justify-between text-slate-700">
+                    <div
+                      key={item.habitacion.id}
+                      className="flex items-center justify-between text-[#3E5343] dark:text-[#D7D2C2]"
+                    >
                       <span className="truncate pr-2">
                         {item.cantidad}x {item.habitacion.nombre}
                       </span>
                       {item.habitacion.precioPorNoche && (
-                        <span className="font-semibold tabular-nums shrink-0">
-                          ${(item.habitacion.precioPorNoche * item.cantidad).toLocaleString('es-VE')}/n
+                        <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums shrink-0">
+                          ${(item.habitacion.precioPorNoche * item.cantidad).toLocaleString('es-VE')}
+                          /n
                         </span>
                       )}
                     </div>
@@ -872,14 +905,17 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                 </div>
               )}
               {subtotalEstimado && (
-                <div className="pt-1.5 border-t border-slate-200 flex items-center justify-between text-sm font-bold text-[#00277A] tabular-nums">
-                  <span>Referencia ({subtotalEstimado.noches} {subtotalEstimado.noches === 1 ? 'noche' : 'noches'})</span>
+                <div className="pt-1.5 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between text-sm font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                  <span>
+                    Referencia ({subtotalEstimado.noches}{' '}
+                    {subtotalEstimado.noches === 1 ? 'noche' : 'noches'})
+                  </span>
                   <span>${subtotalEstimado.total.toLocaleString('es-VE')} USD</span>
                 </div>
               )}
             </div>
 
-            {/* Botones de acción (nunca window.open, siempre enlace <a> directo + copiar) */}
+            {/* Botones de acción (siempre enlace <a> directo + copiar) */}
             <div className="space-y-2">
               {urlWhatsApp ? (
                 <a
@@ -887,30 +923,31 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleRegistrarSolicitud}
-                  className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#263B2B] dark:bg-[#556B3A] hover:opacity-92 text-[#F5F1E5] amano-icon-on-accent text-sm font-black transition flex items-center justify-center gap-2 shadow-xs"
                 >
-                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <IconComunicaciones className="w-4 h-4 shrink-0" />
                   <span>Enviar solicitud por WhatsApp</span>
                 </a>
               ) : (
-                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-                  Este establecimiento no tiene número de WhatsApp registrado. Puedes copiar la solicitud y enviarla por correo o llamada directa.
-                </div>
+                <FeedbackNotice
+                  tipo="alerta"
+                  texto="Este establecimiento no tiene número de WhatsApp registrado. Puedes copiar la solicitud y enviarla por correo o llamada directa."
+                />
               )}
 
               <button
                 type="button"
                 onClick={handleCopiarMensaje}
-                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition flex items-center justify-center gap-2"
+                className={`${AMANO_BTN_SECONDARY} w-full`}
               >
                 {copiado ? (
                   <>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <IconCheckCirculo className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" />
                     <span>Mensaje de solicitud copiado</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4" />
+                    <IconCopiar className="w-4 h-4" />
                     <span>Copiar texto de la solicitud</span>
                   </>
                 )}
@@ -918,18 +955,13 @@ export const HotelDetalleView: React.FC<HotelDetalleViewProps> = ({
             </div>
 
             {solicitudEnviadaFeedback && (
-              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
-                <div className="font-semibold flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Solicitud {solicitudEnviadaFeedback} guardada en «Mis Solicitudes»</span>
-                </div>
-                <p className="text-[11px] text-emerald-800">
-                  Recuerda que queda sujeta a verificación y confirmación directa de recepción.
-                </p>
-              </div>
+              <FeedbackNotice
+                tipo="exito"
+                texto={`Solicitud ${solicitudEnviadaFeedback} guardada en «Mis Solicitudes». Queda sujeta a verificación y confirmación directa de recepción.`}
+              />
             )}
 
-            <p className="text-[11px] text-slate-500 leading-relaxed">
+            <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] leading-relaxed">
               Esta orden inicia como solicitud pendiente de verificación y confirmación por el establecimiento. No se realizan cobros ni comisiones de intermediación.
             </p>
           </div>

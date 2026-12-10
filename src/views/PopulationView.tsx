@@ -1,22 +1,29 @@
 import React, { useState, useMemo } from 'react';
-import { ESTADOS_VENEZUELA, TOTAL_NACIONAL_CENSO_2011, getCensusSumCheck } from '../data/venezuelaData';
-import { Estado } from '../types';
+import {
+  ESTADOS_VENEZUELA,
+  TOTAL_NACIONAL_CENSO_2011,
+  getCensusSumCheck,
+} from '../data/venezuelaData';
 import { generarPdfIndicadores } from '../services/pdfService';
 import { INDICADORES_NACIONALES } from '../data/indicadoresData';
 import {
-  Users,
-  CheckCircle2,
-  FileDown,
-  BarChart,
-  SortDesc,
-  SortAsc,
-  Info,
-} from 'lucide-react';
-import { PageHeader } from '../components/ui/DesignSystem';
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_SUBCARD_CLASS,
+  FeedbackNotice,
+  MetricHighlightCard,
+  PageHeader,
+} from '../components/ui/DesignSystem';
+import {
+  IconCheckCirculo,
+  IconDescargar,
+  IconGraficos,
+  IconOrdenar,
+} from '../components/brand/AManoIcons';
 
 export const PopulationView: React.FC = () => {
   const [orden, setOrden] = useState<'desc' | 'asc'>('desc');
-  const [filtroTipo, setFiltroTipo] = useState<string>('todos');
 
   const verificacion = useMemo(() => getCensusSumCheck(), []);
 
@@ -36,91 +43,100 @@ export const PopulationView: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-8">
-      {/* Encabezado Principal */}
+    <div className="space-y-6 max-w-6xl mx-auto">
       <PageHeader
         titulo="Población de Venezuela y Censo 2011"
         descripcion="Resultados oficiales definitivos del XIV Censo Nacional de Población y Vivienda 2011 publicados por el INE."
+        estadisticas={[
+          {
+            valor: TOTAL_NACIONAL_CENSO_2011.poblacion_censo_2011,
+            etiqueta: 'habitantes censados',
+            acento: true,
+          },
+          { valor: verificacion.totalEntidades, etiqueta: 'entidades federales' },
+          { valor: 'XIV Censo INE', etiqueta: 'base oficial 2011' },
+        ]}
         accion={
           <button
-            onClick={() => generarPdfIndicadores(INDICADORES_NACIONALES.filter((i) => i.categoria === 'Demografía'))}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#00277A] text-white text-xs font-semibold hover:bg-[#0050B8] transition shadow-xs"
+            type="button"
+            onClick={() =>
+              generarPdfIndicadores(
+                INDICADORES_NACIONALES.filter((i) => i.categoria === 'Demografía')
+              )
+            }
+            className={AMANO_BTN_PRIMARY}
           >
-            <FileDown className="w-4 h-4 text-[#F8D800]" />
+            <IconDescargar className="w-4 h-4 amano-icon-on-accent" />
             <span>Descargar informe PDF</span>
           </button>
         }
       />
 
       {/* Tarjeta de Verificación y Total Nacional */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="p-6 rounded-2xl bg-[#00277A] text-white space-y-2 shadow-sm">
-          <p className="text-xs uppercase font-medium text-blue-200 tracking-wider">
-            Total Nacional Censado
-          </p>
-          <p className="font-marmelad text-3xl sm:text-4xl font-bold text-[#F8D800] tabular-nums">
-            {TOTAL_NACIONAL_CENSO_2011.poblacion_censo_2011.toLocaleString('es-VE')} habs.
-          </p>
-          <div className="pt-2 text-[11px] text-blue-100/90 border-t border-blue-400/30">
-            {TOTAL_NACIONAL_CENSO_2011.fuente}
-          </div>
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <MetricHighlightCard
+          tono="petroleo"
+          etiqueta="Total Nacional Censado"
+          valor={`${TOTAL_NACIONAL_CENSO_2011.poblacion_censo_2011.toLocaleString('es-VE')} habs.`}
+          detalle={TOTAL_NACIONAL_CENSO_2011.fuente}
+        />
 
-        <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-2 shadow-2xs">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs uppercase font-semibold text-slate-500 tracking-wider">
-              Verificación Matemática
-            </p>
-            {verificacion.coincide && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>100% cuadrado</span>
-              </span>
-            )}
-          </div>
-          <p className="font-marmelad text-2xl font-bold text-slate-900 tabular-nums">
-            {verificacion.sumaCalculada.toLocaleString('es-VE')} habitantes
-          </p>
-          <p className="text-xs text-slate-600 leading-relaxed">
-            La sumatoria de las <strong>{verificacion.totalEntidades} entidades federales</strong> coincide con exactitud matemática con la cifra oficial del INE.
-          </p>
-        </div>
+        <MetricHighlightCard
+          tono="neutro"
+          etiqueta="Verificación Matemática"
+          valor={
+            <span className="inline-flex flex-wrap items-center gap-2">
+              <span>{verificacion.sumaCalculada.toLocaleString('es-VE')} habs.</span>
+              {verificacion.coincide && (
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#556B3A] dark:text-[#B7C77A]">
+                  <IconCheckCirculo className="w-4 h-4" />
+                  <span>100% cuadrado</span>
+                </span>
+              )}
+            </span>
+          }
+          detalle={
+            <span>
+              La sumatoria de las <strong>{verificacion.totalEntidades} entidades federales</strong>{' '}
+              coincide exactamente con la cifra oficial del INE.
+            </span>
+          }
+        />
 
-        <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-2 shadow-xs">
-          <p className="text-xs uppercase font-semibold text-slate-500 tracking-wider">
-            Garantía de Rigor
-          </p>
-          <p className="font-marmelad text-2xl font-bold text-[#0050B8]">
-            Cero Datos Inventados
-          </p>
-          <p className="text-xs text-slate-600 leading-relaxed">
-            Diferenciación estricta entre datos <strong>Censados</strong>, <strong>Proyectados</strong> y <strong>Estimados</strong>.
-          </p>
-        </div>
+        <MetricHighlightCard
+          tono="oliva"
+          etiqueta="Garantía de Rigor"
+          valor="Cero Datos Inventados"
+          detalle={
+            <span>
+              Diferenciación estricta entre datos <strong>Censados</strong>,{' '}
+              <strong>Proyectados</strong> y <strong>Estimados</strong>.
+            </span>
+          }
+        />
       </div>
 
       {/* Gráfico y Distribución de Población por Entidad Federal */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-5`}>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
           <div>
-            <h2 className="font-marmelad text-xl font-bold text-[#00277A]">
+            <h2 className="text-lg sm:text-xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Distribución Demográfica por Entidad Federal
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
               Porcentaje sobre el total nacional y habitantes censados en 2011.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setOrden(orden === 'desc' ? 'asc' : 'desc')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 transition"
-              title="Cambiar orden de clasificación"
-            >
-              {orden === 'desc' ? <SortDesc className="w-4 h-4" /> : <SortAsc className="w-4 h-4" />}
-              <span>{orden === 'desc' ? 'Mayor a Menor' : 'Menor a Mayor'}</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setOrden(orden === 'desc' ? 'asc' : 'desc')}
+            className={`${AMANO_BTN_SECONDARY} min-h-[38px] px-3 py-1.5 text-xs`}
+            title="Cambiar orden de clasificación"
+          >
+            <IconOrdenar className="w-4 h-4" />
+            <span>{orden === 'desc' ? 'Mayor a Menor' : 'Menor a Mayor'}</span>
+          </button>
         </div>
 
         {/* Barras de distribución proporcional */}
@@ -134,96 +150,102 @@ export const PopulationView: React.FC = () => {
 
             return (
               <div key={est.id} className="group space-y-1">
-                <div className="flex items-center justify-between text-xs font-medium">
-                  <div className="flex items-center gap-2">
-                    <span className="w-6 text-slate-400 font-mono text-[11px] text-right">
+                <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-6 text-[#5C6E5F] dark:text-[#A3B09A] font-mono text-[11px] text-right shrink-0 tabular-nums">
                       {orden === 'desc' ? index + 1 : 25 - index}.
                     </span>
-                    <span className="font-bold text-slate-900 group-hover:text-[#00277A] transition">
+                    <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A] transition truncate">
                       {est.nombre}
                     </span>
-                    <span className="text-[10px] text-slate-400">({est.capital})</span>
+                    <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] font-normal hidden sm:inline">
+                      ({est.capital})
+                    </span>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-slate-500 text-[11px]">
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="font-mono text-[#5C6E5F] dark:text-[#A3B09A] text-[11px] tabular-nums">
                       {porcentajeNacional}%
                     </span>
-                    <span className="font-marmelad font-bold text-[#00277A] text-sm tabular-nums">
+                    <span className="font-black text-[#173F46] dark:text-[#B7C77A] text-sm tabular-nums">
                       {est.poblacion_censo_2011.toLocaleString('es-VE')} habs.
                     </span>
                   </div>
                 </div>
 
-                {/* Barra horizontal animada */}
-                <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                <div className="w-full h-2.5 rounded-full bg-[#F5F1E5] dark:bg-[#213326] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#00277A] group-hover:bg-[#0050B8] transition-all duration-300"
+                    className="h-full rounded-full bg-[#173F46] group-hover:bg-[#718653] dark:bg-[#B7C77A] dark:group-hover:bg-[#9FD0D6] transition-all duration-300"
                     style={{ width: `${porcentajeRelativo}%` }}
-                  ></div>
+                  />
                 </div>
               </div>
             );
           })}
         </div>
-      </div>
+      </section>
 
       {/* Auditoría Territorial: 1.134 vs. 1.142 Parroquias */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-        <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-          <div className="p-2 rounded-xl bg-blue-50 text-[#00277A]">
-            <BarChart className="w-5 h-5" />
+      <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-4`}>
+        <div className="flex items-center gap-3 pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+          <div className="p-2.5 rounded-xl bg-[#718653]/14 dark:bg-[#B7C77A]/18 text-[#173F46] dark:text-[#B7C77A] shrink-0">
+            <IconGraficos className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-marmelad text-lg font-bold text-[#00277A]">
+            <h3 className="text-base sm:text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Auditoría Territorial: Discrepancia Histórica de Parroquias (1.134 vs. 1.142)
             </h3>
-            <p className="text-xs text-slate-500">
-              Análisis comparativo de las bases censales del INE entre el Censo 2001 y el Censo 2011.
+            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+              Análisis comparativo de las bases censales del INE entre el Censo 2001 y el Censo
+              2011.
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <span className="font-bold text-slate-800 uppercase tracking-wider text-[11px] block">
+          <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-2`}>
+            <span className="font-black text-[#173F46] dark:text-[#9FD0D6] uppercase tracking-wider text-[11px] block">
               1. Origen de la Discrepancia
             </span>
-            <p className="text-slate-600 leading-relaxed">
-              En el <strong>XIII Censo 2001</strong> se registraron oficialmente <strong>1.134 parroquias</strong> en todo el país. Posteriormente, durante la década 2001–2011, diversos Consejos Legislativos Estadales promulgaron reformas a sus Leyes de División Político-Territorial, creando <strong>8 nuevas parroquias</strong> por escisión comunitaria y crecimiento urbano, alcanzando las <strong>1.142 parroquias</strong> reflejadas en el <strong>XIV Censo 2011</strong>.
+            <p className="text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+              En el <strong>XIII Censo 2001</strong> se registraron oficialmente{' '}
+              <strong>1.134 parroquias</strong> en todo el país. Posteriormente, durante la década
+              2001–2011, diversos Consejos Legislativos Estadales promulgaron reformas a sus Leyes de
+              División Político-Territorial, creando <strong>8 nuevas parroquias</strong> por
+              escisión comunitaria y crecimiento urbano, alcanzando las{' '}
+              <strong>1.142 parroquias</strong> reflejadas en el <strong>XIV Censo 2011</strong>.
             </p>
-            <div className="p-2.5 rounded-lg bg-white border border-slate-200 text-[11px] text-slate-700">
-              <strong>Entidades con reformas:</strong> Zulia (escisiones en Mara y Guajira), Apure (Páez), Falcón (Paraguaná) y Anzoátegui.
+            <div className={`${AMANO_CARD_CLASS} p-2.5 rounded-lg text-[11px] text-[#3E5343] dark:text-[#D7D2C2]`}>
+              <strong>Entidades con reformas:</strong> Zulia (escisiones en Mara y Guajira), Apure
+              (Páez), Falcón (Paraguaná) y Anzoátegui.
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <span className="font-bold text-slate-800 uppercase tracking-wider text-[11px] block">
+          <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-2`}>
+            <span className="font-black text-[#173F46] dark:text-[#9FD0D6] uppercase tracking-wider text-[11px] block">
               2. Principio de Cero Ficción Estadística
             </span>
-            <p className="text-slate-600 leading-relaxed">
-              En aquellas parroquias donde el INE no publicó un desglose censal independiente o cuya demarcación fue posterior a la recolección de campo, A mano muestra de manera explícita la etiqueta:
+            <p className="text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+              En aquellas parroquias donde el INE no publicó un desglose censal independiente o
+              cuya demarcación fue posterior a la recolección de campo, A MANO muestra de manera
+              explícita la etiqueta:
             </p>
-            <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-950 font-bold text-center">
-              "Dato censal parroquial no disponible"
+            <div className="p-2.5 rounded-lg bg-[#9A6324]/12 dark:bg-[#9A6324]/25 border border-[#9A6324]/30 text-[#7C4D16] dark:text-[#E5B875] font-black text-center">
+              &ldquo;Dato censal parroquial no disponible&rdquo;
             </div>
-            <p className="text-slate-500 text-[11px] leading-relaxed">
-              Se rechaza categóricamente la práctica de dividir la población municipal en porcentajes proporcionales inventados. La integridad científica prevalece sobre datos ficticios.
+            <p className="text-[#5C6E5F] dark:text-[#A3B09A] text-[11px] leading-relaxed">
+              Se rechaza categóricamente la práctica de dividir la población municipal en porcentajes
+              proporcionales inventados. La integridad científica prevalece sobre datos ficticios.
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Nota Metodológica Oficial */}
-      <div className="rounded-2xl bg-amber-50/70 border border-amber-200/80 p-5 flex items-start gap-3 text-xs text-amber-900 leading-relaxed">
-        <Info className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-        <div>
-          <p className="font-bold mb-1">Nota Metodológica del Censo Nacional 2011</p>
-          <p>
-            El Instituto Nacional de Estadística (INE) ejecutó el empadronamiento general entre septiembre y noviembre de 2011. Las Dependencias Federales incluyen las poblaciones pesqueras e insulares del Parque Nacional Archipiélago Los Roques y demás islas del Caribe venezolano (2.155 habitantes). Para efectos de transparencia estadística, cada división territorial refleja su año de referencia sin mezclar proyecciones no consolidadas.
-          </p>
-        </div>
-      </div>
+      <FeedbackNotice
+        tipo="alerta"
+        texto="Nota Metodológica del Censo Nacional 2011: El Instituto Nacional de Estadística (INE) ejecutó el empadronamiento general entre septiembre y noviembre de 2011. Las Dependencias Federales incluyen las poblaciones pesqueras e insulares del Parque Nacional Archipiélago Los Roques y demás islas del Caribe venezolano (2.155 habitantes). Cada división territorial refleja su año de referencia sin mezclar proyecciones no consolidadas."
+      />
     </div>
   );
 };

@@ -1,70 +1,93 @@
-import React, { useState } from 'react';
-import { ESTADOS_VENEZUELA, TOTAL_NACIONAL_CENSO_2011 } from '../data/venezuelaData';
+import React, { useEffect, useRef, useState } from 'react';
+import { ESTADOS_VENEZUELA } from '../data/venezuelaData';
 import { INDICADORES_NACIONALES } from '../data/indicadoresData';
 import { generarPdfIndicadores, generarPdfEstado } from '../services/pdfService';
 import { compartirContenido } from '../services/shareService';
 import {
-  FileText,
-  FileDown,
-  Share2,
-  CheckCircle2,
-  Compass,
-  Users,
-  BarChart3,
-  Shield,
-} from 'lucide-react';
-import { PageHeader } from '../components/ui/DesignSystem';
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  PageHeader,
+} from '../components/ui/DesignSystem';
+import {
+  IconCheckCirculo,
+  IconCompartir,
+  IconDescargar,
+  IconEscudo,
+  IconGraficos,
+  IconMapa,
+  IconUbicacion,
+} from '../components/brand/AManoIcons';
+import { mostrarToast } from '../components/ui/ToastProvider';
 
 export const ReportsView: React.FC = () => {
   const [descargando, setDescargando] = useState<string | null>(null);
   const [copiadoId, setCopiadoId] = useState<string | null>(null);
+  const downloadTimerRef = useRef<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (downloadTimerRef.current !== null) window.clearTimeout(downloadTimerRef.current);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const reportesDisponibles = [
     {
       id: 'rep-demografia',
       titulo: 'Compendio Demográfico Oficial · Censo INE 2011',
-      descripcion: 'Informe consolidado de población por entidad federal, densidad territorial y validación matemática de las 25 entidades de Venezuela.',
-      icono: Users,
+      descripcion:
+        'Informe consolidado de población por entidad federal, densidad territorial y validación matemática de las 25 entidades de Venezuela.',
+      icono: IconUbicacion,
       fuente: 'Instituto Nacional de Estadística (INE)',
       accion: () => {
-        generarPdfIndicadores(INDICADORES_NACIONALES.filter((i) => i.categoria === 'Demografía'));
+        generarPdfIndicadores(
+          INDICADORES_NACIONALES.filter((i) => i.categoria === 'Demografía')
+        );
       },
-      textoCompartir: `Compendio Demográfico de Venezuela Censo INE 2011: 27.227.930 habitantes en 25 entidades federales.`,
+      textoCompartir:
+        'Compendio Demográfico de Venezuela Censo INE 2011: 27.227.930 habitantes en 25 entidades federales.',
     },
     {
       id: 'rep-indicadores',
       titulo: 'Informe Completo de Indicadores Nacionales',
-      descripcion: 'Compendio de variables demográficas, territoriales, hidrocarburos, educación y salud con respaldo institucional de INE, BCV y OPEP.',
-      icono: BarChart3,
+      descripcion:
+        'Compendio de variables demográficas, territoriales, hidrocarburos, educación y salud con respaldo institucional de INE, BCV y OPEP.',
+      icono: IconGraficos,
       fuente: 'INE / BCV / MPPE / OPEP',
       accion: () => {
         generarPdfIndicadores(INDICADORES_NACIONALES);
       },
-      textoCompartir: `Informe de Indicadores Nacionales de Venezuela: Demografía, Economía, Territorio y Educación.`,
+      textoCompartir:
+        'Informe de Indicadores Nacionales de Venezuela: Demografía, Economía, Territorio y Educación.',
     },
     {
       id: 'rep-territorial-dc',
       titulo: 'Ficha Territorial: Distrito Capital y Caracas',
-      descripcion: 'Detalle administrativo del Distrito Capital, parroquias de Libertador, población y capitalidad nacional.',
-      icono: Compass,
+      descripcion:
+        'Detalle administrativo del Distrito Capital, parroquias de Libertador, población y capitalidad nacional.',
+      icono: IconMapa,
       fuente: 'IGVSB / Alcaldía de Caracas',
       accion: () => {
         const dc = ESTADOS_VENEZUELA.find((e) => e.id === 'distrito-capital');
         if (dc) generarPdfEstado(dc);
       },
-      textoCompartir: `Ficha Territorial del Distrito Capital (Caracas): 1.943.901 habitantes censados.`,
+      textoCompartir:
+        'Ficha Territorial del Distrito Capital (Caracas): 1.943.901 habitantes censados.',
     },
     {
       id: 'rep-territorial-zulia',
       titulo: 'Ficha Territorial: Estado Zulia',
-      descripcion: 'Ficha técnica de la entidad más poblada de Venezuela (3.704.404 habitantes), sus municipios principales y Cuenca del Lago de Maracaibo.',
-      icono: Compass,
+      descripcion:
+        'Ficha técnica de la entidad más poblada de Venezuela (3.704.404 habitantes), sus municipios principales y Cuenca del Lago de Maracaibo.',
+      icono: IconMapa,
       fuente: 'INE / IGVSB',
       accion: () => {
         const zu = ESTADOS_VENEZUELA.find((e) => e.id === 'zulia');
         if (zu) generarPdfEstado(zu);
       },
-      textoCompartir: `Ficha Territorial del Estado Zulia: 3.704.404 habitantes (Censo 2011).`,
+      textoCompartir: 'Ficha Territorial del Estado Zulia: 3.704.404 habitantes (Censo 2011).',
     },
   ];
 
@@ -72,8 +95,10 @@ export const ReportsView: React.FC = () => {
     setDescargando(rep.id);
     try {
       rep.accion();
+      mostrarToast('Informe PDF generado');
     } finally {
-      setTimeout(() => setDescargando(null), 1000);
+      if (downloadTimerRef.current !== null) window.clearTimeout(downloadTimerRef.current);
+      downloadTimerRef.current = window.setTimeout(() => setDescargando(null), 1000);
     }
   };
 
@@ -84,35 +109,43 @@ export const ReportsView: React.FC = () => {
     });
     if (res.compartido) {
       setCopiadoId(rep.id);
-      setTimeout(() => setCopiadoId(null), 2500);
+      mostrarToast('Resumen copiado para compartir');
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiadoId(null), 2500);
     }
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8">
-      {/* Encabezado */}
+    <div className="max-w-5xl mx-auto space-y-6">
       <PageHeader
         titulo="Informes y Documentos Oficiales"
-        descripcion="Generación instantánea de fichas técnicas en formato PDF con el membrete oficial y fuentes acreditadas de A mano."
+        descripcion="Generación instantánea de fichas técnicas en formato PDF con membrete y fuentes acreditadas en A MANO."
+        estadisticas={[
+          { valor: reportesDisponibles.length, etiqueta: 'informes PDF disponibles', acento: true },
+          { valor: 'Formato Carta', etiqueta: 'descarga directa offline' },
+        ]}
       />
 
       {/* Tarjeta de Garantía de Formato */}
-      <div className="p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-4 shadow-2xs">
+      <div className={`${AMANO_CARD_CLASS} p-4 flex items-center justify-between gap-4`}>
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-blue-50 text-[#00277A] shrink-0">
-            <Shield className="w-5 h-5" />
+          <div className="p-2.5 rounded-xl bg-[#718653]/14 dark:bg-[#B7C77A]/18 text-[#173F46] dark:text-[#B7C77A] shrink-0">
+            <IconEscudo className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-900">Norma Gráfica Institucional</p>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Todos los informes incorporan el logotipo oficial, la barra tricolor, fecha en formato DD/MM/AAAA y fuentes oficiales acreditadas.
+            <p className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              Norma Gráfica Institucional
+            </p>
+            <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">
+              Todos los informes incorporan fecha en formato DD/MM/AAAA, encabezados técnicos y
+              fuentes oficiales acreditadas.
             </p>
           </div>
         </div>
       </div>
 
       {/* Lista de Informes */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {reportesDisponibles.map((rep) => {
           const Icon = rep.icono;
           const isDownloading = descargando === rep.id;
@@ -121,45 +154,57 @@ export const ReportsView: React.FC = () => {
           return (
             <div
               key={rep.id}
-              className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:border-[#0050B8] transition flex flex-col justify-between space-y-4"
+              className={`${AMANO_CARD_CLASS} p-5 hover:border-[#718653] dark:hover:border-[#B7C77A] transition flex flex-col justify-between space-y-4`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="p-2.5 rounded-xl bg-slate-50 text-[#00277A] border border-slate-100">
+                  <div className="p-2.5 rounded-xl bg-[#F5F1E5] dark:bg-[#213326] text-[#173F46] dark:text-[#B7C77A]">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] text-slate-400 font-medium">Formato Letter PDF</span>
+                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] font-bold">
+                    Formato Letter PDF
+                  </span>
                 </div>
 
-                <h3 className="font-bold text-base text-slate-900 leading-snug">
+                <h3 className="font-black text-base text-[#263B2B] dark:text-[#F5F1E5] leading-snug">
                   {rep.titulo}
                 </h3>
 
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
                   {rep.descripcion}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                <span className="text-[10px] text-slate-400 truncate max-w-[180px]">
+              <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between gap-2">
+                <span
+                  className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] truncate max-w-[180px]"
+                  title={rep.fuente}
+                >
                   {rep.fuente}
                 </span>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
+                    type="button"
                     onClick={() => handleCompartir(rep)}
-                    className="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
+                    className={`${AMANO_BTN_SECONDARY} min-h-[40px] min-w-[40px] px-2.5 py-1.5`}
                     title="Compartir enlace o resumen"
+                    aria-label="Compartir resumen del informe"
                   >
-                    <Share2 className="w-4 h-4" />
+                    {isCopied ? (
+                      <IconCheckCirculo className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" />
+                    ) : (
+                      <IconCompartir className="w-4 h-4" />
+                    )}
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => handleDescargar(rep)}
                     disabled={isDownloading}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00277A] text-white text-xs font-semibold hover:bg-[#0050B8] transition shadow-xs"
+                    className={`${AMANO_BTN_PRIMARY} min-h-[40px] px-4 py-1.5 text-xs`}
                   >
-                    <FileDown className="w-4 h-4 text-[#F8D800]" />
+                    <IconDescargar className="w-4 h-4 amano-icon-on-accent" />
                     <span>{isDownloading ? 'Generando...' : 'Descargar PDF'}</span>
                   </button>
                 </div>

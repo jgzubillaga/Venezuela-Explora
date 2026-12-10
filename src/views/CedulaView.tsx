@@ -5,25 +5,30 @@ import { compartirContenido } from '../services/shareService';
 import { vincularTerritorioCedula } from '../services/territorioMatcher';
 import { VenezuelaMap } from '../components/VenezuelaMap';
 import {
-  IdCard,
-  Search,
-  MapPin,
-  FileDown,
-  Share2,
-  AlertCircle,
-  CheckCircle2,
-  Shield,
-  Loader2,
-  Lock,
-  Building2,
-  Layers,
-  Compass,
-  Globe,
-  BarChart3,
-  Info,
-  ArrowRight,
-  X,
-} from 'lucide-react';
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  AMANO_SUBCARD_CLASS,
+  FeedbackNotice,
+} from '../components/ui/DesignSystem';
+import {
+  IconBuscar,
+  IconCandado,
+  IconCargando,
+  IconCedula,
+  IconCerrar,
+  IconCheckCirculo,
+  IconCompartir,
+  IconDocumentos,
+  IconEscudo,
+  IconFlechaDerecha,
+  IconGraficos,
+  IconInfo,
+  IconMapa,
+  IconUbicacion,
+  IconWeb,
+} from '../components/brand/AManoIcons';
 
 interface CedulaViewProps {
   usuario: UsuarioActual;
@@ -49,7 +54,6 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
   const [resultado, setResultado] = useState<ConsultaCedulaResultado | null>(resultadoInicial);
   const [compartidoExito, setCompartidoExito] = useState(false);
 
-  // Sincronizar si se transfiere un resultado desde la portada
   React.useEffect(() => {
     if (resultadoInicial) {
       setResultado(resultadoInicial);
@@ -59,13 +63,11 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
     }
   }, [resultadoInicial]);
 
-  // Vinculación territorial y censal cruzada oficial
   const fichaTerritorial = useMemo(
     () => (resultado ? vincularTerritorioCedula(resultado) : null),
     [resultado]
   );
 
-  // Verificación de permisos
   const tieneAcceso = modoPruebas || usuario.permisos.consultar_cedulas;
 
   const handleConsultar = async (e: React.FormEvent) => {
@@ -116,7 +118,11 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
     if (!resultado) return;
     const res = await compartirContenido({
       title: `Consulta de Cédula ${resultado.nacionalidad}-${resultado.cedula} · A mano`,
-      text: `Documento: ${resultado.nacionalidad}-${resultado.cedula}\nTitular: ${resultado.nombre_completo || 'No especificado'}\nEntidad: ${resultado.estado || 'No especificada'}\nMunicipio: ${resultado.municipio || 'No especificado'}\nLocalidad: ${resultado.localidad || 'Referencial'}`,
+      text: `Documento: ${resultado.nacionalidad}-${resultado.cedula}\nTitular: ${
+        resultado.nombre_completo || 'No especificado'
+      }\nEntidad: ${resultado.estado || 'No especificada'}\nMunicipio: ${
+        resultado.municipio || 'No especificado'
+      }\nLocalidad: ${resultado.localidad || 'Referencial'}`,
     });
     if (res.compartido) {
       setCompartidoExito(true);
@@ -127,36 +133,40 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
   if (!tieneAcceso) {
     if (modo === 'portada') {
       return (
-        <section className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-            <Lock className="w-5 h-5" />
+        <section className={`${AMANO_CARD_CLASS} p-4 flex items-center gap-3`}>
+          <div className="w-10 h-10 rounded-xl bg-[#9E3B33]/12 dark:bg-[#9E3B33]/24 text-[#8A2F28] dark:text-[#EB8B83] flex items-center justify-center shrink-0">
+            <IconCandado className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <h2 className="font-marmelad text-base font-bold text-[#00277A]">Consultar cédula</h2>
-            <p className="text-xs text-slate-600">
-              Acceso restringido para el rol <strong>{usuario.rol.replace('_', ' ')}</strong>. Activa los permisos en Mi Cuenta.
+            <h2 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              Consultar cédula
+            </h2>
+            <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2]">
+              Acceso restringido para el rol <strong>{usuario.rol.replace('_', ' ')}</strong>. Activa los permisos en Ajustes.
             </p>
           </div>
         </section>
       );
     }
     return (
-      <div className="max-w-md mx-auto my-12 p-8 rounded-2xl bg-white border border-slate-200 text-center space-y-4 shadow-xs">
-        <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
-          <Lock className="w-6 h-6" />
+      <div className={`max-w-md mx-auto my-12 p-8 ${AMANO_CARD_CLASS} text-center space-y-4`}>
+        <div className="w-12 h-12 rounded-2xl bg-[#9E3B33]/12 dark:bg-[#9E3B33]/24 text-[#8A2F28] dark:text-[#EB8B83] flex items-center justify-center mx-auto">
+          <IconCandado className="w-6 h-6" />
         </div>
-        <h2 className="font-marmelad text-2xl font-bold text-[#00277A]">Acceso Restringido</h2>
-        <p className="text-xs text-slate-600 leading-relaxed">
+        <h2 className="text-2xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
+          Acceso Restringido
+        </h2>
+        <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
           El módulo de consulta de personas naturales contiene información sujeta a controles de acceso según la política de seguridad nacional.
         </p>
-        <p className="text-[11px] text-slate-400">
-          Rol actual: <strong>{usuario.rol}</strong>. Puedes activar el modo de pruebas en Configuración para explorar la interfaz.
+        <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+          Rol actual: <strong>{usuario.rol}</strong>. Puedes activar el modo de pruebas en Ajustes para explorar la interfaz.
         </p>
       </div>
     );
   }
 
-  // Modo compacto integrado directamente en la portada principal (reutilizando 100% la lógica y servicio CedulaVE)
+  // Modo compacto integrado en portada
   if (modo === 'portada') {
     const nombreTitular =
       resultado?.nombre_completo ||
@@ -164,39 +174,33 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
       'No especificado';
 
     return (
-      <section
-        aria-labelledby="titulo-consultar-cedula"
-        className="bg-white rounded-2xl border border-[#00277A]/20 shadow-sm overflow-hidden"
-      >
-        <div className="h-1 bg-gradient-to-r from-[#00277A] via-[#0050B8] to-[#F8D800]" aria-hidden="true" />
+      <section aria-labelledby="titulo-consultar-cedula" className={`${AMANO_CARD_CLASS} overflow-hidden`}>
+        <div className="h-1 bg-gradient-to-r from-[#173F46] via-[#718653] to-[#B7C77A]" aria-hidden="true" />
         <div className="p-3.5 sm:p-5 space-y-3">
-          {/* Encabezado compacto con prioridad visual */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-[#00277A] text-[#F8D800] flex items-center justify-center shrink-0">
-                <IdCard className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] flex items-center justify-center shrink-0">
+                <IconCedula className="w-5 h-5 amano-icon-on-accent" />
               </div>
               <div className="min-w-0">
                 <h1
                   id="titulo-consultar-cedula"
-                  className="font-marmelad text-lg sm:text-xl font-bold text-[#00277A] leading-tight"
+                  className="text-lg sm:text-xl font-black text-[#263B2B] dark:text-[#F5F1E5] leading-tight"
                 >
                   Consultar cédula
                 </h1>
-                <p className="text-[11px] sm:text-xs text-slate-500 leading-snug">
+                <p className="text-[11px] sm:text-xs text-[#5C6E5F] dark:text-[#A3B09A] leading-snug">
                   Selecciona V o E e ingresa solo números (5 a 9 dígitos)
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Formulario directo y funcional en 1 bloque compacto */}
           <form onSubmit={handleConsultar} className="space-y-2.5">
             <div className="flex flex-col sm:flex-row gap-2">
               <div className="flex items-center gap-2 flex-1 min-w-0">
-                {/* Selector de nacionalidad (V / E) */}
                 <div
-                  className="flex rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0"
+                  className="flex rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] p-1 border border-[#E2DDD0] dark:border-[#2F4736] shrink-0"
                   role="group"
                   aria-label="Nacionalidad"
                 >
@@ -204,10 +208,10 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
                     type="button"
                     onClick={() => setNacionalidad('V')}
                     aria-pressed={nacionalidad === 'V'}
-                    className={`min-h-[44px] min-w-[44px] px-3 text-sm font-bold rounded-lg transition ${
+                    className={`min-h-[44px] min-w-[44px] px-3 text-sm font-black rounded-lg transition ${
                       nacionalidad === 'V'
-                        ? 'bg-[#00277A] text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs'
+                        : 'text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5]'
                     }`}
                   >
                     V
@@ -216,17 +220,16 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
                     type="button"
                     onClick={() => setNacionalidad('E')}
                     aria-pressed={nacionalidad === 'E'}
-                    className={`min-h-[44px] min-w-[44px] px-3 text-sm font-bold rounded-lg transition ${
+                    className={`min-h-[44px] min-w-[44px] px-3 text-sm font-black rounded-lg transition ${
                       nacionalidad === 'E'
-                        ? 'bg-[#00277A] text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs'
+                        : 'text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5]'
                     }`}
                   >
                     E
                   </button>
                 </div>
 
-                {/* Campo numérico de cédula */}
                 <div className="relative flex-1 min-w-0">
                   <input
                     type="text"
@@ -241,7 +244,7 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
                     }}
                     placeholder="Ej: 12345678"
                     aria-label="Número de cédula"
-                    className="w-full min-h-[46px] pl-3.5 pr-9 bg-slate-50/70 focus:bg-white rounded-xl border border-slate-300 text-sm sm:text-base font-mono font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#00277A] focus:ring-4 focus:ring-[#00277A]/10 transition"
+                    className={`${AMANO_INPUT_CLASS} pr-9 font-mono font-bold`}
                   />
                   {cedulaNumero && (
                     <button
@@ -251,65 +254,55 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
                         setErrorValidacion(null);
                         setResultado(null);
                       }}
-                      className="absolute right-1.5 top-1/2 -translate-y-1/2 min-h-[36px] min-w-[36px] rounded-lg text-slate-400 hover:text-slate-700 flex items-center justify-center"
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 min-h-[36px] min-w-[36px] rounded-lg text-[#5C6E5F] hover:text-[#263B2B] dark:text-[#A3B09A] dark:hover:text-[#F5F1E5] flex items-center justify-center"
                       aria-label="Limpiar número de cédula"
                     >
-                      <X className="w-4 h-4" />
+                      <IconCerrar className="w-4 h-4" />
                     </button>
                   )}
                 </div>
               </div>
 
-              {/* Botón principal */}
               <button
                 type="submit"
                 disabled={cargando}
-                className="min-h-[46px] px-6 rounded-xl bg-[#00277A] hover:bg-[#0050B8] active:scale-[0.99] text-white text-sm font-semibold transition flex items-center justify-center gap-2 shadow-xs disabled:opacity-55 shrink-0"
+                className={`${AMANO_BTN_PRIMARY} min-h-[46px] px-6 shrink-0`}
               >
                 {cargando ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-[#F8D800]" />
+                    <IconCargando className="w-4 h-4 animate-spin amano-icon-on-accent" />
                     <span>Consultando...</span>
                   </>
                 ) : (
                   <>
-                    <Search className="w-4 h-4 text-[#F8D800]" />
+                    <IconBuscar className="w-4 h-4 amano-icon-on-accent" />
                     <span>Consultar</span>
                   </>
                 )}
               </button>
             </div>
 
-            {errorValidacion && (
-              <div
-                role="alert"
-                className="flex items-center gap-2 text-xs text-rose-700 bg-rose-50 px-3 py-2.5 rounded-xl border border-rose-200"
-              >
-                <AlertCircle className="w-4 h-4 shrink-0" />
-                <span>{errorValidacion}</span>
-              </div>
-            )}
+            {errorValidacion && <FeedbackNotice tipo="error" texto={errorValidacion} />}
           </form>
 
-          {/* Resultado inline tras consultar (nunca se muestran datos antes de la consulta) */}
           {resultado && (
-            <div className="pt-3 border-t border-slate-100 space-y-3 vx-view-enter">
+            <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] space-y-3 vx-view-enter">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <p className="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
+                  <p className="text-[11px] font-bold text-[#556B3A] dark:text-[#B7C77A] flex items-center gap-1">
+                    <IconCheckCirculo className="w-3.5 h-3.5" />
                     <span>Registro identificado · {resultado.fuente}</span>
                   </p>
-                  <p className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
+                  <p className="text-sm sm:text-base font-black text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
                     {nombreTitular}
                   </p>
-                  <p className="text-xs text-slate-600 tabular-nums">
-                    <strong className="font-mono text-[#00277A]">
+                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] tabular-nums">
+                    <strong className="font-mono text-[#173F46] dark:text-[#9FD0D6]">
                       {resultado.nacionalidad}-{resultado.cedula}
                     </strong>
                     {resultado.rif && resultado.rif.trim() !== '' && (
                       <>
-                        <span className="mx-1.5 text-slate-300">·</span>
+                        <span className="mx-1.5 text-[#C7BFA9] dark:text-[#2F4736]">·</span>
                         <span className="font-mono">RIF: {resultado.rif}</span>
                       </>
                     )}
@@ -322,27 +315,29 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
                     setResultado(null);
                     setCedulaNumero('');
                   }}
-                  className="text-xs text-slate-500 hover:text-slate-800 font-medium px-2 py-1 rounded-lg hover:bg-slate-100 transition"
+                  className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5] font-bold px-2 py-1 rounded-lg hover:bg-[#F5F1E5] dark:hover:bg-[#213326] transition"
                 >
                   Nueva consulta
                 </button>
               </div>
 
               {fichaTerritorial && (
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-800 font-semibold">
-                    <MapPin className="w-3.5 h-3.5 text-[#C80010] shrink-0" />
+                <div className={`${AMANO_SUBCARD_CLASS} p-3 text-xs space-y-1`}>
+                  <div className="flex items-center gap-1.5 text-[#263B2B] dark:text-[#F5F1E5] font-bold">
+                    <IconUbicacion className="w-3.5 h-3.5 text-[#8A2F28] dark:text-[#EB8B83] shrink-0" />
                     <span>
                       {[
                         fichaTerritorial.nombreEstadoRegistrado,
                         fichaTerritorial.nombreMunicipioRegistrado,
-                        fichaTerritorial.parroquia ? `Pq. ${fichaTerritorial.nombreParroquiaRegistrado}` : null,
+                        fichaTerritorial.parroquia
+                          ? `Pq. ${fichaTerritorial.nombreParroquiaRegistrado}`
+                          : null,
                       ]
                         .filter(Boolean)
                         .join(' · ')}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600">
+                  <p className="text-[11px] text-[#3E5343] dark:text-[#D7D2C2]">
                     Centro electoral: <strong>{fichaTerritorial.centroVotacionOLocalidad}</strong> (no constituye dirección residencial privada).
                   </p>
                 </div>
@@ -353,26 +348,26 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onAbrirFichaCompleta(resultado)}
-                    className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#00277A] hover:bg-[#0050B8] text-white text-xs font-semibold transition inline-flex items-center gap-1.5"
+                    className={AMANO_BTN_PRIMARY}
                   >
                     <span>Ver ficha territorial y mapa</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <IconFlechaDerecha className="w-3.5 h-3.5 amano-icon-on-accent" />
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => generarPdfCedula(resultado)}
-                  className="min-h-[42px] px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition inline-flex items-center gap-1.5"
+                  className={AMANO_BTN_SECONDARY}
                 >
-                  <FileDown className="w-3.5 h-3.5 text-[#00277A]" />
+                  <IconDocumentos className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
                   <span>PDF</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleCompartir}
-                  className="min-h-[42px] px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition inline-flex items-center gap-1.5"
+                  className={AMANO_BTN_SECONDARY}
                 >
-                  <Share2 className="w-3.5 h-3.5" />
+                  <IconCompartir className="w-3.5 h-3.5" />
                   <span>{compartidoExito ? 'Compartido' : 'Compartir'}</span>
                 </button>
               </div>
@@ -384,38 +379,24 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
-      {/* Encabezado */}
-      <div className="pb-4 border-b border-slate-200">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#00277A] uppercase tracking-wider mb-1">
-          <IdCard className="w-4 h-4 text-[#0050B8]" />
-          <span>Servicio Documental · Integración CedulaVE</span>
-        </div>
-        <h1 className="font-marmelad text-3xl font-bold text-[#00277A]">
-          Consulta de Cédulas de Identidad
-        </h1>
-        <p className="text-xs text-slate-500 mt-1">
-          Consulta autorizada y segura con validación de datos y ubicación territorial referencial.
-        </p>
-      </div>
-
+    <div className="max-w-4xl mx-auto space-y-6">
       {/* Formulario de Consulta */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+      <div className={`${AMANO_CARD_CLASS} p-5 sm:p-6`}>
         <form onSubmit={handleConsultar} className="space-y-4">
-          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
-            Número de Identificación
+          <label className="block text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider">
+            Número de Identificación (CedulaVE)
           </label>
 
           <div className="flex flex-col sm:flex-row gap-2">
             {/* Selector de Nacionalidad */}
-            <div className="flex rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0">
+            <div className="flex rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] p-1 border border-[#E2DDD0] dark:border-[#2F4736] shrink-0">
               <button
                 type="button"
                 onClick={() => setNacionalidad('V')}
-                className={`min-h-[44px] px-4 py-2 text-xs font-bold rounded-lg transition ${
+                className={`min-h-[44px] px-4 py-2 text-xs font-black rounded-lg transition ${
                   nacionalidad === 'V'
-                    ? 'bg-[#00277A] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs'
+                    : 'text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5]'
                 }`}
               >
                 V (Venezolano)
@@ -423,17 +404,16 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
               <button
                 type="button"
                 onClick={() => setNacionalidad('E')}
-                className={`min-h-[44px] px-4 py-2 text-xs font-bold rounded-lg transition ${
+                className={`min-h-[44px] px-4 py-2 text-xs font-black rounded-lg transition ${
                   nacionalidad === 'E'
-                    ? 'bg-[#00277A] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs'
+                    : 'text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5]'
                 }`}
               >
                 E (Extranjero)
               </button>
             </div>
 
-            {/* Input Numérico con teclado táctil optimizado para móviles */}
             <div className="relative flex-1">
               <input
                 type="text"
@@ -446,73 +426,72 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
                   setCedulaNumero(e.target.value.replace(/\D/g, ''));
                 }}
                 placeholder="Ejemplo: 12345678"
-                className="w-full min-h-[44px] px-4 bg-white rounded-xl border border-slate-200 text-sm font-medium focus:border-[#0050B8] focus:ring-1 focus:ring-[#0050B8] transition font-mono"
+                className={`${AMANO_INPUT_CLASS} font-mono font-bold`}
               />
             </div>
 
-            {/* Botón de Envío con área táctil cómoda */}
             <button
               type="submit"
               disabled={cargando}
-              className="min-h-[44px] px-6 rounded-xl bg-[#00277A] text-white text-xs font-semibold hover:bg-[#0050B8] transition flex items-center justify-center gap-2 shadow-xs disabled:opacity-50"
+              className={`${AMANO_BTN_PRIMARY} px-6 shrink-0`}
             >
               {cargando ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#F8D800]" />
+                  <IconCargando className="w-4 h-4 animate-spin amano-icon-on-accent" />
                   <span>Consultando...</span>
                 </>
               ) : (
                 <>
-                  <Search className="w-4 h-4 text-[#F8D800]" />
+                  <IconBuscar className="w-4 h-4 amano-icon-on-accent" />
                   <span>Consultar Cédula</span>
                 </>
               )}
             </button>
           </div>
 
-          {errorValidacion && (
-            <div className="flex items-center gap-2 text-xs text-rose-600 bg-rose-50 p-3 rounded-xl border border-rose-100 animate-in fade-in">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{errorValidacion}</span>
-            </div>
-          )}
+          {errorValidacion && <FeedbackNotice tipo="error" texto={errorValidacion} />}
         </form>
       </div>
 
       {/* Resultados de la Consulta */}
       {resultado && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-6 animate-in fade-in duration-300">
+        <div className={`${AMANO_CARD_CLASS} p-4 sm:p-6 space-y-6 vx-view-enter`}>
           {/* Cabecera del Resultado */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2DDD0] dark:border-[#2F4736]">
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-[#00277A] text-[11px] font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Registro Identificado</span>
-                </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-medium border border-slate-200">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                <span className="inline-flex items-center gap-1.5 font-bold text-[#556B3A] dark:text-[#B7C77A]">
+                  <IconCheckCirculo className="w-4 h-4" />
+                  Registro identificado
+                </span>
+                <span aria-hidden="true" className="text-[#C7BFA9] dark:text-[#2F4736]">
+                  ·
+                </span>
+                <span className="text-[#5C6E5F] dark:text-[#A3B09A] font-medium">
                   {resultado.fuente}
                 </span>
               </div>
-              <h2 className="font-marmelad text-2xl font-bold text-[#00277A] mt-1">
+              <h2 className="text-2xl font-black text-[#263B2B] dark:text-[#F5F1E5] mt-1 tabular-nums">
                 {resultado.nacionalidad}-{resultado.cedula}
               </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
               <button
+                type="button"
                 onClick={() => generarPdfCedula(resultado)}
-                className="min-h-[44px] flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#00277A] text-white text-xs font-semibold hover:bg-[#0050B8] transition"
+                className={`${AMANO_BTN_PRIMARY} flex-1 sm:flex-none`}
               >
-                <FileDown className="w-4 h-4 text-[#F8D800]" />
+                <IconDocumentos className="w-4 h-4 amano-icon-on-accent" />
                 <span>Descargar PDF</span>
               </button>
 
               <button
+                type="button"
                 onClick={handleCompartir}
-                className="min-h-[44px] flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition"
+                className={`${AMANO_BTN_SECONDARY} flex-1 sm:flex-none`}
               >
-                <Share2 className="w-4 h-4" />
+                <IconCompartir className="w-4 h-4" />
                 <span>{compartidoExito ? 'Compartido' : 'Compartir'}</span>
               </button>
             </div>
@@ -520,187 +499,216 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
 
           {/* Sección 1: Datos de Identidad Civil */}
           <div className="space-y-3">
-            <h3 className="font-bold text-xs uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-              <IdCard className="w-4 h-4 text-[#00277A]" />
+            <h3 className="font-black text-xs uppercase tracking-wider text-[#3E5343] dark:text-[#D7D2C2] flex items-center gap-1.5">
+              <IconCedula className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
               <span>Identidad Civil y Documentación</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-                <p className="text-slate-500 font-medium">Nombre Completo</p>
-                <p className="font-bold text-slate-900 text-sm">
-                  {resultado.nombre_completo || `${resultado.primer_nombre || ''} ${resultado.primer_apellido || ''}`.trim() || 'No especificado'}
+              <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1`}>
+                <p className="text-[#5C6E5F] dark:text-[#A3B09A] font-bold">Nombre Completo</p>
+                <p className="font-black text-[#263B2B] dark:text-[#F5F1E5] text-sm">
+                  {resultado.nombre_completo ||
+                    `${resultado.primer_nombre || ''} ${resultado.primer_apellido || ''}`.trim() ||
+                    'No especificado'}
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-                <p className="text-slate-500 font-medium">RIF Asociado</p>
-                <p className={`text-sm ${resultado.rif && resultado.rif.trim() !== '' ? 'font-bold text-slate-900 font-mono' : 'text-slate-500 italic'}`}>
-                  {resultado.rif && resultado.rif.trim() !== '' ? resultado.rif : 'RIF no disponible en esta consulta'}
+              <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1`}>
+                <p className="text-[#5C6E5F] dark:text-[#A3B09A] font-bold">RIF Asociado</p>
+                <p
+                  className={`text-sm ${
+                    resultado.rif && resultado.rif.trim() !== ''
+                      ? 'font-black text-[#263B2B] dark:text-[#F5F1E5] font-mono'
+                      : 'text-[#5C6E5F] dark:text-[#A3B09A] italic'
+                  }`}
+                >
+                  {resultado.rif && resultado.rif.trim() !== ''
+                    ? resultado.rif
+                    : 'RIF no disponible en esta consulta'}
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-                <p className="text-slate-500 font-medium">Fecha de Nacimiento</p>
-                <p className={`text-sm ${resultado.fecha_nacimiento && resultado.fecha_nacimiento.trim() !== '' ? 'font-bold text-slate-900 font-mono' : 'text-slate-500 italic'}`}>
-                  {resultado.fecha_nacimiento && resultado.fecha_nacimiento.trim() !== '' ? resultado.fecha_nacimiento : 'No provista por el proveedor oficial'}
+              <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1`}>
+                <p className="text-[#5C6E5F] dark:text-[#A3B09A] font-bold">Fecha de Nacimiento</p>
+                <p
+                  className={`text-sm ${
+                    resultado.fecha_nacimiento && resultado.fecha_nacimiento.trim() !== ''
+                      ? 'font-black text-[#263B2B] dark:text-[#F5F1E5] font-mono'
+                      : 'text-[#5C6E5F] dark:text-[#A3B09A] italic'
+                  }`}
+                >
+                  {resultado.fecha_nacimiento && resultado.fecha_nacimiento.trim() !== ''
+                    ? resultado.fecha_nacimiento
+                    : 'No provista por el proveedor oficial'}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Sección 2: INFORMACIÓN TERRITORIAL Y CENSO OFICIAL */}
+          {/* Sección 2: Información Territorial y Censo Oficial */}
           {fichaTerritorial && (
-            <div className="space-y-5 pt-4 border-t border-slate-200">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-100">
-                <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-blue-50 text-[#00277A]">
-                    <Compass className="w-5 h-5" />
+            <div className="space-y-5 pt-4 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2 rounded-xl bg-[#718653]/14 dark:bg-[#B7C77A]/14 text-[#173F46] dark:text-[#B7C77A]">
+                    <IconMapa className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-marmelad text-lg font-bold text-[#00277A]">
+                    <h3 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                       Información Territorial y Censo Oficial
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                       Correspondencia geográfica verificada con el Explorador Territorial y la base oficial INE Censo 2011.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 self-start sm:self-auto">
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    Censo Oficial INE 2011
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-50 text-[#00277A] border border-blue-200">
-                    IGVSB Cartografía
-                  </span>
+                <div className="flex flex-wrap items-center gap-x-2 text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] self-start sm:self-auto">
+                  <span className="text-[#556B3A] dark:text-[#B7C77A]">Censo INE 2011</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-[#173F46] dark:text-[#9FD0D6]">IGVSB Cartografía</span>
                 </div>
               </div>
 
-              {/* 2.1 LOCALIZACIÓN TERRITORIAL JERÁRQUICA */}
+              {/* 2.1 Localización Territorial Jerárquica */}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#C80010]" />
+                  <h4 className="font-black text-xs uppercase tracking-wider text-[#3E5343] dark:text-[#D7D2C2] flex items-center gap-1.5">
+                    <IconUbicacion className="w-4 h-4 text-[#8A2F28] dark:text-[#EB8B83]" />
                     <span>Localización Territorial</span>
                   </h4>
-                  <span className="text-[11px] text-slate-400">Jerarquía Político-Territorial Oficial</span>
+                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                    Jerarquía Político-Territorial Oficial
+                  </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-                  {/* País */}
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                    <span className="text-slate-500 text-[10px] font-semibold uppercase tracking-wider block">
+                  <div className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-1`}>
+                    <span className="text-[#5C6E5F] dark:text-[#A3B09A] text-[10px] font-bold uppercase tracking-wider block">
                       País
                     </span>
-                    <span className="font-bold text-slate-900 text-sm block">
+                    <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] text-sm block">
                       {fichaTerritorial.pais}
                     </span>
-                    <span className="text-[10px] text-slate-400 block">Soberanía Integral</span>
+                    <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block">
+                      Soberanía Integral
+                    </span>
                   </div>
 
-                  {/* Estado */}
-                  <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200/80 space-y-1">
+                  <div className="p-3.5 rounded-xl bg-[#173F46]/8 dark:bg-[#173F46]/30 border border-[#173F46]/25 dark:border-[#9FD0D6]/25 space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-blue-900 text-[10px] font-semibold uppercase tracking-wider">
+                      <span className="text-[#173F46] dark:text-[#9FD0D6] text-[10px] font-bold uppercase tracking-wider">
                         Estado / Entidad Federal
                       </span>
                       {fichaTerritorial.estado && (
-                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-blue-200 text-blue-900">
+                        <span className="text-[10px] font-black text-[#173F46] dark:text-[#B7C77A] font-mono">
                           {fichaTerritorial.estado.codigo}
                         </span>
                       )}
                     </div>
-                    <span className="font-bold text-[#00277A] text-sm block">
+                    <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] text-sm block">
                       {fichaTerritorial.nombreEstadoRegistrado}
                     </span>
-                    <span className="text-[10px] text-slate-500 block">
-                      {fichaTerritorial.estado ? `Capital: ${fichaTerritorial.estado.capital}` : 'Registro Electoral'}
+                    <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block">
+                      {fichaTerritorial.estado
+                        ? `Capital: ${fichaTerritorial.estado.capital}`
+                        : 'Registro Electoral'}
                     </span>
                   </div>
 
-                  {/* Municipio */}
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                  <div className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-1`}>
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500 text-[10px] font-semibold uppercase tracking-wider">
+                      <span className="text-[#5C6E5F] dark:text-[#A3B09A] text-[10px] font-bold uppercase tracking-wider">
                         Municipio Autónomo
                       </span>
                       {fichaTerritorial.municipio && (
-                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700">
+                        <span className="text-[10px] font-bold text-[#3E5343] dark:text-[#D7D2C2] tabular-nums">
                           {fichaTerritorial.municipio.parroquias.length} Pqs.
                         </span>
                       )}
                     </div>
-                    <span className="font-bold text-slate-900 text-sm block">
+                    <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] text-sm block">
                       {fichaTerritorial.nombreMunicipioRegistrado}
                     </span>
-                    <span className="text-[10px] text-slate-500 block">
-                      {fichaTerritorial.municipio ? `Capital: ${fichaTerritorial.municipio.capital}` : 'Concordancia no unívoca'}
+                    <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block">
+                      {fichaTerritorial.municipio
+                        ? `Capital: ${fichaTerritorial.municipio.capital}`
+                        : 'Concordancia no unívoca'}
                     </span>
                   </div>
 
-                  {/* Parroquia */}
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                    <span className="text-slate-500 text-[10px] font-semibold uppercase tracking-wider block">
+                  <div className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-1`}>
+                    <span className="text-[#5C6E5F] dark:text-[#A3B09A] text-[10px] font-bold uppercase tracking-wider block">
                       Parroquia
                     </span>
-                    <span className={`text-sm block ${fichaTerritorial.parroquia ? 'font-bold text-slate-900' : 'italic text-slate-500'}`}>
+                    <span
+                      className={`text-sm block ${
+                        fichaTerritorial.parroquia
+                          ? 'font-black text-[#263B2B] dark:text-[#F5F1E5]'
+                          : 'italic text-[#5C6E5F] dark:text-[#A3B09A]'
+                      }`}
+                    >
                       {fichaTerritorial.nombreParroquiaRegistrado}
                     </span>
-                    <span className="text-[10px] text-slate-400 block">
-                      {fichaTerritorial.parroquia ? `Cabecera: ${fichaTerritorial.parroquia.capital || 'Localidad'}` : 'No provista en registro'}
+                    <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block">
+                      {fichaTerritorial.parroquia
+                        ? `Cabecera: ${fichaTerritorial.parroquia.capital || 'Localidad'}`
+                        : 'No provista en registro'}
                     </span>
                   </div>
                 </div>
 
-                {/* Centro Electoral o Localidad con advertencia legal */}
-                <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-amber-900 text-[11px] flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-amber-700" />
-                      <span>Centro de Votación / Circunscripción Electoral Registrada:</span>
+                {/* Centro Electoral con advertencia legal */}
+                <div className="p-3.5 rounded-xl bg-[#9A6324]/10 dark:bg-[#9A6324]/22 border border-[#9A6324]/30 text-xs space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-bold text-[#7C4D16] dark:text-[#E5B875] text-[11px] flex items-center gap-1.5">
+                      <IconUbicacion className="w-3.5 h-3.5" />
+                      <span>Centro de Votación / Circunscripción Electoral Registrada</span>
                     </span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">
+                    <span className="text-[10px] font-bold text-[#7C4D16] dark:text-[#E5B875]">
                       Público Oficial
                     </span>
                   </div>
-                  <p className="font-bold text-slate-900 text-sm">
+                  <p className="font-black text-[#263B2B] dark:text-[#F5F1E5] text-sm">
                     {fichaTerritorial.centroVotacionOLocalidad}
                   </p>
-                  <p className="text-[11px] text-amber-800 leading-relaxed pt-0.5">
+                  <p className="text-[11px] text-[#7C4D16] dark:text-[#D7D2C2] leading-relaxed pt-0.5">
                     <strong>Importante:</strong> Esta información corresponde estrictamente al centro electoral asignado y <strong>no constituye ni debe interpretarse como dirección o residencia privada de la persona</strong>.
                   </p>
                 </div>
               </div>
 
-              {/* 2.2 DATOS DEL TERRITORIO Y CENSO OFICIAL */}
+              {/* 2.2 Datos del Territorio e Indicadores Censales */}
               {fichaTerritorial.indicadores.length > 0 && (
                 <div className="space-y-3 pt-2">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-bold text-xs uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                      <BarChart3 className="w-4 h-4 text-[#0050B8]" />
+                    <h4 className="font-black text-xs uppercase tracking-wider text-[#3E5343] dark:text-[#D7D2C2] flex items-center gap-1.5">
+                      <IconGraficos className="w-4 h-4 text-[#173F46] dark:text-[#9FD0D6]" />
                       <span>Datos del Territorio e Indicadores Censales Oficiales</span>
                     </h4>
-                    <span className="text-[11px] text-slate-500">INE · XIV Censo 2011</span>
+                    <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                      INE · XIV Censo 2011
+                    </span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
                     {fichaTerritorial.indicadores.map((ind, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1 flex flex-col justify-between"
+                        className={`${AMANO_CARD_CLASS} p-3 space-y-1 flex flex-col justify-between`}
                       >
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 truncate">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C6E5F] dark:text-[#A3B09A] truncate">
                             {ind.nombre}
                           </span>
                           <span
-                            className={`text-[9px] font-bold px-1.5 py-0.2 rounded-full shrink-0 ${
+                            className={`text-[10px] font-bold shrink-0 ${
                               ind.nivel === 'Parroquial'
-                                ? 'bg-purple-100 text-purple-800'
+                                ? 'text-[#87551B] dark:text-[#E5B875]'
                                 : ind.nivel === 'Municipal'
-                                ? 'bg-blue-100 text-[#00277A]'
-                                : 'bg-emerald-100 text-emerald-800'
+                                ? 'text-[#173F46] dark:text-[#9FD0D6]'
+                                : 'text-[#556B3A] dark:text-[#B7C77A]'
                             }`}
                           >
                             {ind.nivel}
@@ -708,13 +716,13 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
                         </div>
 
                         <div>
-                          <div className="font-marmelad text-lg sm:text-xl font-bold text-[#00277A] tracking-tight leading-snug">
+                          <div className="text-lg sm:text-xl font-black text-[#263B2B] dark:text-[#F5F1E5] tracking-tight leading-snug tabular-nums">
                             {ind.valor}{' '}
-                            <span className="text-xs font-normal text-slate-500">
+                            <span className="text-xs font-normal text-[#5C6E5F] dark:text-[#A3B09A]">
                               {ind.unidad}
                             </span>
                           </div>
-                          <p className="text-[10px] text-slate-400 mt-0.5 truncate">
+                          <p className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5 truncate">
                             Año {ind.año} · {ind.fuente}
                           </p>
                         </div>
@@ -724,29 +732,28 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
                 </div>
               )}
 
-              {/* 2.3 MAPA TERRITORIAL INTERACTIVO ADAPTABLE */}
+              {/* 2.3 Mapa Cartográfico */}
               <div className="space-y-3 pt-2">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h4 className="font-bold text-xs uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                      <Globe className="w-4 h-4 text-[#00277A]" />
+                    <h4 className="font-black text-xs uppercase tracking-wider text-[#3E5343] dark:text-[#D7D2C2] flex items-center gap-1.5">
+                      <IconWeb className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
                       <span>Mapa Cartográfico del Territorio Vinculado</span>
                     </h4>
-                    <p className="text-[11px] text-slate-500">
-                      Visualización cartográfica en el lienzo oficial. Estado delimitado en azul y punto referencial de la localidad.
+                    <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                      Visualización cartográfica en el lienzo oficial. Estado delimitado y punto referencial de la localidad.
                     </p>
                   </div>
 
                   {fichaTerritorial.coordenadasReferenciales && (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium border border-slate-200 self-start sm:self-auto">
-                      <Info className="w-3.5 h-3.5 text-[#0050B8]" />
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#173F46] dark:text-[#9FD0D6] self-start sm:self-auto">
+                      <IconInfo className="w-3.5 h-3.5" />
                       <span>{fichaTerritorial.coordenadasReferenciales.etiqueta}</span>
                     </div>
                   )}
                 </div>
 
-                {/* Visor de Mapa Compacto con Controles */}
-                <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white">
+                <div className="rounded-2xl overflow-hidden border border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E]">
                   <VenezuelaMap
                     estadoSeleccionadoId={fichaTerritorial.estado?.id || null}
                     mostrarPuntoInteres={fichaTerritorial.coordenadasReferenciales}
@@ -754,28 +761,26 @@ export const CedulaView: React.FC<CedulaViewProps> = ({
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500 px-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] px-1">
                   <span>
                     ✓ Coordenadas aproximadas proyectadas sobre cartografía oficial IGVSB y Geoportal Provita.
                   </span>
-                  <span>
-                    Prohibida la geolocalización invasiva o privada.
-                  </span>
+                  <span>Prohibida la geolocalización invasiva o privada.</span>
                 </div>
               </div>
             </div>
           )}
 
-          {/* Descargo contextual obligatorio sobre uso de datos y responsabilidad */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1.5">
-            <div className="flex items-center gap-2 font-semibold text-slate-800">
-              <Shield className="w-4 h-4 text-[#00277A] shrink-0" />
+          {/* Descargo contextual obligatorio */}
+          <div className={`${AMANO_SUBCARD_CLASS} p-4 text-[11px] text-[#3E5343] dark:text-[#D7D2C2] space-y-1.5`}>
+            <div className="flex items-center gap-2 font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <IconEscudo className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A] shrink-0" />
               <span>Aviso de Protección de Datos y Uso Responsable</span>
             </div>
             <p className="leading-relaxed">
               La consulta de datos tiene fines informativos y de orientación; no constituye certificación oficial ni sustituye los documentos emitidos por las autoridades competentes.
             </p>
-            <p className="text-slate-500 leading-relaxed">
+            <p className="text-[#5C6E5F] dark:text-[#A3B09A] leading-relaxed">
               Las ubicaciones corresponden a circunscripciones administrativas o electorales y <strong>nunca a una dirección residencial privada</strong>. Queda prohibida la divulgación no autorizada, comercialización o cualquier uso ilícito de datos personales.
             </p>
           </div>

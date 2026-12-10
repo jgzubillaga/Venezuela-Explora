@@ -1,28 +1,37 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Activity,
-  AlertCircle,
-  Calendar,
-  Car,
-  CloudSun,
-  Coins,
-  ExternalLink,
-  Fuel,
-  Globe,
-  Leaf,
-  Loader2,
-  MapPin,
-  Pause,
-  Play,
-  Radio,
-  RefreshCw,
-  Search,
-  ShieldAlert,
-  Square,
-  Volume2,
-  Wind,
-} from 'lucide-react';
-import { PageHeader } from '../components/ui/DesignSystem';
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  AMANO_SUBCARD_CLASS,
+  FeedbackNotice,
+  MetricHighlightCard,
+  PageHeader,
+  SegmentedTabs,
+  SkeletonCardGrid,
+} from '../components/ui/DesignSystem';
+import {
+  IconBuscar,
+  IconCalendarioOrg,
+  IconCargando,
+  IconCasilla,
+  IconClimaSismos,
+  IconComunicaciones,
+  IconConductor,
+  IconDivisas,
+  IconEnlaceExterno,
+  IconEscudo,
+  IconPalmera,
+  IconPausa,
+  IconPlay,
+  IconPulso,
+  IconUbicacion,
+  IconVehiculos,
+  IconViento,
+  IconVolumen,
+  IconWeb,
+} from '../components/brand/AManoIcons';
 
 type TabLive = 'clima' | 'vehiculos' | 'cultura' | 'panorama';
 
@@ -257,7 +266,6 @@ function formatearNumeroVe(n: number, decimales = 2): string {
 export const DatosEnVivoView: React.FC = () => {
   const [tab, setTab] = useState<TabLive>('clima');
 
-  // Sincronización con hash (?tab=clima|vehiculos|cultura|panorama)
   useEffect(() => {
     const leerHash = () => {
       const hash = window.location.hash;
@@ -276,9 +284,7 @@ export const DatosEnVivoView: React.FC = () => {
     return () => window.removeEventListener('hashchange', leerHash);
   }, []);
 
-  // ==========================================================================
   // TAB 1: CLIMA + ALTITUD + SISMOS
-  // ==========================================================================
   const [estadoId, setEstadoId] = useState('distrito-capital');
   const [climaData, setClimaData] = useState<ClimaSismosResp | null>(null);
   const [cargandoClima, setCargandoClima] = useState(false);
@@ -305,9 +311,7 @@ export const DatosEnVivoView: React.FC = () => {
     }
   }, [tab, estadoId]);
 
-  // ==========================================================================
-  // TAB 2: VEHÍCULOS (NHTSA VIN + RECALLS + FUELECONOMY EPA + COSTO GASOLINA)
-  // ==========================================================================
+  // TAB 2: VEHÍCULOS
   const [vinInput, setVinInput] = useState('');
   const [cargandoVin, setCargandoVin] = useState(false);
   const [errorVin, setErrorVin] = useState<string | null>(null);
@@ -437,9 +441,7 @@ export const DatosEnVivoView: React.FC = () => {
     }
   };
 
-  // ==========================================================================
-  // TAB 3: RADIO VENEZUELA EN VIVO + BIODIVERSIDAD (iNaturalist)
-  // ==========================================================================
+  // TAB 3: RADIO + BIODIVERSIDAD
   const [radioQuery, setRadioQuery] = useState('');
   const [estaciones, setEstaciones] = useState<EstacionRadio[]>([]);
   const [cargandoRadio, setCargandoRadio] = useState(false);
@@ -532,9 +534,7 @@ export const DatosEnVivoView: React.FC = () => {
     setErrorAudio(null);
   };
 
-  // ==========================================================================
-  // TAB 4: DIVISAS, CRIPTO, FERIADOS Y BANCO MUNDIAL
-  // ==========================================================================
+  // TAB 4: PANORAMA
   const [panorama, setPanorama] = useState<PanoramaResp | null>(null);
   const [cargandoPanorama, setCargandoPanorama] = useState(false);
   const [errorPanorama, setErrorPanorama] = useState<string | null>(null);
@@ -571,33 +571,17 @@ export const DatosEnVivoView: React.FC = () => {
         herramientaId="ubi-live"
       />
 
-      {/* Barra de pestañas sobria y de una sola línea */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-slate-200">
-        {[
-          { id: 'clima' as const, label: 'Clima y Sismos', icon: CloudSun },
-          { id: 'vehiculos' as const, label: 'Vehículos y Gasolina', icon: Car },
-          { id: 'cultura' as const, label: 'Radio VE y Fauna', icon: Radio },
-          { id: 'panorama' as const, label: 'Divisas, Cripto y Feriados', icon: Coins },
-        ].map((item) => {
-          const Icon = item.icon;
-          const activo = tab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setTab(item.id)}
-              className={`min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition ${
-                activo
-                  ? 'bg-[#00277A] text-white'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
-              }`}
-            >
-              <Icon className="w-4 h-4 shrink-0" />
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
-      </div>
+      <SegmentedTabs
+        ariaLabel="Secciones de datos en vivo"
+        activeId={tab}
+        onChange={setTab}
+        items={[
+          { id: 'clima', label: 'Clima y Sismos', icono: IconClimaSismos },
+          { id: 'vehiculos', label: 'Vehículos y Gasolina', icono: IconConductor },
+          { id: 'cultura', label: 'Radio VE y Fauna', icono: IconComunicaciones },
+          { id: 'panorama', label: 'Divisas, Cripto y Feriados', icono: IconDivisas },
+        ]}
+      />
 
       {/* Reproductor de audio oculto persistente mientras se navega entre pestañas */}
       <audio
@@ -610,18 +594,16 @@ export const DatosEnVivoView: React.FC = () => {
         }}
       />
 
-      {/* ==================================================================== */}
-      {/* TAB 1: CLIMA + ALTITUD + SISMOS                                      */}
-      {/* ==================================================================== */}
+      {/* TAB 1: CLIMA + ALTITUD + SISMOS */}
       {tab === 'clima' && (
         <div className="space-y-6">
-          <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-5`}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2DDD0] dark:border-[#2F4736] pb-4">
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
                   Pronóstico Meteorológico y Altitud SRTM
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                   Open-Meteo · Open Topo Data · 24 entidades federales
                 </p>
               </div>
@@ -630,7 +612,7 @@ export const DatosEnVivoView: React.FC = () => {
                   aria-label="Seleccionar estado de Venezuela"
                   value={estadoId}
                   onChange={(e) => setEstadoId(e.target.value)}
-                  className="min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#00277A]"
+                  className={`${AMANO_INPUT_CLASS} sm:w-56`}
                 >
                   {(climaData?.estados || [{ id: 'distrito-capital', nombre: 'Distrito Capital', capital: 'Caracas' }]).map(
                     (e) => (
@@ -644,97 +626,86 @@ export const DatosEnVivoView: React.FC = () => {
                   type="button"
                   onClick={() => cargarClimaYSismos(estadoId)}
                   disabled={cargandoClima}
-                  className="min-h-[44px] px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-[#00277A] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                  className={`${AMANO_BTN_SECONDARY} whitespace-nowrap shrink-0`}
                 >
-                  <RefreshCw className={`w-4 h-4 ${cargandoClima ? 'animate-spin' : ''}`} />
+                  <IconCargando className={`w-4 h-4 ${cargandoClima ? 'animate-spin' : ''}`} />
                   <span>Actualizar</span>
                 </button>
               </div>
             </div>
 
             {errorClima && (
-              <div className="p-4 rounded-lg border border-rose-200 bg-rose-50 text-rose-900 text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
-                <span>{errorClima}</span>
-              </div>
+              <FeedbackNotice tipo="error" texto={errorClima} onCerrar={() => setErrorClima(null)} />
             )}
 
             {cargandoClima && !climaData?.clima ? (
-              <div className="py-10 flex items-center justify-center gap-2 text-xs text-slate-500">
-                <Loader2 className="w-4 h-4 animate-spin text-[#00277A]" />
-                <span>Consultando estación meteorológica y altitud...</span>
-              </div>
+              <SkeletonCardGrid count={3} columns={3} />
             ) : climaData?.clima ? (
               <div className="space-y-5">
-                {/* KPI Strip en una fila */}
-                <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 pt-1">
-                  <div className="p-4 rounded-lg bg-[#00277A] text-white">
-                    <div className="text-xs text-blue-100">
-                      {climaData.clima.estado.capital}
-                    </div>
-                    <div className="text-3xl font-bold font-mono tabular-nums mt-1">
-                      {climaData.clima.actual.temperatura !== null
+                <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 pt-1">
+                  <MetricHighlightCard
+                    etiqueta={climaData.clima.estado.capital}
+                    valor={
+                      climaData.clima.actual.temperatura !== null
                         ? `${Math.round(climaData.clima.actual.temperatura)}°C`
-                        : '—'}
-                    </div>
-                    <div className="text-xs text-blue-100 mt-1">
-                      {climaData.clima.actual.descripcion}
-                    </div>
-                  </div>
+                        : '—'
+                    }
+                    detalle={climaData.clima.actual.descripcion}
+                    tono="petroleo"
+                  />
 
-                  <div className="p-4 rounded-lg border border-slate-200 bg-slate-50/60">
-                    <div className="text-xs text-slate-500">Sensación térmica</div>
-                    <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">
-                      {climaData.clima.actual.sensacionTermica !== null
+                  <MetricHighlightCard
+                    etiqueta="Sensación térmica"
+                    valor={
+                      climaData.clima.actual.sensacionTermica !== null
                         ? `${Math.round(climaData.clima.actual.sensacionTermica)}°C`
-                        : '—'}
-                    </div>
-                    <div className="text-xs text-slate-500 mt-1">
-                      Humedad {climaData.clima.actual.humedad ?? '—'}%
-                    </div>
-                  </div>
+                        : '—'
+                    }
+                    detalle={`Humedad ${climaData.clima.actual.humedad ?? '—'}%`}
+                  />
 
-                  <div className="p-4 rounded-lg border border-slate-200 bg-slate-50/60">
-                    <div className="text-xs text-slate-500">Viento actual</div>
-                    <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1 flex items-center gap-1.5">
-                      <Wind className="w-4 h-4 text-[#00277A]" />
-                      <span>
-                        {climaData.clima.actual.vientoKmh !== null
-                          ? `${climaData.clima.actual.vientoKmh} km/h`
-                          : '—'}
+                  <MetricHighlightCard
+                    etiqueta="Viento actual"
+                    valor={
+                      <span className="inline-flex items-center gap-1.5">
+                        <IconViento className="w-4 h-4 text-[#173F46] dark:text-[#9FD0D6]" />
+                        <span>
+                          {climaData.clima.actual.vientoKmh !== null
+                            ? `${climaData.clima.actual.vientoKmh} km/h`
+                            : '—'}
+                        </span>
                       </span>
-                    </div>
-                    <div className="text-xs text-slate-500 mt-1">
-                      Lluvia {climaData.clima.actual.precipitacionMm} mm
-                    </div>
-                  </div>
+                    }
+                    detalle={`Lluvia ${climaData.clima.actual.precipitacionMm} mm`}
+                  />
 
-                  <div className="p-4 rounded-lg border border-slate-200 bg-slate-50/60">
-                    <div className="text-xs text-slate-500">Altitud (SRTM)</div>
-                    <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1">
-                      {climaData.clima.elevacionMetros !== null
+                  <MetricHighlightCard
+                    etiqueta="Altitud (SRTM)"
+                    valor={
+                      climaData.clima.elevacionMetros !== null
                         ? `${climaData.clima.elevacionMetros.toLocaleString('es-VE')} m`
-                        : '—'}
-                    </div>
-                    <div className="text-xs text-slate-500 mt-1">sobre el nivel del mar</div>
-                  </div>
+                        : '—'
+                    }
+                    detalle="sobre el nivel del mar"
+                  />
 
-                  <div className="p-4 rounded-lg border border-slate-200 bg-slate-50/60 col-span-2 lg:col-span-1">
-                    <div className="text-xs text-slate-500">Ciclo solar hoy</div>
-                    <div className="text-sm font-bold font-mono tabular-nums text-slate-900 mt-1.5">
+                  <div className={`${AMANO_SUBCARD_CLASS} p-4 col-span-2 lg:col-span-1`}>
+                    <div className="text-[11px] font-bold uppercase tracking-wide text-[#5C6E5F] dark:text-[#A3B09A]">
+                      Ciclo solar hoy
+                    </div>
+                    <div className="text-sm font-black tabular-nums text-[#263B2B] dark:text-[#F5F1E5] mt-1.5">
                       Sol: {formatearHoraCorta(climaData.clima.pronostico[0]?.amanecer || null)}
                     </div>
-                    <div className="text-sm font-bold font-mono tabular-nums text-slate-700 mt-0.5">
+                    <div className="text-sm font-bold tabular-nums text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">
                       Ocaso: {formatearHoraCorta(climaData.clima.pronostico[0]?.atardecer || null)}
                     </div>
                   </div>
                 </div>
 
-                {/* Tabla de pronóstico 5 días */}
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-slate-200 text-slate-500 font-semibold">
+                      <tr className="border-b border-[#E2DDD0] dark:border-[#2F4736] text-[#5C6E5F] dark:text-[#A3B09A] font-bold">
                         <th className="py-2.5 pr-4">Fecha</th>
                         <th className="py-2.5 pr-4">Condición</th>
                         <th className="py-2.5 pr-4 text-right">Mín / Máx</th>
@@ -742,21 +713,21 @@ export const DatosEnVivoView: React.FC = () => {
                         <th className="py-2.5 text-right">Índice UV máx.</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
                       {climaData.clima.pronostico.map((dia) => (
-                        <tr key={dia.fecha} className="hover:bg-slate-50/70">
-                          <td className="py-2.5 pr-4 font-semibold text-slate-900 whitespace-nowrap">
+                        <tr key={dia.fecha} className="hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/50">
+                          <td className="py-2.5 pr-4 font-bold text-[#263B2B] dark:text-[#F5F1E5] whitespace-nowrap">
                             {formatearFechaVe(dia.fecha)}
                           </td>
-                          <td className="py-2.5 pr-4 text-slate-700">{dia.descripcion}</td>
-                          <td className="py-2.5 pr-4 text-right font-mono tabular-nums text-slate-900">
+                          <td className="py-2.5 pr-4 text-[#3E5343] dark:text-[#D7D2C2]">{dia.descripcion}</td>
+                          <td className="py-2.5 pr-4 text-right tabular-nums text-[#263B2B] dark:text-[#F5F1E5]">
                             {dia.tempMin !== null ? Math.round(dia.tempMin) : '—'}° /{' '}
                             <strong>{dia.tempMax !== null ? Math.round(dia.tempMax) : '—'}°C</strong>
                           </td>
-                          <td className="py-2.5 pr-4 text-right font-mono tabular-nums text-slate-700">
+                          <td className="py-2.5 pr-4 text-right tabular-nums text-[#3E5343] dark:text-[#D7D2C2]">
                             {dia.probLluvia !== null ? `${dia.probLluvia}%` : '—'}
                           </td>
-                          <td className="py-2.5 text-right font-mono tabular-nums text-slate-700">
+                          <td className="py-2.5 text-right tabular-nums text-[#3E5343] dark:text-[#D7D2C2]">
                             {dia.indiceUvMax !== null ? dia.indiceUvMax.toFixed(1) : '—'}
                           </td>
                         </tr>
@@ -768,29 +739,28 @@ export const DatosEnVivoView: React.FC = () => {
             ) : null}
           </section>
 
-          {/* Monitor Sísmico USGS */}
-          <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2DDD0] dark:border-[#2F4736] pb-3">
               <div>
-                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-[#00277A]" />
+                <h2 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
+                  <IconPulso className="w-4 h-4 text-[#173F46] dark:text-[#9FD0D6]" />
                   <span>Actividad Sísmica Reciente — Venezuela y Caribe</span>
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                   Fuente en vivo: {climaData?.fuenteSismos || 'USGS Earthquake Hazards Program'} · Cuadrante 0.5°N–15.5°N, 74°O–59°O
                 </p>
               </div>
             </div>
 
             {climaData && climaData.sismos.length === 0 ? (
-              <p className="text-xs text-slate-500 py-4">
+              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] py-4">
                 No se registran sismos recientes reportados por USGS en el cuadrante nacional.
               </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-slate-200 text-slate-500 font-semibold">
+                    <tr className="border-b border-[#E2DDD0] dark:border-[#2F4736] text-[#5C6E5F] dark:text-[#A3B09A] font-bold">
                       <th className="py-2.5 pr-3">Magnitud</th>
                       <th className="py-2.5 pr-3">Ubicación reportada</th>
                       <th className="py-2.5 pr-3 text-right">Profundidad</th>
@@ -798,30 +768,32 @@ export const DatosEnVivoView: React.FC = () => {
                       <th className="py-2.5 text-right">Detalle</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
                     {(climaData?.sismos || []).map((s) => {
                       const esFuerte = (s.magnitud || 0) >= 4.5;
                       return (
-                        <tr key={s.id} className="hover:bg-slate-50/70">
-                          <td className="py-2.5 pr-3 font-mono tabular-nums whitespace-nowrap">
+                        <tr key={s.id} className="hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/50">
+                          <td className="py-2.5 pr-3 tabular-nums whitespace-nowrap">
                             <span
-                              className={`font-bold ${
-                                esFuerte ? 'text-rose-700' : 'text-[#00277A]'
+                              className={`font-black ${
+                                esFuerte
+                                  ? 'text-[#9E3B33] dark:text-[#EB8B83]'
+                                  : 'text-[#173F46] dark:text-[#B7C77A]'
                               }`}
                             >
                               M {s.magnitud !== null ? s.magnitud.toFixed(1) : '—'}
                             </span>
                             {esFuerte && (
-                              <span className="ml-1.5 text-[11px] font-sans font-semibold text-rose-700">
+                              <span className="ml-1.5 text-[11px] font-bold text-[#9E3B33] dark:text-[#EB8B83]">
                                 Moderado/Alto
                               </span>
                             )}
                           </td>
-                          <td className="py-2.5 pr-3 text-slate-800">{s.lugar}</td>
-                          <td className="py-2.5 pr-3 text-right font-mono tabular-nums text-slate-600 whitespace-nowrap">
+                          <td className="py-2.5 pr-3 text-[#263B2B] dark:text-[#F5F1E5]">{s.lugar}</td>
+                          <td className="py-2.5 pr-3 text-right tabular-nums text-[#5C6E5F] dark:text-[#A3B09A] whitespace-nowrap">
                             {s.profundidadKm !== null ? `${s.profundidadKm} km` : '—'}
                           </td>
-                          <td className="py-2.5 pr-3 text-right font-mono tabular-nums text-slate-600 whitespace-nowrap">
+                          <td className="py-2.5 pr-3 text-right tabular-nums text-[#5C6E5F] dark:text-[#A3B09A] whitespace-nowrap">
                             {formatearFechaHoraVe(s.fechaIso)}
                           </td>
                           <td className="py-2.5 text-right whitespace-nowrap">
@@ -830,10 +802,10 @@ export const DatosEnVivoView: React.FC = () => {
                                 href={s.urlOficial}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-semibold text-[#00277A] hover:underline"
+                                className="inline-flex items-center gap-1 font-bold text-[#173F46] dark:text-[#9FD0D6] hover:underline"
                               >
                                 <span>USGS</span>
-                                <ExternalLink className="w-3 h-3" />
+                                <IconEnlaceExterno className="w-3 h-3" />
                               </a>
                             ) : (
                               '—'
@@ -850,18 +822,15 @@ export const DatosEnVivoView: React.FC = () => {
         </div>
       )}
 
-      {/* ==================================================================== */}
-      {/* TAB 2: CONSULTA VEHICULAR (NHTSA VIN + RECALLS + FUELECONOMY EPA)    */}
-      {/* ==================================================================== */}
+      {/* TAB 2: VEHÍCULOS */}
       {tab === 'vehiculos' && (
         <div className="space-y-6">
-          {/* Bloque A: Decodificador VIN + Recalls NHTSA */}
-          <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-            <div className="border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
+            <div className="border-b border-[#E2DDD0] dark:border-[#2F4736] pb-3">
+              <h2 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 Decodificador de VIN (Serial de Carrocería) y Alertas de Seguridad
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                 NHTSA vPIC y Recalls API · Verifica especificaciones de fábrica y llamados a revisión antes de comprar un vehículo usado o importado.
               </p>
             </div>
@@ -881,82 +850,77 @@ export const DatosEnVivoView: React.FC = () => {
                 autoCapitalize="characters"
                 spellCheck={false}
                 placeholder="Introduce los 17 caracteres del VIN (ej. 5YFBURHE5HP684031)"
-                className="flex-1 min-h-[44px] px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-mono tabular-nums tracking-wider uppercase focus:outline-none focus:ring-2 focus:ring-[#00277A]"
+                className={`${AMANO_INPUT_CLASS} flex-1 font-mono tabular-nums tracking-wider uppercase`}
               />
               <button
                 type="submit"
                 disabled={cargandoVin || vinInput.trim().length < 17}
-                className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#00277A] text-white text-xs font-semibold hover:bg-[#001D5C] transition inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 disabled:bg-slate-200 disabled:text-slate-500"
+                className={`${AMANO_BTN_PRIMARY} whitespace-nowrap shrink-0`}
               >
                 {cargandoVin ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <IconCargando className="w-4 h-4 animate-spin amano-icon-on-accent" />
                 ) : (
-                  <Search className="w-4 h-4" />
+                  <IconBuscar className="w-4 h-4 amano-icon-on-accent" />
                 )}
                 <span>Decodificar VIN</span>
               </button>
             </form>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-slate-500">Probar ejemplos reales:</span>
+              <span className="text-[#5C6E5F] dark:text-[#A3B09A]">Probar ejemplos reales:</span>
               {VINS_EJEMPLO.map((ej) => (
                 <button
                   key={ej.vin}
                   type="button"
                   onClick={() => consultarVin(ej.vin)}
-                  className="min-h-[36px] px-3 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700 transition"
+                  className={`${AMANO_BTN_SECONDARY} !min-h-[36px] !px-3 !py-1 !text-xs`}
                 >
                   {ej.etiqueta}
                 </button>
               ))}
             </div>
 
-            {errorVin && (
-              <div className="p-3.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-900 text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
-                <span>{errorVin}</span>
-              </div>
-            )}
+            {errorVin && <FeedbackNotice tipo="error" texto={errorVin} onCerrar={() => setErrorVin(null)} />}
 
             {vinResult && (
-              <div className="space-y-4 pt-2 border-t border-slate-100">
+              <div className="space-y-4 pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
-                    <h3 className="text-lg font-bold text-[#00277A]">
+                    <h3 className="text-lg font-black text-[#173F46] dark:text-[#B7C77A]">
                       {vinResult.vehiculo.anio} {vinResult.vehiculo.marca} {vinResult.vehiculo.modelo}
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                       {vinResult.vehiculo.fabricante} · {vinResult.vehiculo.carroceria}
                     </p>
                   </div>
-                  <span className="font-mono tabular-nums text-xs font-semibold text-slate-700">
+                  <span className="font-mono tabular-nums text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
                     VIN: {vinResult.vin}
                   </span>
                 </div>
 
-                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-y border-slate-100 py-3">
+                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-y border-[#E2DDD0] dark:border-[#2F4736] py-3">
                   <div>
-                    <dt className="text-slate-500">Motor / Cilindros</dt>
-                    <dd className="font-semibold text-slate-900 font-mono tabular-nums mt-0.5">
+                    <dt className="text-[#5C6E5F] dark:text-[#A3B09A]">Motor / Cilindros</dt>
+                    <dd className="font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums mt-0.5">
                       {vinResult.vehiculo.cilindradaLitros ? `${vinResult.vehiculo.cilindradaLitros} L` : '—'}
                       {vinResult.vehiculo.cilindros ? ` · ${vinResult.vehiculo.cilindros} cil.` : ''}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500">Combustible</dt>
-                    <dd className="font-semibold text-slate-900 mt-0.5">
+                    <dt className="text-[#5C6E5F] dark:text-[#A3B09A]">Combustible</dt>
+                    <dd className="font-bold text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
                       {vinResult.vehiculo.combustible}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500">Tracción / Caja</dt>
-                    <dd className="font-semibold text-slate-900 mt-0.5">
+                    <dt className="text-[#5C6E5F] dark:text-[#A3B09A]">Tracción / Caja</dt>
+                    <dd className="font-bold text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
                       {vinResult.vehiculo.traccion} · {vinResult.vehiculo.transmision}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500">Planta de ensamblaje</dt>
-                    <dd className="font-semibold text-slate-900 mt-0.5">
+                    <dt className="text-[#5C6E5F] dark:text-[#A3B09A]">Planta de ensamblaje</dt>
+                    <dd className="font-bold text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
                       {[vinResult.vehiculo.ciudadPlanta, vinResult.vehiculo.paisPlanta]
                         .filter(Boolean)
                         .join(', ')}
@@ -964,32 +928,30 @@ export const DatosEnVivoView: React.FC = () => {
                   </div>
                 </dl>
 
-                {/* Recalls */}
                 <div className="space-y-2">
-                  <h4 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                    <ShieldAlert className="w-4 h-4 text-[#00277A]" />
-                    <span>
-                      Llamados a revisión de seguridad NHTSA ({vinResult.recalls.length})
-                    </span>
+                  <h4 className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
+                    <IconEscudo className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
+                    <span>Llamados a revisión de seguridad NHTSA ({vinResult.recalls.length})</span>
                   </h4>
                   {vinResult.recalls.length === 0 ? (
-                    <p className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-                      No se encontraron campañas de recall registradas en NHTSA para este año, marca y modelo.
-                    </p>
+                    <FeedbackNotice
+                      tipo="exito"
+                      texto="No se encontraron campañas de recall registradas en NHTSA para este año, marca y modelo."
+                    />
                   ) : (
-                    <div className="divide-y divide-slate-200 border border-slate-200 rounded-lg overflow-hidden">
+                    <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] border border-[#E2DDD0] dark:border-[#2F4736] rounded-xl overflow-hidden">
                       {vinResult.recalls.slice(0, 6).map((rec, idx) => (
-                        <div key={`${rec.campana}-${idx}`} className="p-3.5 text-xs space-y-1 bg-white">
+                        <div key={`${rec.campana}-${idx}`} className="p-3.5 text-xs space-y-1 bg-white dark:bg-[#1A291E]">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-bold text-slate-900">{rec.componente}</span>
-                            <span className="font-mono tabular-nums text-slate-500">
+                            <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">{rec.componente}</span>
+                            <span className="font-mono tabular-nums text-[#5C6E5F] dark:text-[#A3B09A]">
                               Campaña {rec.campana} · {rec.fechaReporte}
                             </span>
                           </div>
-                          <p className="text-slate-700 leading-relaxed">{rec.resumen}</p>
+                          <p className="text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">{rec.resumen}</p>
                           {rec.remedio && (
-                            <p className="text-slate-600">
-                              <strong>Remedio:</strong> {rec.remedio}
+                            <p className="text-[#5C6E5F] dark:text-[#A3B09A]">
+                              <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Remedio:</strong> {rec.remedio}
                             </p>
                           )}
                         </div>
@@ -1001,25 +963,24 @@ export const DatosEnVivoView: React.FC = () => {
             )}
           </section>
 
-          {/* Bloque B: Rendimiento de Combustible EPA + Costo en Venezuela */}
-          <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-            <div className="border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Fuel className="w-4 h-4 text-[#00277A]" />
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
+            <div className="border-b border-[#E2DDD0] dark:border-[#2F4736] pb-3">
+              <h2 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
+                <IconVehiculos className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
                 <span>Rendimiento de Combustible y Costo de Viaje en Venezuela</span>
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                 FuelEconomy.gov (EPA) · Conversión automática a km/L y cálculo de gasolina internacional ($0,50/L) con tasa BCV.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Año</label>
+                <label className="block text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] mb-1">Año</label>
                 <select
                   value={fuelYear}
                   onChange={(e) => setFuelYear(Number(e.target.value))}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-mono tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums`}
                 >
                   {ANIOS_FUEL.map((a) => (
                     <option key={a} value={a}>
@@ -1030,11 +991,11 @@ export const DatosEnVivoView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Marca</label>
+                <label className="block text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] mb-1">Marca</label>
                 <select
                   value={fuelMake}
                   onChange={(e) => setFuelMake(e.target.value)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm"
+                  className={AMANO_INPUT_CLASS}
                 >
                   {fuelMakes.map((m) => (
                     <option key={m.value} value={m.value}>
@@ -1045,11 +1006,11 @@ export const DatosEnVivoView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Modelo</label>
+                <label className="block text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] mb-1">Modelo</label>
                 <select
                   value={fuelModel}
                   onChange={(e) => setFuelModel(e.target.value)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm"
+                  className={AMANO_INPUT_CLASS}
                 >
                   {fuelModels.map((m) => (
                     <option key={m.value} value={m.value}>
@@ -1060,11 +1021,11 @@ export const DatosEnVivoView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Versión</label>
+                <label className="block text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] mb-1">Versión</label>
                 <select
                   value={fuelVehicleId}
                   onChange={(e) => setFuelVehicleId(e.target.value)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm"
+                  className={AMANO_INPUT_CLASS}
                 >
                   {fuelOptions.map((o) => (
                     <option key={o.value} value={o.value}>
@@ -1076,58 +1037,48 @@ export const DatosEnVivoView: React.FC = () => {
             </div>
 
             {cargandoFuel && !fuelDetail ? (
-              <div className="py-6 flex items-center gap-2 text-xs text-slate-500">
-                <Loader2 className="w-4 h-4 animate-spin text-[#00277A]" />
+              <div className="py-6 flex items-center gap-2 text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                <IconCargando className="w-4 h-4 animate-spin text-[#173F46] dark:text-[#B7C77A]" />
                 <span>Consultando ficha de consumo EPA...</span>
               </div>
             ) : fuelDetail ? (
-              <div className="space-y-4 pt-2 border-t border-slate-100">
+              <div className="space-y-4 pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                  <div className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60">
-                    <div className="text-xs text-slate-500">Combinado</div>
-                    <div className="text-xl font-bold font-mono tabular-nums text-[#00277A] mt-0.5">
-                      {formatearNumeroVe(fuelDetail.rendimiento.kmLCombinado, 1)} km/L
+                  <MetricHighlightCard
+                    etiqueta="Combinado"
+                    valor={`${formatearNumeroVe(fuelDetail.rendimiento.kmLCombinado, 1)} km/L`}
+                    detalle={`${fuelDetail.rendimiento.litrosPor100Km ?? '—'} L / 100 km`}
+                    tono="oliva"
+                  />
+                  <MetricHighlightCard
+                    etiqueta="Ciudad"
+                    valor={`${formatearNumeroVe(fuelDetail.rendimiento.kmLCiudad, 1)} km/L`}
+                    detalle={`${fuelDetail.rendimiento.mpgCiudad} MPG`}
+                  />
+                  <MetricHighlightCard
+                    etiqueta="Autopista"
+                    valor={`${formatearNumeroVe(fuelDetail.rendimiento.kmLAutopista, 1)} km/L`}
+                    detalle={`${fuelDetail.rendimiento.mpgAutopista} MPG`}
+                  />
+                  <div className={`${AMANO_SUBCARD_CLASS} p-4`}>
+                    <div className="text-[11px] font-bold uppercase tracking-wide text-[#5C6E5F] dark:text-[#A3B09A]">
+                      Especificación
                     </div>
-                    <div className="text-[11px] text-slate-500 font-mono tabular-nums">
-                      {fuelDetail.rendimiento.litrosPor100Km ?? '—'} L / 100 km
-                    </div>
-                  </div>
-                  <div className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60">
-                    <div className="text-xs text-slate-500">Ciudad</div>
-                    <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-0.5">
-                      {formatearNumeroVe(fuelDetail.rendimiento.kmLCiudad, 1)} km/L
-                    </div>
-                    <div className="text-[11px] text-slate-500 font-mono tabular-nums">
-                      {fuelDetail.rendimiento.mpgCiudad} MPG
-                    </div>
-                  </div>
-                  <div className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60">
-                    <div className="text-xs text-slate-500">Autopista</div>
-                    <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-0.5">
-                      {formatearNumeroVe(fuelDetail.rendimiento.kmLAutopista, 1)} km/L
-                    </div>
-                    <div className="text-[11px] text-slate-500 font-mono tabular-nums">
-                      {fuelDetail.rendimiento.mpgAutopista} MPG
-                    </div>
-                  </div>
-                  <div className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60">
-                    <div className="text-xs text-slate-500">Especificación</div>
-                    <div className="text-sm font-bold text-slate-900 mt-1 truncate">
+                    <div className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] mt-1 truncate">
                       {fuelDetail.transmision}
                     </div>
-                    <div className="text-[11px] text-slate-500 truncate">
+                    <div className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] truncate mt-0.5">
                       {fuelDetail.traccion} · {fuelDetail.combustible}
                     </div>
                   </div>
                 </div>
 
-                {/* Simulador de distancia y gasto en gasolina en Venezuela */}
                 {fuelDetail.rendimiento.kmLCombinado > 0 && (
-                  <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className={`${AMANO_SUBCARD_CLASS} p-4 flex flex-col md:flex-row md:items-center justify-between gap-4`}>
                     <div className="space-y-1">
                       <label
                         htmlFor="distancia-viaje-km"
-                        className="text-xs font-semibold text-slate-800 block"
+                        className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] block"
                       >
                         Simular distancia de viaje (km) — ej. Caracas–Barquisimeto: 350 km
                       </label>
@@ -1138,33 +1089,33 @@ export const DatosEnVivoView: React.FC = () => {
                         max={5000}
                         value={distanciaKm}
                         onChange={(e) => setDistanciaKm(Math.max(1, Number(e.target.value) || 0))}
-                        className="w-40 min-h-[40px] px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-mono tabular-nums"
+                        className={`${AMANO_INPUT_CLASS} !w-40 tabular-nums`}
                       />
                     </div>
 
                     {(() => {
                       const litros = distanciaKm / fuelDetail.rendimiento.kmLCombinado;
-                      const costoUsd = litros * 0.5; // Tarifa internacional en Venezuela: $0,50/L
+                      const costoUsd = litros * 0.5;
                       const costoBs = tasaBcv ? costoUsd * tasaBcv : null;
                       return (
                         <div className="grid grid-cols-3 gap-4 text-right">
                           <div>
-                            <div className="text-[11px] text-slate-500">Gasolina est.</div>
-                            <div className="text-base font-bold font-mono tabular-nums text-slate-900">
+                            <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Gasolina est.</div>
+                            <div className="text-base font-black tabular-nums text-[#263B2B] dark:text-[#F5F1E5]">
                               {formatearNumeroVe(litros, 1)} L
                             </div>
                           </div>
                           <div>
-                            <div className="text-[11px] text-slate-500">Tarifa $0,50/L</div>
-                            <div className="text-base font-bold font-mono tabular-nums text-[#00277A]">
+                            <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Tarifa $0,50/L</div>
+                            <div className="text-base font-black tabular-nums text-[#173F46] dark:text-[#B7C77A]">
                               US$ {formatearNumeroVe(costoUsd, 2)}
                             </div>
                           </div>
                           <div>
-                            <div className="text-[11px] text-slate-500">
+                            <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                               Equiv. Bs. {tasaBcv ? '(BCV)' : ''}
                             </div>
-                            <div className="text-base font-bold font-mono tabular-nums text-slate-900">
+                            <div className="text-base font-black tabular-nums text-[#263B2B] dark:text-[#F5F1E5]">
                               {costoBs !== null ? `Bs. ${formatearNumeroVe(costoBs, 2)}` : '—'}
                             </div>
                           </div>
@@ -1179,20 +1130,17 @@ export const DatosEnVivoView: React.FC = () => {
         </div>
       )}
 
-      {/* ==================================================================== */}
-      {/* TAB 3: RADIO VENEZUELA EN VIVO + BIODIVERSIDAD (iNaturalist)         */}
-      {/* ==================================================================== */}
+      {/* TAB 3: RADIO + BIODIVERSIDAD */}
       {tab === 'cultura' && (
         <div className="space-y-6">
-          {/* Emisoras de Radio Venezolanas */}
-          <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2DDD0] dark:border-[#2F4736] pb-3">
               <div>
-                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Radio className="w-4 h-4 text-[#00277A]" />
+                <h2 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
+                  <IconComunicaciones className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
                   <span>Emisoras de Radio Venezolanas en Vivo</span>
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                   Radio Browser · Transmisiones abiertas de estaciones en Venezuela
                 </p>
               </div>
@@ -1201,18 +1149,17 @@ export const DatosEnVivoView: React.FC = () => {
                 value={radioQuery}
                 onChange={(e) => setRadioQuery(e.target.value)}
                 placeholder="Buscar por nombre, ciudad o género..."
-                className="w-full sm:w-64 min-h-[44px] px-3.5 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#00277A]"
+                className={`${AMANO_INPUT_CLASS} sm:!w-64`}
               />
             </div>
 
-            {/* Barra de reproducción activa */}
             {estacionActiva && (
-              <div className="p-3.5 rounded-lg bg-[#00277A] text-white flex flex-wrap items-center justify-between gap-3">
+              <div className="p-3.5 rounded-xl bg-[#173F46] dark:bg-[#263B2B] text-[#F5F1E5] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <Volume2 className="w-5 h-5 text-blue-200 shrink-0" />
+                  <IconVolumen className="w-5 h-5 amano-icon-on-accent shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-sm font-bold truncate">{estacionActiva.nombre}</div>
-                    <div className="text-xs text-blue-100 truncate">
+                    <div className="text-sm font-black truncate">{estacionActiva.nombre}</div>
+                    <div className="text-xs text-[#D7D2C2] truncate">
                       {estacionActiva.estado} · {estacionActiva.codec}
                       {estacionActiva.bitrate ? ` · ${estacionActiva.bitrate} kbps` : ''}
                     </div>
@@ -1222,17 +1169,17 @@ export const DatosEnVivoView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => reproducirEstacion(estacionActiva)}
-                    className="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-white text-[#00277A] text-xs font-semibold inline-flex items-center gap-1.5"
+                    className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#F5F1E5] text-[#173F46] text-xs font-black inline-flex items-center gap-1.5"
                   >
-                    {reproduciendo ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                    {reproduciendo ? <IconPausa className="w-3.5 h-3.5" /> : <IconPlay className="w-3.5 h-3.5" />}
                     <span>{reproduciendo ? 'Pausar' : 'Reproducir'}</span>
                   </button>
                   <button
                     type="button"
                     onClick={detenerRadio}
-                    className="min-h-[40px] px-3 py-1.5 rounded-lg border border-white/30 text-white hover:bg-white/10 text-xs font-semibold inline-flex items-center gap-1"
+                    className="min-h-[40px] px-3 py-1.5 rounded-xl border border-[#F5F1E5]/30 text-[#F5F1E5] hover:bg-white/10 text-xs font-bold inline-flex items-center gap-1"
                   >
-                    <Square className="w-3.5 h-3.5" />
+                    <IconCasilla className="w-3.5 h-3.5 amano-icon-on-accent" />
                     <span>Detener</span>
                   </button>
                 </div>
@@ -1240,22 +1187,15 @@ export const DatosEnVivoView: React.FC = () => {
             )}
 
             {errorAudio && (
-              <div className="p-3 rounded-lg border border-amber-200 bg-amber-50 text-amber-900 text-xs">
-                {errorAudio}
-              </div>
+              <FeedbackNotice tipo="alerta" texto={errorAudio} onCerrar={() => setErrorAudio(null)} />
             )}
 
             {errorRadio && (
-              <div className="p-3 rounded-lg border border-rose-200 bg-rose-50 text-rose-900 text-xs">
-                {errorRadio}
-              </div>
+              <FeedbackNotice tipo="error" texto={errorRadio} onCerrar={() => setErrorRadio(null)} />
             )}
 
             {cargandoRadio ? (
-              <div className="py-8 flex items-center justify-center gap-2 text-xs text-slate-500">
-                <Loader2 className="w-4 h-4 animate-spin text-[#00277A]" />
-                <span>Cargando directorio de emisoras venezolanas...</span>
-              </div>
+              <SkeletonCardGrid count={6} columns={3} />
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                 {estacionesFiltradas.map((est) => {
@@ -1265,21 +1205,27 @@ export const DatosEnVivoView: React.FC = () => {
                       key={est.id}
                       type="button"
                       onClick={() => reproducirEstacion(est)}
-                      className={`min-h-[56px] p-3 rounded-lg border text-left transition flex items-center justify-between gap-3 ${
+                      className={`min-h-[56px] p-3 rounded-xl border text-left transition flex items-center justify-between gap-3 ${
                         activa
-                          ? 'border-[#00277A] bg-blue-50/50'
-                          : 'border-slate-200 bg-white hover:bg-slate-50'
+                          ? 'border-[#173F46] dark:border-[#B7C77A] bg-[#173F46]/10 dark:bg-[#B7C77A]/15'
+                          : 'border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E] hover:border-[#718653] dark:hover:border-[#B7C77A]'
                       }`}
                     >
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-slate-900 truncate">{est.nombre}</div>
-                        <div className="text-[11px] text-slate-500 truncate mt-0.5">
+                        <div className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] truncate">
+                          {est.nombre}
+                        </div>
+                        <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] truncate mt-0.5">
                           {est.estado}
                           {est.etiquetas.length > 0 ? ` · ${est.etiquetas.slice(0, 2).join(', ')}` : ''}
                         </div>
                       </div>
-                      <span className="w-9 h-9 rounded-lg bg-[#00277A] text-white flex items-center justify-center shrink-0">
-                        {activa ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                      <span className="w-9 h-9 rounded-lg bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] flex items-center justify-center shrink-0">
+                        {activa ? (
+                          <IconPausa className="w-4 h-4 amano-icon-on-accent" />
+                        ) : (
+                          <IconPlay className="w-4 h-4 amano-icon-on-accent" />
+                        )}
                       </span>
                     </button>
                   );
@@ -1288,47 +1234,32 @@ export const DatosEnVivoView: React.FC = () => {
             )}
           </section>
 
-          {/* Biodiversidad de Venezuela (iNaturalist) */}
-          <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#E2DDD0] dark:border-[#2F4736] pb-3">
               <div>
-                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Leaf className="w-4 h-4 text-[#00277A]" />
+                <h2 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
+                  <IconPalmera className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" />
                   <span>Biodiversidad Documentada de Venezuela</span>
                 </h2>
-                <p className="text-xs text-slate-500">
-                  iNaturalist · {totalEspeciesVe > 0 ? `${totalEspeciesVe.toLocaleString('es-VE')} especies registradas en territorio nacional` : 'Observaciones verificadas de ciencia ciudadana'}
+                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                  iNaturalist ·{' '}
+                  {totalEspeciesVe > 0
+                    ? `${totalEspeciesVe.toLocaleString('es-VE')} especies registradas en territorio nacional`
+                    : 'Observaciones verificadas de ciencia ciudadana'}
                 </p>
               </div>
-              <div className="flex items-center gap-1 overflow-x-auto pb-1">
-                {GRUPOS_BIODIVERSIDAD.map((g) => (
-                  <button
-                    key={g.id}
-                    type="button"
-                    onClick={() => setGrupoBio(g.id)}
-                    className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition ${
-                      grupoBio === g.id
-                        ? 'bg-[#00277A] text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    }`}
-                  >
-                    {g.etiqueta}
-                  </button>
-                ))}
-              </div>
+              <SegmentedTabs
+                ariaLabel="Grupos de biodiversidad"
+                activeId={grupoBio}
+                onChange={setGrupoBio}
+                items={GRUPOS_BIODIVERSIDAD.map((g) => ({ id: g.id, label: g.etiqueta }))}
+              />
             </div>
 
-            {errorBio && (
-              <div className="p-3 rounded-lg border border-rose-200 bg-rose-50 text-rose-900 text-xs">
-                {errorBio}
-              </div>
-            )}
+            {errorBio && <FeedbackNotice tipo="error" texto={errorBio} onCerrar={() => setErrorBio(null)} />}
 
             {cargandoBio ? (
-              <div className="py-8 flex items-center justify-center gap-2 text-xs text-slate-500">
-                <Loader2 className="w-4 h-4 animate-spin text-[#00277A]" />
-                <span>Consultando especies observadas en Venezuela...</span>
-              </div>
+              <SkeletonCardGrid count={6} columns={3} />
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {especies.map((sp) => {
@@ -1336,12 +1267,12 @@ export const DatosEnVivoView: React.FC = () => {
                   return (
                     <article
                       key={sp.id}
-                      className="rounded-lg border border-slate-200 overflow-hidden bg-white flex flex-col"
+                      className={`${AMANO_SUBCARD_CLASS} overflow-hidden flex flex-col`}
                     >
-                      <div className="h-36 bg-slate-100 overflow-hidden relative">
+                      <div className="h-36 bg-[#F5F1E5] dark:bg-[#213326] overflow-hidden relative">
                         {sinFoto ? (
-                          <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-1">
-                            <Leaf className="w-6 h-6" />
+                          <div className="w-full h-full flex flex-col items-center justify-center text-[#5C6E5F] dark:text-[#A3B09A] gap-1">
+                            <IconPalmera className="w-6 h-6" />
                             <span className="text-[11px]">{sp.grupo}</span>
                           </div>
                         ) : (
@@ -1350,24 +1281,22 @@ export const DatosEnVivoView: React.FC = () => {
                             alt={sp.nombreComun}
                             referrerPolicy="no-referrer"
                             loading="lazy"
-                            onError={() =>
-                              setFotosRotas((prev) => ({ ...prev, [sp.id]: true }))
-                            }
+                            onError={() => setFotosRotas((prev) => ({ ...prev, [sp.id]: true }))}
                             className="w-full h-full object-cover"
                           />
                         )}
                       </div>
                       <div className="p-3.5 flex-1 flex flex-col justify-between gap-2">
                         <div>
-                          <h3 className="text-sm font-bold text-slate-900 leading-snug">
+                          <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] leading-snug">
                             {sp.nombreComun}
                           </h3>
-                          <p className="text-xs italic text-slate-500 mt-0.5">
+                          <p className="text-xs italic text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
                             {sp.nombreCientifico}
                           </p>
                         </div>
-                        <div className="flex items-center justify-between gap-2 text-xs pt-2 border-t border-slate-100">
-                          <span className="font-mono tabular-nums text-slate-700">
+                        <div className="flex items-center justify-between gap-2 text-xs pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+                          <span className="tabular-nums text-[#3E5343] dark:text-[#D7D2C2]">
                             {sp.observaciones.toLocaleString('es-VE')} registros
                           </span>
                           {sp.wikipediaUrl && (
@@ -1375,10 +1304,10 @@ export const DatosEnVivoView: React.FC = () => {
                               href={sp.wikipediaUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-semibold text-[#00277A] hover:underline"
+                              className="inline-flex items-center gap-1 font-bold text-[#173F46] dark:text-[#9FD0D6] hover:underline"
                             >
                               <span>Ficha</span>
-                              <ExternalLink className="w-3 h-3" />
+                              <IconEnlaceExterno className="w-3 h-3" />
                             </a>
                           )}
                         </div>
@@ -1392,61 +1321,46 @@ export const DatosEnVivoView: React.FC = () => {
         </div>
       )}
 
-      {/* ==================================================================== */}
-      {/* TAB 4: DIVISAS, CRIPTO, FERIADOS Y BANCO MUNDIAL                     */}
-      {/* ==================================================================== */}
+      {/* TAB 4: DIVISAS, CRIPTO, FERIADOS Y BANCO MUNDIAL */}
       {tab === 'panorama' && (
         <div className="space-y-6">
           {errorPanorama && (
-            <div className="p-4 rounded-lg border border-rose-200 bg-rose-50 text-rose-900 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{errorPanorama}</span>
-            </div>
+            <FeedbackNotice tipo="error" texto={errorPanorama} onCerrar={() => setErrorPanorama(null)} />
           )}
 
           {cargandoPanorama && !panorama ? (
-            <div className="bg-white rounded-xl border border-slate-200 py-12 flex items-center justify-center gap-2 text-xs text-slate-500">
-              <Loader2 className="w-4 h-4 animate-spin text-[#00277A]" />
-              <span>Cargando divisas, criptoactivos, feriados y datos del Banco Mundial...</span>
-            </div>
+            <SkeletonCardGrid count={6} columns={3} />
           ) : panorama ? (
             <>
-              {/* Indicadores Banco Mundial */}
               {panorama.indicadoresBancoMundial.length > 0 && (
                 <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  {panorama.indicadoresBancoMundial.map((ind) => (
-                    <div
+                  {panorama.indicadoresBancoMundial.map((ind, idx) => (
+                    <MetricHighlightCard
                       key={ind.id}
-                      className="bg-white rounded-xl border border-slate-200 p-4 space-y-1"
-                    >
-                      <div className="text-xs text-slate-500">{ind.etiqueta}</div>
-                      <div className="text-2xl font-bold font-mono tabular-nums text-[#00277A]">
-                        {ind.valorFormateado}
-                      </div>
-                      <div className="text-[11px] text-slate-500">
-                        Banco Mundial · Serie {ind.anio}
-                      </div>
-                    </div>
+                      etiqueta={ind.etiqueta}
+                      valor={ind.valorFormateado}
+                      detalle={`Banco Mundial · Serie ${ind.anio}`}
+                      tono={idx === 0 ? 'petroleo' : 'neutro'}
+                    />
                   ))}
                 </section>
               )}
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-                {/* Matriz de Divisas Regionales para Remesas */}
-                <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2DDD0] dark:border-[#2F4736] pb-3">
                     <div>
-                      <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                        <Globe className="w-4 h-4 text-[#00277A]" />
+                      <h2 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
+                        <IconWeb className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
                         <span>Divisas Regionales y Remesas</span>
                       </h2>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                         {panorama.fuentes.divisas}
                         {panorama.divisasFecha ? ` · Corte ${panorama.divisasFecha}` : ''}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <label htmlFor="monto-usd-fx" className="text-xs font-semibold text-slate-600">
+                      <label htmlFor="monto-usd-fx" className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
                         US$
                       </label>
                       <input
@@ -1455,7 +1369,7 @@ export const DatosEnVivoView: React.FC = () => {
                         min={1}
                         value={montoUsd}
                         onChange={(e) => setMontoUsd(Math.max(1, Number(e.target.value) || 0))}
-                        className="w-24 min-h-[38px] px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-mono tabular-nums text-right"
+                        className={`${AMANO_INPUT_CLASS} !w-24 !min-h-[38px] tabular-nums text-right`}
                       />
                     </div>
                   </div>
@@ -1463,23 +1377,23 @@ export const DatosEnVivoView: React.FC = () => {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="border-b border-slate-200 text-slate-500 font-semibold">
+                        <tr className="border-b border-[#E2DDD0] dark:border-[#2F4736] text-[#5C6E5F] dark:text-[#A3B09A] font-bold">
                           <th className="py-2 pr-3">Moneda</th>
                           <th className="py-2 pr-3 text-right">1 US$</th>
                           <th className="py-2 text-right">{montoUsd} US$</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
                         {panorama.divisas.map((d) => (
-                          <tr key={d.codigo} className="hover:bg-slate-50/70">
+                          <tr key={d.codigo} className="hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/50">
                             <td className="py-2.5 pr-3">
-                              <span className="font-bold text-slate-900">{d.codigo}</span>
-                              <span className="text-slate-500 ml-1.5">{d.nombre}</span>
+                              <span className="font-black text-[#263B2B] dark:text-[#F5F1E5]">{d.codigo}</span>
+                              <span className="text-[#5C6E5F] dark:text-[#A3B09A] ml-1.5">{d.nombre}</span>
                             </td>
-                            <td className="py-2.5 pr-3 text-right font-mono tabular-nums text-slate-700">
+                            <td className="py-2.5 pr-3 text-right tabular-nums text-[#3E5343] dark:text-[#D7D2C2]">
                               {formatearNumeroVe(d.porUnUsd, 2)}
                             </td>
-                            <td className="py-2.5 text-right font-mono tabular-nums font-bold text-[#00277A]">
+                            <td className="py-2.5 text-right tabular-nums font-black text-[#173F46] dark:text-[#B7C77A]">
                               {d.simbolo} {formatearNumeroVe(d.porUnUsd * montoUsd, 2)}
                             </td>
                           </tr>
@@ -1489,22 +1403,21 @@ export const DatosEnVivoView: React.FC = () => {
                   </div>
                 </section>
 
-                {/* Criptoactivos + Feriados Nacionales */}
                 <div className="space-y-6">
-                  <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <section className={`${AMANO_CARD_CLASS} p-5 space-y-3`}>
+                    <div className="flex items-center justify-between border-b border-[#E2DDD0] dark:border-[#2F4736] pb-3">
                       <div>
-                        <h2 className="text-base font-bold text-slate-900">
+                        <h2 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
                           Criptoactivos de Referencia (USD)
                         </h2>
-                        <p className="text-xs text-slate-500">{panorama.fuentes.cripto}</p>
+                        <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">{panorama.fuentes.cripto}</p>
                       </div>
                       <button
                         type="button"
                         onClick={cargarPanorama}
-                        className="min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-[#00277A] hover:bg-slate-50 inline-flex items-center gap-1.5"
+                        className={`${AMANO_BTN_SECONDARY} !min-h-[38px] !text-xs`}
                       >
-                        <RefreshCw className={`w-3.5 h-3.5 ${cargandoPanorama ? 'animate-spin' : ''}`} />
+                        <IconCargando className={`w-3.5 h-3.5 ${cargandoPanorama ? 'animate-spin' : ''}`} />
                         <span>Refrescar</span>
                       </button>
                     </div>
@@ -1512,27 +1425,29 @@ export const DatosEnVivoView: React.FC = () => {
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                          <tr className="border-b border-slate-200 text-slate-500 font-semibold">
+                          <tr className="border-b border-[#E2DDD0] dark:border-[#2F4736] text-[#5C6E5F] dark:text-[#A3B09A] font-bold">
                             <th className="py-2 pr-3">Activo</th>
                             <th className="py-2 pr-3 text-right">Precio (US$)</th>
                             <th className="py-2 text-right">Var. 24h</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
                           {panorama.cripto.map((c) => {
                             const positivo = (c.cambio24h || 0) >= 0;
                             return (
-                              <tr key={c.simbolo} className="hover:bg-slate-50/70">
+                              <tr key={c.simbolo} className="hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/50">
                                 <td className="py-2.5 pr-3">
-                                  <span className="font-bold text-slate-900">{c.simbolo}</span>
-                                  <span className="text-slate-500 ml-1.5">{c.nombre}</span>
+                                  <span className="font-black text-[#263B2B] dark:text-[#F5F1E5]">{c.simbolo}</span>
+                                  <span className="text-[#5C6E5F] dark:text-[#A3B09A] ml-1.5">{c.nombre}</span>
                                 </td>
-                                <td className="py-2.5 pr-3 text-right font-mono tabular-nums font-bold text-slate-900">
+                                <td className="py-2.5 pr-3 text-right tabular-nums font-bold text-[#263B2B] dark:text-[#F5F1E5]">
                                   US$ {formatearNumeroVe(c.precioUsd, c.precioUsd < 5 ? 4 : 2)}
                                 </td>
                                 <td
-                                  className={`py-2.5 text-right font-mono tabular-nums font-semibold ${
-                                    positivo ? 'text-emerald-700' : 'text-rose-700'
+                                  className={`py-2.5 text-right tabular-nums font-bold ${
+                                    positivo
+                                      ? 'text-[#556B3A] dark:text-[#B7C77A]'
+                                      : 'text-[#9E3B33] dark:text-[#EB8B83]'
                                   }`}
                                 >
                                   {c.cambio24h !== null
@@ -1547,16 +1462,16 @@ export const DatosEnVivoView: React.FC = () => {
                     </div>
                   </section>
 
-                  <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
-                    <div className="border-b border-slate-100 pb-3">
-                      <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                        <Calendar className="w-4 h-4 text-[#00277A]" />
+                  <section className={`${AMANO_CARD_CLASS} p-5 space-y-3`}>
+                    <div className="border-b border-[#E2DDD0] dark:border-[#2F4736] pb-3">
+                      <h2 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
+                        <IconCalendarioOrg className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
                         <span>Feriados Oficiales de Venezuela ({panorama.anioFeriados})</span>
                       </h2>
-                      <p className="text-xs text-slate-500">{panorama.fuentes.feriados}</p>
+                      <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">{panorama.fuentes.feriados}</p>
                     </div>
 
-                    <ul className="divide-y divide-slate-100 text-xs max-h-72 overflow-y-auto">
+                    <ul className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] text-xs max-h-72 overflow-y-auto">
                       {panorama.feriados.map((f) => {
                         const proximo = f.fecha >= hoyIso;
                         return (
@@ -1566,16 +1481,20 @@ export const DatosEnVivoView: React.FC = () => {
                           >
                             <div className="min-w-0">
                               <span
-                                className={`font-semibold ${
-                                  proximo ? 'text-slate-900' : 'text-slate-400'
+                                className={`font-bold ${
+                                  proximo
+                                    ? 'text-[#263B2B] dark:text-[#F5F1E5]'
+                                    : 'text-[#5C6E5F]/70 dark:text-[#A3B09A]/60'
                                 }`}
                               >
                                 {f.nombreLocal}
                               </span>
                             </div>
                             <span
-                              className={`font-mono tabular-nums whitespace-nowrap ${
-                                proximo ? 'font-bold text-[#00277A]' : 'text-slate-400'
+                              className={`tabular-nums whitespace-nowrap ${
+                                proximo
+                                  ? 'font-black text-[#173F46] dark:text-[#B7C77A]'
+                                  : 'text-[#5C6E5F]/70 dark:text-[#A3B09A]/60'
                               }`}
                             >
                               {formatearFechaVe(f.fecha)}
@@ -1592,10 +1511,9 @@ export const DatosEnVivoView: React.FC = () => {
         </div>
       )}
 
-      {/* Nota de transparencia de fuentes */}
-      <footer className="bg-white rounded-xl border border-slate-200 p-4 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+      <footer className={`${AMANO_CARD_CLASS} p-4 text-xs text-[#3E5343] dark:text-[#D7D2C2] flex flex-wrap items-center justify-between gap-2`}>
         <div className="flex items-center gap-2">
-          <MapPin className="w-4 h-4 text-[#00277A] shrink-0" />
+          <IconUbicacion className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A] shrink-0" />
           <span>
             Todas las consultas de este módulo provienen de APIs públicas abiertas sin clave (Open-Meteo, Open Topo Data, USGS, NHTSA, FuelEconomy EPA, Radio Browser, iNaturalist, Currency-API, CoinGecko, Nager.Date y Banco Mundial).
           </span>

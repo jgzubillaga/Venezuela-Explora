@@ -1,15 +1,22 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Calendar,
-  Landmark,
-  FileSpreadsheet,
-  MapPin,
-  Download,
-  Star,
-  CheckCircle2,
-  XCircle,
-} from 'lucide-react';
-import { PageHeader } from '../components/ui/DesignSystem';
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  EmptyState,
+  PageHeader,
+  SegmentedTabs,
+} from '../components/ui/DesignSystem';
+import {
+  IconBanca,
+  IconCalendarioOrg,
+  IconCerrar,
+  IconCheckCirculo,
+  IconDescargar,
+  IconFavoritos,
+  IconHojaCalculo,
+  IconUbicacion,
+} from '../components/brand/AManoIcons';
 import {
   EVENTOS_CALENDARIO_2026,
   REGLAS_MENSUALES_SENIAT,
@@ -73,7 +80,7 @@ function descargarIcs(evento: EventoCalendarioVE) {
 
 export const CalendarioNacionalView: React.FC = () => {
   const [categoria, setCategoria] = useState<'todas' | CategoriaCalendario>('todas');
-  const [mesSeleccionado, setMesSeleccionado] = useState<number>(0); // 0 = todos
+  const [mesSeleccionado, setMesSeleccionado] = useState<number>(0);
   const { estaGuardado, toggle } = useFavoritos();
 
   const hoyIso = useMemo(() => {
@@ -133,68 +140,64 @@ export const CalendarioNacionalView: React.FC = () => {
 
       {/* Próximos eventos clave */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span className="font-semibold text-[#00277A] flex items-center gap-1.5">
-              <Landmark className="w-4 h-4" />
+        <div className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-2`}>
+          <div className="flex items-center justify-between text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+            <span className="font-bold text-[#173F46] dark:text-[#B7C77A] flex items-center gap-1.5">
+              <IconBanca className="w-4 h-4" />
               <span>Próximo feriado bancario / nacional</span>
             </span>
-            <span className="font-mono tabular-nums">{formatearFechaLarga(proximoBancario.fecha)}</span>
+            <span className="tabular-nums font-bold">{formatearFechaLarga(proximoBancario.fecha)}</span>
           </div>
-          <h2 className="text-base sm:text-lg font-bold text-slate-900">{proximoBancario.titulo}</h2>
-          <p className="text-xs text-slate-600 leading-relaxed">{proximoBancario.detalle}</p>
+          <h2 className="text-base sm:text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            {proximoBancario.titulo}
+          </h2>
+          <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+            {proximoBancario.detalle}
+          </p>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span className="font-semibold text-[#00277A] flex items-center gap-1.5">
-              <FileSpreadsheet className="w-4 h-4" />
+        <div className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-2`}>
+          <div className="flex items-center justify-between text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+            <span className="font-bold text-[#173F46] dark:text-[#9FD0D6] flex items-center gap-1.5">
+              <IconHojaCalculo className="w-4 h-4" />
               <span>Referencia tributaria SENIAT</span>
             </span>
-            <span className="font-mono tabular-nums">{formatearFechaLarga(proximoSeniat.fecha)}</span>
+            <span className="tabular-nums font-bold">{formatearFechaLarga(proximoSeniat.fecha)}</span>
           </div>
-          <h2 className="text-base sm:text-lg font-bold text-slate-900">{proximoSeniat.titulo}</h2>
-          <p className="text-xs text-slate-600 leading-relaxed">{proximoSeniat.detalle}</p>
+          <h2 className="text-base sm:text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            {proximoSeniat.titulo}
+          </h2>
+          <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+            {proximoSeniat.detalle}
+          </p>
         </div>
       </section>
 
       {/* Filtros por categoría y mes */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+      <section className={`${AMANO_CARD_CLASS} p-4`}>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {(
-              [
-                { id: 'todas', label: 'Todos' },
-                { id: 'sudeban', label: 'Bancarios SUDEBAN' },
-                { id: 'nacional', label: 'Nacionales' },
-                { id: 'regional', label: 'Regionales' },
-                { id: 'seniat', label: 'Tributarios SENIAT' },
-              ] as Array<{ id: 'todas' | CategoriaCalendario; label: string }>
-            ).map((btn) => (
-              <button
-                key={btn.id}
-                type="button"
-                onClick={() => setCategoria(btn.id)}
-                className={`min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-semibold transition whitespace-nowrap ${
-                  categoria === btn.id
-                    ? 'bg-[#00277A] text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                {btn.label}
-              </button>
-            ))}
-          </div>
+          <SegmentedTabs
+            ariaLabel="Categoría de calendario"
+            activeId={categoria}
+            onChange={setCategoria}
+            items={[
+              { id: 'todas', label: 'Todos' },
+              { id: 'sudeban', label: 'Bancarios SUDEBAN' },
+              { id: 'nacional', label: 'Nacionales' },
+              { id: 'regional', label: 'Regionales' },
+              { id: 'seniat', label: 'Tributarios SENIAT' },
+            ]}
+          />
 
-          <div className="flex items-center gap-2">
-            <label htmlFor="sel-mes-cal" className="text-xs font-semibold text-slate-600 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <label htmlFor="sel-mes-cal" className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] shrink-0">
               Mes:
             </label>
             <select
               id="sel-mes-cal"
               value={mesSeleccionado}
               onChange={(e) => setMesSeleccionado(Number(e.target.value))}
-              className="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-slate-800"
+              className={`${AMANO_INPUT_CLASS} !min-h-[40px] sm:w-48`}
             >
               {MESES.map((nombre, idx) => (
                 <option key={nombre} value={idx}>
@@ -208,64 +211,73 @@ export const CalendarioNacionalView: React.FC = () => {
 
       {/* Listado de fechas + Reglas mensuales SENIAT */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <section className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span className="font-semibold text-slate-800">
+        <section className={`lg:col-span-8 ${AMANO_CARD_CLASS} overflow-hidden`}>
+          <div className="px-4 py-3 border-b border-[#E2DDD0] dark:border-[#2F4736] flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+            <span className="font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Fechas 2026 ({eventosFiltrados.length})
             </span>
             <span>Descarga cualquier fecha en formato .ics para tu calendario</span>
           </div>
 
           {eventosFiltrados.length === 0 ? (
-            <div className="p-6 text-center text-xs text-slate-500">
-              No hay eventos registrados con los filtros seleccionados.
+            <div className="p-4">
+              <EmptyState
+                compacto
+                icono={IconCalendarioOrg}
+                variante="buscar"
+                titulo="Sin eventos con estos filtros"
+                descripcion="Prueba seleccionando todos los meses o cambiando la categoría."
+                etiquetaAccion="Mostrar todo el año"
+                onAccion={() => {
+                  setCategoria('todas');
+                  setMesSeleccionado(0);
+                }}
+              />
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
               {eventosFiltrados.map((ev) => {
                 const favId = `calendario-${ev.id}`;
                 const guardado = estaGuardado(favId);
                 return (
                   <div
                     key={ev.id}
-                    className="p-4 hover:bg-slate-50/70 transition flex flex-col sm:flex-row sm:items-start justify-between gap-3"
+                    className="p-4 hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/50 transition flex flex-col sm:flex-row sm:items-start justify-between gap-3"
                   >
                     <div className="space-y-1 min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
-                        <span className="font-mono tabular-nums font-bold text-[#00277A]">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                        <span className="tabular-nums font-black text-[#173F46] dark:text-[#B7C77A]">
                           {formatearFechaLarga(ev.fecha)}
                         </span>
                         <span>·</span>
-                        <span className="font-semibold text-slate-700">
+                        <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
                           {etiquetaCategoria(ev.categoria)}
                         </span>
                         {ev.entidad && (
                           <>
                             <span>·</span>
-                            <span className="inline-flex items-center gap-1 text-[#0050B8] font-medium">
-                              <MapPin className="w-3 h-3" />
+                            <span className="inline-flex items-center gap-1 text-[#173F46] dark:text-[#9FD0D6] font-bold">
+                              <IconUbicacion className="w-3 h-3" />
                               {ev.entidad}
                             </span>
                           </>
                         )}
                       </div>
 
-                      <h3 className="text-sm font-bold text-slate-900">{ev.titulo}</h3>
-                      <p className="text-xs text-slate-600 leading-relaxed">{ev.detalle}</p>
+                      <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">{ev.titulo}</h3>
+                      <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">{ev.detalle}</p>
 
                       <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px]">
-                        <span className="inline-flex items-center gap-1 text-slate-700">
+                        <span className="inline-flex items-center gap-1 text-[#3E5343] dark:text-[#D7D2C2]">
                           {ev.bancosAbiertos ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                            <IconCheckCirculo className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A]" />
                           ) : (
-                            <XCircle className="w-3.5 h-3.5 text-amber-600" />
+                            <IconCerrar className="w-3.5 h-3.5 text-[#87551B] dark:text-[#E5B875]" />
                           )}
-                          <span>
-                            Taquillas bancarias: {ev.bancosAbiertos ? 'Abiertas' : 'Cerradas'}
-                          </span>
+                          <span>Taquillas bancarias: {ev.bancosAbiertos ? 'Abiertas' : 'Cerradas'}</span>
                         </span>
-                        <span className="text-slate-400">·</span>
-                        <span className="text-emerald-700 font-medium">
+                        <span className="text-[#C7BFA9] dark:text-[#2F4736]">·</span>
+                        <span className="text-[#556B3A] dark:text-[#B7C77A] font-bold">
                           Pago Móvil y banca digital activos
                         </span>
                       </div>
@@ -275,10 +287,10 @@ export const CalendarioNacionalView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => descargarIcs(ev)}
-                        className="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:border-[#00277A] hover:text-[#00277A] text-xs font-semibold flex items-center gap-1"
+                        className={`${AMANO_BTN_SECONDARY} !min-h-[38px] !px-2.5 !py-1.5 !text-xs`}
                         title="Descargar recordatorio .ics"
                       >
-                        <Download className="w-3.5 h-3.5" />
+                        <IconDescargar className="w-3.5 h-3.5" />
                         <span>.ics</span>
                       </button>
                       <button
@@ -292,14 +304,14 @@ export const CalendarioNacionalView: React.FC = () => {
                             rutaHash: '#calendario',
                           })
                         }
-                        className={`min-h-[38px] min-w-[38px] rounded-lg border flex items-center justify-center transition ${
+                        className={`min-h-[38px] min-w-[38px] rounded-xl border flex items-center justify-center transition ${
                           guardado
-                            ? 'bg-[#00277A] border-[#00277A] text-[#F8D800]'
-                            : 'border-slate-200 text-slate-500 hover:border-[#00277A] hover:text-[#00277A]'
+                            ? 'bg-[#B5821C]/15 border-[#B5821C]/40 text-[#8B600D] dark:text-[#E8C568]'
+                            : 'border-[#E2DDD0] dark:border-[#2F4736] text-[#5C6E5F] dark:text-[#A3B09A] hover:border-[#718653] dark:hover:border-[#B7C77A]'
                         }`}
                         aria-label={guardado ? 'Quitar de favoritos' : 'Guardar fecha en favoritos'}
                       >
-                        <Star className={`w-4 h-4 ${guardado ? 'fill-[#F8D800]' : ''}`} />
+                        <IconFavoritos className="w-4 h-4" filled={guardado} />
                       </button>
                     </div>
                   </div>
@@ -310,23 +322,23 @@ export const CalendarioNacionalView: React.FC = () => {
         </section>
 
         {/* Reglas recurrentes mensuales SENIAT */}
-        <aside className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
-          <div className="flex items-center gap-2 text-[#00277A]">
-            <Calendar className="w-4 h-4" />
-            <h2 className="font-marmelad text-base font-bold">Obligaciones mensuales SENIAT</h2>
+        <aside className={`lg:col-span-4 ${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
+          <div className="flex items-center gap-2 text-[#173F46] dark:text-[#B7C77A]">
+            <IconCalendarioOrg className="w-4 h-4" />
+            <h2 className="text-base font-black">Obligaciones mensuales SENIAT</h2>
           </div>
 
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
             {REGLAS_MENSUALES_SENIAT.map((r) => (
               <div key={r.titulo} className="py-3 first:pt-0 last:pb-0 space-y-1">
-                <div className="text-xs font-bold text-slate-900">{r.titulo}</div>
-                <div className="text-[11px] font-semibold text-[#0050B8]">{r.frecuencia}</div>
-                <p className="text-xs text-slate-600 leading-relaxed">{r.detalle}</p>
+                <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5]">{r.titulo}</div>
+                <div className="text-[11px] font-bold text-[#173F46] dark:text-[#9FD0D6]">{r.frecuencia}</div>
+                <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">{r.detalle}</p>
               </div>
             ))}
           </div>
 
-          <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-100 leading-relaxed">
+          <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] leading-relaxed">
             Referencia informativa basada en resoluciones anuales de SUDEBAN y providencias del SENIAT.
             Verifique siempre la Gaceta Oficial vigente para fechas exactas por terminal de RIF.
           </p>

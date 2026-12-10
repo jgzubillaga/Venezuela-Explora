@@ -1,49 +1,38 @@
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
- * 
- * Comparador de Precios y Escáner Colaborativo de Venezuela Explora.
- * Presenta 3 opciones claramente diferenciadas:
- * 1. Escanear producto (cámara con BarcodeDetector/html5-qrcode y entrada manual).
- * 2. Comparar precios (precios comunitarios en USD y Bs, mejor precio reciente y alertas).
- * 3. Catálogo de productos (directorio de rubros registrados).
  */
 
 import React, { useState, useEffect, useRef } from 'react';
-import {
-  TrendingUp,
-  Camera,
-  Barcode,
-  ScanBarcode,
-  Search,
-  Plus,
-  Store,
-  MapPin,
-  Calendar,
-  AlertTriangle,
-  Award,
-  ShieldCheck,
-  Info,
-  DollarSign,
-  Package,
-  Layers,
-  Sparkles,
-  ArrowRight,
-  ExternalLink,
-  CheckCircle2,
-  Filter,
-  Check,
-  Video,
-  X,
-  Zap,
-} from 'lucide-react';
 import { Producto, PrecioReportado, dataService } from '../../services/dataService';
 import { TasaCambio, getRate, convertirUsdABs, convertirBsAUsd, formatearMoneda } from '../../services/rateService';
 import { buscarProducto, esCodigoVenezolano, normalizarCodigoBarras } from '../../services/productService';
 import { ScannerController } from '../../services/scannerService';
 import { FichaProducto } from '../../components/FichaProducto';
 import { ModalCrearProducto } from '../../components/ModalCrearProducto';
-import { ModalReportarPrecio } from '../../components/ModalReportarPrecio';
+import {
+  AMANO_BTN_PRIMARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  AMANO_SUBCARD_CLASS,
+  EmptyState,
+  FeedbackNotice,
+} from '../../components/ui/DesignSystem';
+import {
+  IconAlimentos,
+  IconBuscar,
+  IconCalendarioOrg,
+  IconCamara,
+  IconCerrar,
+  IconEscaner,
+  IconEscudo,
+  IconFlechaDerecha,
+  IconInfo,
+  IconMas,
+  IconMercados,
+  IconTasasBcv,
+  IconUbicacion,
+} from '../../components/brand/AManoIcons';
 
 interface ComparadorPreciosViewProps {
   seccionInicial?: 'escaner' | 'comparar' | 'catalogo';
@@ -52,7 +41,6 @@ interface ComparadorPreciosViewProps {
 export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
   seccionInicial = 'escaner',
 }) => {
-  // Las tres opciones claramente diferenciadas (el escáner es la primera opción y pantalla inicial)
   const [subpestana, setSubpestana] = useState<'escaner' | 'comparar' | 'catalogo'>(seccionInicial);
   const [tasa, setTasa] = useState<TasaCambio>({
     tasaBsPorUsd: 901.62,
@@ -61,7 +49,6 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
     esManual: false,
   });
 
-  // Estado del Escáner y Búsqueda
   const [codigoManual, setCodigoManual] = useState('');
   const [buscando, setBuscando] = useState(false);
   const [escaneandoCamara, setEscaneandoCamara] = useState(false);
@@ -69,30 +56,20 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
   const [errorBusqueda, setErrorBusqueda] = useState<string | null>(null);
   const [motorCamara, setMotorCamara] = useState<string | null>(null);
 
-  // Producto Activo / Ficha
   const [productoActivo, setProductoActivo] = useState<Producto | null>(null);
   const [modalCrearAbierto, setModalCrearAbierto] = useState(false);
   const [codigoParaCrear, setCodigoParaCrear] = useState('');
 
-  // Comparativa de Precios
   const [preciosTotales, setPreciosTotales] = useState<Array<PrecioReportado & { producto?: Producto }>>([]);
   const [filtroCiudad, setFiltroCiudad] = useState<string>('todas');
   const [filtroTienda, setFiltroTienda] = useState<string>('');
-  const [modalReportarAbierto, setModalReportarAbierto] = useState(false);
-  const [productoParaReportar, setProductoParaReportar] = useState<Producto | null>(null);
 
-  // Catálogo Comunitario
   const [catalogo, setCatalogo] = useState<Producto[]>([]);
   const [conteoPrecios, setConteoPrecios] = useState<Record<string, number>>({});
   const [filtroBusquedaCatalogo, setFiltroBusquedaCatalogo] = useState('');
-  const [cargandoCatalogo, setCargandoCatalogo] = useState(false);
-
-  // Auditoría Técnica de Comercios
-  const [comerciosEvaluados, setComerciosEvaluados] = useState<any[]>([]);
 
   const scannerRef = useRef<ScannerController | null>(null);
 
-  // Sincronización con el parámetro de URL (#economia?tab=comparador&seccion=...)
   useEffect(() => {
     const sincronizarSeccion = () => {
       const hash = window.location.hash;
@@ -114,7 +91,6 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
     return () => window.removeEventListener('hashchange', sincronizarSeccion);
   }, []);
 
-  // Sincronizar cuando cambia la prop seccionInicial
   useEffect(() => {
     if (seccionInicial && ['escaner', 'comparar', 'catalogo'].includes(seccionInicial)) {
       setSubpestana(seccionInicial);
@@ -122,20 +98,10 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
     }
   }, [seccionInicial]);
 
-  // Cargar tasa BCV y datos iniciales
   useEffect(() => {
     getRate().then(setTasa);
     cargarCatalogo();
     cargarPreciosGenerales();
-
-    fetch('/api/servicios/comparador')
-      .then((r) => r.json())
-      .then((data) => {
-        if (data.comerciosEvaluados) {
-          setComerciosEvaluados(data.comerciosEvaluados);
-        }
-      })
-      .catch(() => {});
 
     return () => {
       if (scannerRef.current) {
@@ -145,20 +111,15 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
   }, []);
 
   const cargarCatalogo = async () => {
-    setCargandoCatalogo(true);
-    try {
-      const prods = await dataService.listarProductos();
-      setCatalogo(prods);
+    const prods = await dataService.listarProductos();
+    setCatalogo(prods);
 
-      const conteos: Record<string, number> = {};
-      for (const p of prods) {
-        const precios = await dataService.obtenerPrecios(p.codigo);
-        conteos[p.codigo] = precios.length;
-      }
-      setConteoPrecios(conteos);
-    } finally {
-      setCargandoCatalogo(false);
+    const conteos: Record<string, number> = {};
+    for (const p of prods) {
+      const precios = await dataService.obtenerPrecios(p.codigo);
+      conteos[p.codigo] = precios.length;
     }
+    setConteoPrecios(conteos);
   };
 
   const cargarPreciosGenerales = async () => {
@@ -176,7 +137,6 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
         });
       }
 
-      // Ordenar por fecha más reciente
       todosPrecios.sort((a, b) => new Date(b.fecha).getTime() - new Date(a.fecha).getTime());
       setPreciosTotales(todosPrecios);
     } catch {
@@ -278,44 +238,43 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* 1. ENCABEZADO INSTITUCIONAL */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+      {/* 1. ENCABEZADO */}
+      <div className={`${AMANO_CARD_CLASS} p-5`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold text-[#00277A] uppercase tracking-wider mb-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <div className="flex items-center gap-2 text-xs font-black text-[#173F46] dark:text-[#B7C77A] uppercase tracking-wider mb-1">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#718653] dark:bg-[#B7C77A]" />
               <span>Economía y Finanzas</span>
-              <span className="text-slate-300">·</span>
-              <span className="text-emerald-700 font-semibold">Precios Comunitarios Reales</span>
+              <span className="opacity-40">·</span>
+              <span className="text-[#556B3A] dark:text-[#B7C77A] font-bold">Precios Comunitarios Reales</span>
             </div>
-            <h2 className="font-marmelad text-2xl sm:text-3xl font-bold text-[#00277A]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Comparador de Precios y Escáner
             </h2>
-            <p className="text-xs text-slate-500 mt-1 max-w-2xl leading-relaxed">
+            <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-1 max-w-2xl leading-relaxed">
               Consulta productos y compara precios reportados por la comunidad en comercios de toda Venezuela mediante la cámara o ingresando el código de barras.
             </p>
           </div>
 
-          {/* Widget de Tasa BCV Referencial */}
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3 self-start sm:self-auto shrink-0 shadow-2xs">
-            <div className="p-2 rounded-lg bg-blue-50 text-[#00277A]">
-              <DollarSign className="w-4 h-4" />
+          <div className={`${AMANO_SUBCARD_CLASS} p-3 flex items-center gap-3 self-start sm:self-auto shrink-0`}>
+            <div className="p-2 rounded-lg bg-[#173F46]/12 dark:bg-[#173F46]/45 text-[#173F46] dark:text-[#9FD0D6]">
+              <IconTasasBcv className="w-4 h-4" />
             </div>
-            <div className="text-right">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            <div className="text-right tabular-nums">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C6E5F] dark:text-[#A3B09A] block">
                 Tasa BCV Referencial
               </span>
-              <span className="font-mono text-sm font-bold text-slate-900">
+              <span className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 1 USD = {formatearMoneda(tasa.tasaBsPorUsd, 'Bs')}
               </span>
             </div>
           </div>
         </div>
 
-        {/* 2. NAVEGACIÓN INTERNA: TRES BOTONES DE NAVEGACIÓN CLAROS */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 border-t border-slate-100 pt-4 mt-4">
-          {/* Opción 1: Escanear producto (Pantalla inicial y predeterminada) */}
+        {/* 2. NAVEGACIÓN INTERNA */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 border-t border-[#E2DDD0] dark:border-[#2F4736] pt-4 mt-4">
           <button
+            type="button"
             onClick={() => {
               setSubpestana('escaner');
               setProductoActivo(null);
@@ -323,16 +282,16 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
             }}
             className={`min-h-[46px] px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
               subpestana === 'escaner'
-                ? 'bg-[#00277A] text-white shadow-xs ring-2 ring-[#00277A]/20'
-                : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
+                ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs amano-icon-on-accent'
+                : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653]'
             }`}
           >
-            <ScanBarcode className={`w-4 h-4 ${subpestana === 'escaner' ? 'text-[#F8D800]' : 'text-[#00277A]'}`} />
+            <IconEscaner className="w-4 h-4" />
             <span>Escanear producto</span>
           </button>
 
-          {/* Opción 2: Comparar precios */}
           <button
+            type="button"
             onClick={() => {
               setSubpestana('comparar');
               setProductoActivo(null);
@@ -341,16 +300,16 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
             }}
             className={`min-h-[46px] px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
               subpestana === 'comparar'
-                ? 'bg-[#00277A] text-white shadow-xs ring-2 ring-[#00277A]/20'
-                : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
+                ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs amano-icon-on-accent'
+                : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653]'
             }`}
           >
-            <TrendingUp className={`w-4 h-4 ${subpestana === 'comparar' ? 'text-[#F8D800]' : 'text-indigo-600'}`} />
+            <IconMercados className="w-4 h-4" />
             <span>Comparar precios</span>
           </button>
 
-          {/* Opción 3: Catálogo de productos */}
           <button
+            type="button"
             onClick={() => {
               setSubpestana('catalogo');
               setProductoActivo(null);
@@ -359,17 +318,17 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
             }}
             className={`min-h-[46px] px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
               subpestana === 'catalogo'
-                ? 'bg-[#00277A] text-white shadow-xs ring-2 ring-[#00277A]/20'
-                : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
+                ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs amano-icon-on-accent'
+                : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653]'
             }`}
           >
-            <Package className={`w-4 h-4 ${subpestana === 'catalogo' ? 'text-[#F8D800]' : 'text-emerald-700'}`} />
+            <IconAlimentos className="w-4 h-4" />
             <span>Catálogo de productos</span>
           </button>
         </div>
       </div>
 
-      {/* 3. CONTENIDO DE LA OPCIÓN 1: ESCANEAR PRODUCTO (PANTALLA INICIAL) */}
+      {/* 3. ESCANEAR PRODUCTO */}
       {subpestana === 'escaner' && (
         <div className="space-y-4">
           {productoActivo ? (
@@ -380,67 +339,62 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
             />
           ) : (
             <div className="space-y-4">
-              {/* Indicación de Permisos de Cámara y Alternativa Manual */}
-              <div className="p-4 rounded-2xl bg-blue-50/80 border border-blue-200 text-xs text-[#00277A] flex items-start gap-3">
-                <Info className="w-5 h-5 text-[#0050B8] shrink-0 mt-0.5" />
+              <div className="p-4 rounded-2xl bg-[#173F46]/10 dark:bg-[#173F46]/30 border border-[#173F46]/25 dark:border-[#9FD0D6]/25 text-xs text-[#263B2B] dark:text-[#F5F1E5] flex items-start gap-3">
+                <IconInfo className="w-5 h-5 shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <p className="font-bold">Información de permisos y funcionamiento</p>
-                  <p className="text-[11px] leading-relaxed text-slate-700">
-                    Para usar el escaneo por cámara, autoriza el permiso de video cuando el navegador lo solicite (requiere conexión HTTPS). Si tu dispositivo no cuenta con cámara o prefieres ingresar el código manualmente, utiliza el campo de entrada inferior.
+                  <p className="font-black">Información de permisos y funcionamiento</p>
+                  <p className="text-[11px] leading-relaxed text-[#3E5343] dark:text-[#D7D2C2]">
+                    Para usar el escaneo por cámara, autoriza el permiso de video cuando el navegador lo solicite (requiere conexión HTTPS). Si tu dispositivo no cuenta con cámara o prefieres ingresar el código manualmente, utiliza el campo inferior.
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* 1. Botón Grande «Escanear producto» */}
-                <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between space-y-4">
+                {/* Cámara */}
+                <div className={`${AMANO_CARD_CLASS} p-6 flex flex-col justify-between space-y-4`}>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#0050B8] bg-blue-50 px-2.5 py-0.5 rounded-full">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-[#173F46] dark:text-[#9FD0D6] bg-[#173F46]/10 dark:bg-[#173F46]/35 px-2.5 py-0.5 rounded-lg">
                         EAN-13 · EAN-8 · UPC-A
                       </span>
-                      <span className="text-xs text-slate-400">BarcodeDetector + html5-qrcode</span>
+                      <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">BarcodeDetector + html5-qrcode</span>
                     </div>
-                    <h3 className="font-bold text-lg text-slate-900 leading-snug">
+                    <h3 className="font-black text-lg text-[#263B2B] dark:text-[#F5F1E5] leading-snug">
                       Escanear con Cámara
                     </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
                       Apunta hacia el código de barras del empaque para consultar la base comunitaria y Open Food Facts.
                     </p>
                   </div>
 
                   <div className="space-y-2">
                     <button
+                      type="button"
                       onClick={iniciarCamara}
                       disabled={escaneandoCamara || buscando}
-                      className="w-full min-h-[54px] py-3.5 px-6 rounded-2xl bg-linear-to-r from-[#00277A] to-[#003B99] text-white font-bold text-sm shadow-md hover:bg-[#001D5C] active:scale-98 transition flex items-center justify-center gap-2.5 disabled:opacity-50"
+                      className="w-full min-h-[54px] py-3.5 px-6 rounded-2xl bg-[#263B2B] dark:bg-[#B7C77A] hover:opacity-92 text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent font-black text-sm shadow-sm active:scale-98 transition flex items-center justify-center gap-2.5 disabled:opacity-50"
                     >
-                      <Camera className="w-5 h-5 text-[#F8D800]" />
+                      <IconCamara className="w-5 h-5" />
                       <span>Escanear producto</span>
                     </button>
 
-                    {errorCamara && (
-                      <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs">
-                        <p className="font-bold mb-0.5">Permiso o acceso a cámara</p>
-                        <p className="text-[11px] leading-relaxed">{errorCamara}</p>
-                      </div>
-                    )}
+                    {errorCamara && <FeedbackNotice tipo="alerta" texto={errorCamara} />}
                   </div>
                 </div>
 
-                {/* 2. Campo Manual para Introducir el Código de Barras y Botón «Buscar producto» */}
-                <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between space-y-4">
+                {/* Manual */}
+                <div className={`${AMANO_CARD_CLASS} p-6 flex flex-col justify-between space-y-4`}>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-[#5C6E5F] dark:text-[#A3B09A] bg-[#F5F1E5] dark:bg-[#213326] px-2.5 py-0.5 rounded-lg">
                         Alternativa Manual
                       </span>
-                      <span className="text-xs text-slate-400">Sin cámara requerida</span>
+                      <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">Sin cámara requerida</span>
                     </div>
-                    <h3 className="font-bold text-lg text-slate-900 leading-snug">
+                    <h3 className="font-black text-lg text-[#263B2B] dark:text-[#F5F1E5] leading-snug">
                       Introducir código a mano
                     </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
                       Escribe los números impresos debajo de las barras (admite códigos venezolanos con prefijo 759).
                     </p>
                   </div>
@@ -457,43 +411,36 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
                             setErrorBusqueda(null);
                           }}
                           placeholder="Ej: 7591011000045"
-                          className="w-full min-h-[46px] px-3.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#00277A] focus:border-[#00277A] transition"
+                          className={`${AMANO_INPUT_CLASS} font-bold tabular-nums pr-8`}
                         />
                         {codigoManual && (
                           <button
                             type="button"
                             onClick={() => setCodigoManual('')}
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold"
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5] text-xs font-bold"
                           >
                             ✕
                           </button>
                         )}
                       </div>
 
-                      <button
-                        type="submit"
-                        disabled={buscando || !codigoManual.trim()}
-                        className="min-h-[46px] px-5 rounded-xl bg-[#00277A] text-white text-xs font-bold hover:bg-[#001D5C] transition shadow-xs flex items-center justify-center gap-1.5 disabled:opacity-50 shrink-0"
-                      >
-                        <Search className="w-4 h-4 text-[#F8D800]" />
-                        <span>{buscando ? 'Buscando...' : 'Buscar producto'}</span>
+                      <button type="submit" disabled={buscando || !codigoManual.trim()} className={AMANO_BTN_PRIMARY}>
+                        <IconBuscar className="w-4 h-4" />
+                        <span>{buscando ? 'Buscando...' : 'Buscar'}</span>
                       </button>
                     </div>
 
                     {errorBusqueda && (
-                      <p className="text-xs text-rose-600 font-medium">{errorBusqueda}</p>
+                      <p className="text-xs text-[#8A2F28] dark:text-[#EB8B83] font-bold">{errorBusqueda}</p>
                     )}
                   </form>
                 </div>
 
-                {/* 3. Chips de Prueba Rápida con Productos Venezolanos (759) */}
-                <div className="md:col-span-2 bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
-                    <span className="flex items-center gap-1.5">
-                      <span className="text-base">🇻🇪</span>
-                      <span>Códigos de prueba inmediata (Prefijo GS1 Venezuela 759):</span>
-                    </span>
-                    <span className="text-[10px] text-slate-400">Clic para consultar</span>
+                {/* Prueba rápida 759 */}
+                <div className={`md:col-span-2 ${AMANO_SUBCARD_CLASS} p-4 space-y-2`}>
+                  <div className="flex items-center justify-between text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                    <span>Códigos de prueba inmediata (Prefijo GS1 Venezuela 759):</span>
+                    <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">Toca para consultar</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -503,22 +450,23 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
                       { nombre: 'Café Fama 500 g', codigo: '7591008000218', marca: 'Fama de América' },
                     ].map((p) => (
                       <button
+                        type="button"
                         key={p.codigo}
                         onClick={() => {
                           setCodigoManual(p.codigo);
                           procesarCodigo(p.codigo);
                         }}
-                        className="p-3 rounded-xl bg-white border border-slate-200 hover:border-[#00277A] text-left transition shadow-2xs group flex items-center justify-between active:scale-[0.99]"
+                        className="p-3 rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-left transition shadow-2xs group flex items-center justify-between"
                       >
                         <div>
-                          <span className="text-[10px] font-bold text-[#0050B8] uppercase block">
+                          <span className="text-[10px] font-black text-[#173F46] dark:text-[#B7C77A] uppercase block">
                             {p.marca}
                           </span>
-                          <span className="text-xs font-bold text-slate-900 group-hover:text-[#00277A]">
+                          <span className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5]">
                             {p.nombre}
                           </span>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#00277A] group-hover:translate-x-0.5 transition shrink-0 ml-2" />
+                        <IconFlechaDerecha className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] group-hover:translate-x-0.5 transition shrink-0 ml-2" />
                       </button>
                     ))}
                   </div>
@@ -527,40 +475,41 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
             </div>
           )}
 
-          {/* Modal del Visor de Cámara */}
+          {/* Visor de Cámara */}
           {escaneandoCamara && (
-            <div className="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-between p-4 animate-in fade-in duration-200">
-              <div className="w-full max-w-md flex items-center justify-between text-white pt-2">
+            <div className="fixed inset-0 z-50 bg-[#111B14]/95 flex flex-col items-center justify-between p-4">
+              <div className="w-full max-w-md flex items-center justify-between text-[#F5F1E5] pt-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span className="text-xs font-semibold">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#B7C77A] animate-pulse" />
+                  <span className="text-xs font-bold">
                     Cámara activa {motorCamara ? `(${motorCamara})` : ''}
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={detenerCamara}
-                  className="p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition"
+                  className="p-2 rounded-full bg-white/15 hover:bg-white/25 text-[#F5F1E5] amano-icon-on-accent transition"
                   aria-label="Cerrar escáner"
                 >
-                  <X className="w-6 h-6" />
+                  <IconCerrar className="w-6 h-6" />
                 </button>
               </div>
 
-              {/* Área para visualizar la cámara */}
-              <div className="relative w-full max-w-xs aspect-square rounded-3xl overflow-hidden border-2 border-white/40 shadow-2xl flex items-center justify-center">
-                <div id="comparador-scanner-viewport" className="w-full h-full bg-black"></div>
-                <div className="absolute inset-4 pointer-events-none border-2 border-[#F8D800]/80 rounded-2xl flex items-center justify-center">
-                  <div className="w-full h-0.5 bg-[#F8D800] shadow-[0_0_8px_#F8D800] animate-pulse"></div>
+              <div className="relative w-full max-w-xs aspect-square rounded-3xl overflow-hidden border-2 border-[#B7C77A]/50 shadow-2xl flex items-center justify-center">
+                <div id="comparador-scanner-viewport" className="w-full h-full bg-black" />
+                <div className="absolute inset-4 pointer-events-none border-2 border-[#B7C77A] rounded-2xl flex items-center justify-center">
+                  <div className="w-full h-0.5 bg-[#B7C77A] animate-pulse" />
                 </div>
               </div>
 
               <div className="w-full max-w-md pb-6 text-center space-y-2">
-                <p className="text-xs text-white/90 font-medium">
+                <p className="text-xs text-[#F5F1E5]/90 font-medium">
                   Centra el código de barras dentro del recuadro
                 </p>
                 <button
+                  type="button"
                   onClick={detenerCamara}
-                  className="px-6 py-2 rounded-xl bg-white/20 text-white text-xs font-semibold hover:bg-white/30 transition"
+                  className="px-6 py-2.5 rounded-xl bg-white/15 text-[#F5F1E5] text-xs font-bold hover:bg-white/25 transition"
                 >
                   Cancelar y escribir a mano
                 </button>
@@ -570,30 +519,28 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
         </div>
       )}
 
-      {/* 4. CONTENIDO DE LA OPCIÓN 2: COMPARAR PRECIOS */}
+      {/* 4. COMPARAR PRECIOS */}
       {subpestana === 'comparar' && (
         <div className="space-y-4">
-          {/* Barra de Filtros y Acciones */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+          <div className={`${AMANO_CARD_CLASS} p-4 space-y-3`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex-1 relative">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <IconBuscar className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A]" />
                 <input
                   type="text"
                   value={filtroTienda}
                   onChange={(e) => setFiltroTienda(e.target.value)}
                   placeholder="Filtrar por comercio o rubro (ej. Plaza's, Gama, Harina)..."
-                  className="w-full min-h-[42px] pl-10 pr-4 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#00277A] transition"
+                  className={`${AMANO_INPUT_CLASS} pl-10`}
                 />
               </div>
 
-              {/* Selector de Ciudad */}
               <div className="flex items-center gap-2 shrink-0">
-                <MapPin className="w-4 h-4 text-slate-400" />
+                <IconUbicacion className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A]" />
                 <select
                   value={filtroCiudad}
                   onChange={(e) => setFiltroCiudad(e.target.value)}
-                  className="min-h-[42px] px-3 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-[#00277A]"
+                  className={`${AMANO_INPUT_CLASS} w-auto font-bold`}
                 >
                   <option value="todas">Todas las ciudades</option>
                   <option value="Caracas">Caracas</option>
@@ -604,19 +551,28 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
-              <span>Mostrando <strong>{preciosComparativaFiltrados.length}</strong> precios reportados por la comunidad</span>
-              <span className="font-mono text-emerald-700 font-semibold">Tasa activa: {formatearMoneda(tasa.tasaBsPorUsd, 'Bs')}</span>
+            <div className="flex items-center justify-between text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+              <span>
+                Mostrando <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{preciosComparativaFiltrados.length}</strong> precios reportados por la comunidad
+              </span>
+              <span className="tabular-nums text-[#556B3A] dark:text-[#B7C77A] font-bold">
+                Tasa activa: {formatearMoneda(tasa.tasaBsPorUsd, 'Bs')}
+              </span>
             </div>
           </div>
 
-          {/* Lista Comparativa de Precios Reportados */}
           {preciosComparativaFiltrados.length === 0 ? (
-            <div className="bg-white rounded-2xl p-8 border border-dashed border-slate-300 text-center space-y-2">
-              <Store className="w-10 h-10 text-slate-300 mx-auto" />
-              <p className="text-xs font-semibold text-slate-700">No se encontraron precios para los filtros seleccionados</p>
-              <p className="text-[11px] text-slate-500">Prueba cambiando la ciudad o el comercio buscado.</p>
-            </div>
+            <EmptyState
+              titulo="No se encontraron precios para los filtros seleccionados"
+              descripcion="Prueba cambiando la ciudad o el comercio buscado."
+              icono={IconMercados}
+              etiquetaAccion="Ver todos"
+              onAccion={() => {
+                setFiltroCiudad('todas');
+                setFiltroTienda('');
+              }}
+              compacto
+            />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {preciosComparativaFiltrados.map((item) => {
@@ -631,33 +587,34 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#00277A] transition shadow-2xs space-y-2.5 flex flex-col justify-between"
+                    className={`${AMANO_CARD_CLASS} p-4 hover:border-[#718653] dark:hover:border-[#B7C77A] transition space-y-2.5 flex flex-col justify-between`}
                   >
                     <div className="space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-xs text-slate-900 truncate">
+                        <span className="font-black text-xs text-[#263B2B] dark:text-[#F5F1E5] truncate">
                           {item.tienda}
                         </span>
-                        <span className="text-[10px] text-slate-500 flex items-center gap-0.5 shrink-0">
-                          <MapPin className="w-3 h-3 text-slate-400" />
+                        <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] flex items-center gap-0.5 shrink-0">
+                          <IconUbicacion className="w-3 h-3" />
                           <span>{item.ciudad}</span>
                         </span>
                       </div>
 
                       {item.producto && (
                         <button
+                          type="button"
                           onClick={() => {
                             setProductoActivo(item.producto || null);
                             setSubpestana('escaner');
                           }}
-                          className="text-left text-xs font-semibold text-[#00277A] hover:underline block truncate"
+                          className="text-left text-xs font-black text-[#173F46] dark:text-[#B7C77A] hover:underline block truncate"
                         >
                           {item.producto.nombre}
                         </button>
                       )}
 
-                      <div className="flex items-center gap-2 text-[10px] text-slate-400">
-                        <Calendar className="w-3 h-3 text-slate-400" />
+                      <div className="flex items-center gap-2 text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                        <IconCalendarioOrg className="w-3 h-3" />
                         <span>
                           {diasTranscurridos === 0
                             ? 'Reportado hoy'
@@ -666,21 +623,20 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
                             : `Hace ${diasTranscurridos} días`}
                         </span>
                         {esDesactualizado && (
-                          <span className="text-amber-800 bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200 font-medium">
+                          <span className="text-[#87551B] dark:text-[#E5B875] bg-[#9A6324]/12 px-1.5 py-0.5 rounded font-bold">
                             Posiblemente desactualizado
                           </span>
                         )}
                       </div>
                     </div>
 
-                    {/* Precios en USD y Bs */}
-                    <div className="pt-2 border-t border-slate-100 flex items-baseline justify-between">
-                      <span className="text-[10px] text-slate-400">Reportado en {item.moneda}</span>
-                      <div className="text-right">
-                        <span className="font-mono font-bold text-base text-[#00277A] block">
+                    <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-baseline justify-between">
+                      <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">Reportado en {item.moneda}</span>
+                      <div className="text-right tabular-nums">
+                        <span className="font-black text-base text-[#173F46] dark:text-[#B7C77A] block">
                           {formatearMoneda(precioUsd, 'USD')}
                         </span>
-                        <span className="font-mono text-xs font-medium text-slate-600 block">
+                        <span className="text-xs font-medium text-[#3E5343] dark:text-[#D7D2C2] block">
                           ≈ {formatearMoneda(precioBs, 'Bs')}
                         </span>
                       </div>
@@ -691,42 +647,42 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
             </div>
           )}
 
-          {/* Bloque de Transparencia de Fuentes */}
-          <div className="p-4 rounded-2xl bg-white border border-slate-200 text-xs space-y-2 shadow-2xs">
-            <div className="flex items-center gap-2 text-[#00277A] font-bold">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <div className={`${AMANO_SUBCARD_CLASS} p-4 text-xs space-y-2`}>
+            <div className="flex items-center gap-2 text-[#263B2B] dark:text-[#F5F1E5] font-black">
+              <IconEscudo className="w-4 h-4" />
               <span>Transparencia Técnica y Cero Scraping No Autorizado</span>
             </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed">
-              Las cadenas comerciales en Venezuela no disponen de APIs abiertas para extracción automatizada. A mano prohíbe el scraping no consentido y aplica el modelo colaborativo: los precios provienen de reportes reales de ciudadanos y usuarios verificados.
+            <p className="text-[11px] text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+              Las cadenas comerciales en Venezuela no disponen de APIs abiertas para extracción automatizada. A mano aplica el modelo colaborativo: los precios provienen de reportes reales de ciudadanos.
             </p>
           </div>
         </div>
       )}
 
-      {/* 5. CONTENIDO DE LA OPCIÓN 3: CATÁLOGO DE PRODUCTOS */}
+      {/* 5. CATÁLOGO DE PRODUCTOS */}
       {subpestana === 'catalogo' && (
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <IconBuscar className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A]" />
               <input
                 type="text"
                 value={filtroBusquedaCatalogo}
                 onChange={(e) => setFiltroBusquedaCatalogo(e.target.value)}
                 placeholder="Buscar por nombre, marca o código..."
-                className="w-full min-h-[44px] pl-10 pr-4 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-[#00277A] focus:border-[#00277A] transition shadow-2xs"
+                className={`${AMANO_INPUT_CLASS} pl-10`}
               />
             </div>
 
             <button
+              type="button"
               onClick={() => {
                 setCodigoParaCrear('');
                 setModalCrearAbierto(true);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#00277A] text-white text-xs font-semibold hover:bg-[#001D5C] transition shadow-xs shrink-0 self-start sm:self-auto"
+              className={AMANO_BTN_PRIMARY}
             >
-              <Plus className="w-4 h-4 text-[#F8D800]" />
+              <IconMas className="w-4 h-4" />
               <span>Registrar producto nuevo</span>
             </button>
           </div>
@@ -738,46 +694,47 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
 
               return (
                 <button
+                  type="button"
                   key={prod.codigo}
                   onClick={() => {
                     setProductoActivo(prod);
                     setSubpestana('escaner');
                   }}
-                  className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#00277A] transition shadow-2xs text-left flex items-start justify-between gap-3 group active:scale-[0.99]"
+                  className={`${AMANO_CARD_CLASS} p-4 hover:border-[#718653] dark:hover:border-[#B7C77A] transition text-left flex items-start justify-between gap-3 group`}
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2">
                       {prod.marca && (
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#0050B8] truncate">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[#173F46] dark:text-[#B7C77A] truncate">
                           {prod.marca}
                         </span>
                       )}
                       {esVzla && (
-                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-md bg-amber-50 text-amber-900 border border-amber-200 shrink-0">
+                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#9A6324]/15 text-[#87551B] dark:text-[#E5B875] shrink-0">
                           759 VE
                         </span>
                       )}
                     </div>
 
-                    <h4 className="font-bold text-xs text-slate-900 group-hover:text-[#00277A] truncate">
+                    <h4 className="font-black text-xs text-[#263B2B] dark:text-[#F5F1E5] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A] truncate">
                       {prod.nombre}
                     </h4>
 
                     {prod.cantidad && (
-                      <p className="text-[11px] text-slate-500">Contenido: {prod.cantidad}</p>
+                      <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Contenido: {prod.cantidad}</p>
                     )}
 
-                    <div className="flex items-center gap-2 text-[10px] text-slate-500 pt-1">
-                      <span className="font-mono">{prod.codigo}</span>
+                    <div className="flex items-center gap-2 text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] pt-1 tabular-nums">
+                      <span>{prod.codigo}</span>
                       <span>·</span>
-                      <span className="font-semibold text-emerald-700 flex items-center gap-0.5">
-                        <Store className="w-3 h-3" />
+                      <span className="font-bold text-[#556B3A] dark:text-[#B7C77A] flex items-center gap-0.5">
+                        <IconMercados className="w-3 h-3" />
                         <span>{numPrecios} {numPrecios === 1 ? 'precio' : 'precios'}</span>
                       </span>
                     </div>
                   </div>
 
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#00277A] group-hover:translate-x-0.5 transition shrink-0 mt-1" />
+                  <IconFlechaDerecha className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] group-hover:translate-x-0.5 transition shrink-0 mt-1" />
                 </button>
               );
             })}
@@ -785,7 +742,6 @@ export const ComparadorPreciosView: React.FC<ComparadorPreciosViewProps> = ({
         </div>
       )}
 
-      {/* Modales */}
       {modalCrearAbierto && (
         <ModalCrearProducto
           codigoInicial={codigoParaCrear}

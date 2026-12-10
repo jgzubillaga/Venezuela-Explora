@@ -1,7 +1,13 @@
 import React, { useState } from 'react';
-import { Download, Smartphone, X, Share2, PlusSquare } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
-import { AManoLogo } from './brand/AManoIcons';
+import {
+  AManoLogo,
+  IconAgregarCuadro,
+  IconCerrar,
+  IconCompartir,
+  IconInstalar,
+  IconSmartphone,
+} from './brand/AManoIcons';
 
 export const PWAInstallButton: React.FC<{ variant?: 'nav' | 'hero' | 'card' }> = ({ variant = 'nav' }) => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
@@ -13,16 +19,16 @@ export const PWAInstallButton: React.FC<{ variant?: 'nav' | 'hero' | 'card' }> =
 
   const baseStyle =
     variant === 'hero'
-      ? 'inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white font-bold hover:bg-[#1D4ED8] dark:hover:bg-[#2563EB] transition active:scale-[0.98]'
+      ? 'inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent font-bold hover:opacity-92 transition active:scale-[0.98]'
       : variant === 'card'
-      ? 'w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] text-white text-sm font-bold hover:bg-[#1D4ED8] dark:hover:bg-[#2563EB] transition'
-      : 'min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#93C5FD] dark:hover:border-[#60A5FA] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition shrink-0';
+      ? 'w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent text-sm font-bold hover:opacity-92 transition'
+      : 'min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A] transition shrink-0';
 
   return (
     <>
       {isInstallable && (
         <button onClick={install} className={baseStyle} title="Instalar A mano en tu dispositivo">
-          <Download className={`w-4 h-4 ${variant === 'nav' ? 'text-[#2563EB] dark:text-[#60A5FA]' : ''}`} />
+          <IconInstalar className="w-4 h-4" />
           <span>Instalar</span>
         </button>
       )}
@@ -33,52 +39,52 @@ export const PWAInstallButton: React.FC<{ variant?: 'nav' | 'hero' | 'card' }> =
           className={baseStyle}
           title="Instalar A mano en iPhone o iPad"
         >
-          <Smartphone className={`w-4 h-4 ${variant === 'nav' ? 'text-[#2563EB] dark:text-[#60A5FA]' : ''}`} />
+          <IconSmartphone className="w-4 h-4" />
           <span>Instalar</span>
         </button>
       )}
 
       {showIOSGuide && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1120]/65 backdrop-blur-xs p-4 amano-backdrop-enter">
-          <div className="w-full max-w-sm rounded-2xl bg-white dark:bg-[#1E293B] p-6 shadow-2xl border border-[#E2E8F0] dark:border-[#334155] vx-sheet-enter">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0] dark:border-[#334155]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111B14]/70 backdrop-blur-xs p-4 amano-backdrop-enter">
+          <div className="w-full max-w-sm rounded-2xl bg-white dark:bg-[#1A291E] p-6 shadow-2xl border border-[#E2DDD0] dark:border-[#2F4736] vx-sheet-enter">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
               <div className="flex items-center gap-2.5">
                 <AManoLogo className="w-8 h-8" />
-                <h3 className="text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                <h3 className="text-base font-bold text-[#263B2B] dark:text-[#F5F1E5]">
                   Instalar A mano en iOS
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="min-h-[40px] min-w-[40px] rounded-xl text-[#475569] dark:text-[#CBD5E1] hover:bg-[#F1F5F9] dark:hover:bg-[#0F172A] flex items-center justify-center"
+                className="min-h-[40px] min-w-[40px] rounded-xl text-[#3E5343] dark:text-[#D7D2C2] hover:bg-[#F5F1E5] dark:hover:bg-[#213326] flex items-center justify-center"
                 aria-label="Cerrar guía"
               >
-                <X className="w-5 h-5" />
+                <IconCerrar className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="mt-4 space-y-3 text-sm text-[#0F172A] dark:text-[#F8FAFC]">
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155]">
-                <div className="p-2 rounded-lg bg-[#EFF6FF] dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]">
-                  <Share2 className="w-4 h-4" />
+            <div className="mt-4 space-y-3 text-sm text-[#263B2B] dark:text-[#F5F1E5]">
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736]">
+                <div className="p-2 rounded-lg bg-white dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5]">
+                  <IconCompartir className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="font-bold text-xs text-[#2563EB] dark:text-[#60A5FA]">Paso 1</p>
-                  <p className="text-xs text-[#475569] dark:text-[#CBD5E1]">
-                    Toca el botón <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Compartir</strong> en la barra inferior de Safari.
+                  <p className="font-bold text-xs text-[#173F46] dark:text-[#B7C77A]">Paso 1</p>
+                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2]">
+                    Toca el botón <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Compartir</strong> en la barra inferior de Safari.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155]">
-                <div className="p-2 rounded-lg bg-[#EFF6FF] dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]">
-                  <PlusSquare className="w-4 h-4" />
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736]">
+                <div className="p-2 rounded-lg bg-white dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5]">
+                  <IconAgregarCuadro className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="font-bold text-xs text-[#2563EB] dark:text-[#60A5FA]">Paso 2</p>
-                  <p className="text-xs text-[#475569] dark:text-[#CBD5E1]">
-                    Selecciona <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Agregar a inicio</strong> para abrir A mano como app nativa.
+                  <p className="font-bold text-xs text-[#173F46] dark:text-[#B7C77A]">Paso 2</p>
+                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2]">
+                    Selecciona <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Agregar a inicio</strong> para abrir A mano como app nativa.
                   </p>
                 </div>
               </div>
@@ -87,7 +93,7 @@ export const PWAInstallButton: React.FC<{ variant?: 'nav' | 'hero' | 'card' }> =
             <button
               type="button"
               onClick={() => setShowIOSGuide(false)}
-              className="mt-5 w-full min-h-[44px] rounded-xl bg-[#2563EB] dark:bg-[#3B82F6] py-2.5 text-xs font-bold text-white hover:bg-[#1D4ED8] dark:hover:bg-[#2563EB] transition"
+              className="mt-5 w-full min-h-[44px] rounded-xl bg-[#173F46] dark:bg-[#B7C77A] py-2.5 text-xs font-bold text-[#F5F1E5] dark:text-[#111B14] hover:opacity-92 transition"
             >
               Entendido
             </button>

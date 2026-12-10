@@ -3,8 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * P2P Decisor · Monitor USDT/VES, Mesa Cambiaria BCV, Remesas y Libro FIFO
- * Integración funcional del ecosistema hommel862-a11y/proyecto-p2p dentro de
- * Venezuela Explora (Módulo de Economía).
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
@@ -22,22 +20,31 @@ import {
   obtenerMercadoP2P,
 } from '../../services/p2pService';
 import {
-  ArrowLeftRight,
-  BookOpen,
-  Calculator,
-  CheckCircle2,
-  Clock,
-  Copy,
-  Download,
-  Globe,
-  Landmark,
-  Loader2,
-  Plus,
-  RefreshCw,
-  ShieldCheck,
-  Trash2,
-  TrendingUp,
-} from 'lucide-react';
+  AMANO_BTN_PRIMARY,
+  AMANO_BTN_SECONDARY,
+  AMANO_CARD_CLASS,
+  AMANO_INPUT_CLASS,
+  AMANO_SUBCARD_CLASS,
+  FeedbackNotice,
+  SegmentedTabs,
+} from '../../components/ui/DesignSystem';
+import {
+  IconBanca,
+  IconCalculadora,
+  IconCargando,
+  IconCheckCirculo,
+  IconCopiar,
+  IconDescargar,
+  IconDivisas,
+  IconEliminar,
+  IconEscudo,
+  IconGraficos,
+  IconLibro,
+  IconMas,
+  IconMercados,
+  IconReloj,
+  IconWeb,
+} from '../../components/brand/AManoIcons';
 
 type TabP2P = 'monitor' | 'mesa_bcv' | 'remesas' | 'capital_fifo';
 
@@ -68,26 +75,22 @@ export const P2pDecisorView: React.FC = () => {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Break-even / Arbitraje P2P
   const [montoArbitrajeUsdt, setMontoArbitrajeUsdt] = useState('500');
   const [feeMakerPct, setFeeMakerPct] = useState('0.20');
   const [friccionBancariaPct, setFriccionBancariaPct] = useState('0.15');
 
-  // Mesa Cambiaria BCV
   const [bancoId, setBancoId] = useState('BDV');
   const [montoMesaUsd, setMontoMesaUsd] = useState('300');
   const [comisionBancoPct, setComisionBancoPct] = useState('0.50');
   const [rielSalidaId, setRielSalidaId] = useState<'INTL_DEBIT_CARD' | 'INTERNAL_USD_P2P' | 'CASH_WITHDRAWAL_OTC'>('INTL_DEBIT_CARD');
   const [aplicarIgtf, setAplicarIgtf] = useState(true);
 
-  // Cotizador de Remesas
   const [corredorId, setCorredorId] = useState(CORREDORES_REMESAS[0].id);
   const [montoEnvioOrigen, setMontoEnvioOrigen] = useState('200000');
   const [margenRemesaPct, setMargenRemesaPct] = useState('2.5');
   const [tasaOrigenCustom, setTasaOrigenCustom] = useState(String(CORREDORES_REMESAS[0].tasaOrigenPorUsdt));
   const [copiadoRemesa, setCopiadoRemesa] = useState(false);
 
-  // Capital y Registro FIFO
   const [metaDiariaUsd, setMetaDiariaUsd] = useState('50');
   const [aprObjetivoPct, setAprObjetivoPct] = useState('36');
   const [operaciones, setOperaciones] = useState<OperacionFifo[]>(() => leerOperacionesFifo());
@@ -114,7 +117,6 @@ export const P2pDecisorView: React.FC = () => {
     cargarMercado(metodoFiltro, false);
   }, [metodoFiltro]);
 
-  // Sincronizar valores por defecto al cambiar corredor de remesas
   const corredorActual = useMemo(
     () => CORREDORES_REMESAS.find((c) => c.id === corredorId) || CORREDORES_REMESAS[0],
     [corredorId]
@@ -132,13 +134,12 @@ export const P2pDecisorView: React.FC = () => {
 
   const ventanaVet = useMemo(() => evaluarVentanaHorariaVet(), [mercado?.actualizadoEn]);
 
-  // Cálculos Break-Even P2P
   const calculoBreakEven = useMemo(() => {
     const monto = Math.max(0, Number(montoArbitrajeUsdt) || 0);
     const fee = Math.max(0, Number(feeMakerPct) || 0);
     const friccion = Math.max(0, Number(friccionBancariaPct) || 0);
-    const tasaCompra = mercado?.mejorVentaUsdt || null; // Maker compra al precio bid
-    const tasaVenta = mercado?.mejorCompraUsdt || null; // Maker vende al precio ask
+    const tasaCompra = mercado?.mejorVentaUsdt || null;
+    const tasaVenta = mercado?.mejorCompraUsdt || null;
     if (!tasaCompra || !tasaVenta || monto <= 0) return null;
 
     const costoTotalPct = fee * 2 + friccion;
@@ -160,7 +161,6 @@ export const P2pDecisorView: React.FC = () => {
     };
   }, [mercado, montoArbitrajeUsdt, feeMakerPct, friccionBancariaPct]);
 
-  // Cálculos Mesa Cambiaria BCV e IGTF
   const calculoMesaBcv = useMemo(() => {
     const usd = Math.max(0, Number(montoMesaUsd) || 0);
     const comisionBanco = Math.max(0, Number(comisionBancoPct) || 0);
@@ -200,7 +200,6 @@ export const P2pDecisorView: React.FC = () => {
     };
   }, [mercado, montoMesaUsd, comisionBancoPct, rielSalidaId, aplicarIgtf]);
 
-  // Cálculos Cotizador de Remesas
   const calculoRemesa = useMemo(() => {
     const montoOrigen = Math.max(0, Number(montoEnvioOrigen) || 0);
     const tasaOrigen = Math.max(0.0001, Number(tasaOrigenCustom) || corredorActual.tasaOrigenPorUsdt);
@@ -236,7 +235,6 @@ export const P2pDecisorView: React.FC = () => {
     };
   }, [mercado, corredorActual, montoEnvioOrigen, tasaOrigenCustom, margenRemesaPct]);
 
-  // Cálculos Capital y FIFO
   const calculoCapital = useMemo(
     () => calcularCapitalPorMetaDiaria(Number(metaDiariaUsd) || 0, Number(aprObjetivoPct) || 1),
     [metaDiariaUsd, aprObjetivoPct]
@@ -283,81 +281,82 @@ export const P2pDecisorView: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      {/* Cabecera de métricas en vivo sin clutter */}
-      <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-4">
+      {/* Cabecera de métricas en vivo */}
+      <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-semibold text-[#0050B8]">
-              P2P Decisor · Inteligencia Cambiaria y Arbitraje Venezuela
+            <div className="text-xs font-black text-[#173F46] dark:text-[#B7C77A] flex items-center gap-1.5">
+              <IconMercados className="w-4 h-4" />
+              <span>P2P Decisor · Inteligencia Cambiaria y Arbitraje Venezuela</span>
             </div>
-            <h2 className="font-marmelad text-xl sm:text-2xl font-bold text-[#00277A] mt-0.5">
+            <h2 className="text-xl sm:text-2xl font-black text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
               Monitor USDT/VES, Mesa Cambiaria BCV y Remesas
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-slate-600 inline-flex items-center gap-1.5 tabular-nums">
-              <Clock className="w-3.5 h-3.5 text-[#0050B8]" />
+            <span className="text-xs text-[#3E5343] dark:text-[#D7D2C2] inline-flex items-center gap-1.5 tabular-nums">
+              <IconReloj className="w-3.5 h-3.5" />
               {ventanaVet.horaVet}
             </span>
             <button
               type="button"
               onClick={() => cargarMercado(metodoFiltro, true)}
               disabled={cargando}
-              className="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 hover:border-[#00277A] text-slate-700 hover:text-[#00277A] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+              className={AMANO_BTN_SECONDARY}
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${cargando ? 'animate-spin' : ''}`} />
+              <IconCargando className={`w-3.5 h-3.5 ${cargando ? 'animate-spin' : ''}`} />
               <span>Actualizar</span>
             </button>
           </div>
         </div>
 
-        {/* 4 métricas reales en una fila limpia */}
+        {/* 4 métricas reales */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-0.5">
-            <div className="text-[11px] font-medium text-slate-500">BCV Oficial (USD)</div>
-            <div className="text-lg font-bold text-[#00277A] tabular-nums">
+          <div className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-0.5`}>
+            <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">BCV Oficial (USD)</div>
+            <div className="text-lg font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
               Bs. {fmtBs(mercado?.bcvUsd)}
             </div>
-            <div className="text-[11px] text-slate-500 tabular-nums">
+            <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
               EUR: Bs. {fmtBs(mercado?.bcvEur)}
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-0.5">
-            <div className="text-[11px] font-medium text-slate-500">Binance P2P Medio (USDT)</div>
-            <div className="text-lg font-bold text-slate-900 tabular-nums">
+          <div className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-0.5`}>
+            <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Binance P2P Medio (USDT)</div>
+            <div className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
               Bs. {fmtBs(mercado?.precioMedioP2P)}
             </div>
-            <div className="text-[11px] text-slate-500 tabular-nums">
+            <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
               Ask {fmtBs(mercado?.mejorCompraUsdt)} · Bid {fmtBs(mercado?.mejorVentaUsdt)}
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-0.5">
-            <div className="text-[11px] font-medium text-slate-500">Brecha BCV vs P2P</div>
+          <div className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-0.5`}>
+            <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Brecha BCV vs P2P</div>
             <div
-              className={`text-lg font-bold tabular-nums ${
+              className={`text-lg font-black tabular-nums ${
                 (mercado?.brechaBcvP2pPct || 0) > 15
-                  ? 'text-amber-700'
-                  : 'text-emerald-700'
+                  ? 'text-[#87551B] dark:text-[#E5B875]'
+                  : 'text-[#556B3A] dark:text-[#B7C77A]'
               }`}
             >
               {mercado?.brechaBcvP2pPct !== null && mercado?.brechaBcvP2pPct !== undefined
                 ? `${mercado.brechaBcvP2pPct >= 0 ? '+' : ''}${mercado.brechaBcvP2pPct.toFixed(2)}%`
                 : '—'}
             </div>
-            <div className="text-[11px] text-slate-500">Diferencial sobre tasa oficial</div>
+            <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Diferencial sobre tasa oficial</div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-0.5">
-            <div className="text-[11px] font-medium text-slate-500">Spread Libro P2P</div>
-            <div className="text-lg font-bold text-slate-900 tabular-nums">
+          <div className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-0.5`}>
+            <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Spread Libro P2P</div>
+            <div className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
               {mercado?.spreadPct !== null && mercado?.spreadPct !== undefined
                 ? `${mercado.spreadPct.toFixed(2)}%`
                 : '—'}
             </div>
-            <div className="text-[11px] text-slate-500 tabular-nums">
+            <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
               {mercado?.spreadBs !== null && mercado?.spreadBs !== undefined
                 ? `Bs. ${fmtBs(mercado.spreadBs)} por USDT`
                 : 'Sin dato en vivo'}
@@ -365,115 +364,89 @@ export const P2pDecisorView: React.FC = () => {
           </div>
         </div>
 
-        {/* Sub-navegación segmentada */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pt-1">
-          {(
-            [
-              { id: 'monitor', etiqueta: 'Monitor P2P y Spread', icono: ArrowLeftRight },
-              { id: 'mesa_bcv', etiqueta: 'Mesa Cambiaria BCV', icono: Landmark },
-              { id: 'remesas', etiqueta: 'Cotizador de Remesas', icono: Globe },
-              { id: 'capital_fifo', etiqueta: 'Capital y Libro FIFO', icono: BookOpen },
-            ] as Array<{ id: TabP2P; etiqueta: string; icono: React.ComponentType<{ className?: string }> }>
-          ).map((item) => {
-            const Icono = item.icono;
-            const activo = tab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setTab(item.id)}
-                className={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition inline-flex items-center gap-2 whitespace-nowrap shrink-0 ${
-                  activo
-                    ? 'bg-[#00277A] text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80 hover:text-[#00277A]'
-                }`}
-              >
-                <Icono className={`w-4 h-4 ${activo ? 'text-[#F8D800]' : 'text-slate-500'}`} />
-                <span>{item.etiqueta}</span>
-              </button>
-            );
-          })}
-        </div>
+        <SegmentedTabs
+          activeId={tab}
+          onChange={setTab}
+          ariaLabel="Herramientas de P2P Decisor"
+          items={[
+            { id: 'monitor', label: 'Monitor P2P y Spread', icono: IconDivisas },
+            { id: 'mesa_bcv', label: 'Mesa Cambiaria BCV', icono: IconBanca },
+            { id: 'remesas', label: 'Cotizador de Remesas', icono: IconWeb },
+            { id: 'capital_fifo', label: 'Capital y Libro FIFO', icono: IconLibro },
+          ]}
+        />
       </section>
 
-      {error && !mercado && (
-        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 font-medium">
-          {error}
-        </div>
-      )}
+      {error && !mercado && <FeedbackNotice tipo="error" texto={error} />}
 
-      {/* ==================================================================== */}
-      {/* TAB 1: MONITOR P2P EN VIVO (ORDER BOOK BID/ASK + BREAK-EVEN)         */}
-      {/* ==================================================================== */}
+      {/* TAB 1: MONITOR P2P EN VIVO */}
       {tab === 'monitor' && (
         <div className="space-y-5">
-          {/* Filtro de método de pago */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className={`${AMANO_CARD_CLASS} p-4 flex flex-wrap items-center justify-between gap-3`}>
             <div className="flex flex-wrap items-center gap-1.5">
               {METODOS_PAGO_FILTRO.map((m) => (
                 <button
                   key={m.id}
                   type="button"
                   onClick={() => setMetodoFiltro(m.id)}
-                  className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold border transition whitespace-nowrap ${
+                  className={`min-h-[38px] px-3 py-1 rounded-xl text-xs font-bold border transition whitespace-nowrap ${
                     metodoFiltro === m.id
-                      ? 'bg-[#00277A] text-white border-[#00277A]'
-                      : 'bg-white text-slate-600 border-slate-200 hover:border-[#00277A]'
+                      ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
+                      : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653]'
                   }`}
                 >
                   {m.etiqueta}
                 </button>
               ))}
             </div>
-            {cargando && <Loader2 className="w-4 h-4 animate-spin text-[#0050B8]" />}
+            {cargando && <IconCargando className="w-4 h-4 animate-spin text-[#173F46] dark:text-[#B7C77A]" />}
           </div>
 
-          {/* Order book lado a lado */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {/* Lado COMPRA USDT (ASK) */}
-            <section className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
-              <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-                <h3 className="text-sm font-bold text-emerald-800">
+            {/* ASK */}
+            <section className={`${AMANO_CARD_CLASS} overflow-hidden`}>
+              <div className="px-4 py-3 border-b border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between">
+                <h3 className="text-sm font-black text-[#556B3A] dark:text-[#B7C77A]">
                   Comprar USDT (Mejores ofertas Ask)
                 </h3>
-                <span className="text-[11px] text-slate-500">Top 10 en vivo</span>
+                <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Top 10 en vivo</span>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-50 text-slate-500 border-b border-slate-100">
+                  <thead className="bg-[#F5F1E5]/80 dark:bg-[#213326]/70 text-[#5C6E5F] dark:text-[#A3B09A] border-b border-[#E2DDD0] dark:border-[#2F4736]">
                     <tr>
-                      <th className="py-2.5 px-3 font-semibold">Comerciante</th>
-                      <th className="py-2.5 px-3 font-semibold text-right">Precio (Bs)</th>
-                      <th className="py-2.5 px-3 font-semibold text-right">Límites (Bs)</th>
-                      <th className="py-2.5 px-3 font-semibold text-right">Disp.</th>
+                      <th className="py-2.5 px-3 font-bold">Comerciante</th>
+                      <th className="py-2.5 px-3 font-bold text-right">Precio (Bs)</th>
+                      <th className="py-2.5 px-3 font-bold text-right">Límites (Bs)</th>
+                      <th className="py-2.5 px-3 font-bold text-right">Disp.</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 tabular-nums">
+                  <tbody className="divide-y divide-[#E2DDD0]/60 dark:divide-[#2F4736] tabular-nums">
                     {(mercado?.ofertasCompra || []).map((o) => (
-                      <tr key={o.id} className="hover:bg-slate-50/70">
+                      <tr key={o.id} className="hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/50">
                         <td className="py-2.5 px-3">
-                          <div className="font-semibold text-slate-900 flex items-center gap-1">
+                          <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1">
                             <span className="truncate max-w-[130px]">{o.anunciante}</span>
-                            {o.verificado && <ShieldCheck className="w-3.5 h-3.5 text-amber-500 shrink-0" />}
+                            {o.verificado && <IconEscudo className="w-3.5 h-3.5 shrink-0" />}
                           </div>
-                          <div className="text-[10px] text-slate-500 truncate max-w-[160px]">
+                          <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] truncate max-w-[160px]">
                             {o.tasaCompletacionPct}% · {o.metodosPago.join(', ')}
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 text-right font-bold text-emerald-700">
+                        <td className="py-2.5 px-3 text-right font-black text-[#556B3A] dark:text-[#B7C77A]">
                           {fmtBs(o.precio)}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-slate-600 whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-right text-[#3E5343] dark:text-[#D7D2C2] whitespace-nowrap">
                           {Math.round(o.minBs).toLocaleString('es-VE')}–{Math.round(o.maxBs).toLocaleString('es-VE')}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-slate-700">
+                        <td className="py-2.5 px-3 text-right text-[#263B2B] dark:text-[#F5F1E5]">
                           {o.disponibleUsdt.toFixed(0)}
                         </td>
                       </tr>
                     ))}
                     {!cargando && (mercado?.ofertasCompra?.length || 0) === 0 && (
                       <tr>
-                        <td colSpan={4} className="py-6 text-center text-slate-500">
+                        <td colSpan={4} className="py-6 text-center text-[#5C6E5F] dark:text-[#A3B09A]">
                           Sin ofertas disponibles para este filtro en este momento.
                         </td>
                       </tr>
@@ -483,50 +456,50 @@ export const P2pDecisorView: React.FC = () => {
               </div>
             </section>
 
-            {/* Lado VENTA USDT (BID) */}
-            <section className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
-              <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-                <h3 className="text-sm font-bold text-[#00277A]">
+            {/* BID */}
+            <section className={`${AMANO_CARD_CLASS} overflow-hidden`}>
+              <div className="px-4 py-3 border-b border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between">
+                <h3 className="text-sm font-black text-[#173F46] dark:text-[#9FD0D6]">
                   Vender USDT (Mejores ofertas Bid)
                 </h3>
-                <span className="text-[11px] text-slate-500">Top 10 en vivo</span>
+                <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Top 10 en vivo</span>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-50 text-slate-500 border-b border-slate-100">
+                  <thead className="bg-[#F5F1E5]/80 dark:bg-[#213326]/70 text-[#5C6E5F] dark:text-[#A3B09A] border-b border-[#E2DDD0] dark:border-[#2F4736]">
                     <tr>
-                      <th className="py-2.5 px-3 font-semibold">Comerciante</th>
-                      <th className="py-2.5 px-3 font-semibold text-right">Precio (Bs)</th>
-                      <th className="py-2.5 px-3 font-semibold text-right">Límites (Bs)</th>
-                      <th className="py-2.5 px-3 font-semibold text-right">Disp.</th>
+                      <th className="py-2.5 px-3 font-bold">Comerciante</th>
+                      <th className="py-2.5 px-3 font-bold text-right">Precio (Bs)</th>
+                      <th className="py-2.5 px-3 font-bold text-right">Límites (Bs)</th>
+                      <th className="py-2.5 px-3 font-bold text-right">Disp.</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 tabular-nums">
+                  <tbody className="divide-y divide-[#E2DDD0]/60 dark:divide-[#2F4736] tabular-nums">
                     {(mercado?.ofertasVenta || []).map((o) => (
-                      <tr key={o.id} className="hover:bg-slate-50/70">
+                      <tr key={o.id} className="hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/50">
                         <td className="py-2.5 px-3">
-                          <div className="font-semibold text-slate-900 flex items-center gap-1">
+                          <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1">
                             <span className="truncate max-w-[130px]">{o.anunciante}</span>
-                            {o.verificado && <ShieldCheck className="w-3.5 h-3.5 text-amber-500 shrink-0" />}
+                            {o.verificado && <IconEscudo className="w-3.5 h-3.5 shrink-0" />}
                           </div>
-                          <div className="text-[10px] text-slate-500 truncate max-w-[160px]">
+                          <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] truncate max-w-[160px]">
                             {o.tasaCompletacionPct}% · {o.metodosPago.join(', ')}
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 text-right font-bold text-[#00277A]">
+                        <td className="py-2.5 px-3 text-right font-black text-[#173F46] dark:text-[#9FD0D6]">
                           {fmtBs(o.precio)}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-slate-600 whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-right text-[#3E5343] dark:text-[#D7D2C2] whitespace-nowrap">
                           {Math.round(o.minBs).toLocaleString('es-VE')}–{Math.round(o.maxBs).toLocaleString('es-VE')}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-slate-700">
+                        <td className="py-2.5 px-3 text-right text-[#263B2B] dark:text-[#F5F1E5]">
                           {o.disponibleUsdt.toFixed(0)}
                         </td>
                       </tr>
                     ))}
                     {!cargando && (mercado?.ofertasVenta?.length || 0) === 0 && (
                       <tr>
-                        <td colSpan={4} className="py-6 text-center text-slate-500">
+                        <td colSpan={4} className="py-6 text-center text-[#5C6E5F] dark:text-[#A3B09A]">
                           Sin ofertas disponibles para este filtro en este momento.
                         </td>
                       </tr>
@@ -537,80 +510,84 @@ export const P2pDecisorView: React.FC = () => {
             </section>
           </div>
 
-          {/* Calculadora de Punto de Equilibrio (Break-Even P2P) */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-4">
+          {/* Break-Even */}
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
             <div className="flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-[#0050B8]" />
-              <h3 className="font-marmelad text-lg font-bold text-[#00277A]">
+              <IconCalculadora className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
+              <h3 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 Calculadora de Break-Even y Arbitraje Maker (Ciclo Completo)
               </h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <label className="space-y-1 block">
-                <span className="text-xs font-semibold text-slate-600">Capital por ciclo (USDT)</span>
+                <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">Capital por ciclo (USDT)</span>
                 <input
                   type="number"
                   min="1"
                   value={montoArbitrajeUsdt}
                   onChange={(e) => setMontoArbitrajeUsdt(e.target.value)}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
                 />
               </label>
               <label className="space-y-1 block">
-                <span className="text-xs font-semibold text-slate-600">Comisión Maker por lado (%)</span>
+                <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">Comisión Maker por lado (%)</span>
                 <input
                   type="number"
                   step="0.05"
                   min="0"
                   value={feeMakerPct}
                   onChange={(e) => setFeeMakerPct(e.target.value)}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
                 />
               </label>
               <label className="space-y-1 block">
-                <span className="text-xs font-semibold text-slate-600">Fricción bancaria Pago Móvil (%)</span>
+                <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">Fricción bancaria Pago Móvil (%)</span>
                 <input
                   type="number"
                   step="0.05"
                   min="0"
                   value={friccionBancariaPct}
                   onChange={(e) => setFriccionBancariaPct(e.target.value)}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
                 />
               </label>
             </div>
 
             {calculoBreakEven ? (
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1 tabular-nums">
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                  <div className="text-[11px] text-slate-500">Precio equilibrio (Break-Even)</div>
-                  <div className="text-base font-bold text-[#00277A]">
+                <div className={`${AMANO_SUBCARD_CLASS} p-3`}>
+                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Precio equilibrio (Break-Even)</div>
+                  <div className="text-base font-black text-[#173F46] dark:text-[#B7C77A]">
                     Bs. {fmtBs(calculoBreakEven.tasaEquilibrio)}
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                  <div className="text-[11px] text-slate-500">Costo total operativo</div>
-                  <div className="text-base font-bold text-slate-900">
+                <div className={`${AMANO_SUBCARD_CLASS} p-3`}>
+                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Costo total operativo</div>
+                  <div className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
                     {calculoBreakEven.costoTotalPct.toFixed(2)}%
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                  <div className="text-[11px] text-slate-500">Margen neto estimado</div>
+                <div className={`${AMANO_SUBCARD_CLASS} p-3`}>
+                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Margen neto estimado</div>
                   <div
-                    className={`text-base font-bold ${
-                      calculoBreakEven.rendimientoNetoPct >= 0 ? 'text-emerald-700' : 'text-red-700'
+                    className={`text-base font-black ${
+                      calculoBreakEven.rendimientoNetoPct >= 0
+                        ? 'text-[#556B3A] dark:text-[#B7C77A]'
+                        : 'text-[#8A2F28] dark:text-[#EB8B83]'
                     }`}
                   >
                     {calculoBreakEven.rendimientoNetoPct >= 0 ? '+' : ''}
                     {calculoBreakEven.rendimientoNetoPct.toFixed(2)}%
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                  <div className="text-[11px] text-slate-500">Resultado neto por ciclo</div>
+                <div className={`${AMANO_SUBCARD_CLASS} p-3`}>
+                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Resultado neto por ciclo</div>
                   <div
-                    className={`text-base font-bold ${
-                      calculoBreakEven.gananciaNetaUsdt >= 0 ? 'text-emerald-700' : 'text-red-700'
+                    className={`text-base font-black ${
+                      calculoBreakEven.gananciaNetaUsdt >= 0
+                        ? 'text-[#556B3A] dark:text-[#B7C77A]'
+                        : 'text-[#8A2F28] dark:text-[#EB8B83]'
                     }`}
                   >
                     {calculoBreakEven.gananciaNetaUsdt >= 0 ? '+' : ''}$
@@ -619,7 +596,7 @@ export const P2pDecisorView: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                 Esperando tasas en vivo de compra y venta para calcular el punto de equilibrio.
               </p>
             )}
@@ -627,23 +604,21 @@ export const P2pDecisorView: React.FC = () => {
         </div>
       )}
 
-      {/* ==================================================================== */}
-      {/* TAB 2: MESA CAMBIARIA BCV, 14 BANCOS E IGTF (3%)                     */}
-      {/* ==================================================================== */}
+      {/* TAB 2: MESA CAMBIARIA BCV */}
       {tab === 'mesa_bcv' && (
-        <section className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-5`}>
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
             <div>
-              <h3 className="font-marmelad text-lg font-bold text-[#00277A]">
+              <h3 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 Simulador de Mesa Cambiaria Multibanco BCV e IGTF
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                 Evalúa compra de divisas en 14 bancos venezolanos, IGTF (3%), comisiones y rendimiento frente al mercado P2P.
               </p>
             </div>
             <span
-              className={`text-xs font-semibold ${
-                ventanaVet.abierta ? 'text-emerald-700' : 'text-amber-700'
+              className={`text-xs font-bold ${
+                ventanaVet.abierta ? 'text-[#556B3A] dark:text-[#B7C77A]' : 'text-[#87551B] dark:text-[#E5B875]'
               }`}
             >
               {ventanaVet.etiqueta}
@@ -652,11 +627,11 @@ export const P2pDecisorView: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <label className="space-y-1 block">
-              <span className="text-xs font-semibold text-slate-600">Banco venezolano</span>
+              <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">Banco venezolano</span>
               <select
                 value={bancoId}
                 onChange={(e) => setBancoId(e.target.value)}
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm"
+                className={AMANO_INPUT_CLASS}
               >
                 {BANCOS_MESA_BCV.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -667,30 +642,30 @@ export const P2pDecisorView: React.FC = () => {
             </label>
 
             <label className="space-y-1 block">
-              <span className="text-xs font-semibold text-slate-600">Monto a solicitar (USD)</span>
+              <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">Monto a solicitar (USD)</span>
               <input
                 type="number"
                 min="1"
                 value={montoMesaUsd}
                 onChange={(e) => setMontoMesaUsd(e.target.value)}
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums"
+                className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
               />
             </label>
 
             <label className="space-y-1 block">
-              <span className="text-xs font-semibold text-slate-600">Comisión bancaria (%)</span>
+              <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">Comisión bancaria (%)</span>
               <input
                 type="number"
                 step="0.1"
                 min="0"
                 value={comisionBancoPct}
                 onChange={(e) => setComisionBancoPct(e.target.value)}
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums"
+                className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
               />
             </label>
 
             <label className="space-y-1 block">
-              <span className="text-xs font-semibold text-slate-600">Riel de liquidación</span>
+              <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">Riel de liquidación</span>
               <select
                 value={rielSalidaId}
                 onChange={(e) => {
@@ -699,7 +674,7 @@ export const P2pDecisorView: React.FC = () => {
                   const r = RIELES_SALIDA_MESA.find((x) => x.id === id);
                   if (r) setAplicarIgtf(r.aplicaIgtfPorDefecto);
                 }}
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"
+                className={AMANO_INPUT_CLASS}
               >
                 {RIELES_SALIDA_MESA.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -710,60 +685,62 @@ export const P2pDecisorView: React.FC = () => {
             </label>
           </div>
 
-          <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] cursor-pointer">
             <input
               type="checkbox"
               checked={aplicarIgtf}
               onChange={(e) => setAplicarIgtf(e.target.checked)}
-              className="rounded border-slate-300 text-[#00277A] w-4 h-4"
+              className="rounded border-[#E2DDD0] accent-[#173F46] dark:accent-[#B7C77A] w-4 h-4"
             />
             <span>Incluir IGTF del 3,00% sobre débitos en moneda extranjera</span>
           </label>
 
           {calculoMesaBcv ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 tabular-nums">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                <div className="text-[11px] text-slate-500">Bolívares totales requeridos</div>
-                <div className="text-lg font-bold text-[#00277A]">
+              <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1`}>
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Bolívares totales requeridos</div>
+                <div className="text-lg font-black text-[#173F46] dark:text-[#B7C77A]">
                   Bs. {fmtBs(calculoMesaBcv.totalBolivaresCompra)}
                 </div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                   Incluye Bs. {fmtBs(calculoMesaBcv.comisionBs)} comisión
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                <div className="text-[11px] text-slate-500">USDT netos tras salida e IGTF</div>
-                <div className="text-lg font-bold text-slate-900">
+              <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1`}>
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">USDT netos tras salida e IGTF</div>
+                <div className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                   ${fmtUsd(calculoMesaBcv.usdtNetosRecibidos)} USDT
                 </div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                   Fricción total: {calculoMesaBcv.friccionSalidaPct.toFixed(2)}%
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                <div className="text-[11px] text-slate-500">Tasa efectiva de adquisición</div>
-                <div className="text-lg font-bold text-slate-900">
+              <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1`}>
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Tasa efectiva de adquisición</div>
+                <div className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                   Bs. {fmtBs(calculoMesaBcv.tasaEfectivaAdquisicion)}
                 </div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                   vs BCV Bs. {fmtBs(calculoMesaBcv.tasaBcv)}
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                <div className="text-[11px] text-slate-500">Diferencial neto vs P2P</div>
+              <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1`}>
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Diferencial neto vs P2P</div>
                 <div
-                  className={`text-lg font-bold ${
-                    (calculoMesaBcv.roiNetoPct || 0) >= 0 ? 'text-emerald-700' : 'text-red-700'
+                  className={`text-lg font-black ${
+                    (calculoMesaBcv.roiNetoPct || 0) >= 0
+                      ? 'text-[#556B3A] dark:text-[#B7C77A]'
+                      : 'text-[#8A2F28] dark:text-[#EB8B83]'
                   }`}
                 >
                   {calculoMesaBcv.roiNetoPct !== null
                     ? `${calculoMesaBcv.roiNetoPct >= 0 ? '+' : ''}${calculoMesaBcv.roiNetoPct.toFixed(2)}%`
                     : '—'}
                 </div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                   {calculoMesaBcv.gananciaNetaBs !== null
                     ? `Bs. ${fmtBs(calculoMesaBcv.gananciaNetaBs)}`
                     : 'Sin tasa P2P disponible'}
@@ -771,34 +748,32 @@ export const P2pDecisorView: React.FC = () => {
               </div>
             </div>
           ) : (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
               No hay tasa oficial BCV disponible en este momento para ejecutar la simulación.
             </p>
           )}
         </section>
       )}
 
-      {/* ==================================================================== */}
-      {/* TAB 3: COTIZADOR DE REMESAS Y TRIANGULACIÓN MULTIDIVISA              */}
-      {/* ==================================================================== */}
+      {/* TAB 3: COTIZADOR DE REMESAS */}
       {tab === 'remesas' && (
-        <section className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-5">
+        <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-5`}>
           <div>
-            <h3 className="font-marmelad text-lg font-bold text-[#00277A]">
+            <h3 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
               Cotizador de Corredores de Remesas hacia Venezuela
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
               Calcula envíos desde Colombia, EE.UU., Europa, Chile, Brasil y Perú hacia Pago Móvil / Banco en Venezuela con tasa P2P en vivo.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <label className="space-y-1 block sm:col-span-2">
-              <span className="text-xs font-semibold text-slate-600">Corredor internacional</span>
+              <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">Corredor internacional</span>
               <select
                 value={corredorId}
                 onChange={(e) => handleCambiarCorredor(e.target.value)}
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                className={AMANO_INPUT_CLASS}
               >
                 {CORREDORES_REMESAS.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -809,7 +784,7 @@ export const P2pDecisorView: React.FC = () => {
             </label>
 
             <label className="space-y-1 block">
-              <span className="text-xs font-semibold text-slate-600">
+              <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
                 Monto a enviar ({corredorActual.monedaOrigen})
               </span>
               <input
@@ -817,12 +792,12 @@ export const P2pDecisorView: React.FC = () => {
                 min="1"
                 value={montoEnvioOrigen}
                 onChange={(e) => setMontoEnvioOrigen(e.target.value)}
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums"
+                className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
               />
             </label>
 
             <label className="space-y-1 block">
-              <span className="text-xs font-semibold text-slate-600">
+              <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
                 Tasa origen ({corredorActual.monedaOrigen}/USDT)
               </span>
               <input
@@ -831,14 +806,14 @@ export const P2pDecisorView: React.FC = () => {
                 min="0.01"
                 value={tasaOrigenCustom}
                 onChange={(e) => setTasaOrigenCustom(e.target.value)}
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums"
+                className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
               />
             </label>
           </div>
 
           <div className="max-w-xs">
             <label className="space-y-1 block">
-              <span className="text-xs font-semibold text-slate-600">Margen / tarifa del operador (%)</span>
+              <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">Margen / tarifa del operador (%)</span>
               <input
                 type="number"
                 step="0.25"
@@ -846,7 +821,7 @@ export const P2pDecisorView: React.FC = () => {
                 max="20"
                 value={margenRemesaPct}
                 onChange={(e) => setMargenRemesaPct(e.target.value)}
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums"
+                className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
               />
             </label>
           </div>
@@ -854,30 +829,30 @@ export const P2pDecisorView: React.FC = () => {
           {calculoRemesa ? (
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 tabular-nums">
-                <div className="p-4 rounded-xl bg-blue-50/60 border border-blue-100 space-y-1">
-                  <div className="text-[11px] font-semibold text-[#0050B8]">Monto que recibe en Venezuela</div>
-                  <div className="text-2xl font-bold text-[#00277A]">
+                <div className="p-4 rounded-xl bg-[#263B2B] dark:bg-[#1A291E] border border-[#718653]/40 text-[#F5F1E5] space-y-1">
+                  <div className="text-[11px] font-bold text-[#D7D2C2]">Monto que recibe en Venezuela</div>
+                  <div className="text-2xl font-black text-[#B7C77A]">
                     Bs. {fmtBs(calculoRemesa.montoRecibeVes)}
                   </div>
-                  <div className="text-[11px] text-slate-600">{corredorActual.metodoDestino}</div>
+                  <div className="text-[11px] text-[#D7D2C2]">{corredorActual.metodoDestino}</div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <div className="text-[11px] text-slate-500">Equivalente neto USDT</div>
-                  <div className="text-xl font-bold text-slate-900">
+                <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1`}>
+                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Equivalente neto USDT</div>
+                  <div className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
                     ${fmtUsd(calculoRemesa.usdtNetos)} USDT
                   </div>
-                  <div className="text-[11px] text-slate-500">
+                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                     Liquidado a Bs. {fmtBs(calculoRemesa.tasaP2pSalida)}
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <div className="text-[11px] text-slate-500">Tasa efectiva al beneficiario</div>
-                  <div className="text-xl font-bold text-slate-900">
+                <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1`}>
+                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Tasa efectiva al beneficiario</div>
+                  <div className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
                     {calculoRemesa.tasaEfectivaVesPorOrigen.toFixed(4)}
                   </div>
-                  <div className="text-[11px] text-slate-500">
+                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
                     Bs por 1 {corredorActual.monedaOrigen}
                   </div>
                 </div>
@@ -892,150 +867,142 @@ export const P2pDecisorView: React.FC = () => {
                     setTimeout(() => setCopiadoRemesa(false), 2400);
                   } catch {}
                 }}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#00277A] hover:bg-[#001d5c] text-white text-xs font-semibold inline-flex items-center gap-2 transition"
+                className={AMANO_BTN_PRIMARY}
               >
                 {copiadoRemesa ? (
                   <>
-                    <CheckCircle2 className="w-4 h-4 text-[#F8D800]" />
+                    <IconCheckCirculo className="w-4 h-4" />
                     <span>Cotización copiada para WhatsApp</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4" />
+                    <IconCopiar className="w-4 h-4" />
                     <span>Copiar cotización lista para WhatsApp</span>
                   </>
                 )}
               </button>
             </div>
           ) : (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
               Se requiere tasa P2P activa para calcular el monto exacto en bolívares.
             </p>
           )}
         </section>
       )}
 
-      {/* ==================================================================== */}
-      {/* TAB 4: CAPITAL OPERATIVO Y REGISTRO CONTABLE FIFO (LOCAL PWA)        */}
-      {/* ==================================================================== */}
+      {/* TAB 4: CAPITAL OPERATIVO Y LIBRO FIFO */}
       {tab === 'capital_fifo' && (
         <div className="space-y-5">
-          {/* Calculadora de meta diaria -> capital */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-4">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#0050B8]" />
-              <h3 className="font-marmelad text-lg font-bold text-[#00277A]">
+              <IconGraficos className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
+              <h3 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                 Calculadora de Capital Operativo por Meta Diaria
               </h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
               <label className="space-y-1 block">
-                <span className="text-xs font-semibold text-slate-600">Meta de ingreso diario (USD)</span>
+                <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">Meta de ingreso diario (USD)</span>
                 <input
                   type="number"
                   min="1"
                   value={metaDiariaUsd}
                   onChange={(e) => setMetaDiariaUsd(e.target.value)}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
                 />
               </label>
               <label className="space-y-1 block">
-                <span className="text-xs font-semibold text-slate-600">Rendimiento anual esperado (APR %)</span>
+                <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">Rendimiento anual esperado (APR %)</span>
                 <input
                   type="number"
                   min="1"
                   max="500"
                   value={aprObjetivoPct}
                   onChange={(e) => setAprObjetivoPct(e.target.value)}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums"
+                  className={`${AMANO_INPUT_CLASS} tabular-nums font-bold`}
                 />
               </label>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 tabular-nums">
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div className="text-[11px] text-slate-500">Capital operativo requerido</div>
-                <div className="text-lg font-bold text-[#00277A]">
+              <div className={`${AMANO_SUBCARD_CLASS} p-3.5`}>
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Capital operativo requerido</div>
+                <div className="text-lg font-black text-[#173F46] dark:text-[#B7C77A]">
                   ${fmtUsd(calculoCapital.capitalRequeridoUsd)} USD
                 </div>
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div className="text-[11px] text-slate-500">Meta mensual (30 días)</div>
-                <div className="text-lg font-bold text-slate-900">
+              <div className={`${AMANO_SUBCARD_CLASS} p-3.5`}>
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Meta mensual (30 días)</div>
+                <div className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                   ${fmtUsd(calculoCapital.ingresoMensualUsd)} USD
                 </div>
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div className="text-[11px] text-slate-500">Meta anual (365 días)</div>
-                <div className="text-lg font-bold text-emerald-700">
+              <div className={`${AMANO_SUBCARD_CLASS} p-3.5`}>
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Meta anual (365 días)</div>
+                <div className="text-lg font-black text-[#556B3A] dark:text-[#B7C77A]">
                   ${fmtUsd(calculoCapital.ingresoAnualUsd)} USD
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Libro Contable FIFO local */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-4">
+          <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="font-marmelad text-lg font-bold text-[#00277A]">
+                <h3 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
                   Registro de Operaciones P2P (Contabilidad FIFO)
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
                   Se almacena de forma privada en tu navegador para controlar inventario USDT, costo promedio y PnL realizado.
                 </p>
               </div>
               {operaciones.length > 0 && (
-                <button
-                  type="button"
-                  onClick={handleExportarCsvFifo}
-                  className="min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-200 hover:border-[#00277A] text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5"
-                >
-                  <Download className="w-3.5 h-3.5" />
+                <button type="button" onClick={handleExportarCsvFifo} className={AMANO_BTN_SECONDARY}>
+                  <IconDescargar className="w-3.5 h-3.5" />
                   <span>Exportar CSV</span>
                 </button>
               )}
             </div>
 
-            {/* KPIs FIFO */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums">
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div className="text-[11px] text-slate-500">Inventario restante</div>
-                <div className="text-base font-bold text-[#00277A]">
+              <div className={`${AMANO_SUBCARD_CLASS} p-3`}>
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Inventario restante</div>
+                <div className="text-base font-black text-[#173F46] dark:text-[#B7C77A]">
                   {fmtUsd(resumenFifo.inventarioUsdt)} USDT
                 </div>
               </div>
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div className="text-[11px] text-slate-500">Costo promedio FIFO</div>
-                <div className="text-base font-bold text-slate-900">
+              <div className={`${AMANO_SUBCARD_CLASS} p-3`}>
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Costo promedio FIFO</div>
+                <div className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
                   Bs. {fmtBs(resumenFifo.costoPromedioBs)}
                 </div>
               </div>
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div className="text-[11px] text-slate-500">PnL realizado (Bs)</div>
+              <div className={`${AMANO_SUBCARD_CLASS} p-3`}>
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">PnL realizado (Bs)</div>
                 <div
-                  className={`text-base font-bold ${
-                    resumenFifo.pnlRealizadoBs >= 0 ? 'text-emerald-700' : 'text-red-700'
+                  className={`text-base font-black ${
+                    resumenFifo.pnlRealizadoBs >= 0
+                      ? 'text-[#556B3A] dark:text-[#B7C77A]'
+                      : 'text-[#8A2F28] dark:text-[#EB8B83]'
                   }`}
                 >
                   {resumenFifo.pnlRealizadoBs >= 0 ? '+' : ''}Bs. {fmtBs(resumenFifo.pnlRealizadoBs)}
                 </div>
               </div>
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div className="text-[11px] text-slate-500">Volumen operado</div>
-                <div className="text-base font-bold text-slate-900">
+              <div className={`${AMANO_SUBCARD_CLASS} p-3`}>
+                <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Volumen operado</div>
+                <div className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
                   {fmtUsd(resumenFifo.volumenTotalUsdt)} USDT
                 </div>
               </div>
             </div>
 
-            {/* Formulario de nueva operación */}
             <form onSubmit={handleAgregarOperacionFifo} className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 pt-1">
               <select
                 value={nuevaOpTipo}
                 onChange={(e) => setNuevaOpTipo(e.target.value as 'COMPRA' | 'VENTA')}
-                className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold"
+                className={`${AMANO_INPUT_CLASS} font-bold`}
               >
                 <option value="COMPRA">Compra USDT</option>
                 <option value="VENTA">Venta USDT</option>
@@ -1048,7 +1015,7 @@ export const P2pDecisorView: React.FC = () => {
                 value={nuevaOpMonto}
                 onChange={(e) => setNuevaOpMonto(e.target.value)}
                 placeholder="Monto USDT"
-                className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-xs tabular-nums"
+                className={`${AMANO_INPUT_CLASS} tabular-nums`}
               />
               <input
                 type="number"
@@ -1058,7 +1025,7 @@ export const P2pDecisorView: React.FC = () => {
                 value={nuevaOpTasa}
                 onChange={(e) => setNuevaOpTasa(e.target.value)}
                 placeholder={mercado?.precioMedioP2P ? `Tasa (ej. ${mercado.precioMedioP2P})` : 'Tasa Bs'}
-                className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-xs tabular-nums"
+                className={`${AMANO_INPUT_CLASS} tabular-nums`}
               />
               <input
                 type="number"
@@ -1067,28 +1034,25 @@ export const P2pDecisorView: React.FC = () => {
                 value={nuevaOpFee}
                 onChange={(e) => setNuevaOpFee(e.target.value)}
                 placeholder="Fee %"
-                className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-xs tabular-nums"
+                className={`${AMANO_INPUT_CLASS} tabular-nums`}
               />
               <input
                 type="text"
                 value={nuevaOpNota}
                 onChange={(e) => setNuevaOpNota(e.target.value)}
                 placeholder="Nota / Banco"
-                className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                className={AMANO_INPUT_CLASS}
               />
-              <button
-                type="submit"
-                className="min-h-[42px] px-3 py-2 rounded-xl bg-[#00277A] hover:bg-[#001d5c] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
-              >
-                <Plus className="w-4 h-4" />
+              <button type="submit" className={AMANO_BTN_PRIMARY}>
+                <IconMas className="w-4 h-4" />
                 <span>Registrar</span>
               </button>
             </form>
 
             {operaciones.length > 0 && (
-              <div className="overflow-x-auto border border-slate-200/80 rounded-xl">
+              <div className="overflow-x-auto border border-[#E2DDD0] dark:border-[#2F4736] rounded-xl">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-50 text-slate-500 border-b border-slate-100">
+                  <thead className="bg-[#F5F1E5]/80 dark:bg-[#213326]/70 text-[#5C6E5F] dark:text-[#A3B09A] border-b border-[#E2DDD0] dark:border-[#2F4736]">
                     <tr>
                       <th className="py-2 px-3">Fecha</th>
                       <th className="py-2 px-3">Tipo</th>
@@ -1099,23 +1063,27 @@ export const P2pDecisorView: React.FC = () => {
                       <th className="py-2 px-3 text-right">Acción</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 tabular-nums">
+                  <tbody className="divide-y divide-[#E2DDD0]/60 dark:divide-[#2F4736] tabular-nums">
                     {[...operaciones].reverse().map((op) => (
                       <tr key={op.id}>
-                        <td className="py-2 px-3 text-slate-500">
+                        <td className="py-2 px-3 text-[#5C6E5F] dark:text-[#A3B09A]">
                           {new Date(op.fechaIso).toLocaleDateString('es-VE')}
                         </td>
-                        <td className="py-2 px-3 font-bold">
-                          <span className={op.tipo === 'COMPRA' ? 'text-emerald-700' : 'text-[#00277A]'}>
+                        <td className="py-2 px-3 font-black">
+                          <span
+                            className={
+                              op.tipo === 'COMPRA'
+                                ? 'text-[#556B3A] dark:text-[#B7C77A]'
+                                : 'text-[#173F46] dark:text-[#9FD0D6]'
+                            }
+                          >
                             {op.tipo}
                           </span>
                         </td>
-                        <td className="py-2 px-3 text-right font-semibold">{fmtUsd(op.montoUsdt)}</td>
+                        <td className="py-2 px-3 text-right font-bold">{fmtUsd(op.montoUsdt)}</td>
                         <td className="py-2 px-3 text-right">{fmtBs(op.tasaBs)}</td>
-                        <td className="py-2 px-3 text-right font-semibold">
-                          Bs. {fmtBs(op.montoUsdt * op.tasaBs)}
-                        </td>
-                        <td className="py-2 px-3 text-slate-500 truncate max-w-[140px]">{op.nota || '—'}</td>
+                        <td className="py-2 px-3 text-right font-bold">Bs. {fmtBs(op.montoUsdt * op.tasaBs)}</td>
+                        <td className="py-2 px-3 text-[#5C6E5F] dark:text-[#A3B09A] truncate max-w-[140px]">{op.nota || '—'}</td>
                         <td className="py-2 px-3 text-right">
                           <button
                             type="button"
@@ -1123,9 +1091,9 @@ export const P2pDecisorView: React.FC = () => {
                               setOperaciones(guardarOperacionesFifo(operaciones.filter((x) => x.id !== op.id)))
                             }
                             aria-label="Eliminar operación"
-                            className="p-1 text-slate-400 hover:text-red-600"
+                            className="p-1 text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#9E3B33] dark:hover:text-[#EB8B83]"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <IconEliminar className="w-3.5 h-3.5" />
                           </button>
                         </td>
                       </tr>
