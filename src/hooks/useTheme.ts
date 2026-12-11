@@ -27,7 +27,7 @@ function aplicarTemaDOM(theme: AManoTheme) {
   }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', theme === 'dark' ? '#111B14' : '#263B2B');
+    metaTheme.setAttribute('content', theme === 'dark' ? '#0D1726' : '#1456A0');
   }
 }
 

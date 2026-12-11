@@ -97,14 +97,14 @@ export const ToastContainer: React.FC = () => {
           t.tipo === 'alerta' ? IconAlerta : t.tipo === 'info' ? IconInfo : IconCheckCirculo;
         const iconClass =
           t.tipo === 'alerta'
-            ? 'text-[#E8C568] amano-icon-mono'
-            : 'text-[#F5F1E5] amano-icon-on-accent';
+            ? 'text-[#F5C928] amano-icon-mono'
+            : 'text-[#FFFFFF] amano-icon-on-accent';
 
         return (
           <div
             key={t.id}
             role="status"
-            className="pointer-events-auto amano-toast-enter bg-[#263B2B] dark:bg-[#1A291E] text-[#F5F1E5] border border-[#3E5343] dark:border-[#2F4736] rounded-2xl shadow-xl shadow-[#111B14]/35 px-3.5 py-2.5 flex items-center justify-between gap-2.5"
+            className="pointer-events-auto amano-toast-enter bg-[#102A43] dark:bg-[#14243A] text-[#FFFFFF] border border-[#1456A0]/50 dark:border-[#3979C9]/45 rounded-2xl shadow-xl shadow-[#0D1726]/35 px-3.5 py-2.5 flex items-center justify-between gap-2.5"
           >
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
               <Icono className={`w-4 h-4 shrink-0 ${iconClass}`} />
@@ -121,7 +121,7 @@ export const ToastContainer: React.FC = () => {
                     t.deshacer?.();
                     cerrarToast(t.id);
                   }}
-                  className="min-h-[34px] px-2.5 py-1 rounded-xl bg-[#B7C77A] hover:opacity-90 text-[#111B14] amano-icon-mono text-xs font-black inline-flex items-center gap-1 transition active:scale-95 whitespace-nowrap"
+                  className="min-h-[34px] px-2.5 py-1 rounded-xl bg-[#F5C928] hover:opacity-92 text-[#102A43] amano-icon-mono text-xs font-black inline-flex items-center gap-1 transition active:scale-95 whitespace-nowrap"
                 >
                   <IconReiniciar className="w-3.5 h-3.5" />
                   <span>{t.etiquetaDeshacer || 'Deshacer'}</span>
@@ -131,7 +131,7 @@ export const ToastContainer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => cerrarToast(t.id)}
-                className="min-h-[34px] min-w-[34px] rounded-xl text-[#D7D2C2] hover:text-[#F5F1E5] hover:bg-white/10 amano-icon-mono flex items-center justify-center transition active:scale-95"
+                className="min-h-[34px] min-w-[34px] rounded-xl text-[#CBD5E1] hover:text-[#FFFFFF] hover:bg-white/10 amano-icon-mono flex items-center justify-center transition active:scale-95"
                 aria-label="Cerrar notificación"
               >
                 <IconCerrar className="w-3.5 h-3.5" />

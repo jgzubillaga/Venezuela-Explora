@@ -348,8 +348,8 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
   };
 
   const barraAccionCalcular = (etiqueta = 'Calcular y ver resultado completo') => (
-    <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] flex flex-wrap items-center justify-between gap-2">
-      <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+    <div className="pt-3 border-t border-[#E2E7EE] dark:border-[#233854] flex flex-wrap items-center justify-between gap-2">
+      <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
         El resultado completo se actualiza en pantalla debajo de este panel.
       </span>
       <button type="button" onClick={irAResultado} className={AMANO_BTN_PRIMARY}>
@@ -405,15 +405,15 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
         <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Parámetros específicos de la liquidación
               </h2>
-              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+              <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                 Los datos de identidad, ingreso y salario se tomaron automáticamente. Complete solo los detalles del egreso.
               </p>
             </div>
             {!esEgreso && (
-              <span className="text-xs font-bold text-[#87551B] dark:text-[#E5B875] flex items-center gap-1.5">
+              <span className="text-xs font-bold text-[#102A43] dark:text-[#F5C928] flex items-center gap-1.5">
                 <IconAlerta className="w-3.5 h-3.5 amano-icon-mono shrink-0" />
                 <span>
                   Fecha de egreso no indicada: usando fecha de hoy ({fechaCorteEfectiva})
@@ -424,7 +424,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Fecha de egreso *
               </span>
               <input
@@ -436,7 +436,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </label>
 
             <label className="block space-y-1 text-xs sm:col-span-2 lg:col-span-2">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Causa de terminación
               </span>
               <select
@@ -453,7 +453,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </label>
 
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Días de salario pendientes
               </span>
               <input
@@ -467,7 +467,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </label>
 
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Deducciones autorizadas ({contexto.moneda === 'VES' ? 'Bs.' : 'US$'})
               </span>
               <MontoVenezolanoInput
@@ -481,7 +481,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Otros beneficios contractuales pendientes ({contexto.moneda === 'VES' ? 'Bs.' : 'US$'})
               </span>
               <MontoVenezolanoInput
@@ -491,12 +491,12 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                 className={`${AMANO_INPUT_CLASS} font-mono tabular-nums`}
               />
             </label>
-            <label className="flex items-center gap-2 text-xs font-semibold text-[#3E5343] dark:text-[#D7D2C2] pt-5 min-h-[44px]">
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#334E68] dark:text-[#CBD5E1] pt-5 min-h-[44px]">
               <input
                 type="checkbox"
                 checked={contexto.inamovilidad_especial}
                 onChange={(e) => onActualizarContexto({ inamovilidad_especial: e.target.checked })}
-                className="rounded border-[#C7BFA9] dark:border-[#2F4736] accent-[#173F46] dark:accent-[#B7C77A]"
+                className="rounded border-[#CBD5E1] dark:border-[#233854] accent-[#1456A0] dark:accent-[#63A4FF]"
               />
               <span>
                 Trabajador amparado por inamovilidad o fuero laboral (maternidad, paternidad, sindical o decreto)
@@ -591,12 +591,12 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
     return (
       <div className="space-y-5">
         <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
-          <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+          <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
             Opciones específicas de prestaciones sociales
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Tasa anual intereses BCV (% — opcional)
               </span>
               <input
@@ -614,7 +614,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </label>
 
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Días de utilidades para alícuota (30–120)
               </span>
               <input
@@ -627,12 +627,12 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
               />
             </label>
 
-            <label className="flex items-center gap-2 text-xs font-semibold text-[#3E5343] dark:text-[#D7D2C2] py-2 min-h-[44px]">
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#334E68] dark:text-[#CBD5E1] py-2 min-h-[44px]">
               <input
                 type="checkbox"
                 checked={contexto.capitalizar_intereses}
                 onChange={(e) => onActualizarContexto({ capitalizar_intereses: e.target.checked })}
-                className="rounded border-[#C7BFA9] dark:border-[#2F4736] accent-[#173F46] dark:accent-[#B7C77A]"
+                className="rounded border-[#CBD5E1] dark:border-[#233854] accent-[#1456A0] dark:accent-[#63A4FF]"
               />
               <span>Capitalizar intereses (Art. 143 LOTTT)</span>
             </label>
@@ -660,70 +660,70 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             calcPrestaciones.trimestres.length > 0 ? (
               <div className="px-5 sm:px-7 py-5 space-y-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h4 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                  <h4 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                     Detalle trimestral de garantía e intereses ({calcPrestaciones.trimestres.length}{' '}
                     trimestres)
                   </h4>
-                  <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <span className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                     Art. 142 literales a–b y Art. 143 LOTTT
                   </span>
                 </div>
 
-                <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] border-t border-[#E2DDD0] dark:border-[#2F4736]">
+                <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854] border-t border-[#E2E7EE] dark:border-[#233854]">
                   {calcPrestaciones.trimestres.map((tr) => (
                     <div key={tr.indice_trimestre} className="py-3 space-y-1.5 text-xs">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <div className="flex flex-wrap items-baseline gap-x-2">
-                          <strong className="text-[#263B2B] dark:text-[#F5F1E5] font-bold">
+                          <strong className="text-[#102A43] dark:text-[#F5F7FA] font-bold">
                             {tr.etiqueta}
                           </strong>
-                          <span className="font-mono text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                          <span className="font-mono text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                             {tr.fecha_inicio} → {tr.fecha_fin}
                           </span>
                         </div>
-                        <span className="font-mono font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                        <span className="font-mono font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                           Acumulado: {formatMonto(tr.acumulado_garantia, calcPrestaciones.moneda)}
                         </span>
                       </div>
                       <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-1.5 text-[11px] font-mono tabular-nums">
                         <div>
-                          <dt className="font-sans text-[#5C6E5F] dark:text-[#A3B09A]">
+                          <dt className="font-sans text-[#627D98] dark:text-[#8EA4BE]">
                             Días abonados
                           </dt>
-                          <dd className="text-[#263B2B] dark:text-[#F5F1E5]">
+                          <dd className="text-[#102A43] dark:text-[#F5F7FA]">
                             {tr.dias_garantia}
                             {tr.dias_adicionales > 0 ? ` + ${tr.dias_adicionales} adic.` : ''} días
                           </dd>
                         </div>
                         <div>
-                          <dt className="font-sans text-[#5C6E5F] dark:text-[#A3B09A]">
+                          <dt className="font-sans text-[#627D98] dark:text-[#8EA4BE]">
                             Sal. integral/día
                           </dt>
-                          <dd className="text-[#263B2B] dark:text-[#F5F1E5]">
+                          <dd className="text-[#102A43] dark:text-[#F5F7FA]">
                             {formatMonto(tr.salario_integral_diario, calcPrestaciones.moneda)}
                           </dd>
                         </div>
                         <div>
-                          <dt className="font-sans text-[#5C6E5F] dark:text-[#A3B09A]">
+                          <dt className="font-sans text-[#627D98] dark:text-[#8EA4BE]">
                             Abono del trimestre
                           </dt>
-                          <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold">
+                          <dd className="text-[#102A43] dark:text-[#F5F7FA] font-bold">
                             {formatMonto(tr.monto_total_trimestre, calcPrestaciones.moneda)}
                           </dd>
                         </div>
                         <div>
-                          <dt className="font-sans text-[#5C6E5F] dark:text-[#A3B09A]">
+                          <dt className="font-sans text-[#627D98] dark:text-[#8EA4BE]">
                             Capital base intereses
                           </dt>
-                          <dd className="text-[#3E5343] dark:text-[#D7D2C2]">
+                          <dd className="text-[#334E68] dark:text-[#CBD5E1]">
                             {formatMonto(tr.capital_base_intereses, calcPrestaciones.moneda)}
                           </dd>
                         </div>
                         <div>
-                          <dt className="font-sans text-[#5C6E5F] dark:text-[#A3B09A]">
+                          <dt className="font-sans text-[#627D98] dark:text-[#8EA4BE]">
                             Interés Art. 143 ({tr.tasa_interes_anual_pct}%)
                           </dt>
-                          <dd className="text-[#556B3A] dark:text-[#B7C77A] font-bold">
+                          <dd className="text-[#1456A0] dark:text-[#63A4FF] font-bold">
                             {formatMonto(tr.interes_generado, calcPrestaciones.moneda)}
                           </dd>
                         </div>
@@ -801,10 +801,10 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
       <div className="space-y-5">
         <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
           <div>
-            <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
               Períodos ya disfrutados (opcional)
             </h2>
-            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+            <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
               Si el trabajador ya disfrutó y cobró años anteriores de vacaciones, regístrelos aquí para descontarlos automáticamente.
             </p>
           </div>
@@ -814,7 +814,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
           >
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Año de servicio disfrutado
               </span>
               <input
@@ -828,7 +828,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </label>
 
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Días hábiles disfrutados
               </span>
               <input
@@ -841,12 +841,12 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
               />
             </label>
 
-            <label className="flex items-center gap-2 text-xs font-semibold text-[#3E5343] dark:text-[#D7D2C2] py-2 min-h-[44px]">
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#334E68] dark:text-[#CBD5E1] py-2 min-h-[44px]">
               <input
                 type="checkbox"
                 checked={vacBonoPagado}
                 onChange={(e) => setVacBonoPagado(e.target.checked)}
-                className="rounded border-[#C7BFA9] dark:border-[#2F4736] accent-[#173F46] dark:accent-[#B7C77A]"
+                className="rounded border-[#CBD5E1] dark:border-[#233854] accent-[#1456A0] dark:accent-[#63A4FF]"
               />
               <span>Bono vacacional también pagado</span>
             </label>
@@ -858,11 +858,11 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
           </form>
 
           {contexto.vacaciones_disfrutadas.length > 0 && (
-            <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] border-t border-[#E2DDD0] dark:border-[#2F4736] pt-2">
+            <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854] border-t border-[#E2E7EE] dark:border-[#233854] pt-2">
               {contexto.vacaciones_disfrutadas.map((v) => (
                 <div key={v.id} className="py-2 flex items-center justify-between gap-2 text-xs">
-                  <span className="text-[#3E5343] dark:text-[#D7D2C2]">
-                    <strong className="text-[#263B2B] dark:text-[#F5F1E5]">
+                  <span className="text-[#334E68] dark:text-[#CBD5E1]">
+                    <strong className="text-[#102A43] dark:text-[#F5F7FA]">
                       Año {v.anio_servicio}
                     </strong>{' '}
                     · {v.dias_habiles_disfrutados} días disfrutados · {v.observacion}
@@ -876,7 +876,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                         ),
                       })
                     }
-                    className="text-[#8A2F28] dark:text-[#EB8B83] p-1.5"
+                    className="text-[#B91C2E] dark:text-[#E34A59] p-1.5"
                     aria-label="Eliminar registro vacacional"
                   >
                     <IconEliminar className="w-4 h-4 amano-icon-mono" />
@@ -909,22 +909,22 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             calcVacaciones.periodos.length > 0 ? (
               <div className="px-5 sm:px-7 py-5 space-y-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h4 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                  <h4 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                     Detalle anual de vacaciones adquiridas ({calcVacaciones.periodos.length}{' '}
                     año(s))
                   </h4>
-                  <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <span className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                     Arts. 190 y 192 LOTTT
                   </span>
                 </div>
-                <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] border-t border-[#E2DDD0] dark:border-[#2F4736]">
+                <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854] border-t border-[#E2E7EE] dark:border-[#233854]">
                   {calcVacaciones.periodos.map((per) => (
                     <div key={per.anio_servicio} className="py-3 text-xs space-y-1">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <strong className="text-[#263B2B] dark:text-[#F5F1E5]">
+                        <strong className="text-[#102A43] dark:text-[#F5F7FA]">
                           Año de servicio {per.anio_servicio} (causado el {per.fecha_causacion})
                         </strong>
-                        <span className="text-[#3E5343] dark:text-[#D7D2C2] font-semibold">
+                        <span className="text-[#334E68] dark:text-[#CBD5E1] font-semibold">
                           Estado:{' '}
                           {per.dias_pendientes === 0
                             ? 'Disfrutado'
@@ -935,34 +935,34 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                       </div>
                       <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-1 text-[11px] font-mono tabular-nums">
                         <div>
-                          <dt className="font-sans text-[#5C6E5F] dark:text-[#A3B09A]">
+                          <dt className="font-sans text-[#627D98] dark:text-[#8EA4BE]">
                             Días legales
                           </dt>
-                          <dd className="text-[#263B2B] dark:text-[#F5F1E5]">
+                          <dd className="text-[#102A43] dark:text-[#F5F7FA]">
                             {per.dias_vacaciones_legales} días
                           </dd>
                         </div>
                         <div>
-                          <dt className="font-sans text-[#5C6E5F] dark:text-[#A3B09A]">
+                          <dt className="font-sans text-[#627D98] dark:text-[#8EA4BE]">
                             Disfrutados
                           </dt>
-                          <dd className="text-[#3E5343] dark:text-[#D7D2C2]">
+                          <dd className="text-[#334E68] dark:text-[#CBD5E1]">
                             {per.dias_disfrutados} días
                           </dd>
                         </div>
                         <div>
-                          <dt className="font-sans text-[#5C6E5F] dark:text-[#A3B09A]">
+                          <dt className="font-sans text-[#627D98] dark:text-[#8EA4BE]">
                             Pendientes
                           </dt>
-                          <dd className="text-[#173F46] dark:text-[#B7C77A] font-bold">
+                          <dd className="text-[#1456A0] dark:text-[#63A4FF] font-bold">
                             {per.dias_pendientes} días
                           </dd>
                         </div>
                         <div>
-                          <dt className="font-sans text-[#5C6E5F] dark:text-[#A3B09A]">
+                          <dt className="font-sans text-[#627D98] dark:text-[#8EA4BE]">
                             Bono vacacional
                           </dt>
-                          <dd className="text-[#263B2B] dark:text-[#F5F1E5]">
+                          <dd className="text-[#102A43] dark:text-[#F5F7FA]">
                             {per.dias_bono_vacacional} días
                           </dd>
                         </div>
@@ -1028,12 +1028,12 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
     return (
       <div className="space-y-5">
         <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
-          <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+          <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
             Parámetros específicos de utilidades
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Año fiscal a calcular
               </span>
               <input
@@ -1049,7 +1049,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </label>
 
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Días de utilidades pactados (mín. 30 · máx. 120)
               </span>
               <input
@@ -1064,7 +1064,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
 
             <form onSubmit={agregarAnticipoUtilidades} className="flex items-end gap-2">
               <label className="block space-y-1 text-xs flex-1">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Anticipo ya cobrado ({contexto.moneda === 'VES' ? 'Bs.' : 'US$'})
                 </span>
                 <MontoVenezolanoInput
@@ -1162,12 +1162,12 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
     return (
       <div className="space-y-5">
         <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
-          <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+          <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
             Componentes salariales adicionales (opcional)
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Bonificaciones salariales/mes ({contexto.moneda === 'VES' ? 'Bs.' : 'US$'})
               </span>
               <MontoVenezolanoInput
@@ -1181,7 +1181,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </label>
 
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Comisiones promedio/mes ({contexto.moneda === 'VES' ? 'Bs.' : 'US$'})
               </span>
               <MontoVenezolanoInput
@@ -1193,7 +1193,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </label>
 
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Cestaticket mensual no salarial ({contexto.moneda === 'VES' ? 'Bs.' : 'US$'})
               </span>
               <MontoVenezolanoInput
@@ -1205,7 +1205,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </label>
 
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Días de utilidades para alícuota
               </span>
               <input
@@ -1219,8 +1219,8 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </label>
           </div>
 
-          <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] space-y-3">
-            <p className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+          <div className="pt-3 border-t border-[#E2E7EE] dark:border-[#233854] space-y-3">
+            <p className="text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
               Salarios de meses anteriores (opcional · para promedios Art. 121–122 o aumentos previos)
             </p>
             <form
@@ -1228,7 +1228,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
               className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
             >
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Fecha de vigencia
                 </span>
                 <input
@@ -1239,7 +1239,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                 />
               </label>
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Salario básico mensual
                 </span>
                 <MontoVenezolanoInput
@@ -1250,7 +1250,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                 />
               </label>
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Comisiones / variable mes
                 </span>
                 <MontoVenezolanoInput
@@ -1265,10 +1265,10 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
               </button>
             </form>
             {contexto.historial_salarial.length > 0 && (
-              <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+              <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854]">
                 {contexto.historial_salarial.map((h) => (
                   <div key={h.id} className="py-1.5 flex items-center justify-between text-xs">
-                    <span className="font-mono tabular-nums text-[#3E5343] dark:text-[#D7D2C2]">
+                    <span className="font-mono tabular-nums text-[#334E68] dark:text-[#CBD5E1]">
                       {h.fecha_vigencia} · Básico:{' '}
                       {formatMonto(h.salario_basico_mensual, h.moneda)} · Variable:{' '}
                       {formatMonto(h.comisiones_promedio_mensual, h.moneda)}
@@ -1282,7 +1282,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                           ),
                         })
                       }
-                      className="text-[#8A2F28] dark:text-[#EB8B83] amano-icon-mono p-1.5"
+                      className="text-[#B91C2E] dark:text-[#E34A59] amano-icon-mono p-1.5"
                       aria-label="Eliminar tramo salarial"
                     >
                       <IconEliminar className="w-4 h-4" />
@@ -1371,14 +1371,14 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
         <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Cantidad de horas y días a calcular
               </h2>
-              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+              <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                 Introduzca únicamente los recargos que necesita calcular. La tarifa horaria se calcula según la jornada seleccionada.
               </p>
             </div>
-            <label className="flex items-center gap-2 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+            <label className="flex items-center gap-2 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
               <span>Jornada:</span>
               <select
                 value={contexto.jornada}
@@ -1387,7 +1387,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                     jornada: e.target.value as 'diurna' | 'mixta' | 'nocturna',
                   })
                 }
-                className="min-h-[40px] px-3 py-1.5 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]"
+                className="min-h-[40px] px-3 py-1.5 rounded-xl border border-[#CBD5E1] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] text-xs font-bold text-[#102A43] dark:text-[#F5F7FA]"
               >
                 <option value="diurna">Diurna (8 h/día)</option>
                 <option value="mixta">Mixta (7,5 h/día)</option>
@@ -1398,7 +1398,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Horas extras diurnas
               </span>
               <input
@@ -1411,7 +1411,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
               />
             </label>
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Horas extras nocturnas
               </span>
               <input
@@ -1424,7 +1424,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
               />
             </label>
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Horas bono nocturno
               </span>
               <input
@@ -1437,7 +1437,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
               />
             </label>
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Días feriados trab.
               </span>
               <input
@@ -1450,7 +1450,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
               />
             </label>
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Días descanso trab.
               </span>
               <input
@@ -1463,7 +1463,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
               />
             </label>
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Inasistencias injust.
               </span>
               <input
@@ -1602,18 +1602,18 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             onSubmit={agregarAnticipoPrestaciones}
             className={`${AMANO_CARD_CLASS} p-5 space-y-3`}
           >
-            <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
               Registrar anticipo de prestaciones (Art. 144)
             </h2>
-            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+            <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
               Cupo disponible legal (75%):{' '}
-              <strong className="font-mono text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+              <strong className="font-mono text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                 {formatMonto(disponibleAnticipo75, calcPrestaciones.moneda)}
               </strong>
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Fecha del anticipo
                 </span>
                 <input
@@ -1624,7 +1624,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                 />
               </label>
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Monto ({calcPrestaciones.moneda === 'VES' ? 'Bs.' : 'US$'})
                 </span>
                 <MontoVenezolanoInput
@@ -1637,7 +1637,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
               </label>
             </div>
             <label className="block space-y-1 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Motivo</span>
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">Motivo</span>
               <input
                 type="text"
                 value={nuevoAnticipoMotivo}
@@ -1651,11 +1651,11 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </button>
 
             {contexto.anticipos_prestaciones.length > 0 && (
-              <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+              <div className="pt-2 border-t border-[#E2E7EE] dark:border-[#233854] divide-y divide-[#E2E7EE] dark:divide-[#233854]">
                 {contexto.anticipos_prestaciones.map((a) => (
                   <div key={a.id} className="py-1.5 flex items-center justify-between text-xs">
-                    <span className="text-[#3E5343] dark:text-[#D7D2C2]">
-                      <strong className="font-mono text-[#263B2B] dark:text-[#F5F1E5]">
+                    <span className="text-[#334E68] dark:text-[#CBD5E1]">
+                      <strong className="font-mono text-[#102A43] dark:text-[#F5F7FA]">
                         {a.fecha}
                       </strong>{' '}
                       · {formatMonto(a.monto, calcPrestaciones.moneda)} · {a.motivo}
@@ -1669,7 +1669,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                           ),
                         })
                       }
-                      className="text-[#8A2F28] dark:text-[#EB8B83] p-1.5"
+                      className="text-[#B91C2E] dark:text-[#E34A59] p-1.5"
                       aria-label="Eliminar anticipo"
                     >
                       <IconEliminar className="w-4 h-4 amano-icon-mono" />
@@ -1682,12 +1682,12 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
 
           <div className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
             <form onSubmit={agregarPagoInteres} className="space-y-3">
-              <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Pagos previos de intereses (Art. 143)
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
                 <label className="block space-y-1 text-xs">
-                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Fecha</span>
+                  <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">Fecha</span>
                   <input
                     type="date"
                     value={nuevoInteresFecha}
@@ -1696,7 +1696,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                   />
                 </label>
                 <label className="block space-y-1 text-xs">
-                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                     Monto pagado
                   </span>
                   <MontoVenezolanoInput
@@ -1714,10 +1714,10 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </form>
 
             {contexto.pagos_intereses.length > 0 && (
-              <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] border-t border-[#E2DDD0] dark:border-[#2F4736] pt-1">
+              <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854] border-t border-[#E2E7EE] dark:border-[#233854] pt-1">
                 {contexto.pagos_intereses.map((p) => (
                   <div key={p.id} className="py-1.5 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[#3E5343] dark:text-[#D7D2C2]">
+                    <span className="font-mono text-[#334E68] dark:text-[#CBD5E1]">
                       {p.fecha} · {formatMonto(p.monto, calcPrestaciones.moneda)}
                     </span>
                     <button
@@ -1729,7 +1729,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                           ),
                         })
                       }
-                      className="text-[#8A2F28] dark:text-[#EB8B83] amano-icon-mono p-1.5"
+                      className="text-[#B91C2E] dark:text-[#E34A59] amano-icon-mono p-1.5"
                       aria-label="Eliminar pago de intereses"
                     >
                       <IconEliminar className="w-4 h-4" />
@@ -1741,14 +1741,14 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
 
             <form
               onSubmit={agregarAnticipoUtilidades}
-              className="space-y-3 pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736]"
+              className="space-y-3 pt-3 border-t border-[#E2E7EE] dark:border-[#233854]"
             >
-              <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Anticipos previos de utilidades
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
                 <label className="block space-y-1 text-xs">
-                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Fecha</span>
+                  <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">Fecha</span>
                   <input
                     type="date"
                     value={nuevoAnticipoUtilFecha}
@@ -1757,7 +1757,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                   />
                 </label>
                 <label className="block space-y-1 text-xs">
-                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                     Monto anticipado
                   </span>
                   <MontoVenezolanoInput
@@ -1775,10 +1775,10 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
             </form>
 
             {contexto.utilidades_pagadas.length > 0 && (
-              <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] border-t border-[#E2DDD0] dark:border-[#2F4736] pt-1">
+              <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854] border-t border-[#E2E7EE] dark:border-[#233854] pt-1">
                 {contexto.utilidades_pagadas.map((u) => (
                   <div key={u.id} className="py-1.5 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[#3E5343] dark:text-[#D7D2C2]">
+                    <span className="font-mono text-[#334E68] dark:text-[#CBD5E1]">
                       {u.fecha_pago} · {formatMonto(u.monto_bruto, calcPrestaciones.moneda)}
                     </span>
                     <button
@@ -1790,7 +1790,7 @@ export const RrhhCalculadoresPrincipales: React.FC<Props> = ({
                           ),
                         })
                       }
-                      className="text-[#8A2F28] dark:text-[#EB8B83] amano-icon-mono p-1.5"
+                      className="text-[#B91C2E] dark:text-[#E34A59] amano-icon-mono p-1.5"
                       aria-label="Eliminar anticipo de utilidades"
                     >
                       <IconEliminar className="w-4 h-4" />

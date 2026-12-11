@@ -2,9 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Inicio A MANO — Centro Inteligente de Herramientas (Fase 1).
- * Sistema visual unificado: Tipografía Overlock + Bosque (#263B2B), Oliva (#718653),
- * Verde Claro (#B7C77A), Marfil (#F5F1E5) y Azul Petróleo (#173F46).
+ * Inicio A MANO — Centro Inteligente de Herramientas.
+ * Identidad venezolana contemporánea: Tipografía Overlock + Blanco (#FFFFFF),
+ * Azul venezolano (#1456A0), Azul noche (#102A43), Amarillo (#F5C928) y Rojo (#D7263D).
  * - A. Encabezado compacto con identidad clara y tasa BCV en vivo
  * - B. Buscador central inteligente (herramientas, módulos, acciones e información)
  * - C. Accesos rápidos personalizables y compactos
@@ -351,15 +351,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* A + B + C: Centro Inteligente Superior (Encabezado compacto + Buscador + Accesos rápidos personalizables) */}
       <section
         aria-label="Centro de comandos A MANO"
-        className="rounded-3xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] p-4 sm:p-5 shadow-xs space-y-4"
+        className="rounded-3xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] p-4 sm:p-5 shadow-xs space-y-4"
       >
         {/* A. Encabezado compacto con identidad clara y tasa BCV en vivo */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
           <div className="space-y-0.5 min-w-0">
-            <h1 className="text-xl sm:text-[26px] font-black text-[#263B2B] dark:text-[#F5F1E5] tracking-tight leading-snug">
+            <h1 className="text-xl sm:text-[26px] font-black text-[#102A43] dark:text-[#F5F7FA] tracking-tight leading-snug">
               Todo lo que necesitas, en un solo lugar.
             </h1>
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#627D98] dark:text-[#8EA4BE]">
               <span>Acceso libre</span>
               <span aria-hidden="true">·</span>
               <span>Sin registro</span>
@@ -369,19 +369,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           {/* Tasa BCV compacta de acceso en 1 toque */}
-          <div className="inline-flex items-center self-start lg:self-auto rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] overflow-hidden shrink-0">
+          <div className="inline-flex items-center self-start lg:self-auto rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] overflow-hidden shrink-0">
             <button
               type="button"
               onClick={() => {
                 registrarUsoHerramientaPorId('fin-bcv');
                 onCambiarVista('economia', 'tab=bcv');
               }}
-              className="min-h-[38px] px-3 py-1.5 text-left flex items-center gap-2 hover:bg-[#E2DDD0]/50 dark:hover:bg-[#213326] transition"
+              className="min-h-[38px] px-3 py-1.5 text-left flex items-center gap-2 hover:bg-[#E2E7EE]/60 dark:hover:bg-[#1B2F4A] transition"
             >
-              <span className="text-[#263B2B] dark:text-[#F5F1E5]">
+              <span className="text-[#1456A0] dark:text-[#3979C9]">
                 <ModuleRibbonIcon moduloId="finanzas" className="w-4 h-4 shrink-0" />
               </span>
-              <span className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums whitespace-nowrap">
+              <span className="text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] tabular-nums whitespace-nowrap">
                 {tasasBcv.usd > 0 ? (
                   <>
                     BCV $ {formatearTasaCorta(tasasBcv.usd)}
@@ -392,7 +392,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 )}
               </span>
               {tasasBcv.fecha && (
-                <span className="hidden sm:inline text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                <span className="hidden sm:inline text-[11px] text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                   ({tasasBcv.fecha})
                 </span>
               )}
@@ -403,10 +403,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 onClick={copiarTasaBcv}
                 title="Copiar tasa BCV"
                 aria-label="Copiar tasas USD y EUR BCV al portapapeles"
-                className="min-h-[38px] min-w-[38px] px-2 border-l border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#D7D2C2] hover:bg-[#718653]/15 hover:text-[#263B2B] dark:hover:text-[#B7C77A] flex items-center justify-center transition"
+                className="min-h-[38px] min-w-[38px] px-2 border-l border-[#E2E7EE] dark:border-[#233854] text-[#1456A0] dark:text-[#CBD5E1] hover:bg-[#1456A0]/10 hover:text-[#1456A0] dark:hover:text-[#63A4FF] flex items-center justify-center transition"
               >
                 {copiadoBcv ? (
-                  <IconCheck className="w-3.5 h-3.5 text-[#718653] dark:text-[#B7C77A]" />
+                  <IconCheck className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#F5C928]" />
                 ) : (
                   <IconCopiar className="w-3.5 h-3.5" />
                 )}
@@ -427,13 +427,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
         {/* C. Accesos rápidos personalizables y compactos */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+            <span className="text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE]">
               Accesos rápidos
             </span>
             <button
               type="button"
               onClick={() => setModalPersonalizarAbierto(true)}
-              className="text-[11px] font-bold text-[#173F46] dark:text-[#B7C77A] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
+              className="text-[11px] font-bold text-[#1456A0] dark:text-[#63A4FF] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
             >
               <IconAjustes className="w-3.5 h-3.5" />
               <span>Personalizar</span>
@@ -455,11 +455,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   onClick={() => abrirHerramienta(h)}
                   className={`min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all duration-150 ${
                     esEscaner
-                      ? 'bg-[#173F46] dark:bg-[#B7C77A] border-transparent text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent shadow-2xs hover:opacity-92'
-                      : 'bg-[#F5F1E5] dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                      ? 'bg-[#1456A0] dark:bg-[#3979C9] border-transparent text-white amano-icon-on-accent shadow-2xs hover:bg-[#104684] dark:hover:bg-[#4C8CE0]'
+                      : 'bg-[#F1F3F6] dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#3979C9]'
                   }`}
                 >
-                  <span className={esEscaner ? '' : 'text-[#263B2B] dark:text-[#F5F1E5]'}>
+                  <span className={esEscaner ? '' : 'text-[#1456A0] dark:text-[#3979C9]'}>
                     {esEscaner ? (
                       <IconEscaner className="w-4 h-4 shrink-0" />
                     ) : (
@@ -477,13 +477,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* D. Favoritos en una sección horizontal de acceso inmediato */}
       <section aria-label="Favoritos de acceso inmediato" className="space-y-2.5">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-sm sm:text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+          <h2 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
             Favoritos
           </h2>
           <button
             type="button"
             onClick={() => onCambiarVista('favoritos')}
-            className="text-xs font-bold text-[#173F46] dark:text-[#B7C77A] hover:underline inline-flex items-center gap-1 shrink-0"
+            className="text-xs font-bold text-[#1456A0] dark:text-[#63A4FF] hover:underline inline-flex items-center gap-1 shrink-0"
           >
             <span>{favoritos.length > 0 ? `Ver todos (${favoritos.length})` : 'Gestionar'}</span>
             <IconFlechaDerecha className="w-3.5 h-3.5" />
@@ -500,7 +500,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               return (
                 <div
                   key={fav.id}
-                  className="min-w-[172px] max-w-[225px] shrink-0 snap-start rounded-2xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] transition-all duration-150 flex items-center overflow-hidden shadow-2xs group"
+                  className="min-w-[172px] max-w-[225px] shrink-0 snap-start rounded-2xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9] transition-all duration-150 flex items-center overflow-hidden shadow-2xs group"
                 >
                   <button
                     type="button"
@@ -519,10 +519,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       )}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs sm:text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] truncate leading-tight">
+                      <div className="text-xs sm:text-sm font-black text-[#102A43] dark:text-[#F5F7FA] truncate leading-tight">
                         {herr ? herr.tituloCorto : fav.titulo}
                       </div>
-                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] truncate">
+                      <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] truncate">
                         {obtenerEtiquetaTipoFavorito(fav)}
                       </div>
                     </div>
@@ -541,9 +541,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   key={`pin-sug-${h.id}`}
                   type="button"
                   onClick={() => togglePinHerramienta(h)}
-                  className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white dark:bg-[#1A291E] border border-dashed border-[#C7BFA9] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition"
+                  className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white dark:bg-[#14243A] border border-dashed border-[#CBD5E1] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9] text-xs font-bold text-[#334E68] dark:text-[#CBD5E1] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition"
                 >
-                  <IconMas className="w-3.5 h-3.5 text-[#718653] dark:text-[#B7C77A]" />
+                  <IconMas className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#3979C9]" />
                   <span>Fijar {h.tituloCorto}</span>
                 </button>
               );
@@ -555,10 +555,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* E. Herramientas más utilizadas en formato compacto */}
       <section aria-label="Herramientas más utilizadas" className="space-y-2.5">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-sm sm:text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+          <h2 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
             Más utilizadas
           </h2>
-          <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] shrink-0">
+          <span className="text-xs text-[#627D98] dark:text-[#8EA4BE] shrink-0">
             Acceso directo
           </span>
         </div>
@@ -573,7 +573,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             return (
               <div
                 key={`freq-${h.id}`}
-                className="min-w-0 rounded-2xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] shadow-2xs hover:shadow-sm transition-all duration-150 flex items-center overflow-hidden group"
+                className="min-w-0 rounded-2xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9] shadow-2xs hover:shadow-sm transition-all duration-150 flex items-center overflow-hidden group"
               >
                 <button
                   type="button"
@@ -586,10 +586,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     <Icono className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] truncate leading-tight">
+                    <div className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA] truncate leading-tight">
                       {h.tituloCorto}
                     </div>
-                    <div className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] truncate">
+                    <div className="text-xs text-[#627D98] dark:text-[#8EA4BE] truncate">
                       {nombreModulo} · {h.offline ? 'Offline' : 'En vivo'}
                     </div>
                   </div>
@@ -607,8 +607,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   title={esFav ? 'Quitar de favoritos' : 'Fijar en favoritos'}
                   className={`min-h-[40px] min-w-[40px] mr-1.5 rounded-xl flex items-center justify-center transition shrink-0 ${
                     esFav
-                      ? 'text-[#718653] dark:text-[#B7C77A]'
-                      : 'text-[#8C9889] hover:text-[#718653] dark:hover:text-[#B7C77A] hover:bg-[#F5F1E5] dark:hover:bg-[#213326]'
+                      ? 'text-[#1456A0] dark:text-[#3979C9]'
+                      : 'text-[#8EA4BE] hover:text-[#1456A0] dark:hover:text-[#3979C9] hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A]'
                   }`}
                 >
                   <IconFavoritos className="w-4 h-4" filled={esFav} />
@@ -622,10 +622,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* F. Exploración por módulos mediante galería de iconos reconocibles y descripción breve */}
       <section aria-label="Explorar por módulo" className="space-y-2.5">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-sm sm:text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+          <h2 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
             Explorar por módulo
           </h2>
-          <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums shrink-0">
+          <span className="text-xs text-[#627D98] dark:text-[#8EA4BE] tabular-nums shrink-0">
             {MODULOS_AMANO.length} módulos
           </span>
         </div>
@@ -640,7 +640,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 key={mod.id}
                 type="button"
                 onClick={() => onCambiarVista(mod.vistaPrincipal, mod.queryPrincipal)}
-                className="min-w-0 w-full p-3.5 rounded-2xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] shadow-2xs hover:shadow-sm hover:-translate-y-0.5 hover:border-[#718653] dark:hover:border-[#B7C77A] transition-all duration-150 flex items-start gap-3 text-left group"
+                className="min-w-0 w-full p-3.5 rounded-2xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] shadow-2xs hover:shadow-sm hover:-translate-y-0.5 hover:border-[#1456A0] dark:hover:border-[#3979C9] transition-all duration-150 flex items-start gap-3 text-left group"
               >
                 <div
                   className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${estilo.badgeClass}`}
@@ -650,14 +650,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex items-center justify-between gap-1.5">
-                    <span className="text-sm sm:text-[15px] font-black text-[#263B2B] dark:text-[#F5F1E5] leading-tight truncate">
+                    <span className="text-sm sm:text-[15px] font-black text-[#102A43] dark:text-[#F5F7FA] leading-tight truncate">
                       {mod.nombreCorto}
                     </span>
-                    <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums shrink-0">
+                    <span className="text-[11px] font-bold text-[#1456A0] dark:text-[#63A4FF] tabular-nums shrink-0">
                       {cantidad}
                     </span>
                   </div>
-                  <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] leading-snug line-clamp-2">
+                  <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] leading-snug line-clamp-2">
                     {DESCRIPCION_BREVE_MODULO[mod.id]}
                   </p>
                 </div>
@@ -676,8 +676,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
         maxWidthClass="sm:max-w-xl"
       >
         <div className="space-y-4">
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E2DDD0] dark:border-[#2F4736]">
-            <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E2E7EE] dark:border-[#233854]">
+            <span className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
               Activa hasta 8 accesos y ordénalos como prefieras.
             </span>
             <button
@@ -687,7 +687,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 setAccesosIds(def);
                 mostrarToast('Accesos rápidos restablecidos');
               }}
-              className="text-xs font-bold text-[#173F46] dark:text-[#B7C77A] hover:underline inline-flex items-center gap-1 shrink-0"
+              className="text-xs font-bold text-[#1456A0] dark:text-[#63A4FF] hover:underline inline-flex items-center gap-1 shrink-0"
             >
               <IconReiniciar className="w-3.5 h-3.5" />
               <span>Restablecer ({ACCESOS_RAPIDOS_POR_DEFECTO.length})</span>
@@ -695,12 +695,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           {/* Orden actual editable */}
-          <div className="space-y-2 p-3 rounded-2xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736]">
+          <div className="space-y-2 p-3 rounded-2xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854]">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <span className="text-[11px] font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Orden en tu barra superior ({accesosRapidos.length}/8)
               </span>
-              <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+              <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                 Usa ↑ / ↓ para mover
               </span>
             </div>
@@ -710,16 +710,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 return (
                   <div
                     key={`ord-${h.id}`}
-                    className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736]"
+                    className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854]"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-[11px] font-black text-[#5C6E5F] dark:text-[#A3B09A] w-4 text-center tabular-nums shrink-0">
+                      <span className="text-[11px] font-black text-[#627D98] dark:text-[#8EA4BE] w-4 text-center tabular-nums shrink-0">
                         {idx + 1}
                       </span>
-                      <span className="shrink-0 text-[#263B2B] dark:text-[#F5F1E5]">
+                      <span className="shrink-0 text-[#1456A0] dark:text-[#3979C9]">
                         <Icono className="w-4 h-4" />
                       </span>
-                      <span className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] truncate">
+                      <span className="text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] truncate">
                         {h.tituloCorto}
                       </span>
                     </div>
@@ -729,7 +729,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         disabled={idx === 0}
                         onClick={() => setAccesosIds(moverAccesoRapido(h.id, 'subir'))}
                         aria-label={`Subir ${h.tituloCorto}`}
-                        className="w-8 h-8 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-center text-[#3E5343] dark:text-[#D7D2C2] hover:border-[#718653] dark:hover:border-[#B7C77A] disabled:opacity-35"
+                        className="w-8 h-8 rounded-lg border border-[#E2E7EE] dark:border-[#233854] flex items-center justify-center text-[#334E68] dark:text-[#CBD5E1] hover:border-[#1456A0] dark:hover:border-[#3979C9] disabled:opacity-35"
                       >
                         <IconFlechaArriba className="w-3.5 h-3.5" />
                       </button>
@@ -738,7 +738,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         disabled={idx === accesosRapidos.length - 1}
                         onClick={() => setAccesosIds(moverAccesoRapido(h.id, 'bajar'))}
                         aria-label={`Bajar ${h.tituloCorto}`}
-                        className="w-8 h-8 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-center text-[#3E5343] dark:text-[#D7D2C2] hover:border-[#718653] dark:hover:border-[#B7C77A] disabled:opacity-35"
+                        className="w-8 h-8 rounded-lg border border-[#E2E7EE] dark:border-[#233854] flex items-center justify-center text-[#334E68] dark:text-[#CBD5E1] hover:border-[#1456A0] dark:hover:border-[#3979C9] disabled:opacity-35"
                       >
                         <IconFlechaAbajo className="w-3.5 h-3.5" />
                       </button>
@@ -747,7 +747,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         disabled={accesosRapidos.length <= 1}
                         onClick={() => toggleAccesoPersonalizado(h.id)}
                         aria-label={`Quitar ${h.tituloCorto}`}
-                        className="w-8 h-8 rounded-lg border border-transparent flex items-center justify-center text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#9E3B33] dark:hover:text-[#EB8B83] disabled:opacity-35"
+                        className="w-8 h-8 rounded-lg border border-transparent flex items-center justify-center text-[#627D98] dark:text-[#8EA4BE] hover:text-[#D7263D] dark:hover:text-[#E34A59] disabled:opacity-35"
                       >
                         <IconCerrar className="w-3.5 h-3.5" />
                       </button>
@@ -763,8 +763,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
               const lista = obtenerHerramientasPorModulo(mod.id);
               return (
                 <div key={`cust-${mod.id}`} className="space-y-1.5">
-                  <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
-                    <span className="text-[#263B2B] dark:text-[#F5F1E5]">
+                  <div className="text-xs font-black text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-2">
+                    <span className="text-[#1456A0] dark:text-[#3979C9]">
                       <ModuleRibbonIcon moduloId={mod.id} className="w-4 h-4" />
                     </span>
                     <span>{mod.nombreCorto}</span>
@@ -781,12 +781,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                           aria-pressed={activa}
                           className={`min-h-[42px] px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition ${
                             activa
-                              ? 'bg-[#F5F1E5] dark:bg-[#B7C77A]/18 border-[#718653] dark:border-[#B7C77A] text-[#263B2B] dark:text-[#F5F1E5]'
-                              : 'bg-white dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#3E5343] dark:text-[#D7D2C2] hover:border-[#718653]'
+                              ? 'bg-[#1456A0]/8 dark:bg-[#3979C9]/18 border-[#1456A0] dark:border-[#3979C9] text-[#102A43] dark:text-[#F5F7FA]'
+                              : 'bg-white dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] text-[#334E68] dark:text-[#CBD5E1] hover:border-[#1456A0]'
                           }`}
                         >
                           <div className="flex items-center gap-2 min-w-0">
-                            <span className="text-[#263B2B] dark:text-[#F5F1E5]">
+                            <span className="text-[#1456A0] dark:text-[#3979C9]">
                               <Icono className="w-4 h-4 shrink-0" />
                             </span>
                             <span className="text-xs font-bold truncate">{h.tituloCorto}</span>
@@ -794,8 +794,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                           <span
                             className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${
                               activa
-                                ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent'
-                                : 'border border-[#C7BFA9] dark:border-[#2F4736]'
+                                ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white amano-icon-on-accent'
+                                : 'border border-[#CBD5E1] dark:border-[#233854]'
                             }`}
                           >
                             {activa && <IconCheck className="w-3.5 h-3.5" />}

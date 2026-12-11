@@ -3,21 +3,22 @@
 
 @layer base {
   :root {
-    /* Paleta Oficial A MANO — Blanco Puro, Marfil, Bosque, Oliva & Azul Petróleo (Modo Claro) */
+    /* Paleta Oficial A MANO — Identidad Tecnológica Venezolana (Modo Claro) */
     --bg-app: #FFFFFF;
     --bg-card: #FFFFFF;
-    --bg-subtle: #F5F1E5;
-    --border-default: #E2DDD0;
-    --border-hover: #718653;
-    --text-primary: #263B2B;
-    --text-secondary: #3E5343;
-    --text-muted: #5C6E5F;
-    --accent-primary: #173F46;
-    --accent-hover: #263B2B;
-    --accent-olive: #718653;
-    --accent-lime: #B7C77A;
-    --accent-soft: rgba(113, 134, 83, 0.14);
-    --amano-icon-secondary: #718653;
+    --bg-subtle: #F1F3F6;
+    --border-default: #E2E7EE;
+    --border-hover: #1456A0;
+    --text-primary: #102A43;
+    --text-secondary: #334E68;
+    --text-muted: #627D98;
+    --accent-primary: #1456A0;
+    --accent-hover: #102A43;
+    --accent-gold: #F5C928;
+    --accent-red: #D7263D;
+    --accent-soft: rgba(20, 86, 160, 0.10);
+    --amano-icon-secondary: #F5C928;
+    --amano-icon-alert: #D7263D;
 
     /* Tokens Semánticos compatibles */
     --amano-bg: var(--bg-app);
@@ -32,11 +33,11 @@
     --font-display: 'Overlock', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-body: 'Overlock', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-    /* Compatibilidad para sub-vistas integradas */
-    --vzla-blue: #173F46;
-    --vzla-blue-light: #718653;
-    --vzla-yellow: #B7C77A;
-    --vzla-red: #9E3B33;
+    /* Variables de compatibilidad */
+    --vzla-blue: #1456A0;
+    --vzla-blue-light: #3979C9;
+    --vzla-yellow: #F5C928;
+    --vzla-red: #D7263D;
     --vzla-bg: var(--bg-app);
     --vzla-surface: var(--bg-card);
     --vzla-text: var(--text-primary);
@@ -45,21 +46,22 @@
   }
 
   .dark {
-    /* Paleta Oficial A MANO — Verde Bosque Profundo & Marfil (Modo Oscuro intacto) */
-    --bg-app: #111B14;
-    --bg-card: #1A291E;
-    --bg-subtle: #213326;
-    --border-default: #2F4736;
-    --border-hover: #B7C77A;
-    --text-primary: #F5F1E5;
-    --text-secondary: #D7D2C2;
-    --text-muted: #A3B09A;
-    --accent-primary: #B7C77A;
-    --accent-hover: #C8D78F;
-    --accent-olive: #718653;
-    --accent-lime: #B7C77A;
-    --accent-soft: rgba(183, 199, 122, 0.16);
-    --amano-icon-secondary: #B7C77A;
+    /* Paleta Oficial A MANO — Azul Profundo Nocturno (Modo Oscuro) */
+    --bg-app: #0D1726;
+    --bg-card: #14243A;
+    --bg-subtle: #1B2F4A;
+    --border-default: #233854;
+    --border-hover: #3979C9;
+    --text-primary: #F5F7FA;
+    --text-secondary: #CBD5E1;
+    --text-muted: #8EA4BE;
+    --accent-primary: #3979C9;
+    --accent-hover: #4C8CE0;
+    --accent-gold: #F5C928;
+    --accent-red: #E34A59;
+    --accent-soft: rgba(57, 121, 201, 0.18);
+    --amano-icon-secondary: #F5C928;
+    --amano-icon-alert: #E34A59;
 
     --amano-bg: var(--bg-app);
     --amano-surface: var(--bg-card);
@@ -69,6 +71,10 @@
     --amano-border: var(--border-default);
     --amano-accent: var(--accent-primary);
 
+    --vzla-blue: #3979C9;
+    --vzla-blue-light: #63A4FF;
+    --vzla-yellow: #F5C928;
+    --vzla-red: #E34A59;
     --vzla-bg: var(--bg-app);
     --vzla-surface: var(--bg-card);
     --vzla-text: var(--text-primary);
@@ -117,7 +123,7 @@
     }
   }
 
-  /* Accesibilidad: foco visible claro en Azul Petróleo / Verde Claro */
+  /* Accesibilidad: foco visible claro en Azul Venezolano */
   *:focus-visible {
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
@@ -129,7 +135,7 @@
   select,
   input,
   textarea {
-    -webkit-tap-highlight-color: rgba(113, 134, 83, 0.18);
+    -webkit-tap-highlight-color: rgba(20, 86, 160, 0.16);
   }
 }
 
@@ -141,13 +147,16 @@
 
 /* Control de segundo tono para iconografía propia A MANO */
 .amano-icon-on-accent {
-  --amano-icon-secondary: #B7C77A;
+  --amano-icon-secondary: #F5C928;
+  --amano-icon-alert: #FFFFFF;
 }
 .dark .amano-icon-on-accent {
-  --amano-icon-secondary: #263B2B;
+  --amano-icon-secondary: #F5C928;
+  --amano-icon-alert: #FFFFFF;
 }
 .amano-icon-mono {
   --amano-icon-secondary: currentColor;
+  --amano-icon-alert: currentColor;
 }
 
 /* Soporte para áreas seguras en dispositivos móviles (iOS/Android PWA) */
@@ -314,15 +323,15 @@ button:not(:disabled):active {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C7BFA9;
+  background: #CBD5E1;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #718653;
+  background: #1456A0;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #2F4736;
+  background: #233854;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #718653;
+  background: #3979C9;
 }

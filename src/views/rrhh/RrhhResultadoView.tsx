@@ -88,14 +88,14 @@ export const RrhhResultadoView: React.FC<Props> = ({
       className={`${AMANO_CARD_CLASS} overflow-hidden print:border-0 print:rounded-none print:bg-white`}
     >
       {/* 1. TÍTULO DEL CÁLCULO */}
-      <header className="p-5 sm:p-7 border-b border-[#E2DDD0] dark:border-[#2F4736] space-y-1.5">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-[#173F46] dark:text-[#B7C77A]">
+      <header className="p-5 sm:p-7 border-b border-[#E2E7EE] dark:border-[#233854] space-y-1.5">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-[#1456A0] dark:text-[#63A4FF]">
           Resultado completo del cálculo laboral · A MANO
         </p>
-        <h3 className="text-lg sm:text-2xl font-black text-[#263B2B] dark:text-[#F5F1E5] leading-snug text-balance">
+        <h3 className="text-lg sm:text-2xl font-black text-[#102A43] dark:text-[#F5F7FA] leading-snug text-balance">
           {resultado.titulo}
         </h3>
-        <p className="text-xs sm:text-sm text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
           {resultado.subtitulo}
         </p>
       </header>
@@ -103,85 +103,85 @@ export const RrhhResultadoView: React.FC<Props> = ({
       {/* 2 al 9. FICHA COMPLETA DE DATOS Y PARÁMETROS DEL CÁLCULO */}
       <section
         aria-label="Datos del trabajador y parámetros utilizados"
-        className="px-5 sm:px-7 py-5 bg-[#F5F1E5]/75 dark:bg-[#111B14]/70 border-b border-[#E2DDD0] dark:border-[#2F4736]"
+        className="px-5 sm:px-7 py-5 bg-[#F1F3F6]/75 dark:bg-[#0D1726]/70 border-b border-[#E2E7EE] dark:border-[#233854]"
       >
-        <h4 className="text-xs font-bold uppercase tracking-wider text-[#5C6E5F] dark:text-[#A3B09A] mb-3.5">
+        <h4 className="text-xs font-bold uppercase tracking-wider text-[#627D98] dark:text-[#8EA4BE] mb-3.5">
           Identificación, fechas y bases salariales aplicadas
         </h4>
 
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4 text-xs">
           {/* 2. Datos de identificación del trabajador */}
           <div>
-            <dt className="text-[#5C6E5F] dark:text-[#A3B09A] font-semibold">Trabajador</dt>
-            <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold text-sm mt-0.5 break-words">
+            <dt className="text-[#627D98] dark:text-[#8EA4BE] font-semibold">Trabajador</dt>
+            <dd className="text-[#102A43] dark:text-[#F5F7FA] font-bold text-sm mt-0.5 break-words">
               {resultado.trabajador_nombre}
             </dd>
-            <dd className="text-[#3E5343] dark:text-[#D7D2C2] font-mono tabular-nums mt-0.5">
+            <dd className="text-[#334E68] dark:text-[#CBD5E1] font-mono tabular-nums mt-0.5">
               C.I.: {resultado.trabajador_cedula || 'No indicada'}
             </dd>
           </div>
 
           {/* 3. Fecha de ingreso */}
           <div>
-            <dt className="text-[#5C6E5F] dark:text-[#A3B09A] font-semibold">Fecha de ingreso</dt>
-            <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold font-mono tabular-nums text-sm mt-0.5">
+            <dt className="text-[#627D98] dark:text-[#8EA4BE] font-semibold">Fecha de ingreso</dt>
+            <dd className="text-[#102A43] dark:text-[#F5F7FA] font-bold font-mono tabular-nums text-sm mt-0.5">
               {resultado.fecha_ingreso}
             </dd>
           </div>
 
           {/* 4. Fecha de egreso (si corresponde) */}
           <div>
-            <dt className="text-[#5C6E5F] dark:text-[#A3B09A] font-semibold">Fecha de egreso</dt>
-            <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold font-mono tabular-nums text-sm mt-0.5">
+            <dt className="text-[#627D98] dark:text-[#8EA4BE] font-semibold">Fecha de egreso</dt>
+            <dd className="text-[#102A43] dark:text-[#F5F7FA] font-bold font-mono tabular-nums text-sm mt-0.5">
               {fechaEgresoMostrada}
             </dd>
           </div>
 
           {/* 5. Fecha de corte */}
           <div>
-            <dt className="text-[#5C6E5F] dark:text-[#A3B09A] font-semibold">
+            <dt className="text-[#627D98] dark:text-[#8EA4BE] font-semibold">
               Fecha de corte del cálculo
             </dt>
-            <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold font-mono tabular-nums text-sm mt-0.5">
+            <dd className="text-[#102A43] dark:text-[#F5F7FA] font-bold font-mono tabular-nums text-sm mt-0.5">
               {fechaCorte}
             </dd>
           </div>
 
           {/* 6. Salario informado */}
           <div>
-            <dt className="text-[#5C6E5F] dark:text-[#A3B09A] font-semibold">Salario informado</dt>
-            <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold tabular-nums mt-0.5 break-words">
+            <dt className="text-[#627D98] dark:text-[#8EA4BE] font-semibold">Salario informado</dt>
+            <dd className="text-[#102A43] dark:text-[#F5F7FA] font-bold tabular-nums mt-0.5 break-words">
               {resultado.salario_utilizado}
             </dd>
           </div>
 
           {/* 7. Base salarial utilizada */}
           <div>
-            <dt className="text-[#5C6E5F] dark:text-[#A3B09A] font-semibold">
+            <dt className="text-[#627D98] dark:text-[#8EA4BE] font-semibold">
               Base salarial utilizada
             </dt>
-            <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold tabular-nums mt-0.5 break-words">
+            <dd className="text-[#102A43] dark:text-[#F5F7FA] font-bold tabular-nums mt-0.5 break-words">
               {resultado.base_salarial_utilizada}
             </dd>
           </div>
 
           {/* 8. Período computado */}
           <div>
-            <dt className="text-[#5C6E5F] dark:text-[#A3B09A] font-semibold">Período computado</dt>
-            <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold mt-0.5 break-words">
+            <dt className="text-[#627D98] dark:text-[#8EA4BE] font-semibold">Período computado</dt>
+            <dd className="text-[#102A43] dark:text-[#F5F7FA] font-bold mt-0.5 break-words">
               {resultado.periodo_calculado}
             </dd>
           </div>
 
           {/* 9. Días y años considerados */}
           <div>
-            <dt className="text-[#5C6E5F] dark:text-[#A3B09A] font-semibold">
+            <dt className="text-[#627D98] dark:text-[#8EA4BE] font-semibold">
               Días y años considerados
             </dt>
-            <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold mt-0.5 break-words">
+            <dd className="text-[#102A43] dark:text-[#F5F7FA] font-bold mt-0.5 break-words">
               {resultado.antiguedad}
             </dd>
-            <dd className="text-[#3E5343] dark:text-[#D7D2C2] tabular-nums mt-0.5 break-words">
+            <dd className="text-[#334E68] dark:text-[#CBD5E1] tabular-nums mt-0.5 break-words">
               {resultado.dias_considerados}
             </dd>
           </div>
@@ -190,21 +190,21 @@ export const RrhhResultadoView: React.FC<Props> = ({
 
       {/* 10, 11, 12, 13. DESGLOSE DETALLADO DE CONCEPTOS */}
       <section aria-label="Desglose detallado de conceptos" className="px-5 sm:px-7 py-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
-          <h4 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#E2E7EE] dark:border-[#233854]">
+          <h4 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
             Desglose detallado de conceptos ({resultado.desglose.length})
           </h4>
-          <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+          <span className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
             Cada concepto muestra monto, fórmula aplicada, explicación sencilla y fundamento legal.
           </span>
         </div>
 
         {resultado.desglose.length === 0 ? (
-          <div className="py-8 text-center text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+          <div className="py-8 text-center text-xs text-[#627D98] dark:text-[#8EA4BE]">
             No se generaron conceptos monetarios con los parámetros ingresados.
           </div>
         ) : (
-          <ol className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+          <ol className="divide-y divide-[#E2E7EE] dark:divide-[#233854]">
             {resultado.desglose.map((item, idx) => {
               const esDeduccion = item.naturaleza === 'deduccion';
               const esInformativo = item.naturaleza === 'informativo';
@@ -221,41 +221,41 @@ export const RrhhResultadoView: React.FC<Props> = ({
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                        <span className="text-xs font-mono text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                        <span className="text-xs font-mono text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                           {String(idx + 1).padStart(2, '0')}.
                         </span>
-                        <h5 className="text-sm sm:text-[15px] font-black text-[#263B2B] dark:text-[#F5F1E5] break-words">
+                        <h5 className="text-sm sm:text-[15px] font-black text-[#102A43] dark:text-[#F5F7FA] break-words">
                           {item.concepto}
                         </h5>
                       </div>
-                      <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] flex flex-wrap items-center gap-x-2 gap-y-0.5">
                         <span
                           className={`font-bold ${
                             esDeduccion
-                              ? 'text-[#8A2F28] dark:text-[#EB8B83]'
+                              ? 'text-[#B91C2E] dark:text-[#E34A59]'
                               : esInformativo
-                              ? 'text-[#3E5343] dark:text-[#D7D2C2]'
-                              : 'text-[#556B3A] dark:text-[#B7C77A]'
+                              ? 'text-[#334E68] dark:text-[#CBD5E1]'
+                              : 'text-[#1456A0] dark:text-[#63A4FF]'
                           }`}
                         >
                           {etiquetaTipo}
                         </span>
                         {item.cantidad && (
                           <>
-                            <span aria-hidden="true" className="text-[#C7BFA9] dark:text-[#2F4736]">
+                            <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#233854]">
                               ·
                             </span>
-                            <span className="tabular-nums text-[#3E5343] dark:text-[#D7D2C2]">
+                            <span className="tabular-nums text-[#334E68] dark:text-[#CBD5E1]">
                               Cantidad / Días: {item.cantidad}
                             </span>
                           </>
                         )}
                         {item.base_aplicada && (
                           <>
-                            <span aria-hidden="true" className="text-[#C7BFA9] dark:text-[#2F4736]">
+                            <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#233854]">
                               ·
                             </span>
-                            <span className="tabular-nums text-[#3E5343] dark:text-[#D7D2C2]">
+                            <span className="tabular-nums text-[#334E68] dark:text-[#CBD5E1]">
                               Base: {item.base_aplicada}
                             </span>
                           </>
@@ -266,10 +266,10 @@ export const RrhhResultadoView: React.FC<Props> = ({
                     <div
                       className={`text-base sm:text-lg font-black font-mono tabular-nums shrink-0 ${
                         esDeduccion
-                          ? 'text-[#8A2F28] dark:text-[#EB8B83]'
+                          ? 'text-[#B91C2E] dark:text-[#E34A59]'
                           : esInformativo
-                          ? 'text-[#3E5343] dark:text-[#D7D2C2]'
-                          : 'text-[#263B2B] dark:text-[#F5F1E5]'
+                          ? 'text-[#334E68] dark:text-[#CBD5E1]'
+                          : 'text-[#102A43] dark:text-[#F5F7FA]'
                       }`}
                     >
                       {esDeduccion ? '− ' : ''}
@@ -280,28 +280,28 @@ export const RrhhResultadoView: React.FC<Props> = ({
                   {/* 11. Fórmula aplicada · 12. Explicación sencilla · 13. Fundamento legal */}
                   <dl className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
                     <div className="space-y-0.5">
-                      <dt className="text-[11px] font-bold uppercase tracking-wide text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <dt className="text-[11px] font-bold uppercase tracking-wide text-[#627D98] dark:text-[#8EA4BE]">
                         Fórmula aplicada
                       </dt>
-                      <dd className="font-mono text-[11px] sm:text-xs text-[#263B2B] dark:text-[#F5F1E5] leading-relaxed break-words">
+                      <dd className="font-mono text-[11px] sm:text-xs text-[#102A43] dark:text-[#F5F7FA] leading-relaxed break-words">
                         {item.formula}
                       </dd>
                     </div>
 
                     <div className="space-y-0.5">
-                      <dt className="text-[11px] font-bold uppercase tracking-wide text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <dt className="text-[11px] font-bold uppercase tracking-wide text-[#627D98] dark:text-[#8EA4BE]">
                         Explicación sencilla
                       </dt>
-                      <dd className="text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed break-words">
+                      <dd className="text-[#334E68] dark:text-[#CBD5E1] leading-relaxed break-words">
                         {explicacion}
                       </dd>
                     </div>
 
                     <div className="space-y-0.5">
-                      <dt className="text-[11px] font-bold uppercase tracking-wide text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <dt className="text-[11px] font-bold uppercase tracking-wide text-[#627D98] dark:text-[#8EA4BE]">
                         Fundamento legal
                       </dt>
-                      <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-semibold leading-relaxed break-words">
+                      <dd className="text-[#102A43] dark:text-[#F5F7FA] font-semibold leading-relaxed break-words">
                         {item.fundamento_legal}
                       </dd>
                     </div>
@@ -315,7 +315,7 @@ export const RrhhResultadoView: React.FC<Props> = ({
 
       {/* Detalle técnico adicional completamente desplegado */}
       {contenidoAdicional && (
-        <section className="border-t border-[#E2DDD0] dark:border-[#2F4736]">
+        <section className="border-t border-[#E2E7EE] dark:border-[#233854]">
           {contenidoAdicional}
         </section>
       )}
@@ -324,19 +324,19 @@ export const RrhhResultadoView: React.FC<Props> = ({
       {resultado.subtotales && resultado.subtotales.length > 0 && (
         <section
           aria-label="Subtotales del cálculo"
-          className="px-5 sm:px-7 py-4 border-t border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5]/75 dark:bg-[#111B14]/70 space-y-2.5"
+          className="px-5 sm:px-7 py-4 border-t border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6]/75 dark:bg-[#0D1726]/70 space-y-2.5"
         >
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[#5C6E5F] dark:text-[#A3B09A]">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-[#627D98] dark:text-[#8EA4BE]">
             Subtotales
           </h4>
           <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2.5 text-xs">
             {resultado.subtotales.map((sub) => (
               <div
                 key={sub.etiqueta}
-                className="flex items-baseline justify-between gap-3 border-b border-[#E2DDD0]/80 dark:border-[#2F4736] pb-1.5"
+                className="flex items-baseline justify-between gap-3 border-b border-[#E2E7EE]/80 dark:border-[#233854] pb-1.5"
               >
-                <dt className="text-[#3E5343] dark:text-[#D7D2C2]">{sub.etiqueta}</dt>
-                <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold font-mono tabular-nums text-right shrink-0">
+                <dt className="text-[#334E68] dark:text-[#CBD5E1]">{sub.etiqueta}</dt>
+                <dd className="text-[#102A43] dark:text-[#F5F7FA] font-bold font-mono tabular-nums text-right shrink-0">
                   {sub.valor}
                 </dd>
               </div>
@@ -348,17 +348,17 @@ export const RrhhResultadoView: React.FC<Props> = ({
       {/* 15. TOTAL FINAL DESTACADO */}
       <section
         aria-label="Total final del cálculo"
-        className="px-5 sm:px-7 py-5 sm:py-6 border-t border-[#173F46] dark:border-[#718653]/40 bg-[#173F46] dark:bg-[#263B2B] text-[#F5F1E5] flex flex-col sm:flex-row sm:items-center justify-between gap-2 print:bg-slate-100 print:text-slate-900 print:border-slate-900"
+        className="px-5 sm:px-7 py-5 sm:py-6 border-t border-[#1456A0]/30 dark:border-[#233854] bg-[#102A43] dark:bg-[#0D1726] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 print:bg-slate-100 print:text-slate-900 print:border-slate-900"
       >
         <div className="space-y-0.5">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#B7C77A] print:text-slate-600">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#F5C928] print:text-slate-600">
             Total final del cálculo
           </p>
-          <p className="text-sm sm:text-base font-black text-[#F5F1E5] print:text-slate-900">
+          <p className="text-sm sm:text-base font-black text-white print:text-slate-900">
             {resultado.total_etiqueta}
           </p>
         </div>
-        <p className="text-2xl sm:text-3xl font-black font-mono tabular-nums text-[#B7C77A] print:text-slate-900 tracking-tight">
+        <p className="text-2xl sm:text-3xl font-black font-mono tabular-nums text-[#F5C928] print:text-slate-900 tracking-tight">
           {formatMonto(resultado.total_general, resultado.moneda)}
         </p>
       </section>
@@ -368,23 +368,23 @@ export const RrhhResultadoView: React.FC<Props> = ({
         (resultado.advertencias && resultado.advertencias.length > 0)) && (
         <section
           aria-label="Observaciones, alertas y condiciones legales"
-          className="px-5 sm:px-7 py-5 border-t border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5]/55 dark:bg-[#111B14]/50 space-y-3 text-xs"
+          className="px-5 sm:px-7 py-5 border-t border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6]/55 dark:bg-[#0D1726]/50 space-y-3 text-xs"
         >
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[#5C6E5F] dark:text-[#A3B09A]">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-[#627D98] dark:text-[#8EA4BE]">
             Observaciones, alertas y condiciones legales
           </h4>
           <ul className="space-y-2.5">
             {resultado.observaciones?.map((obs, idx) => (
               <li
                 key={`obs-${idx}`}
-                className="flex items-start gap-2.5 text-[#3E5343] dark:text-[#D7D2C2]"
+                className="flex items-start gap-2.5 text-[#334E68] dark:text-[#CBD5E1]"
               >
                 <IconInfo
-                  className="w-4 h-4 text-[#173F46] dark:text-[#9FD0D6] amano-icon-mono shrink-0 mt-0.5"
+                  className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF] amano-icon-mono shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <p className="leading-relaxed">
-                  <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Nota legal: </strong>
+                  <strong className="text-[#102A43] dark:text-[#F5F7FA]">Nota legal: </strong>
                   {obs}
                 </p>
               </li>
@@ -392,14 +392,14 @@ export const RrhhResultadoView: React.FC<Props> = ({
             {resultado.advertencias?.map((adv, idx) => (
               <li
                 key={`adv-${idx}`}
-                className="flex items-start gap-2.5 text-[#7C4D16] dark:text-[#F5F1E5]"
+                className="flex items-start gap-2.5 text-[#102A43] dark:text-[#F5F7FA]"
               >
                 <IconAlerta
-                  className="w-4 h-4 text-[#87551B] dark:text-[#E5B875] amano-icon-mono shrink-0 mt-0.5"
+                  className="w-4 h-4 text-[#B91C2E] dark:text-[#F5C928] amano-icon-mono shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <p className="leading-relaxed">
-                  <strong className="text-[#87551B] dark:text-[#E5B875]">Alerta legal: </strong>
+                  <strong className="text-[#B91C2E] dark:text-[#F5C928]">Alerta legal: </strong>
                   {adv}
                 </p>
               </li>
@@ -409,20 +409,20 @@ export const RrhhResultadoView: React.FC<Props> = ({
       )}
 
       {/* 17. FECHA DE ELABORACIÓN */}
-      <div className="px-5 sm:px-7 py-3.5 border-t border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-[#3E5343] dark:text-[#D7D2C2]">
+      <div className="px-5 sm:px-7 py-3.5 border-t border-[#E2E7EE] dark:border-[#233854] bg-white dark:bg-[#14243A] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-[#334E68] dark:text-[#CBD5E1]">
         <span>
-          <strong className="text-[#263B2B] dark:text-[#F5F1E5]">
+          <strong className="text-[#102A43] dark:text-[#F5F7FA]">
             Fecha de elaboración del cálculo:
           </strong>{' '}
           <span className="font-mono tabular-nums">{fechaElaboracion}</span>
         </span>
-        <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+        <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
           Cálculo referencial conforme a la legislación laboral venezolana vigente (LOTTT).
         </span>
       </div>
 
       {/* ACCIONES AL FINAL DEL RESULTADO */}
-      <footer className="px-5 sm:px-7 py-4 border-t border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5]/75 dark:bg-[#111B14]/70 space-y-3 print:hidden">
+      <footer className="px-5 sm:px-7 py-4 border-t border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6]/75 dark:bg-[#0D1726]/70 space-y-3 print:hidden">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           {/* Acciones de navegación y flujo */}
           <div className="flex flex-wrap items-center gap-2">
@@ -444,7 +444,7 @@ export const RrhhResultadoView: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={onNuevoCalculo}
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#9E3B33] text-[#3E5343] dark:text-[#D7D2C2] hover:text-[#8A2F28] dark:hover:text-[#EB8B83] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#D7263D] dark:hover:border-[#E34A59] text-[#334E68] dark:text-[#CBD5E1] hover:text-[#B91C2E] dark:hover:text-[#E34A59] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
               >
                 <IconReiniciar className="w-4 h-4" />
                 <span>Realizar otro cálculo</span>
@@ -480,9 +480,9 @@ export const RrhhResultadoView: React.FC<Props> = ({
             <button
               type="button"
               onClick={onGuardarCalculo}
-              className="min-h-[44px] px-4 py-2 rounded-xl border border-[#718653]/45 bg-[#718653]/14 dark:bg-[#718653]/25 hover:border-[#718653] text-[#263B2B] dark:text-[#F5F1E5] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
+              className="min-h-[44px] px-4 py-2 rounded-xl border border-[#1456A0]/35 dark:border-[#63A4FF]/35 bg-[#1456A0]/8 dark:bg-[#3979C9]/18 hover:border-[#1456A0] dark:hover:border-[#63A4FF] text-[#102A43] dark:text-[#F5F7FA] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
             >
-              <IconFavoritos className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" />
+              <IconFavoritos className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
               <span>Guardar cálculo</span>
             </button>
           </div>

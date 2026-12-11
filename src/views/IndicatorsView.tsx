@@ -88,39 +88,39 @@ export const IndicatorsView: React.FC = () => {
           return (
             <div
               key={ind.id}
-              className={`${AMANO_CARD_CLASS} p-5 hover:border-[#718653] dark:hover:border-[#B7C77A] transition flex flex-col justify-between`}
+              className={`${AMANO_CARD_CLASS} p-5 hover:border-[#1456A0] dark:hover:border-[#63A4FF] transition flex flex-col justify-between`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[#173F46] dark:text-[#9FD0D6]">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-[#1456A0] dark:text-[#63A4FF]">
                     {ind.categoria}
                   </span>
-                  <div className="p-1.5 rounded-lg bg-[#F5F1E5] dark:bg-[#213326] text-[#173F46] dark:text-[#B7C77A]">
+                  <div className="p-1.5 rounded-lg bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#63A4FF]">
                     <Icon className="w-4 h-4" />
                   </div>
                 </div>
 
-                <h3 className="font-bold text-sm text-[#263B2B] dark:text-[#F5F1E5] leading-snug">
+                <h3 className="font-bold text-sm text-[#102A43] dark:text-[#F5F7FA] leading-snug">
                   {ind.nombre}
                 </h3>
 
                 <div className="space-y-0.5">
-                  <p className="text-3xl font-black text-[#173F46] dark:text-[#B7C77A] tracking-tight tabular-nums">
+                  <p className="text-3xl font-black text-[#1456A0] dark:text-[#63A4FF] tracking-tight tabular-nums">
                     {valorFormateado}
                   </p>
-                  <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] font-bold">
+                  <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] font-bold">
                     {ind.unidad}
                   </p>
                 </div>
 
                 {ind.descripcion && (
-                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+                  <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] leading-relaxed pt-2 border-t border-[#E2E7EE] dark:border-[#233854]">
                     {ind.descripcion}
                   </p>
                 )}
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+              <div className="mt-4 pt-3 border-t border-[#E2E7EE] dark:border-[#233854] flex items-center justify-between text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                 <span className="truncate max-w-[200px]" title={ind.fuente}>
                   {ind.fuente}
                 </span>

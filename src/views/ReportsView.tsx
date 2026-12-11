@@ -129,14 +129,14 @@ export const ReportsView: React.FC = () => {
       {/* Tarjeta de Garantía de Formato */}
       <div className={`${AMANO_CARD_CLASS} p-4 flex items-center justify-between gap-4`}>
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-[#718653]/14 dark:bg-[#B7C77A]/18 text-[#173F46] dark:text-[#B7C77A] shrink-0">
+          <div className="p-2.5 rounded-xl bg-[#1456A0]/10 dark:bg-[#63A4FF]/15 text-[#1456A0] dark:text-[#63A4FF] shrink-0">
             <IconEscudo className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <p className="text-xs font-black text-[#102A43] dark:text-[#F5F7FA]">
               Norma Gráfica Institucional
             </p>
-            <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">
+            <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-0.5">
               Todos los informes incorporan fecha en formato DD/MM/AAAA, encabezados técnicos y
               fuentes oficiales acreditadas.
             </p>
@@ -154,30 +154,30 @@ export const ReportsView: React.FC = () => {
           return (
             <div
               key={rep.id}
-              className={`${AMANO_CARD_CLASS} p-5 hover:border-[#718653] dark:hover:border-[#B7C77A] transition flex flex-col justify-between space-y-4`}
+              className={`${AMANO_CARD_CLASS} p-5 hover:border-[#1456A0] dark:hover:border-[#63A4FF] transition flex flex-col justify-between space-y-4`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="p-2.5 rounded-xl bg-[#F5F1E5] dark:bg-[#213326] text-[#173F46] dark:text-[#B7C77A]">
+                  <div className="p-2.5 rounded-xl bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#63A4FF]">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] font-bold">
+                  <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] font-bold">
                     Formato Letter PDF
                   </span>
                 </div>
 
-                <h3 className="font-black text-base text-[#263B2B] dark:text-[#F5F1E5] leading-snug">
+                <h3 className="font-black text-base text-[#102A43] dark:text-[#F5F7FA] leading-snug">
                   {rep.titulo}
                 </h3>
 
-                <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+                <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
                   {rep.descripcion}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between gap-2">
+              <div className="pt-3 border-t border-[#E2E7EE] dark:border-[#233854] flex items-center justify-between gap-2">
                 <span
-                  className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] truncate max-w-[180px]"
+                  className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] truncate max-w-[180px]"
                   title={rep.fuente}
                 >
                   {rep.fuente}
@@ -192,7 +192,7 @@ export const ReportsView: React.FC = () => {
                     aria-label="Compartir resumen del informe"
                   >
                     {isCopied ? (
-                      <IconCheckCirculo className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" />
+                      <IconCheckCirculo className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
                     ) : (
                       <IconCompartir className="w-4 h-4" />
                     )}

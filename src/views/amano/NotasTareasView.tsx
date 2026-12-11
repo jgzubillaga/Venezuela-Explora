@@ -331,8 +331,8 @@ export const NotasTareasView: React.FC = () => {
                 }
                 className={`min-h-[44px] px-3.5 rounded-xl border text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition ${
                   prioridadNueva === 'alta'
-                    ? 'bg-[#9E3B33] text-[#F5F1E5] border-[#9E3B33]'
-                    : 'bg-[#F5F1E5] dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5]'
+                    ? 'bg-[#D7263D] text-white border-[#D7263D]'
+                    : 'bg-[#F1F3F6] dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA]'
                 }`}
                 aria-pressed={prioridadNueva === 'alta'}
               >
@@ -348,9 +348,9 @@ export const NotasTareasView: React.FC = () => {
               </button>
             </form>
 
-            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
-              <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] inline-flex items-center gap-1 mr-0.5">
-                <IconDestello className="w-3 h-3 text-[#718653] dark:text-[#B7C77A]" />
+            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#E2E7EE] dark:border-[#233854]">
+              <span className="text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE] inline-flex items-center gap-1 mr-0.5">
+                <IconDestello className="w-3 h-3 text-[#1456A0] dark:text-[#F5C928]" />
                 <span>Plantillas 1 toque:</span>
               </span>
               {PLANTILLAS_RAPIDAS.map((pl) => (
@@ -358,7 +358,7 @@ export const NotasTareasView: React.FC = () => {
                   key={pl.label}
                   type="button"
                   onClick={() => aplicarPlantilla(pl.items, pl.label)}
-                  className="min-h-[34px] px-2.5 rounded-lg bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] transition"
+                  className="min-h-[34px] px-2.5 rounded-lg bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9] text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] transition"
                 >
                   + {pl.label}
                 </button>
@@ -370,19 +370,19 @@ export const NotasTareasView: React.FC = () => {
           {tareas.length > 0 && (
             <div className="space-y-2.5">
               <div className="relative">
-                <IconBuscar className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <IconBuscar className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={busquedaTareas}
                   onChange={(e) => setBusquedaTareas(e.target.value)}
                   placeholder="Filtrar tareas al instante..."
-                  className="w-full min-h-[42px] pl-10 pr-9 rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] text-sm text-[#263B2B] dark:text-[#F5F1E5] placeholder:text-[#5C6E5F] dark:placeholder:text-[#A3B09A] focus:border-[#173F46] dark:focus:border-[#B7C77A] focus:outline-none"
+                  className="w-full min-h-[42px] pl-10 pr-9 rounded-xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] text-sm text-[#102A43] dark:text-[#F5F7FA] placeholder:text-[#627D98] dark:placeholder:text-[#8EA4BE] focus:border-[#1456A0] dark:focus:border-[#3979C9] focus:outline-none"
                 />
                 {busquedaTareas && (
                   <button
                     type="button"
                     onClick={() => setBusquedaTareas('')}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-[#5C6E5F] dark:text-[#A3B09A] hover:bg-[#F5F1E5] dark:hover:bg-[#213326]"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-[#627D98] dark:text-[#8EA4BE] hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A]"
                     aria-label="Limpiar búsqueda de tareas"
                   >
                     <IconCerrar className="w-3.5 h-3.5" />
@@ -406,8 +406,8 @@ export const NotasTareasView: React.FC = () => {
                       onClick={() => setFiltroTareas(f.id)}
                       className={`min-h-[36px] px-3 rounded-xl text-xs font-bold border transition ${
                         filtroTareas === f.id
-                          ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
-                          : 'bg-white dark:bg-[#1A291E] text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736]'
+                          ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent'
+                          : 'bg-white dark:bg-[#14243A] text-[#334E68] dark:text-[#CBD5E1] border-[#E2E7EE] dark:border-[#233854]'
                       }`}
                     >
                       {f.label}
@@ -418,7 +418,7 @@ export const NotasTareasView: React.FC = () => {
                   <button
                     type="button"
                     onClick={limpiarCompletadas}
-                    className="text-xs font-bold text-[#8A2F28] dark:text-[#EB8B83] hover:underline px-1"
+                    className="text-xs font-bold text-[#D7263D] dark:text-[#E34A59] hover:underline px-1"
                   >
                     Limpiar completadas
                   </button>
@@ -459,7 +459,7 @@ export const NotasTareasView: React.FC = () => {
               />
             )
           ) : (
-            <div className={`${AMANO_CARD_CLASS} divide-y divide-[#E2DDD0] dark:divide-[#2F4736] overflow-hidden`}>
+            <div className={`${AMANO_CARD_CLASS} divide-y divide-[#E2E7EE] dark:divide-[#233854] overflow-hidden`}>
               {tareasFiltradas.map((t) => {
                 const editando = editandoTareaId === t.id;
                 return (
@@ -487,18 +487,18 @@ export const NotasTareasView: React.FC = () => {
                             onKeyDown={(e) => {
                               if (e.key === 'Escape') setEditandoTareaId(null);
                             }}
-                            className="flex-1 min-h-[40px] px-3 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#173F46] dark:border-[#B7C77A] text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5]"
+                            className="flex-1 min-h-[40px] px-3 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#1456A0] dark:border-[#3979C9] text-sm font-bold text-[#102A43] dark:text-[#F5F7FA]"
                           />
                           <button
                             type="submit"
-                            className="min-h-[40px] px-3 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] text-xs font-black"
+                            className="min-h-[40px] px-3 rounded-xl bg-[#1456A0] dark:bg-[#3979C9] text-white text-xs font-black"
                           >
                             Guardar
                           </button>
                           <button
                             type="button"
                             onClick={() => setEditandoTareaId(null)}
-                            className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] flex items-center justify-center"
+                            className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] text-[#334E68] dark:text-[#CBD5E1] flex items-center justify-center"
                             aria-label="Cancelar edición"
                           >
                             <IconCerrar className="w-4 h-4" />
@@ -514,8 +514,8 @@ export const NotasTareasView: React.FC = () => {
                             <span
                               className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition ${
                                 t.hecha
-                                  ? 'bg-[#718653] dark:bg-[#B7C77A] border-[#718653] dark:border-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-check-pop'
-                                  : 'border-[#C7BFA9] dark:border-[#4C6552]'
+                                  ? 'bg-[#1456A0] dark:bg-[#3979C9] border-[#1456A0] dark:border-[#3979C9] text-white amano-check-pop'
+                                  : 'border-[#CBD5E1] dark:border-[#233854]'
                               }`}
                             >
                               {t.hecha && <IconCheck className="w-3.5 h-3.5 amano-icon-on-accent" />}
@@ -524,14 +524,14 @@ export const NotasTareasView: React.FC = () => {
                               <div
                                 className={`text-sm font-bold transition-colors ${
                                   t.hecha
-                                    ? 'line-through text-[#5C6E5F]/65 dark:text-[#A3B09A]/50'
-                                    : 'text-[#263B2B] dark:text-[#F5F1E5]'
+                                    ? 'line-through text-[#627D98]/70 dark:text-[#8EA4BE]/55'
+                                    : 'text-[#102A43] dark:text-[#F5F7FA]'
                                 }`}
                               >
                                 {t.texto}
                               </div>
                               {t.prioridad === 'alta' && !t.hecha && (
-                                <div className="text-[11px] font-bold text-[#8A2F28] dark:text-[#EB8B83]">
+                                <div className="text-[11px] font-bold text-[#D7263D] dark:text-[#E34A59]">
                                   Prioridad alta
                                 </div>
                               )}
@@ -545,7 +545,7 @@ export const NotasTareasView: React.FC = () => {
                                 setEditandoTareaId(t.id);
                                 setTextoEdicionTarea(t.texto);
                               }}
-                              className="min-h-[38px] min-w-[38px] rounded-lg text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5] hover:bg-[#F5F1E5] dark:hover:bg-[#213326] flex items-center justify-center"
+                              className="min-h-[38px] min-w-[38px] rounded-lg text-[#627D98] dark:text-[#8EA4BE] hover:text-[#102A43] dark:hover:text-[#F5F7FA] hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] flex items-center justify-center"
                               aria-label={`Editar tarea ${t.texto}`}
                               title="Editar rápido"
                             >
@@ -571,8 +571,8 @@ export const NotasTareasView: React.FC = () => {
                               }}
                               className={`min-h-[38px] min-w-[38px] rounded-lg flex items-center justify-center ${
                                 t.prioridad === 'alta'
-                                  ? 'text-[#8A2F28] dark:text-[#EB8B83] bg-[#9E3B33]/12'
-                                  : 'text-[#5C6E5F]/60 dark:text-[#A3B09A]/60 hover:text-[#173F46] dark:hover:text-[#B7C77A]'
+                                  ? 'text-[#D7263D] dark:text-[#E34A59] bg-[#D7263D]/12'
+                                  : 'text-[#627D98]/60 dark:text-[#8EA4BE]/60 hover:text-[#1456A0] dark:hover:text-[#63A4FF]'
                               }`}
                               aria-label="Alternar prioridad alta"
                               title={t.prioridad === 'alta' ? 'Quitar prioridad alta' : 'Marcar prioridad alta'}
@@ -582,7 +582,7 @@ export const NotasTareasView: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => eliminarTareaConDeshacer(t.id)}
-                              className="min-h-[38px] min-w-[38px] rounded-lg text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#8A2F28] dark:hover:text-[#EB8B83] flex items-center justify-center"
+                              className="min-h-[38px] min-w-[38px] rounded-lg text-[#627D98] dark:text-[#8EA4BE] hover:text-[#D7263D] dark:hover:text-[#E34A59] flex items-center justify-center"
                               aria-label="Eliminar tarea"
                             >
                               <IconEliminar className="w-3.5 h-3.5" />
@@ -605,7 +605,7 @@ export const NotasTareasView: React.FC = () => {
             onSubmit={agregarNota}
             className={`lg:col-span-5 ${AMANO_CARD_CLASS} p-5 space-y-3 h-fit`}
           >
-            <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">Nueva nota rápida</h3>
+            <h3 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">Nueva nota rápida</h3>
             <input
               ref={inputNotaRef}
               type="text"
@@ -619,7 +619,7 @@ export const NotasTareasView: React.FC = () => {
               value={contenidoNota}
               onChange={(e) => setContenidoNota(e.target.value)}
               placeholder="Escribe datos, teléfonos, ideas o apuntes..."
-              className="w-full p-3.5 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-sm text-[#263B2B] dark:text-[#F5F1E5] placeholder:text-[#5C6E5F] dark:placeholder:text-[#A3B09A] focus:border-[#173F46] dark:focus:border-[#B7C77A] focus:outline-none resize-y"
+              className="w-full p-3.5 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-sm text-[#102A43] dark:text-[#F5F7FA] placeholder:text-[#627D98] dark:placeholder:text-[#8EA4BE] focus:border-[#1456A0] dark:focus:border-[#3979C9] focus:outline-none resize-y"
             />
             <button
               type="submit"
@@ -634,19 +634,19 @@ export const NotasTareasView: React.FC = () => {
             {/* Buscador en tiempo real de notas */}
             {notas.length > 0 && (
               <div className="relative">
-                <IconBuscar className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <IconBuscar className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={busquedaNotas}
                   onChange={(e) => setBusquedaNotas(e.target.value)}
                   placeholder="Buscar en tus notas al instante..."
-                  className="w-full min-h-[42px] pl-10 pr-9 rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] text-sm text-[#263B2B] dark:text-[#F5F1E5] placeholder:text-[#5C6E5F] dark:placeholder:text-[#A3B09A] focus:border-[#173F46] dark:focus:border-[#B7C77A] focus:outline-none"
+                  className="w-full min-h-[42px] pl-10 pr-9 rounded-xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] text-sm text-[#102A43] dark:text-[#F5F7FA] placeholder:text-[#627D98] dark:placeholder:text-[#8EA4BE] focus:border-[#1456A0] dark:focus:border-[#3979C9] focus:outline-none"
                 />
                 {busquedaNotas && (
                   <button
                     type="button"
                     onClick={() => setBusquedaNotas('')}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-[#5C6E5F] dark:text-[#A3B09A]"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-[#627D98] dark:text-[#8EA4BE]"
                     aria-label="Limpiar búsqueda de notas"
                   >
                     <IconCerrar className="w-3.5 h-3.5" />
@@ -700,25 +700,25 @@ export const NotasTareasView: React.FC = () => {
                             autoFocus
                             value={tituloEdicionNota}
                             onChange={(e) => setTituloEdicionNota(e.target.value)}
-                            className="w-full min-h-[38px] px-3 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#173F46] dark:border-[#B7C77A] text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5]"
+                            className="w-full min-h-[38px] px-3 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#1456A0] dark:border-[#3979C9] text-sm font-bold text-[#102A43] dark:text-[#F5F7FA]"
                           />
                           <textarea
                             rows={4}
                             value={contenidoEdicionNota}
                             onChange={(e) => setContenidoEdicionNota(e.target.value)}
-                            className="w-full p-2.5 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-xs text-[#263B2B] dark:text-[#F5F1E5]"
+                            className="w-full p-2.5 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-xs text-[#102A43] dark:text-[#F5F7FA]"
                           />
                           <div className="flex items-center justify-end gap-1.5">
                             <button
                               type="button"
                               onClick={() => setEditandoNotaId(null)}
-                              className="min-h-[36px] px-3 rounded-lg bg-[#F5F1E5] dark:bg-[#111B14] text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]"
+                              className="min-h-[36px] px-3 rounded-lg bg-[#F1F3F6] dark:bg-[#0D1726] text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]"
                             >
                               Cancelar
                             </button>
                             <button
                               type="submit"
-                              className="min-h-[36px] px-3 rounded-lg bg-[#173F46] dark:bg-[#B7C77A] text-xs font-black text-[#F5F1E5] dark:text-[#111B14]"
+                              className="min-h-[36px] px-3 rounded-lg bg-[#1456A0] dark:bg-[#3979C9] text-xs font-black text-white"
                             >
                               Guardar
                             </button>
@@ -727,14 +727,14 @@ export const NotasTareasView: React.FC = () => {
                       ) : (
                         <>
                           <div className="space-y-1.5">
-                            <h4 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                            <h4 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                               {n.titulo}
                             </h4>
-                            <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] whitespace-pre-wrap leading-relaxed">
+                            <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] whitespace-pre-wrap leading-relaxed">
                               {n.contenido}
                             </p>
                           </div>
-                          <div className="pt-2.5 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                          <div className="pt-2.5 border-t border-[#E2E7EE] dark:border-[#233854] flex items-center justify-between text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                             <span>{new Date(n.actualizadaEn).toLocaleDateString('es-VE')}</span>
                             <div className="flex items-center gap-0.5">
                               <button
@@ -744,7 +744,7 @@ export const NotasTareasView: React.FC = () => {
                                   setTituloEdicionNota(n.titulo);
                                   setContenidoEdicionNota(n.contenido);
                                 }}
-                                className="min-h-[34px] min-w-[34px] rounded-lg hover:bg-[#F5F1E5] dark:hover:bg-[#213326] flex items-center justify-center"
+                                className="min-h-[34px] min-w-[34px] rounded-lg hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] flex items-center justify-center"
                                 aria-label="Editar nota"
                                 title="Editar nota"
                               >
@@ -760,7 +760,7 @@ export const NotasTareasView: React.FC = () => {
                                     // ignorar
                                   }
                                 }}
-                                className="min-h-[34px] min-w-[34px] rounded-lg hover:bg-[#F5F1E5] dark:hover:bg-[#213326] flex items-center justify-center"
+                                className="min-h-[34px] min-w-[34px] rounded-lg hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] flex items-center justify-center"
                                 aria-label="Copiar nota"
                                 title="Copiar nota"
                               >
@@ -769,7 +769,7 @@ export const NotasTareasView: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => eliminarNotaConDeshacer(n.id)}
-                                className="min-h-[34px] min-w-[34px] rounded-lg hover:text-[#8A2F28] dark:hover:text-[#EB8B83] flex items-center justify-center"
+                                className="min-h-[34px] min-w-[34px] rounded-lg hover:text-[#D7263D] dark:hover:text-[#E34A59] flex items-center justify-center"
                                 aria-label="Eliminar nota"
                                 title="Eliminar nota"
                               >

@@ -53,34 +53,34 @@ type TabPulso = 'servicios' | 'estados' | 'incidentes' | 'metodologia';
 function colorEstado(status: PulsoOperationalStatus): string {
   switch (status) {
     case 'normal':
-      return 'text-[#556B3A] dark:text-[#B7C77A]';
+      return 'text-[#1456A0] dark:text-[#63A4FF]';
     case 'slightly_elevated':
     case 'reports_elevated':
-      return 'text-[#87551B] dark:text-[#E5B875]';
+      return 'text-[#102A43] dark:text-[#F5C928]';
     case 'possible_outage':
     case 'outage_detected':
     case 'outage_high_confidence':
-      return 'text-[#9E3B33] dark:text-[#EB8B83]';
+      return 'text-[#B91C2E] dark:text-[#E34A59]';
     case 'insufficient_data':
     default:
-      return 'text-[#5C6E5F] dark:text-[#A3B09A]';
+      return 'text-[#627D98] dark:text-[#8EA4BE]';
   }
 }
 
 function indicadorDotColor(status: PulsoOperationalStatus): string {
   switch (status) {
     case 'normal':
-      return 'bg-[#556B3A] dark:bg-[#B7C77A]';
+      return 'bg-[#1456A0] dark:bg-[#63A4FF]';
     case 'slightly_elevated':
     case 'reports_elevated':
-      return 'bg-[#9A6324] dark:bg-[#E5B875]';
+      return 'bg-[#F5C928]';
     case 'possible_outage':
     case 'outage_detected':
     case 'outage_high_confidence':
-      return 'bg-[#9E3B33] dark:bg-[#EB8B83]';
+      return 'bg-[#D7263D] dark:bg-[#E34A59]';
     case 'insufficient_data':
     default:
-      return 'bg-[#5C6E5F] dark:bg-[#A3B09A]';
+      return 'bg-[#627D98] dark:bg-[#8EA4BE]';
   }
 }
 
@@ -368,13 +368,13 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
                 <section className={`${AMANO_CARD_CLASS} p-5 space-y-3`}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <div className="text-xs font-bold text-[#173F46] dark:text-[#9FD0D6]">
+                      <div className="text-xs font-bold text-[#1456A0] dark:text-[#63A4FF]">
                         {detalle.servicio.provider}
                       </div>
-                      <h2 className="text-2xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                      <h2 className="text-2xl font-black text-[#102A43] dark:text-[#F5F7FA]">
                         {detalle.servicio.name}
                       </h2>
-                      <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">
+                      <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-0.5">
                         {detalle.servicio.description}
                       </p>
                     </div>
@@ -390,29 +390,29 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
                     )}
                   </div>
 
-                  <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs tabular-nums">
+                  <div className="pt-3 border-t border-[#E2E7EE] dark:border-[#233854] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs tabular-nums">
                     <div>
-                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Estado derivado</div>
+                      <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">Estado derivado</div>
                       <div className={`font-bold mt-0.5 inline-flex items-center gap-1.5 ${colorEstado(detalle.servicio.status)}`}>
                         <span className={`w-2 h-2 rounded-full shrink-0 ${indicadorDotColor(detalle.servicio.status)}`} />
                         <span>{detalle.servicio.statusLabel}</span>
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Reportes (60 min)</div>
-                      <div className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
+                      <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">Reportes (60 min)</div>
+                      <div className="text-base font-black text-[#102A43] dark:text-[#F5F7FA] mt-0.5">
                         {detalle.servicio.reportsLast60m}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Reportes (24 h)</div>
-                      <div className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
+                      <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">Reportes (24 h)</div>
+                      <div className="text-base font-black text-[#102A43] dark:text-[#F5F7FA] mt-0.5">
                         {detalle.servicio.reportsLast24h}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Última sonda HTTPS</div>
-                      <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
+                      <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">Última sonda HTTPS</div>
+                      <div className="font-bold text-[#102A43] dark:text-[#F5F7FA] mt-0.5">
                         {detalle.servicio.latestProbe
                           ? detalle.servicio.latestProbe.success
                             ? `${detalle.servicio.latestProbe.latencyMs} ms (HTTP ${detalle.servicio.latestProbe.statusCode})`
@@ -427,19 +427,19 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <section className={`${AMANO_CARD_CLASS} p-5 space-y-2.5`}>
-                    <h3 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                    <h3 className="text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
                       Problemas reportados (24h)
                     </h3>
                     {detalle.desgloseProblemas.length === 0 ? (
-                      <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                         Sin reportes ciudadanos registrados en las últimas 24 horas.
                       </p>
                     ) : (
-                      <ul className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] text-xs tabular-nums">
+                      <ul className="divide-y divide-[#E2E7EE] dark:divide-[#233854] text-xs tabular-nums">
                         {detalle.desgloseProblemas.map((item) => (
                           <li key={item.slug} className="py-2 flex items-center justify-between gap-2">
-                            <span className="text-[#3E5343] dark:text-[#D7D2C2] font-bold">{item.name}</span>
-                            <strong className="text-[#173F46] dark:text-[#B7C77A]">{item.count}</strong>
+                            <span className="text-[#334E68] dark:text-[#CBD5E1] font-bold">{item.name}</span>
+                            <strong className="text-[#1456A0] dark:text-[#63A4FF]">{item.count}</strong>
                           </li>
                         ))}
                       </ul>
@@ -447,29 +447,29 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
                   </section>
 
                   <section className={`${AMANO_CARD_CLASS} p-5 space-y-2.5`}>
-                    <h3 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                    <h3 className="text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
                       Estados con reportes (24h)
                     </h3>
                     {detalle.desgloseEstados.length === 0 ? (
-                      <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                         Sin concentración geográfica reportada.
                       </p>
                     ) : (
-                      <ul className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] text-xs tabular-nums">
+                      <ul className="divide-y divide-[#E2E7EE] dark:divide-[#233854] text-xs tabular-nums">
                         {detalle.desgloseEstados.map((st) => (
                           <li key={st.code} className="py-2 flex items-center justify-between gap-2">
                             {st.estadoId ? (
                               <button
                                 type="button"
                                 onClick={() => onAbrirTerritorio(st.estadoId!)}
-                                className="text-[#263B2B] dark:text-[#F5F1E5] font-bold hover:text-[#173F46] dark:hover:text-[#B7C77A] hover:underline"
+                                className="text-[#102A43] dark:text-[#F5F7FA] font-bold hover:text-[#1456A0] dark:hover:text-[#63A4FF] hover:underline"
                               >
                                 {st.name}
                               </button>
                             ) : (
-                              <span className="text-[#263B2B] dark:text-[#F5F1E5] font-bold">{st.name}</span>
+                              <span className="text-[#102A43] dark:text-[#F5F7FA] font-bold">{st.name}</span>
                             )}
-                            <strong className="text-[#173F46] dark:text-[#B7C77A]">{st.count}</strong>
+                            <strong className="text-[#1456A0] dark:text-[#63A4FF]">{st.count}</strong>
                           </li>
                         ))}
                       </ul>
@@ -479,26 +479,26 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
 
                 {detalle.historialTecnico.length > 0 && (
                   <section className={`${AMANO_CARD_CLASS} p-5 space-y-2.5`}>
-                    <h3 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                    <h3 className="text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
                       Historial de Verificaciones Técnicas HTTPS
                     </h3>
-                    <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                    <p className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                       Verifica únicamente la respuesta HTTPS del portal oficial del servicio; no mide conectividad física por zona.
                     </p>
-                    <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] text-xs tabular-nums">
+                    <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854] text-xs tabular-nums">
                       {detalle.historialTecnico.map((p, idx) => (
                         <div key={`${p.checkedAt}-${idx}`} className="py-2 flex items-center justify-between gap-3">
-                          <span className="text-[#5C6E5F] dark:text-[#A3B09A]">{formatearHoraCorta(p.checkedAt)}</span>
+                          <span className="text-[#627D98] dark:text-[#8EA4BE]">{formatearHoraCorta(p.checkedAt)}</span>
                           <span
                             className={
                               p.success
-                                ? 'text-[#556B3A] dark:text-[#B7C77A] font-bold'
-                                : 'text-[#9E3B33] dark:text-[#EB8B83] font-bold'
+                                ? 'text-[#1456A0] dark:text-[#63A4FF] font-bold'
+                                : 'text-[#B91C2E] dark:text-[#E34A59] font-bold'
                             }
                           >
                             {p.success ? `Alcanzable (HTTP ${p.statusCode})` : textoErrorSonda(p.errorCode)}
                           </span>
-                          <span className="text-[#263B2B] dark:text-[#F5F1E5] font-bold">
+                          <span className="text-[#102A43] dark:text-[#F5F7FA] font-bold">
                             {p.latencyMs !== null ? `${p.latencyMs} ms` : '—'}
                           </span>
                         </div>
@@ -509,21 +509,21 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
 
                 {detalle.reportesRecientes.length > 0 && (
                   <section className={`${AMANO_CARD_CLASS} p-5 space-y-2.5`}>
-                    <h3 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                    <h3 className="text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
                       Reportes Ciudadanos Recientes
                     </h3>
-                    <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] text-xs">
+                    <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854] text-xs">
                       {detalle.reportesRecientes.map((r) => (
                         <div key={r.id} className="py-2.5 space-y-0.5">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                            <span className="font-bold text-[#102A43] dark:text-[#F5F7FA]">
                               {r.issueName} · {r.stateName}
                             </span>
-                            <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                            <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                               {formatearHoraCorta(r.createdAt)}
                             </span>
                           </div>
-                          {r.comment && <p className="text-[#3E5343] dark:text-[#D7D2C2]">{r.comment}</p>}
+                          {r.comment && <p className="text-[#334E68] dark:text-[#CBD5E1]">{r.comment}</p>}
                         </div>
                       ))}
                     </div>
@@ -533,18 +533,18 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
 
               <section className={`${AMANO_CARD_CLASS} p-5 space-y-3`}>
                 <div className="flex items-center gap-2">
-                  <IconAlerta className="w-4 h-4 text-[#87551B] dark:text-[#E5B875]" />
-                  <h3 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                  <IconAlerta className="w-4 h-4 text-[#D7263D] dark:text-[#E34A59]" />
+                  <h3 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                     Reportar falla en {detalle.servicio.name}
                   </h3>
                 </div>
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                   Reporte 100% anónimo sin registro ni almacenamiento de IP o datos personales.
                 </p>
 
                 <form onSubmit={handleEnviarReporte} className="space-y-3">
                   <label className="block space-y-1 text-xs">
-                    <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Tipo de problema</span>
+                    <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">Tipo de problema</span>
                     <select
                       value={repIssueSlug}
                       onChange={(e) => setRepIssueSlug(e.target.value)}
@@ -559,7 +559,7 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
                   </label>
 
                   <label className="block space-y-1 text-xs">
-                    <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Estado de Venezuela</span>
+                    <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">Estado de Venezuela</span>
                     <select
                       value={repStateCode}
                       onChange={(e) => setRepStateCode(e.target.value)}
@@ -574,7 +574,7 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
                   </label>
 
                   <label className="block space-y-1 text-xs">
-                    <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                    <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                       Nota breve (opcional, máx. 140 car.)
                     </span>
                     <textarea
@@ -620,12 +620,12 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
           <section className={`${AMANO_CARD_CLASS} p-5 space-y-3`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <IconPulso className="w-4 h-4 text-[#173F46] dark:text-[#9FD0D6]" />
-                <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <IconPulso className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
+                <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                   Reportar una falla ahora
                 </h2>
               </div>
-              <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+              <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                 Anónimo · Actualiza el pulso nacional al instante
               </span>
             </div>
@@ -635,7 +635,7 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-end"
             >
               <label className="space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Servicio</span>
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">Servicio</span>
                 <select
                   value={repServicioSlug}
                   onChange={(e) => setRepServicioSlug(e.target.value)}
@@ -650,7 +650,7 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
               </label>
 
               <label className="space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Tipo de falla</span>
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">Tipo de falla</span>
                 <select
                   value={repIssueSlug}
                   onChange={(e) => setRepIssueSlug(e.target.value)}
@@ -665,7 +665,7 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
               </label>
 
               <label className="space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Estado</span>
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">Estado</span>
                 <select
                   value={repStateCode}
                   onChange={(e) => setRepStateCode(e.target.value)}
@@ -704,7 +704,7 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
 
           <section className={`${AMANO_CARD_CLASS} p-4 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center`}>
             <div className="relative flex-1">
-              <IconBuscar className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <IconBuscar className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={busqueda}
@@ -717,7 +717,7 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
                   type="button"
                   onClick={() => setBusqueda('')}
                   aria-label="Limpiar búsqueda"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5]"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#627D98] dark:text-[#8EA4BE] hover:text-[#102A43] dark:hover:text-[#F5F7FA]"
                 >
                   <IconCerrar className="w-4 h-4" />
                 </button>
@@ -754,33 +754,33 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
             {serviciosFiltrados.map((svc) => (
               <article
                 key={svc.slug}
-                className={`${AMANO_CARD_CLASS} p-4 flex flex-col justify-between space-y-3 hover:border-[#718653] dark:hover:border-[#B7C77A] transition`}
+                className={`${AMANO_CARD_CLASS} p-4 flex flex-col justify-between space-y-3 hover:border-[#1456A0] dark:hover:border-[#63A4FF] transition`}
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="font-bold text-[#173F46] dark:text-[#9FD0D6] truncate">{svc.provider}</span>
-                    <span className="text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums shrink-0">
+                    <span className="font-bold text-[#1456A0] dark:text-[#63A4FF] truncate">{svc.provider}</span>
+                    <span className="text-[#627D98] dark:text-[#8EA4BE] tabular-nums shrink-0">
                       {svc.reportsLast24h} rep. (24h)
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5] leading-snug">
+                  <h3 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA] leading-snug">
                     {svc.name}
                   </h3>
 
-                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] line-clamp-2">{svc.description}</p>
+                  <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] line-clamp-2">{svc.description}</p>
 
                   <div className={`pt-1 text-xs font-bold flex items-center gap-1.5 ${colorEstado(svc.status)}`}>
                     <span className={`w-2 h-2 rounded-full shrink-0 ${indicadorDotColor(svc.status)}`} />
                     <span>{svc.statusLabel}</span>
                   </div>
 
-                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                  <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                     {svc.latestProbe ? (
                       svc.latestProbe.success ? (
                         <span>
                           Portal HTTPS:{' '}
-                          <strong className="text-[#556B3A] dark:text-[#B7C77A]">
+                          <strong className="text-[#1456A0] dark:text-[#63A4FF]">
                             {svc.latestProbe.latencyMs} ms
                           </strong>{' '}
                           (HTTP {svc.latestProbe.statusCode})
@@ -788,7 +788,7 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
                       ) : (
                         <span>
                           Portal HTTPS:{' '}
-                          <strong className="text-[#9E3B33] dark:text-[#EB8B83]">
+                          <strong className="text-[#B91C2E] dark:text-[#E34A59]">
                             {textoErrorSonda(svc.latestProbe.errorCode)}
                           </strong>
                         </span>
@@ -801,18 +801,18 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between gap-2 text-xs">
+                <div className="pt-3 border-t border-[#E2E7EE] dark:border-[#233854] flex items-center justify-between gap-2 text-xs">
                   <button
                     type="button"
                     onClick={() => setServicioActivoSlug(svc.slug)}
-                    className="font-bold text-[#173F46] dark:text-[#B7C77A] hover:underline"
+                    className="font-bold text-[#1456A0] dark:text-[#63A4FF] hover:underline"
                   >
                     Ver detalle
                   </button>
                   <button
                     type="button"
                     onClick={() => abrirReporteRapido(svc)}
-                    className="font-bold text-[#87551B] dark:text-[#E5B875] hover:underline"
+                    className="font-bold text-[#B91C2E] dark:text-[#E34A59] hover:underline"
                   >
                     Reportar falla
                   </button>
@@ -827,10 +827,10 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
       {resumen && !servicioActivoSlug && tab === 'incidentes' && (
         <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
           <div>
-            <h2 className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h2 className="text-xl font-black text-[#102A43] dark:text-[#F5F7FA]">
               Alertas e Incidentes Activos ({resumen.incidentesActivos.length})
             </h2>
-            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+            <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
               Servicios que presentan fallas técnicas en su portal HTTPS o concentración de reportes ciudadanos en la última hora.
             </p>
           </div>
@@ -846,16 +846,16 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
               onAccion={() => setTab('servicios')}
             />
           ) : (
-            <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+            <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854]">
               {resumen.incidentesActivos.map((svc) => (
                 <div key={svc.slug} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
                       <span className={`w-2.5 h-2.5 rounded-full ${indicadorDotColor(svc.status)}`} />
-                      <h3 className="font-bold text-[#263B2B] dark:text-[#F5F1E5] text-sm">{svc.name}</h3>
+                      <h3 className="font-bold text-[#102A43] dark:text-[#F5F7FA] text-sm">{svc.name}</h3>
                       <span className={`text-xs font-bold ${colorEstado(svc.status)}`}>{svc.statusLabel}</span>
                     </div>
-                    <div className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                    <div className="text-xs text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                       {svc.reportsLast60m} reportes en la última hora · {svc.reportsLast24h} en 24h
                       {svc.topIssue ? ` · Principal: ${svc.topIssue.name}` : ''}
                     </div>
@@ -878,10 +878,10 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
       {resumen && !servicioActivoSlug && tab === 'estados' && (
         <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
           <div>
-            <h2 className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h2 className="text-xl font-black text-[#102A43] dark:text-[#F5F7FA]">
               Actividad de Reportes por Entidad Federal
             </h2>
-            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+            <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
               Distribución territorial de reportes ciudadanos de servicios en las últimas 24 horas, conectada con el Explorador Territorial de A mano.
             </p>
           </div>
@@ -893,15 +893,15 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
                 className={`${AMANO_SUBCARD_CLASS} p-3.5 flex items-center justify-between gap-3`}
               >
                 <div>
-                  <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] text-sm">{est.name}</div>
-                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <div className="font-bold text-[#102A43] dark:text-[#F5F7FA] text-sm">{est.name}</div>
+                  <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                     {est.code} · {est.reports60m} última hora · <strong>{est.reports24h}</strong> en 24h
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => onAbrirTerritorio(est.estadoId)}
-                  className="text-xs font-bold text-[#173F46] dark:text-[#9FD0D6] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+                  className="text-xs font-bold text-[#1456A0] dark:text-[#63A4FF] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0"
                 >
                   <IconMapa className="w-3.5 h-3.5" />
                   <span>Mapa</span>
@@ -914,14 +914,14 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
 
       {/* TAB 4: METODOLOGÍA Y PRIVACIDAD */}
       {resumen && !servicioActivoSlug && tab === 'metodologia' && (
-        <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-4 text-sm text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed`}>
-          <div className="flex items-center gap-2 text-[#263B2B] dark:text-[#F5F1E5]">
-            <IconPulso className="w-5 h-5 text-[#173F46] dark:text-[#B7C77A]" />
+        <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-4 text-sm text-[#334E68] dark:text-[#CBD5E1] leading-relaxed`}>
+          <div className="flex items-center gap-2 text-[#102A43] dark:text-[#F5F7FA]">
+            <IconPulso className="w-5 h-5 text-[#1456A0] dark:text-[#63A4FF]" />
             <h2 className="text-xl font-black">Metodología de Medición y Privacidad (Pulso VE)</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1.5`}>
-              <div className="font-black text-[#173F46] dark:text-[#B7C77A]">
+              <div className="font-black text-[#1456A0] dark:text-[#63A4FF]">
                 1. Sin datos suficientes ≠ Funcionamiento normal
               </div>
               <p>
@@ -929,7 +929,7 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
               </p>
             </div>
             <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1.5`}>
-              <div className="font-black text-[#173F46] dark:text-[#B7C77A]">
+              <div className="font-black text-[#1456A0] dark:text-[#63A4FF]">
                 2. Alcance de las sondas técnicas HTTPS
               </div>
               <p>
@@ -937,13 +937,13 @@ export const PulsoVeView: React.FC<PulsoVeViewProps> = ({ onAbrirTerritorio }) =
               </p>
             </div>
             <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1.5`}>
-              <div className="font-black text-[#173F46] dark:text-[#B7C77A]">3. Privacidad por diseño</div>
+              <div className="font-black text-[#1456A0] dark:text-[#63A4FF]">3. Privacidad por diseño</div>
               <p>
                 Los reportes ciudadanos solo registran servicio, tipo de problema, código de estado (ISO 3166-2) y una nota opcional breve. No requieren cuenta y no guardan cédulas, correos ni direcciones IP en los registros de fallas.
               </p>
             </div>
             <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-1.5`}>
-              <div className="font-black text-[#173F46] dark:text-[#B7C77A]">
+              <div className="font-black text-[#1456A0] dark:text-[#63A4FF]">
                 4. Integración territorial nativa
               </div>
               <p>

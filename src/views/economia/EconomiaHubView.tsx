@@ -112,7 +112,7 @@ export const EconomiaHubView: React.FC = () => {
       descripcion: 'Cotizaciones oficiales de divisas en vivo (USD, EUR, CNY, TRY, RUB) y serie histórica',
       etiqueta: 'Consultar',
       icono: IconTasasBcv,
-      badgeClass: 'bg-[#718653]/18 text-[#556B3A] dark:text-[#B7C77A]',
+      badgeClass: 'bg-[#1456A0]/12 dark:bg-[#3979C9]/22 text-[#1456A0] dark:text-[#63A4FF]',
     },
     {
       id: 'p2p',
@@ -120,7 +120,7 @@ export const EconomiaHubView: React.FC = () => {
       descripcion: 'Libro Binance P2P en vivo, brecha BCV, simulador IGTF 3%, cotizador de remesas y registro FIFO',
       etiqueta: 'Abrir',
       icono: IconDivisas,
-      badgeClass: 'bg-[#173F46]/12 dark:bg-[#173F46]/45 text-[#173F46] dark:text-[#9FD0D6]',
+      badgeClass: 'bg-[#F5C928]/20 dark:bg-[#F5C928]/16 text-[#102A43] dark:text-[#F5C928]',
     },
     {
       id: 'islr',
@@ -128,7 +128,7 @@ export const EconomiaHubView: React.FC = () => {
       descripcion: 'Desgravamen Único vs. Detallado (Art. 59/60), rebajas familiares (Art. 61), retenciones AR-C y 8 pasos SENIAT',
       etiqueta: 'Calcular',
       icono: IconIslr,
-      badgeClass: 'bg-[#244E66]/14 text-[#1C4257] dark:text-[#8DC0DE]',
+      badgeClass: 'bg-[#102A43]/10 dark:bg-[#1B2F4A] text-[#102A43] dark:text-[#CBD5E1]',
     },
     {
       id: 'vuelto',
@@ -136,7 +136,7 @@ export const EconomiaHubView: React.FC = () => {
       descripcion: 'Pagos combinados, IGTF 3% solo sobre divisas, IVA 16%, desglose en efectivo + Pago Móvil e historial local',
       etiqueta: 'Calcular',
       icono: IconVuelto,
-      badgeClass: 'bg-[#1F635C]/14 text-[#19534D] dark:text-[#86D1C8]',
+      badgeClass: 'bg-[#1456A0]/12 dark:bg-[#3979C9]/22 text-[#1456A0] dark:text-[#63A4FF]',
     },
   ];
 
@@ -147,7 +147,7 @@ export const EconomiaHubView: React.FC = () => {
         descripcion="Herramientas de orientación del IVA, escáner y comparador de precios, y tipos de cambio oficiales del BCV."
         herramientaId={herramientaIdActiva}
         accion={
-          <div className="flex items-center gap-1.5 text-xs text-[#3E5343] dark:text-[#D7D2C2]">
+          <div className="flex items-center gap-1.5 text-xs text-[#334E68] dark:text-[#CBD5E1]">
             <IconEscudo className="w-4 h-4 shrink-0" />
             <span>Normativa tributaria y financiera vigente</span>
           </div>
@@ -157,10 +157,10 @@ export const EconomiaHubView: React.FC = () => {
       {/* 1. NAVEGACIÓN PRINCIPAL DE HERRAMIENTAS */}
       <section className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#5C6E5F] dark:text-[#A3B09A]">
+          <span className="text-[11px] font-black uppercase tracking-wider text-[#627D98] dark:text-[#8EA4BE]">
             Herramientas económicas
           </span>
-          <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+          <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
             Selecciona una herramienta para comenzar
           </span>
         </div>
@@ -173,15 +173,15 @@ export const EconomiaHubView: React.FC = () => {
             onClick={() => handleSeleccionarServicio('iva')}
             className={`min-h-[64px] p-4 rounded-xl border text-left transition flex items-start gap-3.5 group relative ${
               servicioActivo === 'iva'
-                ? 'bg-[#263B2B] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent shadow-xs amano-icon-on-accent'
-                : 'bg-[#F5F1E5] dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent shadow-xs amano-icon-on-accent'
+                : 'bg-[#F1F3F6] dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
             }`}
           >
             <div
               className={`p-2.5 rounded-xl shrink-0 transition-colors ${
                 servicioActivo === 'iva'
-                  ? 'bg-white/15 dark:bg-[#111B14]/15 amano-icon-on-accent'
-                  : 'bg-[#173F46]/12 dark:bg-[#173F46]/45 text-[#173F46] dark:text-[#9FD0D6]'
+                  ? 'bg-white/15 amano-icon-on-accent'
+                  : 'bg-[#1456A0]/12 dark:bg-[#3979C9]/22 text-[#1456A0] dark:text-[#63A4FF]'
               }`}
             >
               <IconIva className="w-5 h-5" />
@@ -194,8 +194,8 @@ export const EconomiaHubView: React.FC = () => {
               <p
                 className={`text-xs leading-snug line-clamp-2 ${
                   servicioActivo === 'iva'
-                    ? 'text-[#D7D2C2] dark:text-[#263B2B]'
-                    : 'text-[#5C6E5F] dark:text-[#A3B09A]'
+                    ? 'text-white/85'
+                    : 'text-[#627D98] dark:text-[#8EA4BE]'
                 }`}
               >
                 Cálculo bidireccional y clasificación oficial de alícuotas (16%, 8%, 31%, 0%). G.O. Ext. 6.507.
@@ -207,8 +207,8 @@ export const EconomiaHubView: React.FC = () => {
           <div
             className={`min-h-[64px] p-4 rounded-xl border text-left transition flex flex-col justify-between gap-3 group relative ${
               servicioActivo === 'comparador'
-                ? 'bg-[#263B2B] dark:bg-[#1A291E] text-[#F5F1E5] border-[#718653] dark:border-[#B7C77A] shadow-xs'
-                : 'bg-[#F5F1E5] dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                ? 'bg-[#102A43] dark:bg-[#1B2F4A] text-white border-[#1456A0] dark:border-[#3979C9] shadow-xs'
+                : 'bg-[#F1F3F6] dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
             }`}
           >
             <div
@@ -227,7 +227,7 @@ export const EconomiaHubView: React.FC = () => {
                 className={`p-2.5 rounded-xl shrink-0 transition-colors ${
                   servicioActivo === 'comparador'
                     ? 'bg-white/15 amano-icon-on-accent'
-                    : 'bg-[#718653]/18 text-[#556B3A] dark:text-[#B7C77A]'
+                    : 'bg-[#F5C928]/22 dark:bg-[#F5C928]/16 text-[#102A43] dark:text-[#F5C928]'
                 }`}
               >
                 <IconComidaEscaner className="w-5 h-5" />
@@ -240,8 +240,8 @@ export const EconomiaHubView: React.FC = () => {
                 <p
                   className={`text-xs leading-snug line-clamp-2 ${
                     servicioActivo === 'comparador'
-                      ? 'text-[#D7D2C2]'
-                      : 'text-[#5C6E5F] dark:text-[#A3B09A]'
+                      ? 'text-[#CBD5E1]'
+                      : 'text-[#627D98] dark:text-[#8EA4BE]'
                   }`}
                 >
                   Escáner de códigos de barra (cámara y manual), comparación comunitaria y catálogo de productos.
@@ -250,7 +250,7 @@ export const EconomiaHubView: React.FC = () => {
             </div>
 
             {/* Tres accesos directos */}
-            <div className="pt-2.5 border-t border-[#E2DDD0]/30 dark:border-[#2F4736] grid grid-cols-1 sm:grid-cols-3 gap-1.5 w-full">
+            <div className="pt-2.5 border-t border-[#E2E7EE]/30 dark:border-[#233854] grid grid-cols-1 sm:grid-cols-3 gap-1.5 w-full">
               <button
                 type="button"
                 onClick={(e) => {
@@ -259,10 +259,10 @@ export const EconomiaHubView: React.FC = () => {
                 }}
                 className={`min-h-[42px] px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   servicioActivo === 'comparador' && seccionComparador === 'escaner'
-                    ? 'bg-[#B7C77A] text-[#111B14] shadow-xs amano-icon-mono'
+                    ? 'bg-[#F5C928] text-[#102A43] shadow-xs amano-icon-mono'
                     : servicioActivo === 'comparador'
-                    ? 'bg-white/10 text-[#F5F1E5] hover:bg-white/20 border border-[#F5F1E5]/20 amano-icon-on-accent'
-                    : 'bg-white dark:bg-[#1A291E] text-[#173F46] dark:text-[#B7C77A] hover:border-[#718653] border border-[#E2DDD0] dark:border-[#2F4736]'
+                    ? 'bg-white/10 text-white hover:bg-white/20 border border-white/20 amano-icon-on-accent'
+                    : 'bg-white dark:bg-[#14243A] text-[#1456A0] dark:text-[#63A4FF] hover:border-[#1456A0] border border-[#E2E7EE] dark:border-[#233854]'
                 }`}
                 title="Escanear código de barras con cámara o entrada manual"
               >
@@ -278,10 +278,10 @@ export const EconomiaHubView: React.FC = () => {
                 }}
                 className={`min-h-[42px] px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   servicioActivo === 'comparador' && seccionComparador === 'comparar'
-                    ? 'bg-[#B7C77A] text-[#111B14] shadow-xs amano-icon-mono'
+                    ? 'bg-[#F5C928] text-[#102A43] shadow-xs amano-icon-mono'
                     : servicioActivo === 'comparador'
-                    ? 'bg-white/10 text-[#F5F1E5] hover:bg-white/20 border border-[#F5F1E5]/20 amano-icon-on-accent'
-                    : 'bg-white dark:bg-[#1A291E] text-[#3E5343] dark:text-[#D7D2C2] hover:border-[#718653] border border-[#E2DDD0] dark:border-[#2F4736]'
+                    ? 'bg-white/10 text-white hover:bg-white/20 border border-white/20 amano-icon-on-accent'
+                    : 'bg-white dark:bg-[#14243A] text-[#334E68] dark:text-[#CBD5E1] hover:border-[#1456A0] border border-[#E2E7EE] dark:border-[#233854]'
                 }`}
                 title="Comparar precios comunitarios en comercios"
               >
@@ -297,10 +297,10 @@ export const EconomiaHubView: React.FC = () => {
                 }}
                 className={`min-h-[42px] px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   servicioActivo === 'comparador' && seccionComparador === 'catalogo'
-                    ? 'bg-[#B7C77A] text-[#111B14] shadow-xs amano-icon-mono'
+                    ? 'bg-[#F5C928] text-[#102A43] shadow-xs amano-icon-mono'
                     : servicioActivo === 'comparador'
-                    ? 'bg-white/10 text-[#F5F1E5] hover:bg-white/20 border border-[#F5F1E5]/20 amano-icon-on-accent'
-                    : 'bg-white dark:bg-[#1A291E] text-[#3E5343] dark:text-[#D7D2C2] hover:border-[#718653] border border-[#E2DDD0] dark:border-[#2F4736]'
+                    ? 'bg-white/10 text-white hover:bg-white/20 border border-white/20 amano-icon-on-accent'
+                    : 'bg-white dark:bg-[#14243A] text-[#334E68] dark:text-[#CBD5E1] hover:border-[#1456A0] border border-[#E2E7EE] dark:border-[#233854]'
                 }`}
                 title="Ver catálogo de rubros registrados"
               >
@@ -312,7 +312,7 @@ export const EconomiaHubView: React.FC = () => {
         </div>
 
         {/* HERRAMIENTAS ADICIONALES */}
-        <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] space-y-2">
+        <div className="pt-2 border-t border-[#E2E7EE] dark:border-[#233854] space-y-2">
           {herramientasSecundarias.map((item) => {
             const Icono = item.icono;
             const activo = servicioActivo === item.id;
@@ -323,15 +323,15 @@ export const EconomiaHubView: React.FC = () => {
                 onClick={() => handleSeleccionarServicio(item.id)}
                 className={`w-full min-h-[48px] p-3 rounded-xl border text-left transition flex items-center justify-between gap-3 ${
                   activo
-                    ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent shadow-xs amano-icon-on-accent'
-                    : 'bg-[#F5F1E5] dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                    ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent shadow-xs amano-icon-on-accent'
+                    : 'bg-[#F1F3F6] dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div
                     className={`p-2 rounded-lg shrink-0 ${
                       activo
-                        ? 'bg-white/15 dark:bg-[#111B14]/15 amano-icon-on-accent'
+                        ? 'bg-white/15 amano-icon-on-accent'
                         : item.badgeClass
                     }`}
                   >
@@ -343,7 +343,7 @@ export const EconomiaHubView: React.FC = () => {
                     </span>
                     <span
                       className={`text-[10px] block truncate ${
-                        activo ? 'text-[#D7D2C2] dark:text-[#263B2B]' : 'text-[#5C6E5F] dark:text-[#A3B09A]'
+                        activo ? 'text-white/85' : 'text-[#627D98] dark:text-[#8EA4BE]'
                       }`}
                     >
                       {item.descripcion}
@@ -354,8 +354,8 @@ export const EconomiaHubView: React.FC = () => {
                 <span
                   className={`text-xs font-bold inline-flex items-center gap-1 shrink-0 ${
                     activo
-                      ? 'text-[#B7C77A] dark:text-[#111B14]'
-                      : 'text-[#173F46] dark:text-[#B7C77A]'
+                      ? 'text-[#F5C928]'
+                      : 'text-[#1456A0] dark:text-[#63A4FF]'
                   }`}
                 >
                   <span>{activo ? 'Activa' : item.etiqueta}</span>
@@ -370,7 +370,7 @@ export const EconomiaHubView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSubmenuAbierto(!submenuAbierto)}
-                className="w-full py-2 px-3 rounded-lg text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] hover:bg-[#F5F1E5] dark:hover:bg-[#213326] flex items-center justify-between"
+                className="w-full py-2 px-3 rounded-lg text-xs font-bold text-[#334E68] dark:text-[#CBD5E1] hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] flex items-center justify-between"
               >
                 <span>Otras Consultas Tributarias y Aduaneras</span>
                 {submenuAbierto ? <IconChevronArriba className="w-4 h-4" /> : <IconChevronAbajo className="w-4 h-4" />}
@@ -384,8 +384,8 @@ export const EconomiaHubView: React.FC = () => {
                       onClick={() => handleSeleccionarServicio('calendario')}
                       className={`p-3 rounded-xl border text-left transition flex items-center gap-2.5 ${
                         servicioActivo === 'calendario'
-                          ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent amano-icon-on-accent'
-                          : 'bg-white dark:bg-[#1A291E] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5]'
+                          ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent amano-icon-on-accent'
+                          : 'bg-white dark:bg-[#14243A] border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA]'
                       }`}
                     >
                       <IconCalendarioOrg className="w-4 h-4" />
@@ -399,8 +399,8 @@ export const EconomiaHubView: React.FC = () => {
                       onClick={() => handleSeleccionarServicio('arancel')}
                       className={`p-3 rounded-xl border text-left transition flex items-center gap-2.5 ${
                         servicioActivo === 'arancel'
-                          ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent amano-icon-on-accent'
-                          : 'bg-white dark:bg-[#1A291E] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5]'
+                          ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent amano-icon-on-accent'
+                          : 'bg-white dark:bg-[#14243A] border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA]'
                       }`}
                     >
                       <IconDocumentos className="w-4 h-4" />

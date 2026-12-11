@@ -251,7 +251,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
           <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Lunes del mes (IVSS/RPE)
                 </span>
                 <select
@@ -265,7 +265,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               </label>
 
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Nivel de riesgo IVSS
                 </span>
                 <select
@@ -284,7 +284,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               </label>
 
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Tasa de cambio BCV referencial (Bs./US$)
                 </span>
                 <MontoVenezolanoInput
@@ -295,20 +295,20 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
                 />
               </label>
 
-              <label className="flex items-center gap-2 text-xs font-semibold text-[#3E5343] dark:text-[#D7D2C2] py-2 min-h-[44px]">
+              <label className="flex items-center gap-2 text-xs font-semibold text-[#334E68] dark:text-[#CBD5E1] py-2 min-h-[44px]">
                 <input
                   type="checkbox"
                   checked={contexto.es_emprendimiento_rne}
                   onChange={(e) =>
                     onActualizarContexto({ es_emprendimiento_rne: e.target.checked })
                   }
-                  className="rounded border-[#C7BFA9] dark:border-[#2F4736] accent-[#173F46] dark:accent-[#B7C77A]"
+                  className="rounded border-[#CBD5E1] dark:border-[#233854] accent-[#1456A0] dark:accent-[#63A4FF]"
                 />
                 <span>Exonerado Ley Pensiones (RNE)</span>
               </label>
             </div>
 
-            <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex justify-end">
+            <div className="pt-2 border-t border-[#E2E7EE] dark:border-[#233854] flex justify-end">
               <button type="button" onClick={irAResultado} className={AMANO_BTN_PRIMARY}>
                 <IconCalculadora className="w-4 h-4" />
                 <span>Calcular seguridad social</span>
@@ -396,7 +396,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
           <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Supuesto legal de indemnización
                 </span>
                 <select
@@ -418,7 +418,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
 
               {tipoIndem === 'contrato_tiempo_determinado_art_83' && (
                 <label className="block space-y-1 text-xs">
-                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                     Fecha de vencimiento pactada del contrato
                   </span>
                   <input
@@ -431,7 +431,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               )}
             </div>
 
-            <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex justify-end">
+            <div className="pt-2 border-t border-[#E2E7EE] dark:border-[#233854] flex justify-end">
               <button type="button" onClick={irAResultado} className={AMANO_BTN_PRIMARY}>
                 <IconCalculadora className="w-4 h-4" />
                 <span>Calcular indemnización</span>
@@ -486,7 +486,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
           <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Tipo de permiso o reposo
                 </span>
                 <select
@@ -506,7 +506,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               </label>
 
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Fecha de inicio
                 </span>
                 <input
@@ -520,7 +520,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               {(tipoPermiso === 'reposo_enfermedad_comun' ||
                 tipoPermiso === 'accidente_enfermedad_ocupacional') && (
                 <label className="block space-y-1 text-xs">
-                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                     Días continuos de reposo
                   </span>
                   <input
@@ -535,7 +535,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               )}
             </div>
 
-            <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex justify-end">
+            <div className="pt-2 border-t border-[#E2E7EE] dark:border-[#233854] flex justify-end">
               <button type="button" onClick={irAResultado} className={AMANO_BTN_PRIMARY}>
                 <IconCalculadora className="w-4 h-4" />
                 <span>Calcular permiso o reposo</span>
@@ -603,7 +603,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
           <section className={`${AMANO_CARD_CLASS} p-5 space-y-4 print:hidden`}>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Monto mensual Cestaticket ({contexto.moneda === 'VES' ? 'Bs.' : 'US$'})
                 </span>
                 <MontoVenezolanoInput
@@ -618,7 +618,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
                 />
               </label>
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Días de inasistencia injustificada
                 </span>
                 <input
@@ -631,7 +631,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
                 />
               </label>
               <label className="block space-y-1 text-xs">
-                <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   Tasa BCV referencial (Bs./US$)
                 </span>
                 <MontoVenezolanoInput
@@ -643,7 +643,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               </label>
             </div>
 
-            <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex justify-end">
+            <div className="pt-2 border-t border-[#E2E7EE] dark:border-[#233854] flex justify-end">
               <button type="button" onClick={irAResultado} className={AMANO_BTN_PRIMARY}>
                 <IconCalculadora className="w-4 h-4" />
                 <span>Calcular Cestaticket</span>
@@ -705,12 +705,12 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
       {/* 5. VERIFICADOR INDEPENDIENTE DE AUDITORÍA LEGAL */}
       {subtab === 'auditoria_independiente' && informeComparador && (
         <article className={`${AMANO_CARD_CLASS} overflow-hidden print:border-0`}>
-          <header className="p-5 sm:p-6 border-b border-[#E2DDD0] dark:border-[#2F4736] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <header className="p-5 sm:p-6 border-b border-[#E2E7EE] dark:border-[#233854] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <h2 className="text-base sm:text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <h2 className="text-base sm:text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Verificador Independiente de Cálculos Laborales (Doble Motor)
               </h2>
-              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
+              <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] mt-0.5">
                 Contrasta en vivo el Motor Principal contra un segundo motor independiente sin funciones compartidas.
               </p>
             </div>
@@ -729,42 +729,42 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
             </div>
           </header>
 
-          <div className="px-5 sm:px-6 py-4 bg-[#F5F1E5]/75 dark:bg-[#111B14]/70 border-b border-[#E2DDD0] dark:border-[#2F4736] flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="px-5 sm:px-6 py-4 bg-[#F1F3F6]/75 dark:bg-[#0D1726]/70 border-b border-[#E2E7EE] dark:border-[#233854] flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 font-bold">
               {informeComparador.total_diferencias === 0 ? (
                 <>
-                  <IconEscudo className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A] shrink-0" />
-                  <span className="text-[#556B3A] dark:text-[#B7C77A]">
+                  <IconEscudo className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF] shrink-0" />
+                  <span className="text-[#1456A0] dark:text-[#63A4FF]">
                     Verificación conforme: {informeComparador.total_coincidencias}/
                     {informeComparador.total_conceptos} conceptos con diferencia 0,00
                   </span>
                 </>
               ) : (
                 <>
-                  <IconEscudo className="w-4 h-4 text-[#8A2F28] dark:text-[#EB8B83] amano-icon-mono shrink-0" />
-                  <span className="text-[#8A2F28] dark:text-[#EB8B83]">
+                  <IconEscudo className="w-4 h-4 text-[#B91C2E] dark:text-[#E34A59] amano-icon-mono shrink-0" />
+                  <span className="text-[#B91C2E] dark:text-[#E34A59]">
                     {informeComparador.total_diferencias} discrepancia(s) detectadas
                   </span>
                 </>
               )}
             </div>
-            <div className="text-[#3E5343] dark:text-[#D7D2C2] font-mono tabular-nums">
+            <div className="text-[#334E68] dark:text-[#CBD5E1] font-mono tabular-nums">
               Trabajador: {nombreCompleto} ({cedulaFmt}) · Corte: {informeComparador.fecha_corte}
             </div>
           </div>
 
-          <ol className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] px-5 sm:px-6">
+          <ol className="divide-y divide-[#E2E7EE] dark:divide-[#233854] px-5 sm:px-6">
             {informeComparador.items.map((i, idx) => (
               <li key={i.id} className="py-4 space-y-2 text-xs">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <strong className="text-sm text-[#263B2B] dark:text-[#F5F1E5] font-black">
+                  <strong className="text-sm text-[#102A43] dark:text-[#F5F7FA] font-black">
                     {String(idx + 1).padStart(2, '0')}. {i.concepto}
                   </strong>
                   <span
                     className={`font-bold ${
                       i.coincide
-                        ? 'text-[#556B3A] dark:text-[#B7C77A]'
-                        : 'text-[#8A2F28] dark:text-[#EB8B83]'
+                        ? 'text-[#1456A0] dark:text-[#63A4FF]'
+                        : 'text-[#B91C2E] dark:text-[#E34A59]'
                     }`}
                   >
                     {i.coincide ? 'Coincide (0,00)' : 'Diferencia detectada'}
@@ -773,30 +773,30 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
 
                 <dl className="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono tabular-nums">
                   <div>
-                    <dt className="font-sans text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                    <dt className="font-sans text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                       Motor principal
                     </dt>
-                    <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold">
+                    <dd className="text-[#102A43] dark:text-[#F5F7FA] font-bold">
                       {formatMonto(i.resultado_principal, i.moneda)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-sans text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                    <dt className="font-sans text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                       Motor independiente
                     </dt>
-                    <dd className="text-[#263B2B] dark:text-[#F5F1E5] font-bold">
+                    <dd className="text-[#102A43] dark:text-[#F5F7FA] font-bold">
                       {formatMonto(i.resultado_independiente, i.moneda)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-sans text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                    <dt className="font-sans text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                       Diferencia
                     </dt>
                     <dd
                       className={`font-black ${
                         i.coincide
-                          ? 'text-[#556B3A] dark:text-[#B7C77A]'
-                          : 'text-[#8A2F28] dark:text-[#EB8B83]'
+                          ? 'text-[#1456A0] dark:text-[#63A4FF]'
+                          : 'text-[#B91C2E] dark:text-[#E34A59]'
                       }`}
                     >
                       {formatMonto(i.diferencia, i.moneda)}
@@ -804,11 +804,11 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
                   </div>
                 </dl>
 
-                <p className="text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
-                  <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">Fórmula: </span>
+                <p className="text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
+                  <span className="font-bold text-[#102A43] dark:text-[#F5F7FA]">Fórmula: </span>
                   <span className="font-mono text-[11px]">{i.formula_aplicada}</span>
                   {' · '}
-                  <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                  <span className="font-bold text-[#102A43] dark:text-[#F5F7FA]">
                     Fundamento:{' '}
                   </span>
                   {i.articulo_legal}
@@ -817,7 +817,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
             ))}
           </ol>
 
-          <footer className="px-5 sm:px-6 py-4 border-t border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5]/75 dark:bg-[#111B14]/70 flex flex-wrap items-center justify-between gap-2.5 print:hidden">
+          <footer className="px-5 sm:px-6 py-4 border-t border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6]/75 dark:bg-[#0D1726]/70 flex flex-wrap items-center justify-between gap-2.5 print:hidden">
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" onClick={onVolverCalculadores} className={AMANO_BTN_SECONDARY}>
                 <IconVolver className="w-4 h-4" />
@@ -830,7 +830,7 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={onNuevoCalculo}
-                className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E] hover:border-[#9E3B33] text-[#3E5343] dark:text-[#D7D2C2] hover:text-[#8A2F28] dark:hover:text-[#EB8B83] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
+                className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-white dark:bg-[#14243A] hover:border-[#D7263D] dark:hover:border-[#E34A59] text-[#334E68] dark:text-[#CBD5E1] hover:text-[#B91C2E] dark:hover:text-[#E34A59] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
               >
                 <IconReiniciar className="w-4 h-4" />
                 <span>Realizar otro cálculo</span>
@@ -869,29 +869,29 @@ export const RrhhOtrosCalculos: React.FC<Props> = ({
       {/* 6. MARCO JURÍDICO VENEZOLANO */}
       {subtab === 'marco_legal' && (
         <section className={`${AMANO_CARD_CLASS} overflow-hidden`}>
-          <div className="p-5 border-b border-[#E2DDD0] dark:border-[#2F4736]">
-            <h2 className="text-sm sm:text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+          <div className="p-5 border-b border-[#E2E7EE] dark:border-[#233854]">
+            <h2 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
               Marco Jurídico Laboral Venezolano Aplicado
             </h2>
-            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
+            <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] mt-0.5">
               Normas oficiales que fundamentan las fórmulas y parámetros de esta calculadora.
             </p>
           </div>
-          <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+          <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854]">
             {MARCO_LEGAL_VENEZUELA.map((norma) => (
               <div key={norma.id} className="p-4 sm:px-5 space-y-1 text-xs">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <strong className="text-[#263B2B] dark:text-[#F5F1E5] font-bold">
+                  <strong className="text-[#102A43] dark:text-[#F5F7FA] font-bold">
                     {norma.nombre_norma} · {norma.articulo}
                   </strong>
-                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] flex items-center gap-1">
-                    <IconCheckCirculo className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A]" />
+                  <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] flex items-center gap-1">
+                    <IconCheckCirculo className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                     <span>
                       {norma.fuente_oficial} · Vigente desde {norma.fecha_vigencia}
                     </span>
                   </span>
                 </div>
-                <p className="text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+                <p className="text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
                   {norma.resumen_regla}
                 </p>
               </div>

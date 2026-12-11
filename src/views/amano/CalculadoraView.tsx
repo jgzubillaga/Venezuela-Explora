@@ -628,11 +628,11 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
               onClick={() => seleccionarTab(item.id)}
               className={`min-h-[60px] p-2.5 rounded-2xl border transition flex flex-col items-center justify-center gap-1 text-center ${
                 activo
-                  ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent shadow-xs'
-                  : 'bg-white dark:bg-[#1A291E] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                  ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
+                  : 'bg-white dark:bg-[#14243A] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
               }`}
             >
-              <Icono className="w-4 h-4 shrink-0" />
+              <Icono className={`w-4 h-4 shrink-0 ${activo ? 'amano-icon-on-accent' : ''}`} />
               <span className="text-[11px] font-black leading-tight line-clamp-2">{item.label}</span>
             </button>
           );
@@ -650,8 +650,8 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                   onClick={() => setModoCientifico((v) => !v)}
                   className={`min-h-[36px] px-3 rounded-xl text-xs font-bold border transition ${
                     modoCientifico
-                      ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
-                      : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736]'
+                      ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent'
+                      : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854]'
                   }`}
                 >
                   {modoCientifico ? 'Científica activa' : '+ Funciones científicas'}
@@ -660,7 +660,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                   <button
                     type="button"
                     onClick={() => setUsarGrados((g) => !g)}
-                    className="min-h-[36px] px-2.5 rounded-xl bg-[#718653] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] text-xs font-black"
+                    className="min-h-[36px] px-2.5 rounded-xl bg-[#F5C928] text-[#102A43] text-xs font-black"
                   >
                     {usarGrados ? 'DEG' : 'RAD'}
                   </button>
@@ -680,23 +680,23 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                     // ignorar
                   }
                 }}
-                className="min-h-[36px] px-3 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A] border border-[#E2DDD0] dark:border-[#2F4736] inline-flex items-center gap-1.5 transition active:scale-[0.98]"
+                className="min-h-[36px] px-3 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF] border border-[#E2E7EE] dark:border-[#233854] inline-flex items-center gap-1.5 transition active:scale-[0.98]"
               >
-                {copiadoCalc ? <IconCheck className="w-3.5 h-3.5 text-[#718653] dark:text-[#B7C77A]" /> : <IconCopiar className="w-3.5 h-3.5" />}
+                {copiadoCalc ? <IconCheck className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" /> : <IconCopiar className="w-3.5 h-3.5" />}
                 <span>{copiadoCalc ? 'Copiado' : 'Copiar resultado'}</span>
               </button>
             </div>
 
             {/* Pantalla interactiva con preview automático */}
-            <div className="p-4 rounded-2xl bg-[#263B2B] dark:bg-[#111B14] text-[#F5F1E5] border border-[#2F4736] text-right space-y-1 min-h-[108px] flex flex-col justify-end">
-              <div className="text-base text-[#B7C77A] font-bold break-all tabular-nums min-h-[24px]">
+            <div className="p-4 rounded-2xl bg-[#102A43] dark:bg-[#0D1726] text-white border border-[#233854] text-right space-y-1 min-h-[108px] flex flex-col justify-end">
+              <div className="text-base text-[#F5C928] font-bold break-all tabular-nums min-h-[24px]">
                 {expresion || '0'}
               </div>
               <div className="text-3xl sm:text-4xl font-black tabular-nums truncate">
                 {errorCalc ? (
-                  <span className="text-[#EB8B83] text-lg">{errorCalc}</span>
+                  <span className="text-[#E34A59] text-lg">{errorCalc}</span>
                 ) : previewVivo !== null && previewVivo !== expresion ? (
-                  <span className="text-[#F5F1E5]/90">= {previewVivo}</span>
+                  <span className="text-white/90">= {previewVivo}</span>
                 ) : (
                   resultado
                 )}
@@ -721,7 +721,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                     key={btn.label}
                     type="button"
                     onClick={() => agregarToken(btn.val)}
-                    className="min-h-[42px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] hover:bg-[#F5F1E5] dark:hover:bg-[#213326] border border-[#E2DDD0] dark:border-[#2F4736] text-xs sm:text-sm font-bold text-[#173F46] dark:text-[#9FD0D6] transition active:scale-95"
+                    className="min-h-[42px] rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] hover:bg-[#E2E7EE] dark:hover:bg-[#1B2F4A] border border-[#E2E7EE] dark:border-[#233854] text-xs sm:text-sm font-bold text-[#1456A0] dark:text-[#63A4FF] transition active:scale-95"
                   >
                     {btn.label}
                   </button>
@@ -737,14 +737,14 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                   setResultado('0');
                   setErrorCalc(null);
                 }}
-                className="min-h-[54px] rounded-xl bg-[#9E3B33]/14 dark:bg-[#9E3B33]/28 text-[#8A2F28] dark:text-[#EB8B83] font-black text-sm active:scale-95 transition"
+                className="min-h-[54px] rounded-xl bg-[#D7263D]/12 dark:bg-[#E34A59]/20 text-[#D7263D] dark:text-[#E34A59] font-black text-sm active:scale-95 transition"
               >
                 AC
               </button>
               <button
                 type="button"
                 onClick={() => setExpresion((p) => p.slice(0, -1))}
-                className="min-h-[54px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] font-bold flex items-center justify-center active:scale-95 transition"
+                className="min-h-[54px] rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] font-bold flex items-center justify-center active:scale-95 transition"
                 aria-label="Borrar"
               >
                 <IconBorrarTecla className="w-5 h-5" />
@@ -752,14 +752,14 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
               <button
                 type="button"
                 onClick={() => agregarToken('%')}
-                className="min-h-[54px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-[#173F46] dark:text-[#9FD0D6] font-black text-base active:scale-95 transition"
+                className="min-h-[54px] rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-[#1456A0] dark:text-[#63A4FF] font-black text-base active:scale-95 transition"
               >
                 %
               </button>
               <button
                 type="button"
                 onClick={() => agregarToken('÷')}
-                className="min-h-[54px] rounded-xl bg-[#173F46]/12 dark:bg-[#173F46]/45 text-[#173F46] dark:text-[#9FD0D6] font-black text-xl active:scale-95 transition"
+                className="min-h-[54px] rounded-xl bg-[#1456A0]/12 dark:bg-[#3979C9]/28 text-[#1456A0] dark:text-[#63A4FF] font-black text-xl active:scale-95 transition"
               >
                 ÷
               </button>
@@ -773,8 +773,8 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                     onClick={() => agregarToken(k)}
                     className={`min-h-[54px] rounded-xl font-black text-xl transition active:scale-95 tabular-nums ${
                       esOp
-                        ? 'bg-[#173F46]/12 dark:bg-[#173F46]/45 text-[#173F46] dark:text-[#9FD0D6]'
-                        : 'bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                        ? 'bg-[#1456A0]/12 dark:bg-[#3979C9]/28 text-[#1456A0] dark:text-[#63A4FF]'
+                        : 'bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                     }`}
                   >
                     {k}
@@ -785,21 +785,21 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
               <button
                 type="button"
                 onClick={() => agregarToken('0')}
-                className="col-span-2 min-h-[54px] rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A] font-black text-xl tabular-nums active:scale-95 transition"
+                className="col-span-2 min-h-[54px] rounded-xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF] font-black text-xl tabular-nums active:scale-95 transition"
               >
                 0
               </button>
               <button
                 type="button"
                 onClick={() => agregarToken('.')}
-                className="min-h-[54px] rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A] font-black text-xl active:scale-95 transition"
+                className="min-h-[54px] rounded-xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF] font-black text-xl active:scale-95 transition"
               >
                 .
               </button>
               <button
                 type="button"
                 onClick={calcularAhora}
-                className="min-h-[54px] rounded-xl bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] font-black text-2xl active:scale-95 transition"
+                className="min-h-[54px] rounded-xl bg-[#1456A0] dark:bg-[#3979C9] text-white font-black text-2xl active:scale-95 transition"
               >
                 =
               </button>
@@ -808,8 +808,8 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
 
           <div className={`lg:col-span-5 ${AMANO_CARD_CLASS} p-5 space-y-3`}>
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
-                <IconHistorial className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
+              <h3 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-1.5">
+                <IconHistorial className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
                 <span>Historial (toca para reutilizar)</span>
               </h3>
               {historial.length > 0 && (
@@ -827,7 +827,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                       },
                     });
                   }}
-                  className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#8A2F28] dark:hover:text-[#EB8B83] inline-flex items-center gap-1"
+                  className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE] hover:text-[#D7263D] dark:hover:text-[#E34A59] inline-flex items-center gap-1"
                 >
                   <IconEliminar className="w-3.5 h-3.5" />
                   <span>Limpiar</span>
@@ -855,7 +855,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                 }}
               />
             ) : (
-              <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] max-h-[380px] overflow-y-auto">
+              <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854] max-h-[380px] overflow-y-auto">
                 {historial.map((h) => (
                   <button
                     key={h.id}
@@ -864,12 +864,12 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                       setExpresion(h.resultado);
                       setResultado(h.resultado);
                     }}
-                    className="w-full py-2.5 text-right hover:bg-[#F5F1E5] dark:hover:bg-[#111B14] rounded-lg px-2 transition"
+                    className="w-full py-2.5 text-right hover:bg-[#F1F3F6] dark:hover:bg-[#0D1726] rounded-lg px-2 transition"
                   >
-                    <div className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                    <div className="text-xs text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                       {h.expresion} =
                     </div>
-                    <div className="text-base font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                    <div className="text-base font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                       {h.resultado}
                     </div>
                   </button>
@@ -891,8 +891,8 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                 onClick={() => cambiarMagnitud(m)}
                 className={`min-h-[40px] px-3.5 rounded-xl text-xs font-bold border transition ${
                   magnitud === m
-                    ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
-                    : 'bg-white dark:bg-[#1A291E] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736]'
+                    ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent'
+                    : 'bg-white dark:bg-[#14243A] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854]'
                 }`}
               >
                 {MAGNITUDES[m].nombre}
@@ -903,7 +903,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
           <div className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
             {magnitud === 'cocina' && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A] mr-1">
+                <span className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE] mr-1">
                   Ingrediente:
                 </span>
                 {DENSIDADES_COCINA.map((d) => (
@@ -913,8 +913,8 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                     onClick={() => setDensidadCocina(d.id)}
                     className={`min-h-[34px] px-3 rounded-lg text-xs font-bold border transition ${
                       densidadCocina === d.id
-                        ? 'bg-[#718653] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
-                        : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736]'
+                        ? 'bg-[#F5C928] text-[#102A43] border-transparent'
+                        : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854]'
                     }`}
                   >
                     {d.label}
@@ -925,7 +925,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-11 gap-3 items-end">
               <label className="sm:col-span-3 block space-y-1">
-                <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Cantidad</span>
+                <span className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">Cantidad</span>
                 <input
                   type="number"
                   step="any"
@@ -936,7 +936,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
               </label>
 
               <label className="sm:col-span-3 block space-y-1">
-                <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">De</span>
+                <span className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">De</span>
                 <select
                   value={unidadDe}
                   onChange={(e) => setUnidadDe(e.target.value)}
@@ -958,7 +958,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                     setUnidadDe(unidadA);
                     setUnidadA(tmp);
                   }}
-                  className="min-h-[46px] min-w-[46px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-[#173F46] dark:text-[#B7C77A] flex items-center justify-center hover:border-[#718653] dark:hover:border-[#B7C77A] transition"
+                  className="min-h-[46px] min-w-[46px] rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-[#1456A0] dark:text-[#63A4FF] flex items-center justify-center hover:border-[#1456A0] dark:hover:border-[#63A4FF] transition"
                   aria-label="Invertir"
                 >
                   <IconConversor className="w-4 h-4" />
@@ -966,7 +966,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
               </div>
 
               <label className="sm:col-span-4 block space-y-1">
-                <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">A</span>
+                <span className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">A</span>
                 <select
                   value={unidadA}
                   onChange={(e) => setUnidadA(e.target.value)}
@@ -989,7 +989,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                     key={v}
                     type="button"
                     onClick={() => setValorConv(v)}
-                    className="min-h-[34px] px-3 rounded-lg bg-[#F5F1E5] dark:bg-[#111B14] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A] border border-[#E2DDD0] dark:border-[#2F4736] tabular-nums"
+                    className="min-h-[34px] px-3 rounded-lg bg-[#F1F3F6] dark:bg-[#0D1726] text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF] border border-[#E2E7EE] dark:border-[#233854] tabular-nums"
                   >
                     {v}
                   </button>
@@ -997,9 +997,9 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
               )}
             </div>
 
-            <div className="p-4 rounded-xl bg-[#263B2B] dark:bg-[#111B14] text-[#F5F1E5] border border-[#2F4736] flex flex-wrap items-center justify-between gap-3">
+            <div className="p-4 rounded-xl bg-[#102A43] dark:bg-[#0D1726] text-white border border-[#233854] flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-bold text-[#B7C77A] block">Resultado instantáneo</span>
+                <span className="text-xs font-bold text-[#F5C928] block">Resultado instantáneo</span>
                 <span className="text-2xl sm:text-3xl font-black tabular-nums">
                   {resultadoConv}{' '}
                   {MAGNITUDES[magnitud].unidades.find((u) => u.id === unidadA)?.simbolo}
@@ -1011,7 +1011,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                   const simbolo = MAGNITUDES[magnitud].unidades.find((u) => u.id === unidadA)?.simbolo || '';
                   copiarResultadoTexto(`${resultadoConv} ${simbolo}`.trim());
                 }}
-                className="min-h-[38px] px-3.5 rounded-xl bg-white/12 hover:bg-white/20 text-[#F5F1E5] text-xs font-bold inline-flex items-center gap-1.5 transition active:scale-[0.98]"
+                className="min-h-[38px] px-3.5 rounded-xl bg-white/12 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition active:scale-[0.98]"
               >
                 <IconCopiar className="w-3.5 h-3.5 amano-icon-on-accent" />
                 <span>Copiar resultado</span>
@@ -1029,10 +1029,10 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                     key={u.id}
                     className={`p-3 ${AMANO_SUBCARD_CLASS}`}
                   >
-                    <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] truncate">
+                    <div className="text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE] truncate">
                       {u.label}
                     </div>
-                    <div className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums mt-0.5 truncate">
+                    <div className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums mt-0.5 truncate">
                       {conv} {u.simbolo}
                     </div>
                   </div>
@@ -1049,7 +1049,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-4">
               <label className="block space-y-1">
-                <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+                <span className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">
                   Monto base (precio o cuenta)
                 </span>
                 <input
@@ -1063,8 +1063,8 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="text-[#5C6E5F] dark:text-[#A3B09A]">Porcentaje:</span>
-                  <span className="text-base font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                  <span className="text-[#627D98] dark:text-[#8EA4BE]">Porcentaje:</span>
+                  <span className="text-base font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                     {tasaPct}%
                   </span>
                 </div>
@@ -1074,7 +1074,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                   max={75}
                   value={tasaPct}
                   onChange={(e) => setTasaPct(parseInt(e.target.value, 10))}
-                  className="w-full accent-[#173F46] dark:accent-[#B7C77A]"
+                  className="w-full accent-[#1456A0] dark:accent-[#63A4FF]"
                 />
                 <div className="flex flex-wrap gap-1.5">
                   {[5, 10, 15, 16, 20, 25, 30, 50].map((p) => (
@@ -1084,8 +1084,8 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                       onClick={() => setTasaPct(p)}
                       className={`min-h-[36px] px-3 rounded-xl text-xs font-black tabular-nums border ${
                         tasaPct === p
-                          ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
-                          : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736]'
+                          ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent'
+                          : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854]'
                       }`}
                     >
                       {p}%
@@ -1096,8 +1096,8 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="text-[#5C6E5F] dark:text-[#A3B09A]">Dividir entre personas:</span>
-                  <span className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                  <span className="text-[#627D98] dark:text-[#8EA4BE]">Dividir entre personas:</span>
+                  <span className="text-base font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                     {personasCuenta}
                   </span>
                 </div>
@@ -1109,8 +1109,8 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                       onClick={() => setPersonasCuenta(n)}
                       className={`min-h-[36px] min-w-[38px] rounded-xl text-xs font-black tabular-nums border ${
                         personasCuenta === n
-                          ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
-                          : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736]'
+                          ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent'
+                          : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854]'
                       }`}
                     >
                       {n}
@@ -1122,28 +1122,28 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
 
             {/* Panel de 4 resultados instantáneos */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 tabular-nums">
-              <div className="p-4 rounded-2xl bg-[#263B2B] dark:bg-[#111B14] text-[#F5F1E5] border border-[#2F4736] flex flex-col justify-between">
-                <span className="text-xs font-bold text-[#B7C77A]">{tasaPct}% del monto</span>
+              <div className="p-4 rounded-2xl bg-[#102A43] dark:bg-[#0D1726] text-white border border-[#233854] flex flex-col justify-between">
+                <span className="text-xs font-bold text-[#F5C928]">{tasaPct}% del monto</span>
                 <span className="text-3xl font-black mt-2">{valorPorcentaje.toFixed(2)}</span>
               </div>
               <div className={`p-4 ${AMANO_SUBCARD_CLASS} flex flex-col justify-between`}>
-                <span className="text-xs font-bold text-[#556B3A] dark:text-[#B7C77A]">
+                <span className="text-xs font-bold text-[#1456A0] dark:text-[#63A4FF]">
                   Con -{tasaPct}% descuento
                 </span>
-                <span className="text-3xl font-black text-[#263B2B] dark:text-[#F5F1E5] mt-2">
+                <span className="text-3xl font-black text-[#102A43] dark:text-[#F5F7FA] mt-2">
                   {totalMenosPct.toFixed(2)}
                 </span>
               </div>
               <div className={`p-4 ${AMANO_SUBCARD_CLASS} flex flex-col justify-between`}>
-                <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+                <span className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">
                   Con +{tasaPct}% (IVA / propina)
                 </span>
-                <span className="text-3xl font-black text-[#263B2B] dark:text-[#F5F1E5] mt-2">
+                <span className="text-3xl font-black text-[#102A43] dark:text-[#F5F7FA] mt-2">
                   {totalMasPct.toFixed(2)}
                 </span>
               </div>
-              <div className="p-4 rounded-2xl bg-[#173F46] text-[#F5F1E5] flex flex-col justify-between">
-                <span className="text-xs font-bold text-[#9FD0D6]">
+              <div className="p-4 rounded-2xl bg-[#1456A0] text-white flex flex-col justify-between">
+                <span className="text-xs font-bold text-[#F5C928]">
                   Por persona ({personasCuenta})
                 </span>
                 <span className="text-3xl font-black mt-2">{cuotaPorPersona.toFixed(2)}</span>
@@ -1158,7 +1158,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                   }
                   className={AMANO_BTN_SECONDARY}
                 >
-                  <IconCopiar className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
+                  <IconCopiar className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                   <span>Copiar resultado</span>
                 </button>
               </div>
@@ -1184,11 +1184,11 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div className={`lg:col-span-8 ${AMANO_CARD_CLASS} p-5 space-y-4`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <h3 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Tus materias y unidades de crédito
               </h3>
               <div className="flex items-center gap-1.5">
-                <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Escala:</span>
+                <span className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">Escala:</span>
                 {[20, 10, 100].map((esc) => (
                   <button
                     key={esc}
@@ -1196,8 +1196,8 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                     onClick={() => setEscalaMax(esc)}
                     className={`min-h-[34px] px-2.5 rounded-lg text-xs font-black tabular-nums ${
                       escalaMax === esc
-                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14]'
-                        : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5]'
+                        ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white'
+                        : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#102A43] dark:text-[#F5F7FA]'
                     }`}
                   >
                     0–{esc}
@@ -1218,7 +1218,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                       )
                     }
                     placeholder={`Materia ${idx + 1}`}
-                    className="col-span-6 min-h-[42px] px-3 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5]"
+                    className="col-span-6 min-h-[42px] px-3 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-sm font-bold text-[#102A43] dark:text-[#F5F7FA]"
                   />
                   <input
                     type="number"
@@ -1232,7 +1232,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                       )
                     }
                     placeholder="Nota"
-                    className="col-span-3 min-h-[42px] px-3 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums"
+                    className="col-span-3 min-h-[42px] px-3 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-sm font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums"
                   />
                   <input
                     type="number"
@@ -1245,14 +1245,14 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                       )
                     }
                     placeholder="UC"
-                    className="col-span-2 min-h-[42px] px-2.5 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums"
+                    className="col-span-2 min-h-[42px] px-2.5 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-sm font-bold text-[#102A43] dark:text-[#F5F7FA] tabular-nums"
                   />
                   <button
                     type="button"
                     onClick={() =>
                       setMaterias((prev) => (prev.length > 1 ? prev.filter((x) => x.id !== m.id) : prev))
                     }
-                    className="col-span-1 min-h-[42px] rounded-xl text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#8A2F28] dark:hover:text-[#EB8B83] flex items-center justify-center"
+                    className="col-span-1 min-h-[42px] rounded-xl text-[#627D98] dark:text-[#8EA4BE] hover:text-[#D7263D] dark:hover:text-[#E34A59] flex items-center justify-center"
                     aria-label="Eliminar materia"
                   >
                     <IconEliminar className="w-4 h-4" />
@@ -1269,7 +1269,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
                   { id: `m-${Date.now()}`, nombre: `Materia ${prev.length + 1}`, nota: '16', creditos: '3' },
                 ])
               }
-              className="min-h-[42px] px-4 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A] inline-flex items-center gap-1.5"
+              className="min-h-[42px] px-4 rounded-xl border border-[#E2E7EE] dark:border-[#233854] text-xs font-black text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF] inline-flex items-center gap-1.5"
             >
               <IconMas className="w-4 h-4" />
               <span>Agregar materia</span>
@@ -1277,20 +1277,20 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
           </div>
 
           <div className="lg:col-span-4 space-y-3 tabular-nums">
-            <div className="p-5 rounded-2xl bg-[#263B2B] dark:bg-[#111B14] text-[#F5F1E5] border border-[#2F4736] space-y-1">
-              <div className="text-xs font-bold text-[#B7C77A]">Índice Ponderado</div>
+            <div className="p-5 rounded-2xl bg-[#102A43] dark:bg-[#0D1726] text-white border border-[#233854] space-y-1">
+              <div className="text-xs font-bold text-[#F5C928]">Índice Ponderado</div>
               <div className="text-4xl font-black">
                 {resumenPromedio.ponderado.toFixed(2)}
-                <span className="text-base text-[#B7C77A] font-bold"> / {escalaMax}</span>
+                <span className="text-base text-[#F5C928] font-bold"> / {escalaMax}</span>
               </div>
-              <div className="text-xs text-[#D7D2C2] pt-1">
+              <div className="text-xs text-[#CBD5E1] pt-1">
                 Total créditos: {resumenPromedio.totalCreditos} UC
               </div>
             </div>
 
             <div className={`p-4 ${AMANO_CARD_CLASS} flex items-center justify-between`}>
-              <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">Promedio simple</span>
-              <span className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <span className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">Promedio simple</span>
+              <span className="text-xl font-black text-[#102A43] dark:text-[#F5F7FA]">
                 {resumenPromedio.simple.toFixed(2)}
               </span>
             </div>

@@ -2,9 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Navegación Principal y Móvil Ergonómica de A MANO — Sistema Bosque, Marfil & Petróleo.
- * - Escritorio (>= 768px): Barra superior limpia de 3 zonas con logotipo oficial, enlaces
- *   principales, buscador (Ctrl/Cmd K), selector de tema y acceso a Módulos.
+ * Navegación Principal y Móvil Ergonómica de A MANO — Identidad Tecnológica Venezolana.
+ * - Escritorio (>= 768px): Barra superior blanca limpia con logotipo oficial, enlaces
+ *   principales en azul #1456A0, buscador (Ctrl/Cmd K), selector de tema y acceso a Módulos.
  * - Móvil (< 768px): Cabecera minimalista (+ volver contextual y Módulos fuera de Inicio),
  *   y barra inferior fija ergonómica de 4 accesos (Inicio, Escanear, Buscar, Favoritos).
  */
@@ -155,7 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
       {/* Barra superior compacta de 3 zonas */}
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#111B14]/95 backdrop-blur-md border-b border-[#E2DDD0] dark:border-[#2F4736]">
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#0D1726]/95 backdrop-blur-md border-b border-[#E2E7EE] dark:border-[#233854]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14 md:h-15 gap-3 lg:gap-8">
             {/* Zona 1: Logotipo oficial A MANO */}
@@ -164,7 +164,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => navegarA('inicio')}
-                  className="md:hidden min-h-[44px] min-w-[44px] -ml-1.5 rounded-xl flex items-center justify-center text-[#263B2B] dark:text-[#F5F1E5] hover:bg-[#F5F1E5] dark:hover:bg-[#1A291E] transition shrink-0"
+                  className="md:hidden min-h-[44px] min-w-[44px] -ml-1.5 rounded-xl flex items-center justify-center text-[#1456A0] dark:text-[#3979C9] hover:bg-[#F1F3F6] dark:hover:bg-[#14243A] transition shrink-0"
                   aria-label="Volver al inicio"
                 >
                   <IconVolver className="w-5 h-5" />
@@ -178,10 +178,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-label="A MANO - Ir al inicio"
               >
                 <AManoLogo className="w-8 h-8 md:w-9 md:h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" />
-                <span className="md:hidden text-base font-black tracking-tight text-[#263B2B] dark:text-[#F5F1E5] truncate">
+                <span className="md:hidden text-base font-black tracking-tight text-[#102A43] dark:text-[#F5F7FA] truncate">
                   {enInicio ? 'A MANO' : tituloMovil}
                 </span>
-                <span className="hidden md:inline text-xl font-black tracking-tight text-[#263B2B] dark:text-[#F5F1E5] whitespace-nowrap shrink-0">
+                <span className="hidden md:inline text-xl font-black tracking-tight text-[#102A43] dark:text-[#F5F7FA] whitespace-nowrap shrink-0">
                   A MANO
                 </span>
               </button>
@@ -195,8 +195,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-current={vistaActiva === 'inicio' ? 'page' : undefined}
                 className={`min-h-[38px] px-2 py-1 text-sm font-bold border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                   vistaActiva === 'inicio'
-                    ? 'border-[#173F46] dark:border-[#B7C77A] text-[#173F46] dark:text-[#B7C77A]'
-                    : 'border-transparent text-[#3E5343] dark:text-[#D7D2C2] hover:text-[#263B2B] dark:hover:text-[#F5F1E5]'
+                    ? 'border-[#1456A0] dark:border-[#3979C9] text-[#1456A0] dark:text-[#63A4FF]'
+                    : 'border-transparent text-[#334E68] dark:text-[#CBD5E1] hover:text-[#1456A0] dark:hover:text-[#F5F7FA]'
                 }`}
               >
                 Inicio
@@ -208,13 +208,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-current={vistaActiva === 'favoritos' ? 'page' : undefined}
                 className={`min-h-[38px] px-2 py-1 text-sm font-bold border-b-2 transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
                   vistaActiva === 'favoritos'
-                    ? 'border-[#173F46] dark:border-[#B7C77A] text-[#173F46] dark:text-[#B7C77A]'
-                    : 'border-transparent text-[#3E5343] dark:text-[#D7D2C2] hover:text-[#263B2B] dark:hover:text-[#F5F1E5]'
+                    ? 'border-[#1456A0] dark:border-[#3979C9] text-[#1456A0] dark:text-[#63A4FF]'
+                    : 'border-transparent text-[#334E68] dark:text-[#CBD5E1] hover:text-[#1456A0] dark:hover:text-[#F5F7FA]'
                 }`}
               >
                 <span>Favoritos</span>
                 {totalFavoritos > 0 && (
-                  <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                  <span className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                     ({totalFavoritos})
                   </span>
                 )}
@@ -228,8 +228,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 className={`min-h-[38px] px-2 py-1 text-sm font-bold border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                   sheetModulosAbierto || vistaActiva === 'modulo'
-                    ? 'border-[#173F46] dark:border-[#B7C77A] text-[#173F46] dark:text-[#B7C77A]'
-                    : 'border-transparent text-[#3E5343] dark:text-[#D7D2C2] hover:text-[#263B2B] dark:hover:text-[#F5F1E5]'
+                    ? 'border-[#1456A0] dark:border-[#3979C9] text-[#1456A0] dark:text-[#63A4FF]'
+                    : 'border-transparent text-[#334E68] dark:text-[#CBD5E1] hover:text-[#1456A0] dark:hover:text-[#F5F7FA]'
                 }`}
               >
                 Módulos
@@ -241,8 +241,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-current={vistaActiva === 'cuenta' ? 'page' : undefined}
                 className={`min-h-[38px] px-2 py-1 text-sm font-bold border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                   vistaActiva === 'cuenta'
-                    ? 'border-[#173F46] dark:border-[#B7C77A] text-[#173F46] dark:text-[#B7C77A]'
-                    : 'border-transparent text-[#3E5343] dark:text-[#D7D2C2] hover:text-[#263B2B] dark:hover:text-[#F5F1E5]'
+                    ? 'border-[#1456A0] dark:border-[#3979C9] text-[#1456A0] dark:text-[#63A4FF]'
+                    : 'border-transparent text-[#334E68] dark:text-[#CBD5E1] hover:text-[#1456A0] dark:hover:text-[#F5F7FA]'
                 }`}
               >
                 Ajustes
@@ -257,13 +257,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setSheetModulosAbierto(false);
                   setBuscadorModalAbierto(true);
                 }}
-                className="min-h-[44px] min-w-[44px] md:min-h-[38px] md:min-w-0 md:px-3 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#1A291E] hover:border-[#718653] dark:hover:border-[#B7C77A] text-[#263B2B] dark:text-[#F5F1E5] text-xs font-bold transition flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                className="min-h-[44px] min-w-[44px] md:min-h-[38px] md:min-w-0 md:px-3 rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#14243A] hover:border-[#1456A0] dark:hover:border-[#3979C9] text-[#102A43] dark:text-[#F5F7FA] text-xs font-bold transition flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                 aria-label="Abrir buscador rápido (Ctrl+K)"
                 title="Buscar en A MANO (Ctrl+K)"
               >
-                <IconBuscar className="w-4 h-4 text-[#263B2B] dark:text-[#F5F1E5]" />
-                <span className="hidden md:inline text-[#3E5343] dark:text-[#D7D2C2]">Buscar</span>
-                <kbd className="hidden lg:inline text-[10px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] bg-white dark:bg-[#111B14] px-1.5 py-0.5 rounded-md border border-[#E2DDD0] dark:border-[#2F4736]">
+                <IconBuscar className="w-4 h-4 text-[#1456A0] dark:text-[#3979C9]" />
+                <span className="hidden md:inline text-[#334E68] dark:text-[#CBD5E1]">Buscar</span>
+                <kbd className="hidden lg:inline text-[10px] font-bold text-[#627D98] dark:text-[#8EA4BE] bg-white dark:bg-[#0D1726] px-1.5 py-0.5 rounded-md border border-[#E2E7EE] dark:border-[#233854]">
                   Ctrl K
                 </kbd>
               </button>
@@ -277,8 +277,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   className={`md:hidden min-h-[44px] min-w-[44px] rounded-xl text-xs font-bold transition flex items-center justify-center shrink-0 border ${
                     sheetModulosAbierto
-                      ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent border-transparent'
-                      : 'bg-white dark:bg-[#1A291E] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                      ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white amano-icon-on-accent border-transparent'
+                      : 'bg-white dark:bg-[#14243A] text-[#1456A0] dark:text-[#3979C9] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9]'
                   }`}
                   aria-label="Cambiar a otro módulo"
                   title="Módulos A MANO"
@@ -290,7 +290,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="min-h-[44px] min-w-[44px] md:min-h-[38px] md:min-w-[38px] rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E] hover:border-[#718653] dark:hover:border-[#B7C77A] text-[#263B2B] dark:text-[#F5F1E5] flex items-center justify-center transition shrink-0"
+                className="min-h-[44px] min-w-[44px] md:min-h-[38px] md:min-w-[38px] rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-white dark:bg-[#14243A] hover:border-[#1456A0] dark:hover:border-[#3979C9] text-[#1456A0] dark:text-[#F5C928] flex items-center justify-center transition shrink-0"
                 aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
                 title={isDark ? 'Modo claro' : 'Modo oscuro'}
               >
@@ -307,7 +307,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Barra Inferior Fija para Móvil (< 768px): Inicio, Escanear, Buscar, Favoritos */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#111B14]/95 backdrop-blur-md border-t border-[#E2DDD0] dark:border-[#2F4736] shadow-[0_-4px_20px_rgba(38,59,43,0.08)] dark:shadow-[0_-4px_24px_rgba(0,0,0,0.45)] px-2 pt-1.5 pb-safe grid grid-cols-4"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0D1726]/95 backdrop-blur-md border-t border-[#E2E7EE] dark:border-[#233854] shadow-[0_-4px_20px_rgba(16,42,67,0.08)] dark:shadow-[0_-4px_24px_rgba(0,0,0,0.45)] px-2 pt-1.5 pb-safe grid grid-cols-4"
         aria-label="Navegación principal móvil"
       >
         {[
@@ -365,7 +365,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-hidden="true"
                 className={`absolute top-0 left-1/2 -translate-x-1/2 h-[3px] rounded-full transition-all duration-200 ${
                   item.activo
-                    ? 'w-8 bg-[#173F46] dark:bg-[#B7C77A] opacity-100'
+                    ? 'w-8 bg-[#1456A0] dark:bg-[#3979C9] opacity-100'
                     : 'w-0 opacity-0'
                 }`}
               />
@@ -374,15 +374,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span
                 className={`relative w-12 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${
                   item.destacado
-                    ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent shadow-xs'
+                    ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white amano-icon-on-accent shadow-xs'
                     : item.activo
-                    ? 'bg-[#F5F1E5] dark:bg-[#B7C77A]/18 text-[#263B2B] dark:text-[#F5F1E5]'
-                    : 'text-[#5C6E5F] dark:text-[#A3B09A]'
+                    ? 'bg-[#1456A0]/10 dark:bg-[#3979C9]/22 text-[#1456A0] dark:text-[#63A4FF]'
+                    : 'text-[#627D98] dark:text-[#8EA4BE]'
                 }`}
               >
                 <Icono className="w-[21px] h-[21px]" />
                 {typeof item.contador === 'number' && item.contador > 0 && (
-                  <span className="absolute -top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] text-[9px] font-black leading-none flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#F5C928] text-[#102A43] text-[9px] font-black leading-none flex items-center justify-center tabular-nums">
                     {item.contador > 9 ? '9+' : item.contador}
                   </span>
                 )}
@@ -391,8 +391,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span
                 className={`text-[11px] leading-tight whitespace-nowrap transition-colors duration-200 ${
                   item.destacado || item.activo
-                    ? 'font-black text-[#173F46] dark:text-[#B7C77A]'
-                    : 'font-bold text-[#5C6E5F] dark:text-[#A3B09A]'
+                    ? 'font-black text-[#1456A0] dark:text-[#63A4FF]'
+                    : 'font-bold text-[#627D98] dark:text-[#8EA4BE]'
                 }`}
               >
                 {item.label}
@@ -440,8 +440,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => navegarA(mod.vistaPrincipal, mod.queryPrincipal)}
                   className={`min-h-[104px] p-3.5 rounded-2xl border transition-all duration-200 flex flex-col items-center justify-center text-center gap-2 hover:-translate-y-0.5 hover:shadow-sm ${
                     activo
-                      ? 'bg-[#F5F1E5] dark:bg-[#B7C77A]/16 border-[#173F46] dark:border-[#B7C77A]'
-                      : 'bg-white dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                      ? 'bg-[#1456A0]/8 dark:bg-[#3979C9]/20 border-[#1456A0] dark:border-[#3979C9]'
+                      : 'bg-white dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9]'
                   }`}
                 >
                   <div
@@ -450,10 +450,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <ModuleRibbonIcon moduloId={mod.id} className="w-6 h-6" />
                   </div>
                   <div className="space-y-0.5">
-                    <span className="block text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] leading-tight">
+                    <span className="block text-xs font-black text-[#102A43] dark:text-[#F5F7FA] leading-tight">
                       {mod.nombreCorto}
                     </span>
-                    <span className="block text-[10px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                    <span className="block text-[10px] font-bold text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                       {mod.id === 'calculadora' ? `${cantidad} calc.` : `${cantidad} herr.`}
                     </span>
                   </div>
@@ -466,8 +466,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => navegarA('favoritos')}
               className={`min-h-[104px] p-3.5 rounded-2xl border transition-all duration-200 flex flex-col items-center justify-center text-center gap-2 hover:-translate-y-0.5 hover:shadow-sm ${
                 vistaActiva === 'favoritos'
-                  ? 'bg-[#F5F1E5] dark:bg-[#B7C77A]/16 border-[#173F46] dark:border-[#B7C77A]'
-                  : 'bg-white dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                  ? 'bg-[#1456A0]/8 dark:bg-[#3979C9]/20 border-[#1456A0] dark:border-[#3979C9]'
+                  : 'bg-white dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9]'
               }`}
             >
               <div
@@ -479,17 +479,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                 />
               </div>
               <div className="space-y-0.5">
-                <span className="block text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] leading-tight">
+                <span className="block text-xs font-black text-[#102A43] dark:text-[#F5F7FA] leading-tight">
                   Favoritos
                 </span>
-                <span className="block text-[10px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                <span className="block text-[10px] font-bold text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                   {totalFavoritos > 0 ? `${totalFavoritos} guardados` : 'Guardados'}
                 </span>
               </div>
             </button>
           </div>
 
-          <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] md:hidden">
+          <div className="pt-3 border-t border-[#E2E7EE] dark:border-[#233854] md:hidden">
             <PWAInstallButton variant="card" />
           </div>
         </div>

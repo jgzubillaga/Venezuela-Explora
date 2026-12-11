@@ -55,56 +55,56 @@ export const getBadgeConfig = (estado: EstadoConexionServicio) => {
   switch (estado) {
     case 'CONECTADO':
       return {
-        bg: 'bg-[#718653]/16 dark:bg-[#718653]/28 text-[#46592E] dark:text-[#B7C77A] border-[#718653]/35',
-        dot: 'bg-[#718653] dark:bg-[#B7C77A]',
+        bg: 'bg-[#1456A0]/12 dark:bg-[#3979C9]/25 text-[#1456A0] dark:text-[#63A4FF] border-[#1456A0]/30',
+        dot: 'bg-[#1456A0] dark:bg-[#63A4FF]',
         icono: IconCheckCirculo,
         texto: 'CONECTADO',
         subtexto: 'Servicio en vivo y autenticado',
       };
     case 'CREDENCIAL PENDIENTE':
       return {
-        bg: 'bg-[#9A6324]/14 dark:bg-[#9A6324]/28 text-[#7C4D16] dark:text-[#E5B875] border-[#9A6324]/30',
-        dot: 'bg-[#9A6324] dark:bg-[#E5B875]',
+        bg: 'bg-[#F5C928]/18 dark:bg-[#F5C928]/18 text-[#8F6A00] dark:text-[#F5C928] border-[#F5C928]/40',
+        dot: 'bg-[#F5C928]',
         icono: IconLlave,
         texto: 'CREDENCIAL PENDIENTE',
         subtexto: 'Variable de entorno opcional no configurada',
       };
     case 'PENDIENTE DE AUTORIZACIÓN':
       return {
-        bg: 'bg-[#173F46]/12 dark:bg-[#173F46]/40 text-[#173F46] dark:text-[#9FD0D6] border-[#173F46]/25',
-        dot: 'bg-[#173F46] dark:bg-[#9FD0D6]',
+        bg: 'bg-[#1456A0]/10 dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#63A4FF] border-[#1456A0]/25',
+        dot: 'bg-[#1456A0] dark:bg-[#63A4FF]',
         icono: IconEscudo,
         texto: 'PENDIENTE DE AUTORIZACIÓN',
         subtexto: 'Esperando validación o aprobación del proveedor',
       };
     case 'PLAN NO DISPONIBLE':
       return {
-        bg: 'bg-[#244E66]/14 dark:bg-[#244E66]/38 text-[#1C4257] dark:text-[#8DC0DE] border-[#244E66]/25',
-        dot: 'bg-[#244E66] dark:bg-[#8DC0DE]',
+        bg: 'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#334E68] dark:text-[#CBD5E1] border-[#E2E7EE] dark:border-[#233854]',
+        dot: 'bg-[#334E68] dark:bg-[#CBD5E1]',
         icono: IconCandado,
         texto: 'PLAN NO DISPONIBLE',
         subtexto: 'La API requiere plan comercial de pago',
       };
     case 'SERVICIO NO DISPONIBLE':
       return {
-        bg: 'bg-[#9A6324]/14 dark:bg-[#9A6324]/28 text-[#7C4D16] dark:text-[#E5B875] border-[#9A6324]/30',
-        dot: 'bg-[#9A6324] dark:bg-[#E5B875]',
+        bg: 'bg-[#F5C928]/18 dark:bg-[#F5C928]/18 text-[#8F6A00] dark:text-[#F5C928] border-[#F5C928]/40',
+        dot: 'bg-[#F5C928]',
         icono: IconAlerta,
         texto: 'SERVICIO NO DISPONIBLE',
         subtexto: 'Servidor externo o red inaccesible',
       };
     case 'CUOTA AGOTADA':
       return {
-        bg: 'bg-[#9E3B33]/14 dark:bg-[#9E3B33]/28 text-[#8A2F28] dark:text-[#EB8B83] border-[#9E3B33]/30',
-        dot: 'bg-[#9E3B33] dark:bg-[#EB8B83]',
+        bg: 'bg-[#D7263D]/12 dark:bg-[#E34A59]/22 text-[#D7263D] dark:text-[#E34A59] border-[#D7263D]/30',
+        dot: 'bg-[#D7263D] dark:bg-[#E34A59]',
         icono: IconAlerta,
         texto: 'CUOTA AGOTADA',
         subtexto: 'Límite mensual o diario de peticiones alcanzado',
       };
     case 'DESACTIVADO':
       return {
-        bg: 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736]',
-        dot: 'bg-[#5C6E5F] dark:bg-[#A3B09A]',
+        bg: 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#334E68] dark:text-[#CBD5E1] border-[#E2E7EE] dark:border-[#233854]',
+        dot: 'bg-[#627D98] dark:bg-[#8EA4BE]',
         icono: IconCandado,
         texto: 'DESACTIVADO',
         subtexto: 'Módulo desactivado por especificación',
@@ -112,8 +112,8 @@ export const getBadgeConfig = (estado: EstadoConexionServicio) => {
     case 'ERROR DE CONFIGURACIÓN':
     default:
       return {
-        bg: 'bg-[#9E3B33]/14 dark:bg-[#9E3B33]/28 text-[#8A2F28] dark:text-[#EB8B83] border-[#9E3B33]/30',
-        dot: 'bg-[#9E3B33] dark:bg-[#EB8B83]',
+        bg: 'bg-[#D7263D]/12 dark:bg-[#E34A59]/22 text-[#D7263D] dark:text-[#E34A59] border-[#D7263D]/30',
+        dot: 'bg-[#D7263D] dark:bg-[#E34A59]',
         icono: IconAlerta,
         texto: 'ERROR DE CONFIGURACIÓN',
         subtexto: 'Credencial inválida o parámetros incorrectos',
@@ -147,18 +147,18 @@ export const ServicioEstadoModal: React.FC<ServicioEstadoModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#111B14]/65 backdrop-blur-xs amano-backdrop-enter"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0D1726]/65 backdrop-blur-xs amano-backdrop-enter"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={servicio.nombre}
     >
       <div
-        className="bg-white dark:bg-[#1A291E] w-full max-w-xl rounded-2xl shadow-2xl border border-[#E2DDD0] dark:border-[#2F4736] overflow-hidden flex flex-col max-h-[90vh] vx-sheet-enter"
+        className="bg-white dark:bg-[#14243A] w-full max-w-xl rounded-2xl shadow-2xl border border-[#E2E7EE] dark:border-[#233854] overflow-hidden flex flex-col max-h-[90vh] vx-sheet-enter"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera del Modal */}
-        <div className="p-4 sm:p-5 border-b border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14]/60 flex items-start justify-between gap-3">
+        <div className="p-4 sm:p-5 border-b border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726]/60 flex items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
@@ -168,16 +168,16 @@ export const ServicioEstadoModal: React.FC<ServicioEstadoModalProps> = ({
                 <IconoBadge className="w-3 h-3 amano-icon-mono" />
                 <span>{badge.texto}</span>
               </span>
-              <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] font-medium">
+              <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] font-medium">
                 {badge.subtexto}
               </span>
             </div>
-            <h3 className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5] leading-tight">
+            <h3 className="text-xl font-black text-[#102A43] dark:text-[#F5F7FA] leading-tight">
               {servicio.nombre}
             </h3>
-            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+            <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
               Proveedor Oficial:{' '}
-              <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{servicio.proveedor}</strong>
+              <strong className="text-[#102A43] dark:text-[#F5F7FA]">{servicio.proveedor}</strong>
             </p>
           </div>
 
@@ -185,18 +185,18 @@ export const ServicioEstadoModal: React.FC<ServicioEstadoModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Cerrar modal"
-            className="min-h-[38px] min-w-[38px] rounded-xl text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5] hover:bg-white dark:hover:bg-[#213326] flex items-center justify-center transition"
+            className="min-h-[38px] min-w-[38px] rounded-xl text-[#627D98] dark:text-[#8EA4BE] hover:text-[#102A43] dark:hover:text-[#F5F7FA] hover:bg-white dark:hover:bg-[#1B2F4A] flex items-center justify-center transition"
           >
             <IconCerrar className="w-5 h-5" />
           </button>
         </div>
 
         {/* Contenido Desplazable */}
-        <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs text-[#3E5343] dark:text-[#D7D2C2]">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs text-[#334E68] dark:text-[#CBD5E1]">
           {/* Mensaje de Estado Actual */}
           <div className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-1.5`}>
-            <div className="flex items-center gap-1.5 text-[#263B2B] dark:text-[#F5F1E5] font-black text-xs uppercase tracking-wide">
-              <IconInfo className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
+            <div className="flex items-center gap-1.5 text-[#102A43] dark:text-[#F5F7FA] font-black text-xs uppercase tracking-wide">
+              <IconInfo className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
               <span>Diagnóstico de Estado en Servidor</span>
             </div>
             <p className="text-xs leading-relaxed font-medium">{servicio.mensaje}</p>
@@ -204,7 +204,7 @@ export const ServicioEstadoModal: React.FC<ServicioEstadoModalProps> = ({
 
           {/* Descripción del Servicio */}
           <div className="space-y-1">
-            <h4 className="font-black text-[#263B2B] dark:text-[#F5F1E5] uppercase tracking-wide text-[11px]">
+            <h4 className="font-black text-[#102A43] dark:text-[#F5F7FA] uppercase tracking-wide text-[11px]">
               Descripción y Alcance
             </h4>
             <p className="leading-relaxed">{servicio.descripcion}</p>
@@ -212,8 +212,8 @@ export const ServicioEstadoModal: React.FC<ServicioEstadoModalProps> = ({
 
           {/* Planes y Precios Auditados */}
           {servicio.planesYPrecios && (
-            <div className="p-3.5 rounded-xl bg-[#173F46]/10 dark:bg-[#173F46]/35 border border-[#173F46]/25 space-y-1">
-              <div className="flex items-center gap-1.5 text-[#173F46] dark:text-[#9FD0D6] font-black text-xs">
+            <div className="p-3.5 rounded-xl bg-[#1456A0]/8 dark:bg-[#1B2F4A] border border-[#1456A0]/25 space-y-1">
+              <div className="flex items-center gap-1.5 text-[#1456A0] dark:text-[#63A4FF] font-black text-xs">
                 <IconExplorar className="w-3.5 h-3.5" />
                 <span>Auditoría de Planes y Costos de la API</span>
               </div>
@@ -224,7 +224,7 @@ export const ServicioEstadoModal: React.FC<ServicioEstadoModalProps> = ({
           {/* Capacidades Técnicas */}
           {servicio.capacidades && servicio.capacidades.length > 0 && (
             <div className="space-y-1.5">
-              <h4 className="font-black text-[#263B2B] dark:text-[#F5F1E5] uppercase tracking-wide text-[11px]">
+              <h4 className="font-black text-[#102A43] dark:text-[#F5F7FA] uppercase tracking-wide text-[11px]">
                 Capacidades Integradas en A MANO
               </h4>
               <ul className="grid grid-cols-1 gap-1.5">
@@ -233,7 +233,7 @@ export const ServicioEstadoModal: React.FC<ServicioEstadoModalProps> = ({
                     key={i}
                     className={`${AMANO_SUBCARD_CLASS} flex items-start gap-2 p-2.5 text-[11px]`}
                   >
-                    <IconCheckCirculo className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A] shrink-0 mt-0.5" />
+                    <IconCheckCirculo className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF] shrink-0 mt-0.5" />
                     <span>{cap}</span>
                   </li>
                 ))}
@@ -243,14 +243,14 @@ export const ServicioEstadoModal: React.FC<ServicioEstadoModalProps> = ({
 
           {/* Detalles Técnicos y Variable de Entorno */}
           <div className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-2`}>
-            <h4 className="font-black text-[#263B2B] dark:text-[#F5F1E5] uppercase tracking-wide text-[11px] flex items-center gap-1.5">
-              <IconLlave className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
+            <h4 className="font-black text-[#102A43] dark:text-[#F5F7FA] uppercase tracking-wide text-[11px] flex items-center gap-1.5">
+              <IconLlave className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
               <span>Configuración Segura en Backend</span>
             </h4>
             {servicio.variableRequerida && (
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px]">
-                <span className="text-[#5C6E5F] dark:text-[#A3B09A]">Variable en servidor:</span>
-                <code className="font-mono bg-white dark:bg-[#1A291E] px-2 py-0.5 rounded border border-[#E2DDD0] dark:border-[#2F4736] text-[#173F46] dark:text-[#B7C77A] font-bold">
+                <span className="text-[#627D98] dark:text-[#8EA4BE]">Variable en servidor:</span>
+                <code className="font-mono bg-white dark:bg-[#14243A] px-2 py-0.5 rounded border border-[#E2E7EE] dark:border-[#233854] text-[#1456A0] dark:text-[#63A4FF] font-bold">
                   {servicio.variableRequerida}
                 </code>
               </div>
@@ -261,8 +261,8 @@ export const ServicioEstadoModal: React.FC<ServicioEstadoModalProps> = ({
                   key={k}
                   className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px]"
                 >
-                  <span className="text-[#5C6E5F] dark:text-[#A3B09A]">{k}:</span>
-                  <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5] font-mono text-[11px] text-right">
+                  <span className="text-[#627D98] dark:text-[#8EA4BE]">{k}:</span>
+                  <span className="font-bold text-[#102A43] dark:text-[#F5F7FA] font-mono text-[11px] text-right">
                     {v}
                   </span>
                 </div>
@@ -270,7 +270,7 @@ export const ServicioEstadoModal: React.FC<ServicioEstadoModalProps> = ({
           </div>
 
           {/* Timestamp de Verificación */}
-          <div className="flex items-center gap-1.5 text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] pt-1">
+          <div className="flex items-center gap-1.5 text-[11px] text-[#627D98] dark:text-[#8EA4BE] pt-1">
             <IconReloj className="w-3.5 h-3.5" />
             <span>
               Última verificación en servidor:{' '}
@@ -280,7 +280,7 @@ export const ServicioEstadoModal: React.FC<ServicioEstadoModalProps> = ({
         </div>
 
         {/* Pie del Modal con Acciones */}
-        <div className="p-4 bg-[#F5F1E5] dark:bg-[#111B14]/60 border-t border-[#E2DDD0] dark:border-[#2F4736] flex flex-col sm:flex-row items-center justify-between gap-2.5">
+        <div className="p-4 bg-[#F1F3F6] dark:bg-[#0D1726]/60 border-t border-[#E2E7EE] dark:border-[#233854] flex flex-col sm:flex-row items-center justify-between gap-2.5">
           {servicio.enlaceRegistro ? (
             <a
               href={servicio.enlaceRegistro}

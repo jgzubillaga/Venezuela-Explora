@@ -1,9 +1,10 @@
 /**
- * Identidad Vectorial Oficial de A MANO — Bosque, Oliva, Marfil & Petróleo.
- * - Logotipo oficial: símbolo A de cinta continua en dos tonos verdes (#718653 y #B7C77A)
- *   sobre fondo Verde Bosque (#263B2B) con remate Marfil (#F5F1E5), fiel a /public/icon.svg.
- * - Familia completa de iconos propios en cinta continua de dos trazos + punto focal,
- *   adaptable vía `currentColor` en la identidad cromática armónica de cada módulo.
+ * Identidad Vectorial Oficial de A MANO — Tecnología Venezolana.
+ * - Logotipo oficial: conserva al 100% la geometría vectorial exacta de la cinta continua "A"
+ *   (/public/icon.svg), recoloreada exclusivamente al Azul venezolano (#1456A0 / #3979C9),
+ *   Amarillo vibrante (#F5C928) y Blanco puro (#FFFFFF) sobre Azul noche (#102A43 / #14243A).
+ * - Familia completa de iconos propios geométricos con curvas continuas, terminaciones redondeadas
+ *   y predominio azul con detalles amarillos y acento rojo selectivo en alertas/emergencias.
  */
 
 import React from 'react';
@@ -23,9 +24,9 @@ export * from './amanoIconSet';
 export type ClaveCromaticaModulo = ModuloAManoId | 'favoritos';
 
 export interface EstiloModulo {
-  /** Clases del contenedor redondeado suave con tinte armónico */
+  /** Clases del contenedor redondeado suave con predominio azul */
   badgeClass: string;
-  /** Color de texto sutil para acentos del módulo */
+  /** Color de texto para acentos del módulo */
   textClass: string;
   /** Hex principal del módulo */
   hex: string;
@@ -34,55 +35,58 @@ export interface EstiloModulo {
 export const MODULO_ESTILOS: Record<ClaveCromaticaModulo, EstiloModulo> = {
   calculadora: {
     badgeClass:
-      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#E2DDD0] dark:ring-[#2F4736]',
-    textClass: 'text-[#173F46] dark:text-[#B7C77A]',
-    hex: '#263B2B',
+      'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#3979C9] ring-1 ring-inset ring-[#1456A0]/15 dark:ring-[#3979C9]/30',
+    textClass: 'text-[#1456A0] dark:text-[#63A4FF]',
+    hex: '#1456A0',
   },
   finanzas: {
     badgeClass:
-      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#718653]/30 dark:ring-[#B7C77A]/25',
-    textClass: 'text-[#556B3A] dark:text-[#B7C77A]',
-    hex: '#718653',
+      'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#3979C9] ring-1 ring-inset ring-[#F5C928]/45 dark:ring-[#F5C928]/35',
+    textClass: 'text-[#1456A0] dark:text-[#63A4FF]',
+    hex: '#1456A0',
   },
   deportes: {
     badgeClass:
-      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#173F46]/20 dark:ring-[#B7C77A]/25',
-    textClass: 'text-[#173F46] dark:text-[#B7C77A]',
-    hex: '#173F46',
+      'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#3979C9] ring-1 ring-inset ring-[#1456A0]/15 dark:ring-[#3979C9]/30',
+    textClass: 'text-[#1456A0] dark:text-[#63A4FF]',
+    hex: '#1456A0',
   },
   comida: {
     badgeClass:
-      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#718653]/30 dark:ring-[#B7C77A]/25',
-    textClass: 'text-[#556B3A] dark:text-[#B7C77A]',
-    hex: '#718653',
+      'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#3979C9] ring-1 ring-inset ring-[#F5C928]/45 dark:ring-[#F5C928]/35',
+    textClass: 'text-[#1456A0] dark:text-[#63A4FF]',
+    hex: '#1456A0',
   },
   ubicacion: {
     badgeClass:
-      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#E2DDD0] dark:ring-[#2F4736]',
-    textClass: 'text-[#173F46] dark:text-[#B7C77A]',
-    hex: '#263B2B',
+      'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#3979C9] ring-1 ring-inset ring-[#1456A0]/15 dark:ring-[#3979C9]/30',
+    textClass: 'text-[#1456A0] dark:text-[#63A4FF]',
+    hex: '#1456A0',
   },
   organizacion: {
     badgeClass:
-      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#E2DDD0] dark:ring-[#2F4736]',
-    textClass: 'text-[#263B2B] dark:text-[#B7C77A]',
-    hex: '#263B2B',
+      'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#3979C9] ring-1 ring-inset ring-[#1456A0]/15 dark:ring-[#3979C9]/30',
+    textClass: 'text-[#1456A0] dark:text-[#63A4FF]',
+    hex: '#1456A0',
   },
   viajes: {
     badgeClass:
-      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#173F46]/20 dark:ring-[#B7C77A]/25',
-    textClass: 'text-[#173F46] dark:text-[#B7C77A]',
-    hex: '#173F46',
+      'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#3979C9] ring-1 ring-inset ring-[#F5C928]/45 dark:ring-[#F5C928]/35',
+    textClass: 'text-[#1456A0] dark:text-[#63A4FF]',
+    hex: '#1456A0',
   },
   favoritos: {
     badgeClass:
-      'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] ring-1 ring-inset ring-[#718653]/35 dark:ring-[#B7C77A]/30',
-    textClass: 'text-[#556B3A] dark:text-[#B7C77A]',
-    hex: '#718653',
+      'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#3979C9] ring-1 ring-inset ring-[#F5C928]/55 dark:ring-[#F5C928]/40',
+    textClass: 'text-[#1456A0] dark:text-[#F5C928]',
+    hex: '#1456A0',
   },
 };
 
-/** Logotipo oficial A MANO — Símbolo A de cinta continua en dos tonos verdes (/public/icon.svg) */
+/**
+ * Logotipo oficial A MANO — Geometría 100% original preservada (/public/icon.svg),
+ * adaptada cromáticamente a Azul venezolano (#1456A0 / #3979C9) y Amarillo vibrante (#F5C928).
+ */
 export const AManoLogo: React.FC<{ className?: string; showBadge?: boolean }> = ({
   className = 'w-9 h-9',
   showBadge = true,
@@ -99,26 +103,25 @@ export const AManoLogo: React.FC<{ className?: string; showBadge?: boolean }> = 
         width="128"
         height="128"
         rx="32"
-        fill="#263B2B"
-        className="stroke-[#718653]/35 dark:stroke-[#B7C77A]/35"
+        className="fill-[#102A43] dark:fill-[#14243A] stroke-[#1456A0]/40 dark:stroke-[#3979C9]/50"
         strokeWidth="2.5"
       />
     )}
     <path
       d="M32 96 L59.5 32.5 C61.2 28.6 66.8 28.6 68.5 32.5 L80 59"
-      stroke="#718653"
+      className={showBadge ? 'stroke-[#3979C9]' : 'stroke-[#1456A0] dark:stroke-[#3979C9]'}
       strokeWidth="14"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     <path
       d="M65.5 34 L95 96 C90 96 76 74 52 74 L43 74"
-      stroke="#B7C77A"
+      stroke="#F5C928"
       strokeWidth="14"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    <circle cx="64" cy="34" r="6" fill="#F5F1E5" fillOpacity="0.94" />
+    <circle cx="64" cy="34" r="6" fill="#FFFFFF" fillOpacity="0.96" />
   </svg>
 );
 

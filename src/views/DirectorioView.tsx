@@ -510,7 +510,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
               className="flex flex-col sm:flex-row gap-2"
             >
               <div className="relative flex-1 flex items-center">
-                <IconBuscar className="absolute left-3.5 w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] pointer-events-none" />
+                <IconBuscar className="absolute left-3.5 w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] pointer-events-none" />
                 <input
                   type="text"
                   value={consultaTexto}
@@ -528,7 +528,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                       setInterpretacion(null);
                       setPagina(1);
                     }}
-                    className="absolute right-2.5 p-1.5 text-[#5C6E5F] hover:text-[#263B2B] dark:text-[#A3B09A] dark:hover:text-[#F5F1E5]"
+                    className="absolute right-2.5 p-1.5 text-[#627D98] hover:text-[#102A43] dark:text-[#8EA4BE] dark:hover:text-[#F5F7FA]"
                     aria-label="Limpiar consulta"
                   >
                     <IconCerrar className="w-4 h-4" />
@@ -546,7 +546,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                   disabled={solicitandoGps}
                   className={
                     modoCercania
-                      ? 'min-h-[44px] px-3.5 py-2 rounded-xl bg-[#263B2B] dark:bg-[#556B3A] text-[#F5F1E5] text-xs sm:text-sm font-black transition flex items-center gap-1.5 whitespace-nowrap'
+                      ? 'min-h-[44px] px-3.5 py-2 rounded-xl bg-[#102A43] dark:bg-[#3979C9] text-white text-xs sm:text-sm font-black transition flex items-center gap-1.5 whitespace-nowrap'
                       : AMANO_BTN_SECONDARY
                   }
                   title="Solicitar ubicación actual de forma opcional"
@@ -559,7 +559,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
 
             {!consultaActiva && !modoCercania && (
               <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none text-xs">
-                <span className="text-[#5C6E5F] dark:text-[#A3B09A] shrink-0">Ejemplos:</span>
+                <span className="text-[#627D98] dark:text-[#8EA4BE] shrink-0">Ejemplos:</span>
                 {EJEMPLOS_BUSQUEDA.map((ej) => (
                   <button
                     key={ej}
@@ -572,7 +572,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                       setSubcategoriaId('');
                       ejecutarBusquedaTexto(undefined, ej);
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-[#3E5343] dark:text-[#D7D2C2] hover:text-[#173F46] dark:hover:text-[#B7C77A] transition whitespace-nowrap shrink-0"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF] text-[#334E68] dark:text-[#CBD5E1] hover:text-[#1456A0] dark:hover:text-[#63A4FF] transition whitespace-nowrap shrink-0"
                   >
                     {ej}
                   </button>
@@ -581,9 +581,9 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
             )}
 
             {modoCercania && ubicacionUsuario && (
-              <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#718653]/14 dark:bg-[#718653]/22 border border-[#718653]/35 text-xs text-[#263B2B] dark:text-[#F5F1E5]">
+              <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#1456A0]/10 dark:bg-[#3979C9]/20 border border-[#1456A0]/30 text-xs text-[#102A43] dark:text-[#F5F7FA]">
                 <div className="flex items-center gap-2">
-                  <IconUbicacionActual className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A] shrink-0" />
+                  <IconUbicacionActual className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF] shrink-0" />
                   <span>
                     Mostrando establecimientos georreferenciados en un radio de{' '}
                     <strong className="tabular-nums">{radioKm} km</strong> desde tu ubicación temporal (no se almacena).
@@ -593,7 +593,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                   <select
                     value={radioKm}
                     onChange={(e) => setRadioKm(Number(e.target.value))}
-                    className="min-h-[36px] px-2 py-1 rounded-lg bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]"
+                    className="min-h-[36px] px-2 py-1 rounded-lg bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] text-xs font-bold text-[#102A43] dark:text-[#F5F7FA]"
                     aria-label="Radio de búsqueda"
                   >
                     <option value={2}>2 km</option>
@@ -608,7 +608,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                       setModoCercania(false);
                       setAvisoCercania(null);
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] font-bold hover:border-[#718653]"
+                    className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] font-bold hover:border-[#1456A0]"
                   >
                     Salir de cercanía
                   </button>
@@ -636,15 +636,15 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                     }}
                     className={`min-h-[50px] p-2.5 rounded-xl border text-left transition flex items-center gap-2.5 ${
                       active
-                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent shadow-xs'
-                        : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                        ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
+                        : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                     }`}
                   >
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                         active
-                          ? 'bg-white/18 dark:bg-[#111B14]/18 text-[#B7C77A] dark:text-[#111B14]'
-                          : 'bg-white dark:bg-[#1A291E] text-[#173F46] dark:text-[#B7C77A] border border-[#E2DDD0] dark:border-[#2F4736]'
+                          ? 'bg-white/18 text-white'
+                          : 'bg-white dark:bg-[#14243A] text-[#1456A0] dark:text-[#63A4FF] border border-[#E2E7EE] dark:border-[#233854]'
                       }`}
                     >
                       <Icon className={`w-4 h-4 ${active ? 'amano-icon-on-accent' : ''}`} />
@@ -653,7 +653,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                       <div className="text-xs font-black leading-tight truncate">{cat.nombre}</div>
                       <div
                         className={`text-[11px] tabular-nums ${
-                          active ? 'opacity-85' : 'text-[#5C6E5F] dark:text-[#A3B09A]'
+                          active ? 'opacity-85' : 'text-[#627D98] dark:text-[#8EA4BE]'
                         }`}
                       >
                         {cat.total.toLocaleString('es-VE')}
@@ -665,7 +665,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
             </div>
 
             {/* Filtros territoriales y avanzados */}
-            <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] space-y-2.5">
+            <div className="pt-2 border-t border-[#E2E7EE] dark:border-[#233854] space-y-2.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                 <select
                   value={estadoId}
@@ -743,7 +743,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                     <button
                       type="button"
                       onClick={limpiarTodosFiltros}
-                      className="min-h-[44px] px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#8A2F28] dark:text-[#EB8B83] hover:border-[#9E3B33] flex items-center gap-1"
+                      className="min-h-[44px] px-3 py-2 rounded-xl border border-[#E2E7EE] dark:border-[#233854] text-xs font-bold text-[#B91C2E] dark:text-[#E34A59] hover:border-[#D7263D] flex items-center gap-1"
                       title="Restablecer filtros"
                     >
                       <IconReiniciar className="w-3.5 h-3.5" />
@@ -754,7 +754,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
               </div>
 
               {mostrarFiltrosAvanzados && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-[#E2E7EE] dark:border-[#233854]">
                   <select
                     value={parroquiaId}
                     onChange={(e) => {
@@ -802,7 +802,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                     <option value="verificacion">Mayor nivel de verificación</option>
                   </select>
 
-                  <label className="min-h-[44px] px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] flex items-center gap-2 text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] cursor-pointer">
+                  <label className="min-h-[44px] px-3 py-2 rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] flex items-center gap-2 text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={soloCoordenadas}
@@ -810,7 +810,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                         setSoloCoordenadas(e.target.checked);
                         setPagina(1);
                       }}
-                      className="rounded border-[#E2DDD0] dark:border-[#2F4736] accent-[#173F46]"
+                      className="rounded border-[#E2E7EE] dark:border-[#233854] accent-[#1456A0]"
                     />
                     <span>Solo con ubicación en mapa</span>
                   </label>
@@ -820,9 +820,9 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
           </div>
 
           {/* Resumen de interpretación inteligente y conteo */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#627D98] dark:text-[#8EA4BE]">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+              <span className="font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                 {totalResultados.toLocaleString('es-VE')} establecimientos encontrados
               </span>
               {interpretacion &&
@@ -831,7 +831,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                   interpretacion.subcategoria_id) && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span className="text-[#173F46] dark:text-[#9FD0D6] font-bold">
+                    <span className="text-[#1456A0] dark:text-[#63A4FF] font-bold">
                       Interpretado:{' '}
                       {[
                         interpretacion.subcategoria_id?.replace(/_/g, ' '),
@@ -876,7 +876,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                 return (
                   <article
                     key={est.id}
-                    className={`${AMANO_CARD_CLASS} hover:border-[#718653] dark:hover:border-[#B7C77A] transition p-4 flex flex-col justify-between gap-3`}
+                    className={`${AMANO_CARD_CLASS} hover:border-[#1456A0] dark:hover:border-[#63A4FF] transition p-4 flex flex-col justify-between gap-3`}
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-start justify-between gap-2">
@@ -885,60 +885,60 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                           onClick={() => setDetalleActivo(est)}
                           className="text-left group"
                         >
-                          <h3 className="text-sm sm:text-base font-black text-[#263B2B] dark:text-[#F5F1E5] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A] leading-snug">
+                          <h3 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F5F7FA] group-hover:text-[#1456A0] dark:group-hover:text-[#63A4FF] leading-snug">
                             {est.nombre}
                           </h3>
                         </button>
                         {typeof est.distancia_km === 'number' && (
-                          <span className="text-xs font-black text-[#556B3A] dark:text-[#B7C77A] tabular-nums whitespace-nowrap shrink-0">
+                          <span className="text-xs font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums whitespace-nowrap shrink-0">
                             {est.distancia_km.toFixed(1)} km
                           </span>
                         )}
                       </div>
 
-                      <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2]">
-                        <span className="font-bold text-[#173F46] dark:text-[#9FD0D6]">
+                      <p className="text-xs text-[#334E68] dark:text-[#CBD5E1]">
+                        <span className="font-bold text-[#1456A0] dark:text-[#63A4FF]">
                           {est.subcategoria_nombre}
                         </span>
-                        <span className="mx-1.5 text-[#C7BFA9] dark:text-[#2F4736]">·</span>
+                        <span className="mx-1.5 text-[#CBD5E1] dark:text-[#233854]">·</span>
                         <span>{est.categoria_nombre}</span>
                         {est.tipo_gestion !== 'desconocido' && (
                           <>
-                            <span className="mx-1.5 text-[#C7BFA9] dark:text-[#2F4736]">·</span>
+                            <span className="mx-1.5 text-[#CBD5E1] dark:text-[#233854]">·</span>
                             <span>{ETIQUETA_GESTION[est.tipo_gestion]}</span>
                           </>
                         )}
                       </p>
 
-                      <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] flex items-start gap-1.5">
-                        <IconUbicacion className="w-3.5 h-3.5 text-[#5C6E5F] dark:text-[#A3B09A] shrink-0 mt-0.5" />
+                      <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] flex items-start gap-1.5">
+                        <IconUbicacion className="w-3.5 h-3.5 text-[#627D98] dark:text-[#8EA4BE] shrink-0 mt-0.5" />
                         <span>
                           {ubicacionTexto}
                           {est.direccion ? ` — ${est.direccion}` : ''}
                         </span>
                       </p>
 
-                      <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <p className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                         <span>{ETIQUETA_OPERATIVO[est.estado_operativo]}</span>
-                        <span className="mx-1.5 text-[#C7BFA9] dark:text-[#2F4736]">·</span>
+                        <span className="mx-1.5 text-[#CBD5E1] dark:text-[#233854]">·</span>
                         <span>{ETIQUETA_CLASIFICACION[est.fuente_clasificacion]}</span>
                         {est.latitud !== null && est.longitud !== null && (
                           <>
-                            <span className="mx-1.5 text-[#C7BFA9] dark:text-[#2F4736]">·</span>
+                            <span className="mx-1.5 text-[#CBD5E1] dark:text-[#233854]">·</span>
                             <span>Georreferenciado</span>
                           </>
                         )}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#E2E7EE] dark:border-[#233854]">
                       <div className="flex items-center gap-3 text-xs font-bold">
                         {est.latitud !== null && est.longitud !== null && (
                           <a
                             href={`https://www.google.com/maps/dir/?api=1&destination=${est.latitud},${est.longitud}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#173F46] dark:text-[#9FD0D6] hover:underline flex items-center gap-1 py-1"
+                            className="text-[#1456A0] dark:text-[#63A4FF] hover:underline flex items-center gap-1 py-1"
                           >
                             <IconUbicacionActual className="w-3.5 h-3.5" />
                             <span>Cómo llegar</span>
@@ -947,7 +947,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                         {est.telefono && (
                           <a
                             href={`tel:${est.telefono.replace(/[^\d+]/g, '')}`}
-                            className="text-[#556B3A] dark:text-[#B7C77A] hover:underline flex items-center gap-1 py-1"
+                            className="text-[#1456A0] dark:text-[#63A4FF] hover:underline flex items-center gap-1 py-1"
                           >
                             <IconTelefono className="w-3.5 h-3.5" />
                             <span>Llamar</span>
@@ -958,7 +958,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                             href={est.pagina_web!}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#3E5343] dark:text-[#D7D2C2] hover:text-[#173F46] dark:hover:text-[#B7C77A] flex items-center gap-1 py-1"
+                            className="text-[#334E68] dark:text-[#CBD5E1] hover:text-[#1456A0] dark:hover:text-[#63A4FF] flex items-center gap-1 py-1"
                           >
                             <IconWeb className="w-3.5 h-3.5" />
                             <span>Web</span>
@@ -973,7 +973,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                           setMostrarReporte(false);
                           setMensajeReporte(null);
                         }}
-                        className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] hover:bg-[#173F46] dark:hover:bg-[#B7C77A] text-[#263B2B] dark:text-[#F5F1E5] hover:text-[#F5F1E5] dark:hover:text-[#111B14] text-xs font-bold transition"
+                        className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] hover:bg-[#1456A0] dark:hover:bg-[#3979C9] text-[#102A43] dark:text-[#F5F7FA] hover:text-white text-xs font-bold transition"
                       >
                         Ver ficha
                       </button>
@@ -995,7 +995,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                 <IconChevronIzquierda className="w-4 h-4" />
                 <span>Anterior</span>
               </button>
-              <span className="px-3 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] tabular-nums">
+              <span className="px-3 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1] tabular-nums">
                 {pagina} / {totalPaginas}
               </span>
               <button
@@ -1069,12 +1069,12 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
               )}
             </div>
 
-            <div className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+            <div className="text-xs text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
               {cargandoMapa ? (
                 <span>Actualizando capa cartográfica...</span>
               ) : (
                 <span>
-                  <strong className="text-[#173F46] dark:text-[#B7C77A]">
+                  <strong className="text-[#1456A0] dark:text-[#63A4FF]">
                     {totalPuntosMapa.toLocaleString('es-VE')}
                   </strong>{' '}
                   servicios georreferenciados en vista ({marcadoresMapa.length} marcadores/grupos)
@@ -1083,7 +1083,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-1 text-xs text-[#3E5343] dark:text-[#D7D2C2]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-1 text-xs text-[#334E68] dark:text-[#CBD5E1]">
             {categorias.map((c) => (
               <span key={c.id} className="flex items-center gap-1.5">
                 <span
@@ -1137,7 +1137,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
           </div>
 
           <div className={`${AMANO_CARD_CLASS} p-4 space-y-3`}>
-            <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
               Distribución nacional por categoría
             </h2>
             <div className="space-y-2.5">
@@ -1149,17 +1149,17 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                 return (
                   <div key={c.categoria_id} className="space-y-1">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                      <span className="font-bold text-[#102A43] dark:text-[#F5F7FA]">
                         {c.nombre}
                       </span>
-                      <span className="tabular-nums text-[#5C6E5F] dark:text-[#A3B09A]">
-                        <strong className="text-[#263B2B] dark:text-[#F5F1E5]">
+                      <span className="tabular-nums text-[#627D98] dark:text-[#8EA4BE]">
+                        <strong className="text-[#102A43] dark:text-[#F5F7FA]">
                           {c.total.toLocaleString('es-VE')}
                         </strong>{' '}
                         ({pct}%)
                       </span>
                     </div>
-                    <div className="h-2 rounded-full bg-[#F5F1E5] dark:bg-[#213326] overflow-hidden">
+                    <div className="h-2 rounded-full bg-[#F1F3F6] dark:bg-[#1B2F4A] overflow-hidden">
                       <div
                         className="h-full rounded-full"
                         style={{ width: `${Math.max(1.5, pct)}%`, backgroundColor: c.color_hex }}
@@ -1172,19 +1172,19 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
           </div>
 
           <div className={`${AMANO_CARD_CLASS} overflow-hidden`}>
-            <div className="p-4 border-b border-[#E2DDD0] dark:border-[#2F4736] flex flex-wrap items-center justify-between gap-2">
+            <div className="p-4 border-b border-[#E2E7EE] dark:border-[#233854] flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                   Cobertura por entidad federal (25 entidades + Guayana Esequiba)
                 </h2>
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                   Haz clic en cualquier entidad con datos para explorar sus establecimientos.
                 </p>
               </div>
             </div>
 
             {/* Móvil */}
-            <div className="md:hidden divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+            <div className="md:hidden divide-y divide-[#E2E7EE] dark:divide-[#233854]">
               {estadisticas.cobertura_entidades.map((ent) => (
                 <button
                   key={ent.estado_id}
@@ -1201,15 +1201,15 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                   }}
                   className={`w-full text-left p-4 flex items-center justify-between gap-3 transition ${
                     ent.total_registros > 0
-                      ? 'hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/60'
-                      : 'opacity-70 bg-[#F5F1E5]/60 dark:bg-[#111B14]/40'
+                      ? 'hover:bg-[#F1F3F6]/70 dark:hover:bg-[#1B2F4A]/60'
+                      : 'opacity-70 bg-[#F1F3F6]/60 dark:bg-[#0D1726]/40'
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] truncate">
+                    <div className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA] truncate">
                       {ent.estado_nombre}
                     </div>
-                    <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5 tabular-nums">
+                    <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] mt-0.5 tabular-nums">
                       {ent.capital} ·{' '}
                       {ent.total_municipios_oficiales > 0
                         ? `${ent.municipios_con_datos}/${ent.total_municipios_oficiales} municipios`
@@ -1217,14 +1217,14 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="text-sm font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                    <div className="text-sm font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                       {ent.total_registros.toLocaleString('es-VE')}
                     </div>
                     <div
                       className={`text-[11px] font-bold ${
                         ent.total_registros > 0
-                          ? 'text-[#556B3A] dark:text-[#B7C77A]'
-                          : 'text-[#87551B] dark:text-[#E5B875]'
+                          ? 'text-[#1456A0] dark:text-[#63A4FF]'
+                          : 'text-[#627D98] dark:text-[#8EA4BE]'
                       }`}
                     >
                       {ent.total_registros > 0 ? 'Explorar' : 'Sin registros'}
@@ -1238,7 +1238,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F5F1E5] dark:bg-[#111B14] border-b border-[#E2DDD0] dark:border-[#2F4736] text-[#3E5343] dark:text-[#D7D2C2]">
+                  <tr className="bg-[#F1F3F6] dark:bg-[#0D1726] border-b border-[#E2E7EE] dark:border-[#233854] text-[#334E68] dark:text-[#CBD5E1]">
                     <th className="py-2.5 px-4 font-bold">Entidad Federal</th>
                     <th className="py-2.5 px-3 font-bold text-right">Establecimientos</th>
                     <th className="py-2.5 px-3 font-bold text-right">Georref.</th>
@@ -1246,7 +1246,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                     <th className="py-2.5 px-4 font-bold">Estado</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+                <tbody className="divide-y divide-[#E2E7EE] dark:divide-[#233854]">
                   {estadisticas.cobertura_entidades.map((ent) => (
                     <tr
                       key={ent.estado_id}
@@ -1261,36 +1261,36 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                       }}
                       className={
                         ent.total_registros > 0
-                          ? 'hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/60 cursor-pointer transition'
-                          : 'bg-[#F5F1E5]/40 dark:bg-[#111B14]/30 text-[#5C6E5F] dark:text-[#A3B09A]'
+                          ? 'hover:bg-[#F1F3F6]/70 dark:hover:bg-[#1B2F4A]/60 cursor-pointer transition'
+                          : 'bg-[#F1F3F6]/40 dark:bg-[#0D1726]/30 text-[#627D98] dark:text-[#8EA4BE]'
                       }
                     >
                       <td className="py-2.5 px-4">
-                        <div className="font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                        <div className="font-black text-[#102A43] dark:text-[#F5F7FA]">
                           {ent.estado_nombre}
                         </div>
-                        <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                        <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                           {ent.capital}
                         </div>
                       </td>
-                      <td className="py-2.5 px-3 text-right font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                      <td className="py-2.5 px-3 text-right font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                         {ent.total_registros.toLocaleString('es-VE')}
                       </td>
-                      <td className="py-2.5 px-3 text-right tabular-nums text-[#3E5343] dark:text-[#D7D2C2]">
+                      <td className="py-2.5 px-3 text-right tabular-nums text-[#334E68] dark:text-[#CBD5E1]">
                         {ent.georreferenciados.toLocaleString('es-VE')}
                       </td>
-                      <td className="py-2.5 px-3 text-right tabular-nums text-[#3E5343] dark:text-[#D7D2C2]">
+                      <td className="py-2.5 px-3 text-right tabular-nums text-[#334E68] dark:text-[#CBD5E1]">
                         {ent.total_municipios_oficiales > 0
                           ? `${ent.municipios_con_datos} / ${ent.total_municipios_oficiales}`
                           : 'N/A'}
                       </td>
                       <td className="py-2.5 px-4">
                         {ent.total_registros > 0 ? (
-                          <span className="text-[#556B3A] dark:text-[#B7C77A] font-bold">
+                          <span className="text-[#1456A0] dark:text-[#63A4FF] font-bold">
                             Con cobertura
                           </span>
                         ) : (
-                          <span className="text-[#87551B] dark:text-[#E5B875] font-bold">
+                          <span className="text-[#627D98] dark:text-[#8EA4BE] font-bold">
                             Sin registros verificados aún
                           </span>
                         )}
@@ -1307,8 +1307,8 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
       {/* PESTAÑA 4: FUENTES Y METODOLOGÍA */}
       {tab === 'fuentes' && (
         <div className="space-y-4">
-          <div className={`${AMANO_CARD_CLASS} p-4 space-y-2 text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed`}>
-            <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+          <div className={`${AMANO_CARD_CLASS} p-4 space-y-2 text-xs text-[#334E68] dark:text-[#CBD5E1] leading-relaxed`}>
+            <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
               Principios de calidad, veracidad y privacidad del Directorio
             </h2>
             <p>
@@ -1327,18 +1327,18 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
               >
                 <div className="space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] leading-snug">
+                    <h3 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA] leading-snug">
                       {f.nombre}
                     </h3>
-                    <span className="text-xs font-black tabular-nums text-[#173F46] dark:text-[#B7C77A] shrink-0">
+                    <span className="text-xs font-black tabular-nums text-[#1456A0] dark:text-[#63A4FF] shrink-0">
                       {f.registros_incorporados.toLocaleString('es-VE')} reg.
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
-                    <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                  <p className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
+                    <span className="font-bold text-[#102A43] dark:text-[#F5F7FA]">
                       {ETIQUETA_CLASIFICACION[f.clasificacion]}
                     </span>
-                    <span className="mx-1.5 text-[#C7BFA9] dark:text-[#2F4736]">·</span>
+                    <span className="mx-1.5 text-[#CBD5E1] dark:text-[#233854]">·</span>
                     <span>
                       {f.estado_integracion === 'activa'
                         ? 'Activa en la base'
@@ -1346,14 +1346,14 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                         ? 'Temporalmente no disponible'
                         : 'Referencia / Pendiente'}
                     </span>
-                    <span className="mx-1.5 text-[#C7BFA9] dark:text-[#2F4736]">·</span>
+                    <span className="mx-1.5 text-[#CBD5E1] dark:text-[#233854]">·</span>
                     <span>Act. {f.fecha_actualizacion}</span>
                   </p>
-                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2]">{f.tipo_informacion}</p>
-                  <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <p className="text-xs text-[#334E68] dark:text-[#CBD5E1]">{f.tipo_informacion}</p>
+                  <p className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                     <strong>Licencia:</strong> {f.licencia}
                   </p>
-                  <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <p className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                     <strong>Limitaciones:</strong> {f.limitaciones}
                   </p>
                 </div>
@@ -1363,7 +1363,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                     href={f.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-bold text-[#173F46] dark:text-[#9FD0D6] hover:underline flex items-center gap-1"
+                    className="text-xs font-bold text-[#1456A0] dark:text-[#63A4FF] hover:underline flex items-center gap-1"
                   >
                     <span>Consultar origen de la fuente</span>
                     <IconEnlaceExterno className="w-3.5 h-3.5" />
@@ -1414,7 +1414,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
               {detalleActivo.telefono && (
                 <a
                   href={`tel:${detalleActivo.telefono.replace(/[^\d+]/g, '')}`}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#263B2B] dark:bg-[#556B3A] text-[#F5F1E5] text-xs font-black hover:opacity-92 transition flex items-center gap-1.5"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#102A43] dark:bg-[#3979C9] text-white text-xs font-black hover:opacity-92 transition flex items-center gap-1.5"
                 >
                   <IconTelefono className="w-4 h-4 amano-icon-on-accent" />
                   <span>Llamar</span>
@@ -1457,7 +1457,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                   setMostrarReporte((v) => !v);
                   setMensajeReporte(null);
                 }}
-                className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#9A6324]/40 bg-[#9A6324]/12 dark:bg-[#9A6324]/25 text-[#7C4D16] dark:text-[#E5B875] text-xs font-bold hover:opacity-90 flex items-center gap-1.5 transition"
+                className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#F5C928]/60 bg-[#F5C928]/16 dark:bg-[#F5C928]/15 text-[#102A43] dark:text-[#F5C928] text-xs font-bold hover:opacity-90 flex items-center gap-1.5 transition"
               >
                 <IconAlerta className="w-4 h-4" />
                 <span>Reportar error</span>
@@ -1469,25 +1469,25 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
             {/* Datos estructurados */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className={`${AMANO_SUBCARD_CLASS} p-3 space-y-1`}>
-                <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+                <div className="text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE]">
                   Ubicación territorial
                 </div>
-                <div className="font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <div className="font-black text-[#102A43] dark:text-[#F5F7FA]">
                   {detalleActivo.estado_nombre || 'Estado pendiente de revisión'}
                   {detalleActivo.municipio_nombre ? ` · Mnp. ${detalleActivo.municipio_nombre}` : ''}
                 </div>
                 {detalleActivo.parroquia_nombre && (
-                  <div className="text-[#3E5343] dark:text-[#D7D2C2]">
+                  <div className="text-[#334E68] dark:text-[#CBD5E1]">
                     Parroquia: {detalleActivo.parroquia_nombre}
                   </div>
                 )}
                 {detalleActivo.ciudad_localidad && (
-                  <div className="text-[#3E5343] dark:text-[#D7D2C2]">
+                  <div className="text-[#334E68] dark:text-[#CBD5E1]">
                     Localidad: {detalleActivo.ciudad_localidad}
                   </div>
                 )}
                 {detalleActivo.codigo_postal && (
-                  <div className="text-[#3E5343] dark:text-[#D7D2C2] tabular-nums">
+                  <div className="text-[#334E68] dark:text-[#CBD5E1] tabular-nums">
                     Código postal: <strong>{detalleActivo.codigo_postal}</strong>
                   </div>
                 )}
@@ -1501,7 +1501,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                       setDetalleActivo(null);
                       onAbrirTerritorio(eId, mId, pId);
                     }}
-                    className="text-[#173F46] dark:text-[#B7C77A] font-bold hover:underline inline-flex items-center gap-1 pt-1"
+                    className="text-[#1456A0] dark:text-[#63A4FF] font-bold hover:underline inline-flex items-center gap-1 pt-1"
                   >
                     <IconMapa className="w-3.5 h-3.5" />
                     <span>Ver ficha territorial</span>
@@ -1510,29 +1510,29 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
               </div>
 
               <div className={`${AMANO_SUBCARD_CLASS} p-3 space-y-1`}>
-                <div className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+                <div className="text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE]">
                   Estado y gestión
                 </div>
-                <div className="font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <div className="font-black text-[#102A43] dark:text-[#F5F7FA]">
                   {ETIQUETA_GESTION[detalleActivo.tipo_gestion]} ·{' '}
                   {ETIQUETA_OPERATIVO[detalleActivo.estado_operativo]}
                 </div>
                 {detalleActivo.horario_atencion && (
-                  <div className="text-[#3E5343] dark:text-[#D7D2C2] flex items-center gap-1">
-                    <IconReloj className="w-3.5 h-3.5 text-[#5C6E5F] dark:text-[#A3B09A] shrink-0" />
+                  <div className="text-[#334E68] dark:text-[#CBD5E1] flex items-center gap-1">
+                    <IconReloj className="w-3.5 h-3.5 text-[#627D98] dark:text-[#8EA4BE] shrink-0" />
                     <span>{detalleActivo.horario_atencion}</span>
                   </div>
                 )}
                 {detalleActivo.telefono && (
-                  <div className="text-[#3E5343] dark:text-[#D7D2C2] tabular-nums">
+                  <div className="text-[#334E68] dark:text-[#CBD5E1] tabular-nums">
                     Tel.: {detalleActivo.telefono}{' '}
-                    <span className="text-[#5C6E5F] dark:text-[#A3B09A]">
+                    <span className="text-[#627D98] dark:text-[#8EA4BE]">
                       ({detalleActivo.telefono_verificado ? 'verificado' : 'sin verificar'})
                     </span>
                   </div>
                 )}
                 {detalleActivo.latitud !== null && detalleActivo.longitud !== null && (
-                  <div className="text-[11px] font-mono text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <div className="text-[11px] font-mono text-[#627D98] dark:text-[#8EA4BE]">
                     WGS84: {detalleActivo.latitud.toFixed(5)}° N, {detalleActivo.longitud.toFixed(5)}° O
                   </div>
                 )}
@@ -1540,14 +1540,14 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
             </div>
 
             {detalleActivo.direccion && (
-              <div className="text-xs text-[#3E5343] dark:text-[#D7D2C2]">
-                <span className="font-black text-[#263B2B] dark:text-[#F5F1E5]">Dirección: </span>
+              <div className="text-xs text-[#334E68] dark:text-[#CBD5E1]">
+                <span className="font-black text-[#102A43] dark:text-[#F5F7FA]">Dirección: </span>
                 {detalleActivo.direccion}
               </div>
             )}
 
             {detalleActivo.descripcion && (
-              <div className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+              <div className="text-xs text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
                 {detalleActivo.descripcion}
               </div>
             )}
@@ -1564,7 +1564,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
               />
             )}
 
-            <div className="p-3 rounded-xl bg-[#173F46]/8 dark:bg-[#173F46]/28 border border-[#173F46]/25 dark:border-[#9FD0D6]/25 text-[11px] text-[#3E5343] dark:text-[#D7D2C2] space-y-1">
+            <div className="p-3 rounded-xl bg-[#1456A0]/8 dark:bg-[#3979C9]/18 border border-[#1456A0]/25 dark:border-[#63A4FF]/25 text-[11px] text-[#334E68] dark:text-[#CBD5E1] space-y-1">
               <div>
                 <strong>Fuente principal:</strong> {detalleActivo.fuente_nombre} (
                 {ETIQUETA_CLASIFICACION[detalleActivo.fuente_clasificacion]})
@@ -1582,7 +1582,7 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
                   href={detalleActivo.url_procedencia}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#173F46] dark:text-[#9FD0D6] font-bold hover:underline inline-flex items-center gap-1"
+                  className="text-[#1456A0] dark:text-[#63A4FF] font-bold hover:underline inline-flex items-center gap-1"
                 >
                   <span>Ver registro en origen</span>
                   <IconEnlaceExterno className="w-3 h-3" />
@@ -1593,21 +1593,21 @@ export const DirectorioView: React.FC<DirectorioViewProps> = ({ onAbrirTerritori
             {mostrarReporte && (
               <form
                 onSubmit={handleEnviarReporte}
-                className="p-4 rounded-xl bg-[#9A6324]/10 dark:bg-[#9A6324]/22 border border-[#9A6324]/30 space-y-3"
+                className="p-4 rounded-xl bg-[#F5C928]/14 dark:bg-[#F5C928]/15 border border-[#F5C928]/50 space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-black text-[#7C4D16] dark:text-[#E5B875]">
+                  <h3 className="text-xs font-black text-[#102A43] dark:text-[#F5C928]">
                     Reportar corrección o incidencia
                   </h3>
                   <button
                     type="button"
                     onClick={() => setMostrarReporte(false)}
-                    className="text-xs text-[#7C4D16] dark:text-[#E5B875] hover:underline font-bold"
+                    className="text-xs text-[#102A43] dark:text-[#F5C928] hover:underline font-bold"
                   >
                     Ocultar
                   </button>
                 </div>
-                <p className="text-[11px] text-[#7C4D16] dark:text-[#D7D2C2]">
+                <p className="text-[11px] text-[#334E68] dark:text-[#CBD5E1]">
                   El reporte se registra en una cola independiente para verificación editorial y no altera el directorio de forma automática.
                 </p>
 

@@ -123,18 +123,18 @@ export const ComunicacionesView: React.FC = () => {
             className={`${AMANO_CARD_CLASS} p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
           >
             <div>
-              <h2 className="text-xs font-black text-[#173F46] dark:text-[#9FD0D6]">
+              <h2 className="text-xs font-black text-[#1456A0] dark:text-[#63A4FF]">
                 Prefijos móviles de Venezuela (+58)
               </h2>
-              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5 tabular-nums">
+              <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] mt-0.5 tabular-nums">
                 Para llamar desde el exterior: marca <strong>+58</strong> seguido del código sin el
                 cero inicial (ej. +58 212 ó +58 414).
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums">
               {PREFIJOS_MOVILES_VE.map((m) => (
-                <span key={m.prefijo} className="text-[#3E5343] dark:text-[#D7D2C2]">
-                  <strong className="font-mono text-[#173F46] dark:text-[#B7C77A]">
+                <span key={m.prefijo} className="text-[#334E68] dark:text-[#CBD5E1]">
+                  <strong className="font-mono text-[#1456A0] dark:text-[#63A4FF]">
                     {m.prefijo}
                   </strong>{' '}
                   {m.operadora}
@@ -147,7 +147,7 @@ export const ComunicacionesView: React.FC = () => {
           <section className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
             <div className="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
               <div className="relative flex-1 max-w-md">
-                <IconBuscar className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <IconBuscar className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={busqueda}
@@ -189,7 +189,7 @@ export const ComunicacionesView: React.FC = () => {
                 }}
               />
             ) : (
-              <div className="divide-y divide-[#E2DDD0]/70 dark:divide-[#2F4736]">
+              <div className="divide-y divide-[#E2E7EE]/70 dark:divide-[#233854]">
                 {codigosFiltrados.map((item) => (
                   <div
                     key={item.codigo}
@@ -197,17 +197,17 @@ export const ComunicacionesView: React.FC = () => {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-baseline gap-2">
-                        <span className="font-mono text-base font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                        <span className="font-mono text-base font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                           {item.codigo}
                         </span>
-                        <span className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                        <span className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                           {item.estado}
                         </span>
-                        <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                        <span className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                           · Región {item.region}
                         </span>
                       </div>
-                      <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">
+                      <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-0.5">
                         {item.ciudades}
                       </p>
                     </div>
@@ -218,7 +218,7 @@ export const ComunicacionesView: React.FC = () => {
                       className={`${AMANO_BTN_SECONDARY} min-h-[40px] px-3 py-1.5 text-xs shrink-0`}
                     >
                       {copiado === item.codigo ? (
-                        <IconCheck className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A]" />
+                        <IconCheck className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                       ) : (
                         <IconCopiar className="w-3.5 h-3.5" />
                       )}
@@ -238,7 +238,7 @@ export const ComunicacionesView: React.FC = () => {
         <section className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
           <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
             <div className="relative flex-1 max-w-md">
-              <IconBuscar className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <IconBuscar className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={busqueda}
@@ -272,7 +272,7 @@ export const ComunicacionesView: React.FC = () => {
               }}
             />
           ) : (
-            <div className="divide-y divide-[#E2DDD0]/70 dark:divide-[#2F4736]">
+            <div className="divide-y divide-[#E2E7EE]/70 dark:divide-[#233854]">
               {lineasFiltradas.map((l) => (
                 <div
                   key={l.nombre}
@@ -280,14 +280,14 @@ export const ComunicacionesView: React.FC = () => {
                 >
                   <div className="min-w-0">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                      <span className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                         {l.nombre}
                       </span>
-                      <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <span className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                         · {l.categoria}
                       </span>
                     </div>
-                    <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">
+                    <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-0.5">
                       {l.canalAlterno}
                     </p>
                   </div>
@@ -326,36 +326,36 @@ export const ComunicacionesView: React.FC = () => {
             >
               <div className="space-y-2.5">
                 <div>
-                  <h3 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                  <h3 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                     {c.nombre}
                   </h3>
-                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">{c.cobertura}</p>
+                  <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-0.5">{c.cobertura}</p>
                 </div>
 
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
-                  <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Modalidades:</strong>{' '}
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
+                  <strong className="text-[#102A43] dark:text-[#F5F7FA]">Modalidades:</strong>{' '}
                   {c.modalidad}
                 </p>
 
-                <ul className="space-y-1.5 pt-2 border-t border-[#E2DDD0]/70 dark:border-[#2F4736]">
+                <ul className="space-y-1.5 pt-2 border-t border-[#E2E7EE]/70 dark:border-[#233854]">
                   {c.consejos.map((tip) => (
                     <li
                       key={tip}
-                      className="text-xs text-[#3E5343] dark:text-[#D7D2C2] flex items-start gap-2"
+                      className="text-xs text-[#334E68] dark:text-[#CBD5E1] flex items-start gap-2"
                     >
-                      <IconCheckCirculo className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A] shrink-0 mt-0.5" />
+                      <IconCheckCirculo className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF] shrink-0 mt-0.5" />
                       <span>{tip}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E2DDD0]/70 dark:border-[#2F4736]">
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E2E7EE]/70 dark:border-[#233854]">
                 <a
                   href={`tel:${c.telefono.replace(/[^0-9+]/g, '')}`}
                   className={`${AMANO_BTN_SECONDARY} min-h-[42px] px-3.5 py-2 text-xs tabular-nums`}
                 >
-                  <IconTelefono className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
+                  <IconTelefono className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                   <span>{c.telefono}</span>
                 </a>
                 <a

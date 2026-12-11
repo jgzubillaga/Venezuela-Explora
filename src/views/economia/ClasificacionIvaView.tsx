@@ -54,7 +54,7 @@ const RENGLONES_OFICIALES: RenglonIvaConfig[] = [
     id: 'renglon-general',
     titulo: '1. Alícuota General (16%) — Bienes y Servicios Comerciales Ordinarios',
     alicuotaTag: '16% IVA',
-    alicuotaColor: 'border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5]',
+    alicuotaColor: 'border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#102A43] dark:text-[#F5F7FA]',
     descripcionCorta: 'Tarifa general supletoria aplicable a la venta de bienes muebles corporales y prestación de servicios a título oneroso.',
     fundamentoGeneral: 'Artículo 27 de la Ley del IVA (Encabezamiento)',
     gaceta: 'G.O. Extraordinaria N° 6.507',
@@ -66,7 +66,7 @@ const RENGLONES_OFICIALES: RenglonIvaConfig[] = [
     id: 'renglon-reducida',
     titulo: '2. Alícuota Reducida (8%) — Proteína Animal y Fletes Pecuarios',
     alicuotaTag: '8% IVA',
-    alicuotaColor: 'border-[#173F46]/30 bg-[#173F46]/12 dark:bg-[#173F46]/40 text-[#173F46] dark:text-[#9FD0D6]',
+    alicuotaColor: 'border-[#1456A0]/30 bg-[#1456A0]/12 dark:bg-[#3979C9]/25 text-[#1456A0] dark:text-[#63A4FF]',
     descripcionCorta: 'Tasa preferencial para carnes de consumo popular, ganado pecuario en pie y transporte terrestre pecuario.',
     fundamentoGeneral: 'Artículo 63 de la Ley del IVA (Literales a, b y c)',
     gaceta: 'G.O. Extraordinaria N° 6.507',
@@ -78,7 +78,7 @@ const RENGLONES_OFICIALES: RenglonIvaConfig[] = [
     id: 'renglon-suntuaria',
     titulo: '3. Alícuota Adicional Bienes de Lujo (15% que suma 31% consolidado)',
     alicuotaTag: '31% Total',
-    alicuotaColor: 'border-[#9A6324]/30 bg-[#9A6324]/15 dark:bg-[#9A6324]/28 text-[#87551B] dark:text-[#E5B875]',
+    alicuotaColor: 'border-[#F5C928]/60 bg-[#F5C928]/20 dark:bg-[#F5C928]/16 text-[#102A43] dark:text-[#F5C928]',
     descripcionCorta: 'Recargo impositivo adicional del 15% que se acumula a la alícuota general del 16%, totalizando una tasa efectiva del 31% sobre consumo suntuario.',
     fundamentoGeneral: 'Artículos 61 y 62 de la Ley del IVA',
     gaceta: 'G.O. Extraordinaria N° 6.507',
@@ -90,7 +90,7 @@ const RENGLONES_OFICIALES: RenglonIvaConfig[] = [
     id: 'renglon-bienes-exentos',
     titulo: '4. Bienes Exentos por Mandato Legal (Art. 18) — Alimentos Básicos y Medicinas',
     alicuotaTag: '0% Exento',
-    alicuotaColor: 'border-[#718653]/35 bg-[#718653]/16 dark:bg-[#718653]/28 text-[#556B3A] dark:text-[#B7C77A]',
+    alicuotaColor: 'border-[#1456A0]/35 bg-[#1456A0]/12 dark:bg-[#3979C9]/22 text-[#1456A0] dark:text-[#63A4FF]',
     descripcionCorta: 'Dispensa legal objetiva prevista taxativamente en la Ley. No genera débito fiscal ni requiere decreto del Presidente.',
     fundamentoGeneral: 'Artículo 18 de la Ley del IVA (Numerales 1 al 10)',
     gaceta: 'G.O. Extraordinaria N° 6.507',
@@ -102,7 +102,7 @@ const RENGLONES_OFICIALES: RenglonIvaConfig[] = [
     id: 'renglon-servicios-exentos',
     titulo: '5. Servicios Exentos por Mandato Legal (Art. 19) — Transporte, Educación y Salud',
     alicuotaTag: '0% Exento',
-    alicuotaColor: 'border-[#1F635C]/30 bg-[#1F635C]/14 dark:bg-[#1F635C]/32 text-[#19534D] dark:text-[#86D1C8]',
+    alicuotaColor: 'border-[#1456A0]/30 bg-[#1456A0]/10 dark:bg-[#3979C9]/20 text-[#1456A0] dark:text-[#63A4FF]',
     descripcionCorta: 'Prestaciones de servicios esenciales de movilidad, educación, asistencia médica y servicios públicos residenciales.',
     fundamentoGeneral: 'Artículo 19 de la Ley del IVA (Numerales 1 al 8)',
     gaceta: 'G.O. Extraordinaria N° 6.507',
@@ -114,7 +114,7 @@ const RENGLONES_OFICIALES: RenglonIvaConfig[] = [
     id: 'renglon-exonerados',
     titulo: '6. Operaciones Exoneradas (Decretos Ejecutivos del Presidente de la República)',
     alicuotaTag: 'Exonerado',
-    alicuotaColor: 'border-[#244E66]/30 bg-[#244E66]/14 dark:bg-[#244E66]/35 text-[#1C4257] dark:text-[#8DC0DE]',
+    alicuotaColor: 'border-[#102A43]/25 dark:border-[#63A4FF]/35 bg-[#102A43]/8 dark:bg-[#1B2F4A] text-[#102A43] dark:text-[#CBD5E1]',
     descripcionCorta: 'Beneficios y dispensas temporales acordados por el Ejecutivo Nacional mediante Decretos en Consejo de Ministros.',
     fundamentoGeneral: 'Artículos 73 y siguientes del Código Orgánico Tributario (COT)',
     gaceta: 'Gacetas Oficiales periódicas con plazo de caducidad',
@@ -126,7 +126,7 @@ const RENGLONES_OFICIALES: RenglonIvaConfig[] = [
     id: 'renglon-no-sujetos',
     titulo: '7. Operaciones No Sujetas (Art. 16) — Supuestos Fuera del Hecho Imponible',
     alicuotaTag: 'No Sujeto',
-    alicuotaColor: 'border-[#9E3B33]/30 bg-[#9E3B33]/12 dark:bg-[#9E3B33]/28 text-[#8A2F28] dark:text-[#EB8B83]',
+    alicuotaColor: 'border-[#D7263D]/30 bg-[#D7263D]/10 dark:bg-[#E34A59]/22 text-[#B91C2E] dark:text-[#E34A59]',
     descripcionCorta: 'Actos y negocios jurídicos que por su naturaleza civil o laboral no configuran el hecho imponible del IVA.',
     fundamentoGeneral: 'Artículo 16 de la Ley del IVA (Numerales 1 al 5)',
     gaceta: 'G.O. Extraordinaria N° 6.507',
@@ -265,21 +265,21 @@ export const ClasificacionIvaView: React.FC = () => {
       <div className={`${AMANO_CARD_CLASS} p-5`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-black text-[#173F46] dark:text-[#B7C77A] uppercase tracking-wider mb-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#9E3B33]" />
+            <div className="flex items-center gap-2 text-xs font-black text-[#1456A0] dark:text-[#63A4FF] uppercase tracking-wider mb-1">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#D7263D]" />
               <span>Legislación Tributaria Nacional de Venezuela</span>
               <span className="opacity-40">·</span>
-              <span className="text-[#5C6E5F] dark:text-[#A3B09A] font-medium">Ley del IVA</span>
+              <span className="text-[#627D98] dark:text-[#8EA4BE] font-medium">Ley del IVA</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-[#F5F7FA]">
               Calculadora y Clasificación de IVA
             </h2>
-            <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-1 max-w-3xl leading-relaxed">
+            <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-1 max-w-3xl leading-relaxed">
               Realiza <strong>cálculos directos y desgloses bidireccionales</strong> con las alícuotas vigentes (16%, 8%, 31%, 0%) y consulta la clasificación oficial por renglones.
             </p>
           </div>
 
-          <span className="px-3 py-1.5 rounded-xl bg-[#9E3B33]/12 dark:bg-[#9E3B33]/25 border border-[#9E3B33]/30 text-xs font-black text-[#8A2F28] dark:text-[#EB8B83] self-start sm:self-center shrink-0">
+          <span className="px-3 py-1.5 rounded-xl bg-[#D7263D]/10 dark:bg-[#E34A59]/22 border border-[#D7263D]/30 text-xs font-black text-[#B91C2E] dark:text-[#E34A59] self-start sm:self-center shrink-0">
             G.O. Ext. 6.507
           </span>
         </div>
@@ -299,25 +299,25 @@ export const ClasificacionIvaView: React.FC = () => {
       {seccionActiva === 'calculadora' && (
         <div className="max-w-4xl mx-auto space-y-6">
           <div className={`${AMANO_CARD_CLASS} p-6 space-y-6`}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E2E7EE] dark:border-[#233854]">
               <div>
-                <h3 className="font-black text-lg text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
+                <h3 className="font-black text-lg text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-2">
                   <IconIva className="w-5 h-5" />
                   <span>Calculadora Oficial de IVA en Bolívares</span>
                 </h3>
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] mt-0.5">
                   Cálculo exacto a dos decimales conforme a la técnica contable y fiscal venezolana.
                 </p>
               </div>
 
-              <div className="inline-flex p-1 bg-[#F5F1E5] dark:bg-[#213326] rounded-xl border border-[#E2DDD0] dark:border-[#2F4736]">
+              <div className="inline-flex p-1 bg-[#F1F3F6] dark:bg-[#1B2F4A] rounded-xl border border-[#E2E7EE] dark:border-[#233854]">
                 <button
                   type="button"
                   onClick={() => setModoCalculo('base_a_total')}
                   className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
                     modoCalculo === 'base_a_total'
-                      ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs'
-                      : 'text-[#3E5343] dark:text-[#D7D2C2]'
+                      ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white shadow-xs'
+                      : 'text-[#334E68] dark:text-[#CBD5E1]'
                   }`}
                 >
                   Monto Base → Total
@@ -327,8 +327,8 @@ export const ClasificacionIvaView: React.FC = () => {
                   onClick={() => setModoCalculo('total_a_base')}
                   className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
                     modoCalculo === 'total_a_base'
-                      ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs'
-                      : 'text-[#3E5343] dark:text-[#D7D2C2]'
+                      ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white shadow-xs'
+                      : 'text-[#334E68] dark:text-[#CBD5E1]'
                   }`}
                 >
                   Total con IVA → Desglose
@@ -337,7 +337,7 @@ export const ClasificacionIvaView: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-black text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider">
+              <label className="block text-xs font-black text-[#334E68] dark:text-[#CBD5E1] uppercase tracking-wider">
                 Seleccione la alícuota aplicable:
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -350,23 +350,23 @@ export const ClasificacionIvaView: React.FC = () => {
                       onClick={() => setAlicuotaSeleccionada(ali.porcentaje)}
                       className={`min-h-[44px] p-3 rounded-xl border text-left transition flex flex-col justify-between gap-1 ${
                         seleccionada
-                          ? 'border-[#173F46] dark:border-[#B7C77A] bg-[#173F46]/10 dark:bg-[#718653]/25 ring-2 ring-[#173F46]/30 dark:ring-[#B7C77A]/35'
-                          : 'border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] hover:border-[#718653]'
+                          ? 'border-[#1456A0] dark:border-[#63A4FF] bg-[#1456A0]/10 dark:bg-[#3979C9]/22 ring-2 ring-[#1456A0]/30 dark:ring-[#63A4FF]/35'
+                          : 'border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-black text-sm text-[#263B2B] dark:text-[#F5F1E5]">{ali.nombre}</span>
+                        <span className="font-black text-sm text-[#102A43] dark:text-[#F5F7FA]">{ali.nombre}</span>
                         <span
                           className={`text-[10px] font-black px-1.5 py-0.5 rounded tabular-nums ${
                             seleccionada
-                              ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14]'
-                              : 'bg-white dark:bg-[#213326] text-[#3E5343] dark:text-[#D7D2C2]'
+                              ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white'
+                              : 'bg-white dark:bg-[#1B2F4A] text-[#334E68] dark:text-[#CBD5E1]'
                           }`}
                         >
                           {ali.porcentaje}%
                         </span>
                       </div>
-                      <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">{ali.articulos}</span>
+                      <span className="text-[10px] text-[#627D98] dark:text-[#8EA4BE]">{ali.articulos}</span>
                     </button>
                   );
                 })}
@@ -375,7 +375,7 @@ export const ClasificacionIvaView: React.FC = () => {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-black text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider">
+                <label className="block text-xs font-black text-[#334E68] dark:text-[#CBD5E1] uppercase tracking-wider">
                   {modoCalculo === 'base_a_total'
                     ? 'Ingrese el Monto Base Imponible (Sin IVA):'
                     : 'Ingrese el Monto Total de la Factura (Con IVA Incluido):'}
@@ -384,7 +384,7 @@ export const ClasificacionIvaView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setMontoInput('')}
-                    className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5]"
+                    className="text-xs text-[#627D98] dark:text-[#8EA4BE] hover:text-[#102A43] dark:hover:text-[#F5F7FA]"
                   >
                     Limpiar
                   </button>
@@ -400,46 +400,46 @@ export const ClasificacionIvaView: React.FC = () => {
                   placeholder="0,00"
                   className={`${AMANO_INPUT_CLASS} min-h-[50px] text-lg font-black tabular-nums pr-32`}
                 />
-                <span className="absolute right-4 top-3.5 text-sm font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+                <span className="absolute right-4 top-3.5 text-sm font-bold text-[#627D98] dark:text-[#8EA4BE]">
                   Bolívares (Bs.)
                 </span>
               </div>
             </div>
 
             {/* Tarjeta de Resultados */}
-            <div className="p-5 rounded-2xl bg-[#263B2B] dark:bg-[#111B14] border border-[#263B2B] dark:border-[#718653]/40 text-[#F5F1E5] shadow-sm space-y-4">
+            <div className="p-5 rounded-2xl bg-[#102A43] dark:bg-[#0D1726] border border-[#102A43] dark:border-[#3979C9]/45 text-white shadow-sm space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/15">
-                <span className="text-xs font-black uppercase tracking-wider text-[#B7C77A]">
+                <span className="text-xs font-black uppercase tracking-wider text-[#F5C928]">
                   Resumen de Liquidación Tributaria
                 </span>
-                <span className="text-xs px-2.5 py-0.5 rounded-lg bg-white/15 text-[#F5F1E5] font-bold">
+                <span className="text-xs px-2.5 py-0.5 rounded-lg bg-white/15 text-white font-bold">
                   {modoCalculo === 'base_a_total' ? 'Cálculo de Base a Total' : 'Desglose Inclusivo'}
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 tabular-nums">
                 <div className="p-3 bg-white/10 rounded-xl space-y-1">
-                  <span className="text-[11px] text-[#D7D2C2]">Base Imponible:</span>
-                  <div className="font-black text-lg text-[#F5F1E5]">{formatearMontoBs(calculoIva.base)}</div>
+                  <span className="text-[11px] text-[#CBD5E1]">Base Imponible:</span>
+                  <div className="font-black text-lg text-white">{formatearMontoBs(calculoIva.base)}</div>
                 </div>
 
                 <div className="p-3 bg-white/10 rounded-xl space-y-1">
-                  <span className="text-[11px] text-[#D7D2C2]">Alícuota Aplicada:</span>
-                  <div className="font-black text-lg text-[#B7C77A]">{calculoIva.alicuota}%</div>
+                  <span className="text-[11px] text-[#CBD5E1]">Alícuota Aplicada:</span>
+                  <div className="font-black text-lg text-[#F5C928]">{calculoIva.alicuota}%</div>
                 </div>
 
                 <div className="p-3 bg-white/10 rounded-xl space-y-1">
-                  <span className="text-[11px] text-[#D7D2C2]">Monto del IVA:</span>
-                  <div className="font-black text-lg text-[#F5F1E5]">{formatearMontoBs(calculoIva.montoIva)}</div>
+                  <span className="text-[11px] text-[#CBD5E1]">Monto del IVA:</span>
+                  <div className="font-black text-lg text-white">{formatearMontoBs(calculoIva.montoIva)}</div>
                 </div>
 
-                <div className="p-3 bg-white/15 rounded-xl border border-[#B7C77A]/35 space-y-1">
-                  <span className="text-[11px] text-[#B7C77A] font-black">Total a Pagar:</span>
-                  <div className="font-black text-xl text-[#F5F1E5]">{formatearMontoBs(calculoIva.total)}</div>
+                <div className="p-3 bg-white/15 rounded-xl border border-[#F5C928]/45 space-y-1">
+                  <span className="text-[11px] text-[#F5C928] font-black">Total a Pagar:</span>
+                  <div className="font-black text-xl text-white">{formatearMontoBs(calculoIva.total)}</div>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between text-[11px] text-[#D7D2C2]">
+              <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between text-[11px] text-[#CBD5E1]">
                 <span>
                   Fundamento de la tasa:{' '}
                   <strong>{ALICUOTAS_DISPONIBLES.find((a) => a.porcentaje === alicuotaSeleccionada)?.articulos}</strong>
@@ -450,11 +450,11 @@ export const ClasificacionIvaView: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-2`}>
-                <div className="font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
+                <div className="font-black text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-1.5">
                   <IconLibro className="w-4 h-4" />
                   <span>Marco Legal de Alícuotas (Ley del IVA)</span>
                 </div>
-                <ul className="space-y-1 text-[#3E5343] dark:text-[#D7D2C2] text-[11px] leading-relaxed">
+                <ul className="space-y-1 text-[#334E68] dark:text-[#CBD5E1] text-[11px] leading-relaxed">
                   <li>• <strong>Art. 27 y 63:</strong> Alícuota general fijada en 16%.</li>
                   <li>• <strong>Art. 27 y 64:</strong> Alícuota reducida del 8% para carnes y transporte pecuario.</li>
                   <li>• <strong>Art. 27 y 61:</strong> Alícuota adicional del 15% para bienes suntuarios (31% total).</li>
@@ -462,12 +462,12 @@ export const ClasificacionIvaView: React.FC = () => {
                 </ul>
               </div>
 
-              <div className="p-4 bg-[#9A6324]/12 dark:bg-[#9A6324]/25 rounded-2xl border border-[#9A6324]/30 space-y-2">
-                <div className="font-black text-[#87551B] dark:text-[#E5B875] flex items-center gap-1.5 amano-icon-mono">
+              <div className="p-4 bg-[#F5C928]/16 dark:bg-[#F5C928]/14 rounded-2xl border border-[#F5C928]/55 dark:border-[#F5C928]/40 space-y-2">
+                <div className="font-black text-[#102A43] dark:text-[#F5C928] flex items-center gap-1.5 amano-icon-mono">
                   <IconAlerta className="w-4 h-4" />
                   <span>Aclaratoria Jurídica: Divisas e IGTF (3%)</span>
                 </div>
-                <p className="text-[#3E5343] dark:text-[#D7D2C2] text-[11px] leading-relaxed">
+                <p className="text-[#334E68] dark:text-[#CBD5E1] text-[11px] leading-relaxed">
                   El pago en moneda extranjera <strong>NO forma parte del IVA</strong>. La tasa del 3% corresponde al <strong>IGTF</strong>, regulado por su propia ley (G.O. Ext. N° 6.687).
                 </p>
               </div>
@@ -480,38 +480,38 @@ export const ClasificacionIvaView: React.FC = () => {
       {seccionActiva === 'clasificacion' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div className="p-4 bg-[#718653]/14 dark:bg-[#718653]/22 border border-[#718653]/30 rounded-2xl space-y-2">
+            <div className="p-4 bg-[#1456A0]/8 dark:bg-[#3979C9]/18 border border-[#1456A0]/25 rounded-2xl space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] uppercase tracking-wider">1. Exención Legal</span>
-                <span className="px-2 py-0.5 rounded-lg bg-[#718653]/25 text-[#556B3A] dark:text-[#B7C77A] font-bold text-[10px]">
+                <span className="font-black text-[#102A43] dark:text-[#F5F7FA] uppercase tracking-wider">1. Exención Legal</span>
+                <span className="px-2 py-0.5 rounded-lg bg-[#1456A0]/15 text-[#1456A0] dark:text-[#63A4FF] font-bold text-[10px]">
                   Arts. 18 y 19
                 </span>
               </div>
-              <p className="text-[#3E5343] dark:text-[#D7D2C2] text-[11px] leading-relaxed">
+              <p className="text-[#334E68] dark:text-[#CBD5E1] text-[11px] leading-relaxed">
                 Dispensa total que <strong>nace del texto expreso de la Ley</strong>. Es permanente mientras la norma esté vigente.
               </p>
             </div>
 
-            <div className="p-4 bg-[#173F46]/10 dark:bg-[#173F46]/30 border border-[#173F46]/25 rounded-2xl space-y-2">
+            <div className="p-4 bg-[#F5C928]/16 dark:bg-[#F5C928]/14 border border-[#F5C928]/50 rounded-2xl space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-black text-[#173F46] dark:text-[#F5F1E5] uppercase tracking-wider">2. Exoneración</span>
-                <span className="px-2 py-0.5 rounded-lg bg-[#173F46]/18 text-[#173F46] dark:text-[#9FD0D6] font-bold text-[10px]">
+                <span className="font-black text-[#102A43] dark:text-[#F5F7FA] uppercase tracking-wider">2. Exoneración</span>
+                <span className="px-2 py-0.5 rounded-lg bg-[#F5C928]/30 text-[#102A43] dark:text-[#F5C928] font-bold text-[10px]">
                   Decreto Presidencial
                 </span>
               </div>
-              <p className="text-[#3E5343] dark:text-[#D7D2C2] text-[11px] leading-relaxed">
+              <p className="text-[#334E68] dark:text-[#CBD5E1] text-[11px] leading-relaxed">
                 Dispensa otorgada por el <strong>Ejecutivo Nacional en Consejo de Ministros</strong> con plazo fijado en el COT.
               </p>
             </div>
 
-            <div className="p-4 bg-[#9E3B33]/12 dark:bg-[#9E3B33]/25 border border-[#9E3B33]/25 rounded-2xl space-y-2">
+            <div className="p-4 bg-[#D7263D]/10 dark:bg-[#E34A59]/20 border border-[#D7263D]/25 rounded-2xl space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-black text-[#8A2F28] dark:text-[#EB8B83] uppercase tracking-wider">3. No Sujeción</span>
-                <span className="px-2 py-0.5 rounded-lg bg-[#9E3B33]/18 text-[#8A2F28] dark:text-[#EB8B83] font-bold text-[10px]">
+                <span className="font-black text-[#B91C2E] dark:text-[#E34A59] uppercase tracking-wider">3. No Sujeción</span>
+                <span className="px-2 py-0.5 rounded-lg bg-[#D7263D]/15 text-[#B91C2E] dark:text-[#E34A59] font-bold text-[10px]">
                   Artículo 16
                 </span>
               </div>
-              <p className="text-[#3E5343] dark:text-[#D7D2C2] text-[11px] leading-relaxed">
+              <p className="text-[#334E68] dark:text-[#CBD5E1] text-[11px] leading-relaxed">
                 Operaciones que <strong>no configuran el hecho generador</strong> del tributo (actos civiles, salarios LOTTT, inmuebles).
               </p>
             </div>
@@ -530,7 +530,7 @@ export const ClasificacionIvaView: React.FC = () => {
                   />
                   <button
                     type="submit"
-                    className="absolute right-2.5 top-2.5 p-1 text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#173F46] dark:hover:text-[#B7C77A]"
+                    className="absolute right-2.5 top-2.5 p-1 text-[#627D98] dark:text-[#8EA4BE] hover:text-[#1456A0] dark:hover:text-[#63A4FF]"
                     title="Buscar"
                     aria-label="Buscar"
                   >
@@ -549,9 +549,9 @@ export const ClasificacionIvaView: React.FC = () => {
               </div>
             </form>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E2E7EE] dark:border-[#233854] text-xs">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[#5C6E5F] dark:text-[#A3B09A] font-bold mr-1">Filtrar:</span>
+                <span className="text-[#627D98] dark:text-[#8EA4BE] font-bold mr-1">Filtrar:</span>
                 {[
                   { id: 'todos', label: 'Todos los Renglones' },
                   { id: 'GRAVADO', label: 'Gravados (16%, 8%, 31%)' },
@@ -565,8 +565,8 @@ export const ClasificacionIvaView: React.FC = () => {
                     onClick={() => setFiltroTratamiento(f.id)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                       filtroTratamiento === f.id
-                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14]'
-                        : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] border border-[#E2DDD0] dark:border-[#2F4736]'
+                        ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white'
+                        : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#334E68] dark:text-[#CBD5E1] border border-[#E2E7EE] dark:border-[#233854]'
                     }`}
                   >
                     {f.label}
@@ -574,7 +574,7 @@ export const ClasificacionIvaView: React.FC = () => {
                 ))}
               </div>
 
-              <div className="text-[#556B3A] dark:text-[#B7C77A] font-bold flex items-center gap-1.5">
+              <div className="text-[#1456A0] dark:text-[#63A4FF] font-bold flex items-center gap-1.5">
                 <IconCheckCirculo className="w-4 h-4" />
                 <span>Base legal vigente 2026</span>
               </div>
@@ -590,37 +590,37 @@ export const ClasificacionIvaView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => toggleSeccion(renglon.id)}
-                    className="w-full text-left p-5 flex items-start sm:items-center justify-between gap-4 transition hover:bg-[#F5F1E5]/60 dark:hover:bg-[#213326]/50"
+                    className="w-full text-left p-5 flex items-start sm:items-center justify-between gap-4 transition hover:bg-[#F1F3F6]/60 dark:hover:bg-[#1B2F4A]/50"
                   >
                     <div className="space-y-1.5 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className={`px-3 py-0.5 rounded-lg text-[11px] font-black border ${renglon.alicuotaColor}`}>
                           {renglon.alicuotaTag}
                         </span>
-                        <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+                        <span className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">
                           {renglon.fundamentoGeneral}
                         </span>
-                        <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">· {renglon.gaceta}</span>
+                        <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">· {renglon.gaceta}</span>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                      <h3 className="text-base sm:text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                         {renglon.titulo}
                       </h3>
 
-                      <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed max-w-3xl">
+                      <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] leading-relaxed max-w-3xl">
                         {renglon.descripcionCorta}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0 pt-1 sm:pt-0">
-                      <span className="px-2.5 py-1 rounded-lg bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] text-xs font-black tabular-nums">
+                      <span className="px-2.5 py-1 rounded-lg bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#102A43] dark:text-[#F5F7FA] text-xs font-black tabular-nums">
                         {renglon.totalItems} {renglon.totalItems === 1 ? 'rubro' : 'rubros'}
                       </span>
                       <div
                         className={`p-1.5 rounded-full transition-transform duration-200 ${
                           estaAbierto
-                            ? 'rotate-180 bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent'
-                            : 'bg-[#F5F1E5] dark:bg-[#213326] text-[#3E5343] dark:text-[#D7D2C2]'
+                            ? 'rotate-180 bg-[#1456A0] dark:bg-[#3979C9] text-white amano-icon-on-accent'
+                            : 'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#334E68] dark:text-[#CBD5E1]'
                         }`}
                       >
                         <IconChevronAbajo className="w-4 h-4" />
@@ -629,31 +629,31 @@ export const ClasificacionIvaView: React.FC = () => {
                   </button>
 
                   {estaAbierto && (
-                    <div className="p-5 pt-0 border-t border-[#E2DDD0] dark:border-[#2F4736] space-y-4 bg-[#F5F1E5]/60 dark:bg-[#111B14]/60">
+                    <div className="p-5 pt-0 border-t border-[#E2E7EE] dark:border-[#233854] space-y-4 bg-[#F1F3F6]/60 dark:bg-[#0D1726]/60">
                       <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                        <div className="p-3.5 bg-[#173F46]/10 dark:bg-[#173F46]/30 border border-[#173F46]/25 rounded-xl space-y-1">
-                          <div className="font-black text-[#173F46] dark:text-[#F5F1E5] flex items-center gap-1.5">
+                        <div className="p-3.5 bg-[#1456A0]/8 dark:bg-[#3979C9]/18 border border-[#1456A0]/25 rounded-xl space-y-1">
+                          <div className="font-black text-[#1456A0] dark:text-[#F5F7FA] flex items-center gap-1.5">
                             <IconDocumentos className="w-3.5 h-3.5" />
                             <span>Diferenciación y Criterio Jurídico</span>
                           </div>
-                          <p className="text-[#3E5343] dark:text-[#D7D2C2] text-[11px] leading-relaxed">
+                          <p className="text-[#334E68] dark:text-[#CBD5E1] text-[11px] leading-relaxed">
                             {renglon.diferenciacionDoctrina}
                           </p>
                         </div>
 
-                        <div className="p-3.5 bg-[#9A6324]/12 dark:bg-[#9A6324]/25 border border-[#9A6324]/25 rounded-xl space-y-1">
-                          <div className="font-black text-[#87551B] dark:text-[#E5B875] flex items-center gap-1.5 amano-icon-mono">
+                        <div className="p-3.5 bg-[#F5C928]/16 dark:bg-[#F5C928]/14 border border-[#F5C928]/50 rounded-xl space-y-1">
+                          <div className="font-black text-[#102A43] dark:text-[#F5C928] flex items-center gap-1.5 amano-icon-mono">
                             <IconDestello className="w-3.5 h-3.5" />
                             <span>Ejemplos Prácticos Cotidianos</span>
                           </div>
-                          <p className="text-[#3E5343] dark:text-[#D7D2C2] text-[11px] leading-relaxed">
+                          <p className="text-[#334E68] dark:text-[#CBD5E1] text-[11px] leading-relaxed">
                             {renglon.ejemploCotidiano}
                           </p>
                         </div>
                       </div>
 
                       <div className="space-y-3 pt-2">
-                        <div className="text-xs font-black text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider flex items-center justify-between">
+                        <div className="text-xs font-black text-[#334E68] dark:text-[#CBD5E1] uppercase tracking-wider flex items-center justify-between">
                           <span>Bienes y Servicios Clasificados:</span>
                           <span className="font-normal">{renglon.items.length} especificaciones</span>
                         </div>
@@ -665,31 +665,31 @@ export const ClasificacionIvaView: React.FC = () => {
                               className={`${AMANO_CARD_CLASS} p-4 space-y-2`}
                             >
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                                <span className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                                   {item.productoOServicio}
                                 </span>
                                 <span
                                   className={`px-2.5 py-0.5 rounded-lg text-[10px] font-black ${
                                     item.tratamiento === 'EXENTO'
-                                      ? 'bg-[#718653]/18 text-[#556B3A] dark:text-[#B7C77A]'
+                                      ? 'bg-[#1456A0]/12 dark:bg-[#3979C9]/22 text-[#1456A0] dark:text-[#63A4FF]'
                                       : item.alicuotaTipo === 'REDUCIDA'
-                                      ? 'bg-[#173F46]/15 text-[#173F46] dark:text-[#9FD0D6]'
+                                      ? 'bg-[#1456A0]/15 text-[#1456A0] dark:text-[#63A4FF]'
                                       : item.alicuotaTipo === 'ADICIONAL_SUNTUARIA'
-                                      ? 'bg-[#9A6324]/18 text-[#87551B] dark:text-[#E5B875]'
+                                      ? 'bg-[#F5C928]/25 text-[#102A43] dark:text-[#F5C928]'
                                       : item.tratamiento === 'NO_SUJETO'
-                                      ? 'bg-[#9E3B33]/15 text-[#8A2F28] dark:text-[#EB8B83]'
-                                      : 'bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5]'
+                                      ? 'bg-[#D7263D]/15 text-[#B91C2E] dark:text-[#E34A59]'
+                                      : 'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#102A43] dark:text-[#F5F7FA]'
                                   }`}
                                 >
                                   {item.porcentajeEfectivoStr}
                                 </span>
                               </div>
 
-                              <div className={`${AMANO_SUBCARD_CLASS} text-[11px] text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed p-2.5`}>
+                              <div className={`${AMANO_SUBCARD_CLASS} text-[11px] text-[#334E68] dark:text-[#CBD5E1] leading-relaxed p-2.5`}>
                                 <strong>Condición de Aplicación:</strong> {item.condicionesAplicacion}
                               </div>
 
-                              <div className="flex flex-wrap items-center justify-between text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] pt-1 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+                              <div className="flex flex-wrap items-center justify-between text-[10px] text-[#627D98] dark:text-[#8EA4BE] pt-1 border-t border-[#E2E7EE] dark:border-[#233854]">
                                 <span>
                                   <strong>Base:</strong> {item.articuloLey} {item.literalONumeral ? `(${item.literalONumeral})` : ''} · {item.fundamentoLegal}
                                 </span>
@@ -699,7 +699,7 @@ export const ClasificacionIvaView: React.FC = () => {
                           ))}
 
                           {renglon.items.length === 0 && (
-                            <div className={`${AMANO_SUBCARD_CLASS} p-4 text-center text-[#5C6E5F] dark:text-[#A3B09A] text-xs`}>
+                            <div className={`${AMANO_SUBCARD_CLASS} p-4 text-center text-[#627D98] dark:text-[#8EA4BE] text-xs`}>
                               No hay elementos que coincidan con los filtros aplicados.
                             </div>
                           )}
@@ -714,8 +714,8 @@ export const ClasificacionIvaView: React.FC = () => {
         </div>
       )}
 
-      <div className={`${AMANO_SUBCARD_CLASS} p-4 text-xs space-y-1.5 text-[#3E5343] dark:text-[#D7D2C2]`}>
-        <div className="font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
+      <div className={`${AMANO_SUBCARD_CLASS} p-4 text-xs space-y-1.5 text-[#334E68] dark:text-[#CBD5E1]`}>
+        <div className="font-black text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-1.5">
           <IconEscudo className="w-4 h-4" />
           <span>Advertencia Legal y Alcance Técnico Tributario</span>
         </div>

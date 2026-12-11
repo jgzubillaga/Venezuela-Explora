@@ -337,15 +337,15 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
   return (
     <div className="space-y-6">
       {/* 1. ENCABEZADO CON MIGAS DE PAN JERÁRQUICAS */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#E2E7EE] dark:border-[#233854]">
         <div className="space-y-1">
-          <nav className="flex flex-wrap items-center gap-1.5 text-xs text-[#5C6E5F] dark:text-[#A3B09A] font-medium">
+          <nav className="flex flex-wrap items-center gap-1.5 text-xs text-[#627D98] dark:text-[#8EA4BE] font-medium">
             <button
               type="button"
               onClick={() => handleSeleccionarEstadoLocal(null)}
-              className="hover:text-[#173F46] dark:hover:text-[#B7C77A] flex items-center gap-1 transition"
+              className="hover:text-[#1456A0] dark:hover:text-[#63A4FF] flex items-center gap-1 transition"
             >
-              <IconMapa className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
+              <IconMapa className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
               <span>Venezuela (25 Entidades)</span>
             </button>
 
@@ -358,8 +358,8 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                     handleSeleccionarMunicipioLocal(null);
                     handleSeleccionarParroquiaLocal(null);
                   }}
-                  className={`transition hover:text-[#173F46] dark:hover:text-[#B7C77A] ${
-                    !municipioActivo ? 'text-[#263B2B] dark:text-[#F5F1E5] font-black' : ''
+                  className={`transition hover:text-[#1456A0] dark:hover:text-[#63A4FF] ${
+                    !municipioActivo ? 'text-[#102A43] dark:text-[#F5F7FA] font-black' : ''
                   }`}
                 >
                   {estadoActivo.nombre}
@@ -373,8 +373,8 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSeleccionarParroquiaLocal(null)}
-                  className={`transition hover:text-[#173F46] dark:hover:text-[#B7C77A] ${
-                    !parroquiaActiva ? 'text-[#263B2B] dark:text-[#F5F1E5] font-black' : ''
+                  className={`transition hover:text-[#1456A0] dark:hover:text-[#63A4FF] ${
+                    !parroquiaActiva ? 'text-[#102A43] dark:text-[#F5F7FA] font-black' : ''
                   }`}
                 >
                   Mnp. {municipioActivo.nombre}
@@ -385,14 +385,14 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
             {parroquiaActiva && (
               <>
                 <IconChevronDerecha className="w-3.5 h-3.5 opacity-60" />
-                <span className="text-[#263B2B] dark:text-[#F5F1E5] font-black">
+                <span className="text-[#102A43] dark:text-[#F5F7FA] font-black">
                   Pq. {parroquiaActiva.nombre}
                 </span>
               </>
             )}
           </nav>
 
-          <h1 className="text-2xl sm:text-3xl font-black text-[#263B2B] dark:text-[#F5F1E5] leading-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-[#F5F7FA] leading-tight">
             {parroquiaActiva
               ? `Parroquia ${parroquiaActiva.nombre}`
               : municipioActivo
@@ -405,7 +405,7 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
 
         {/* Buscador de Territorio y Código Postal */}
         <div className="relative w-full sm:w-80">
-          <IconBuscar className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] pointer-events-none" />
+          <IconBuscar className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] pointer-events-none" />
           <input
             type="text"
             value={busqueda}
@@ -417,15 +417,15 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
             <button
               type="button"
               onClick={() => setBusqueda('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5]"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#627D98] dark:text-[#8EA4BE] hover:text-[#102A43] dark:hover:text-[#F5F7FA]"
               aria-label="Limpiar búsqueda territorial"
             >
               <IconCerrar className="w-3.5 h-3.5" />
             </button>
           )}
           {resultadosBusquedaPostalGlobal.length > 0 && (
-            <div className="absolute left-0 right-0 top-full mt-1.5 bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] rounded-xl shadow-lg z-30 p-2 space-y-1">
-              <span className="text-[10px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] uppercase px-2 block">
+            <div className="absolute left-0 right-0 top-full mt-1.5 bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] rounded-xl shadow-lg z-30 p-2 space-y-1">
+              <span className="text-[10px] font-bold text-[#627D98] dark:text-[#8EA4BE] uppercase px-2 block">
                 Zonas y Códigos Postales Encontrados
               </span>
               {resultadosBusquedaPostalGlobal.map((r, idx) => (
@@ -439,17 +439,17 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                     setBusqueda('');
                     setResultadosBusquedaPostalGlobal([]);
                   }}
-                  className="w-full min-h-[42px] text-left px-2.5 py-1.5 rounded-lg hover:bg-[#F5F1E5] dark:hover:bg-[#213326] text-xs flex items-center justify-between group transition"
+                  className="w-full min-h-[42px] text-left px-2.5 py-1.5 rounded-lg hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] text-xs flex items-center justify-between group transition"
                 >
                   <div className="min-w-0 pr-2">
-                    <span className="font-black text-[#173F46] dark:text-[#B7C77A]">
+                    <span className="font-black text-[#1456A0] dark:text-[#63A4FF]">
                       CP {r.codigo_postal}
                     </span>
-                    <span className="text-[#3E5343] dark:text-[#D7D2C2] text-[11px] block truncate">
+                    <span className="text-[#334E68] dark:text-[#CBD5E1] text-[11px] block truncate">
                       {r.zona_coincidente || r.parroquia_coincidente || r.municipio_coincidente || r.ciudad} · {r.estado_nombre}
                     </span>
                   </div>
-                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] capitalize shrink-0">
+                  <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] capitalize shrink-0">
                     {r.tipo_zona}
                   </span>
                 </button>
@@ -460,14 +460,14 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
       </div>
 
       {/* Selector rápido móvil */}
-      <div className="lg:hidden grid grid-cols-2 gap-1.5 p-1 bg-[#F5F1E5] dark:bg-[#213326] rounded-xl border border-[#E2DDD0] dark:border-[#2F4736]">
+      <div className="lg:hidden grid grid-cols-2 gap-1.5 p-1 bg-[#F1F3F6] dark:bg-[#1B2F4A] rounded-xl border border-[#E2E7EE] dark:border-[#233854]">
         <button
           type="button"
           onClick={() => setVistaMovil('mapa')}
           className={`min-h-[44px] rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition ${
             vistaMovil === 'mapa'
-              ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-2xs'
-              : 'text-[#3E5343] dark:text-[#D7D2C2]'
+              ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white shadow-2xs'
+              : 'text-[#334E68] dark:text-[#CBD5E1]'
           }`}
         >
           <IconMapa className={`w-4 h-4 ${vistaMovil === 'mapa' ? 'amano-icon-on-accent' : ''}`} />
@@ -478,8 +478,8 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
           onClick={() => setVistaMovil('lista')}
           className={`min-h-[44px] rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition ${
             vistaMovil === 'lista'
-              ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-2xs'
-              : 'text-[#3E5343] dark:text-[#D7D2C2]'
+              ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white shadow-2xs'
+              : 'text-[#334E68] dark:text-[#CBD5E1]'
           }`}
         >
           <IconOrdenar className={`w-4 h-4 ${vistaMovil === 'lista' ? 'amano-icon-on-accent' : ''}`} />
@@ -510,14 +510,14 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
 
           <div className={`${vistaMovil === 'lista' ? 'block' : 'hidden lg:block'} ${AMANO_CARD_CLASS} p-4 space-y-3`}>
             <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider">
+              <span className="text-xs font-black text-[#334E68] dark:text-[#CBD5E1] uppercase tracking-wider">
                 Entidades Federales ({estadosFiltrados.length} de 25)
               </span>
               {estadoSeleccionadoId && (
                 <button
                   type="button"
                   onClick={() => handleSeleccionarEstadoLocal(null)}
-                  className="text-xs text-[#173F46] dark:text-[#B7C77A] hover:underline font-bold"
+                  className="text-xs text-[#1456A0] dark:text-[#63A4FF] hover:underline font-bold"
                 >
                   Restablecer
                 </button>
@@ -534,8 +534,8 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                     onClick={() => handleSeleccionarEstadoLocal(est.id)}
                     className={`min-h-[42px] px-2.5 py-1.5 rounded-lg text-left text-xs transition truncate ${
                       isSelected
-                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] font-black shadow-xs'
-                        : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] border border-[#E2DDD0]/70 dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                        ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white font-black shadow-xs'
+                        : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#334E68] dark:text-[#CBD5E1] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                     }`}
                     title={`${est.nombre} (Capital: ${est.capital})`}
                   >
@@ -551,7 +551,7 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
         <div className="lg:col-span-6 space-y-4">
           {parroquiaActiva && municipioActivo && estadoActivo ? (
             <div className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
-              <div className="flex items-center justify-between pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E2E7EE] dark:border-[#233854]">
                 <BackLinkButton
                   onClick={() => handleSeleccionarParroquiaLocal(null)}
                   etiqueta={`Volver al Municipio ${municipioActivo.nombre}`}
@@ -559,42 +559,42 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                 <button
                   type="button"
                   onClick={handleCompartir}
-                  className="min-h-[38px] min-w-[38px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] transition flex items-center justify-center"
+                  className="min-h-[38px] min-w-[38px] rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] transition flex items-center justify-center"
                   title="Compartir parroquia"
                   aria-label="Compartir parroquia"
                 >
-                  {copiado ? <IconCheck className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" /> : <IconCompartir className="w-4 h-4" />}
+                  {copiado ? <IconCheck className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" /> : <IconCompartir className="w-4 h-4" />}
                 </button>
               </div>
 
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#173F46] dark:text-[#9FD0D6]">
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#1456A0] dark:text-[#63A4FF]">
                   Ficha Parroquial Oficial
                 </span>
-                <h3 className="text-2xl font-black text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
+                <h3 className="text-2xl font-black text-[#102A43] dark:text-[#F5F7FA] mt-0.5">
                   Parroquia {parroquiaActiva.nombre}
                 </h3>
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] mt-0.5">
                   Municipio {municipioActivo.nombre} · Estado {estadoActivo.nombre}
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className={`${AMANO_SUBCARD_CLASS} p-3 space-y-0.5`}>
-                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Cabecera Parroquial:</span>
-                  <div className="font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                  <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">Cabecera Parroquial:</span>
+                  <div className="font-black text-[#102A43] dark:text-[#F5F7FA]">
                     {parroquiaActiva.capital || municipioActivo.capital}
                   </div>
                 </div>
 
                 <div className={`${AMANO_SUBCARD_CLASS} p-3 space-y-0.5`}>
-                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Población (Censo 2011):</span>
-                  <div className="font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                  <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">Población (Censo 2011):</span>
+                  <div className="font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                     {parroquiaActiva.poblacion
                       ? `${parroquiaActiva.poblacion.toLocaleString('es-VE')} habs.`
                       : 'Dato censal parroquial no disponible'}
                   </div>
-                  <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block">
+                  <span className="text-[10px] text-[#627D98] dark:text-[#8EA4BE] block">
                     {parroquiaActiva.poblacion ? 'INE Censo 2011' : 'No desglosado por el INE en 2011'}
                   </span>
                 </div>
@@ -602,14 +602,14 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
 
               {parroquiaActiva.ciudades.length > 0 && (
                 <div className="space-y-1.5">
-                  <span className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                  <span className="text-xs font-black text-[#102A43] dark:text-[#F5F7FA]">
                     Localidades y Asentamientos en esta Parroquia:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {parroquiaActiva.ciudades.map((c) => (
                       <span
                         key={c.id}
-                        className="px-2.5 py-1 rounded-lg bg-[#173F46]/10 dark:bg-[#173F46]/40 border border-[#173F46]/20 dark:border-[#9FD0D6]/25 text-[#173F46] dark:text-[#F5F1E5] text-xs font-bold"
+                        className="px-2.5 py-1 rounded-lg bg-[#1456A0]/10 dark:bg-[#3979C9]/25 border border-[#1456A0]/20 dark:border-[#63A4FF]/25 text-[#1456A0] dark:text-[#F5F7FA] text-xs font-bold"
                       >
                         {c.nombre}
                       </span>
@@ -620,7 +620,7 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
             </div>
           ) : municipioActivo && estadoActivo ? (
             <div className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
-              <div className="flex items-center justify-between pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E2E7EE] dark:border-[#233854]">
                 <BackLinkButton
                   onClick={() => handleSeleccionarMunicipioLocal(null)}
                   etiqueta={`Volver a la Ficha del Estado ${estadoActivo.nombre}`}
@@ -639,8 +639,8 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                     }
                     className={`min-h-[38px] min-w-[38px] rounded-xl border transition flex items-center justify-center ${
                       estaGuardado(`mun:${estadoActivo.id}:${municipioActivo.id}`)
-                        ? 'bg-[#B5821C]/15 border-[#B5821C]/40 text-[#8B600D] dark:text-[#E8C568]'
-                        : 'bg-[#F5F1E5] dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#3E5343] dark:text-[#D7D2C2]'
+                        ? 'bg-[#F5C928]/16 border-[#F5C928]/60 text-[#102A43] dark:text-[#F5C928]'
+                        : 'bg-[#F1F3F6] dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] text-[#334E68] dark:text-[#CBD5E1]'
                     }`}
                     title="Guardar municipio en favoritos"
                     aria-label="Guardar municipio en favoritos"
@@ -653,53 +653,53 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                   <button
                     type="button"
                     onClick={handleCompartir}
-                    className="min-h-[38px] min-w-[38px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] transition flex items-center justify-center"
+                    className="min-h-[38px] min-w-[38px] rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] transition flex items-center justify-center"
                     title="Compartir municipio"
                     aria-label="Compartir municipio"
                   >
-                    {copiado ? <IconCheck className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" /> : <IconCompartir className="w-4 h-4" />}
+                    {copiado ? <IconCheck className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" /> : <IconCompartir className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#173F46] dark:text-[#9FD0D6] tabular-nums">
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                   Municipio Autónomo · Código Territorial: {municipioActivo.codigo_territorial}
                 </span>
-                <h3 className="text-2xl font-black text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
+                <h3 className="text-2xl font-black text-[#102A43] dark:text-[#F5F7FA] mt-0.5">
                   Municipio {municipioActivo.nombre}
                 </h3>
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] mt-0.5">
                   Estado {estadoActivo.nombre} · Capital Municipal:{' '}
-                  <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{municipioActivo.capital}</strong>
+                  <strong className="text-[#102A43] dark:text-[#F5F7FA]">{municipioActivo.capital}</strong>
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className={`${AMANO_SUBCARD_CLASS} p-3`}>
-                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Población (Censo 2011):</span>
-                  <div className="text-lg font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                  <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">Población (Censo 2011):</span>
+                  <div className="text-lg font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                     {municipioActivo.poblacion.toLocaleString('es-VE')} habs.
                   </div>
-                  <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">Fuente: INE Censo 2011</span>
+                  <span className="text-[10px] text-[#627D98] dark:text-[#8EA4BE]">Fuente: INE Censo 2011</span>
                 </div>
 
                 <div className={`${AMANO_SUBCARD_CLASS} p-3`}>
-                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Parroquias Oficiales:</span>
-                  <div className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                  <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">Parroquias Oficiales:</span>
+                  <div className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                     {municipioActivo.parroquias.length}
                   </div>
-                  <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A]">División Parroquial</span>
+                  <span className="text-[10px] text-[#627D98] dark:text-[#8EA4BE]">División Parroquial</span>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <div className="flex items-center justify-between text-xs font-black text-[#102A43] dark:text-[#F5F7FA]">
                   <span className="flex items-center gap-1.5">
-                    <IconExplorar className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
+                    <IconExplorar className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
                     <span>Parroquias de {municipioActivo.nombre} ({municipioActivo.parroquias.length})</span>
                   </span>
-                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] font-normal">
+                  <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] font-normal">
                     Toca para abrir ficha
                   </span>
                 </div>
@@ -710,20 +710,20 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                       type="button"
                       key={pq.id}
                       onClick={() => handleSeleccionarParroquiaLocal(pq.id)}
-                      className="w-full text-left p-2.5 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E] hover:border-[#718653] dark:hover:border-[#B7C77A] transition text-xs flex items-center justify-between group"
+                      className="w-full text-left p-2.5 rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-white dark:bg-[#14243A] hover:border-[#1456A0] dark:hover:border-[#63A4FF] transition text-xs flex items-center justify-between group"
                     >
                       <div>
-                        <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A]">
+                        <div className="font-bold text-[#102A43] dark:text-[#F5F7FA] group-hover:text-[#1456A0] dark:group-hover:text-[#63A4FF]">
                           Pq. {pq.nombre}
                         </div>
-                        <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                        <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                           Cabecera: {pq.capital || municipioActivo.capital} ·{' '}
                           {pq.poblacion
                             ? `${pq.poblacion.toLocaleString('es-VE')} habs.`
                             : 'Dato censal parroquial no disponible'}
                         </div>
                       </div>
-                      <IconChevronDerecha className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] group-hover:translate-x-0.5 transition" />
+                      <IconChevronDerecha className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] group-hover:translate-x-0.5 transition" />
                     </button>
                   ))}
                 </div>
@@ -732,10 +732,10 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
           ) : estadoActivo ? (
             <div className={`${AMANO_CARD_CLASS} p-5 space-y-5`}>
               {/* Encabezado del Estado */}
-              <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+              <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#E2E7EE] dark:border-[#233854]">
                 <div>
-                  <p className="text-[11px] font-medium text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums mb-1">
-                    <span className="font-bold text-[#173F46] dark:text-[#B7C77A]">Código {estadoActivo.codigo}</span>
+                  <p className="text-[11px] font-medium text-[#627D98] dark:text-[#8EA4BE] tabular-nums mb-1">
+                    <span className="font-bold text-[#1456A0] dark:text-[#63A4FF]">Código {estadoActivo.codigo}</span>
                     {metaComplementarios && (
                       <>
                         <span className="mx-1.5 opacity-40">·</span>
@@ -745,14 +745,14 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                       </>
                     )}
                   </p>
-                  <h2 className="text-2xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                  <h2 className="text-2xl font-black text-[#102A43] dark:text-[#F5F7FA]">
                     {estadoActivo.nombre}
                   </h2>
-                  <div className="text-xs text-[#3E5343] dark:text-[#D7D2C2] flex flex-wrap items-center gap-2 mt-1">
+                  <div className="text-xs text-[#334E68] dark:text-[#CBD5E1] flex flex-wrap items-center gap-2 mt-1">
                     <span className="flex items-center gap-1">
-                      <IconUbicacion className="w-3.5 h-3.5 text-[#9E3B33] dark:text-[#EB8B83] amano-icon-mono" />
+                      <IconUbicacion className="w-3.5 h-3.5 text-[#B91C2E] dark:text-[#E34A59] amano-icon-mono" />
                       <span>
-                        Capital: <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{estadoActivo.capital}</strong>
+                        Capital: <strong className="text-[#102A43] dark:text-[#F5F7FA]">{estadoActivo.capital}</strong>
                       </span>
                     </span>
                     <span className="opacity-40">·</span>
@@ -763,7 +763,7 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSeleccionarMunicipioLocal(municipioCapitalEstatal.id)}
-                      className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-[#173F46] dark:text-[#B7C77A] hover:underline font-bold bg-[#F5F1E5] dark:bg-[#213326] px-2.5 py-1.5 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736]"
+                      className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-[#1456A0] dark:text-[#63A4FF] hover:underline font-bold bg-[#F1F3F6] dark:bg-[#1B2F4A] px-2.5 py-1.5 rounded-lg border border-[#E2E7EE] dark:border-[#233854]"
                     >
                       <IconPatrimonio className="w-3.5 h-3.5" />
                       <span>Capital ubicada en el Municipio {municipioCapitalEstatal.nombre}</span>
@@ -787,8 +787,8 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                     }
                     className={`min-h-[40px] min-w-[40px] rounded-xl border transition flex items-center justify-center ${
                       estaGuardado(`est:${estadoActivo.id}`)
-                        ? 'bg-[#B5821C]/15 border-[#B5821C]/40 text-[#8B600D] dark:text-[#E8C568]'
-                        : 'bg-[#F5F1E5] dark:bg-[#111B14] border-[#E2DDD0] dark:border-[#2F4736] text-[#3E5343] dark:text-[#D7D2C2]'
+                        ? 'bg-[#F5C928]/16 border-[#F5C928]/60 text-[#102A43] dark:text-[#F5C928]'
+                        : 'bg-[#F1F3F6] dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] text-[#334E68] dark:text-[#CBD5E1]'
                     }`}
                     title="Guardar estado en favoritos"
                     aria-label="Guardar estado en favoritos"
@@ -798,7 +798,7 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                   <button
                     type="button"
                     onClick={() => generarPdfEstado(estadoActivo)}
-                    className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:bg-[#173F46] hover:text-[#F5F1E5] dark:hover:bg-[#B7C77A] dark:hover:text-[#111B14] transition flex items-center justify-center"
+                    className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:bg-[#1456A0] hover:text-white dark:hover:bg-[#3979C9] dark:hover:text-white transition flex items-center justify-center"
                     title="Descargar Ficha Territorial en PDF"
                     aria-label="Descargar ficha territorial en PDF"
                   >
@@ -807,11 +807,11 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                   <button
                     type="button"
                     onClick={handleCompartir}
-                    className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] hover:bg-[#173F46] hover:text-[#F5F1E5] dark:hover:bg-[#B7C77A] dark:hover:text-[#111B14] transition flex items-center justify-center"
+                    className="min-h-[40px] min-w-[40px] rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:bg-[#1456A0] hover:text-white dark:hover:bg-[#3979C9] dark:hover:text-white transition flex items-center justify-center"
                     title="Compartir información del estado"
                     aria-label="Compartir información del estado"
                   >
-                    {copiado ? <IconCheck className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" /> : <IconCompartir className="w-4 h-4" />}
+                    {copiado ? <IconCheck className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" /> : <IconCompartir className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
@@ -822,26 +822,26 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onAbrirDirectorio(estadoActivo.id)}
-                      className="min-h-[44px] px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] hover:border-[#718653] dark:hover:border-[#B7C77A] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] transition flex items-center justify-between gap-2"
+                      className="min-h-[44px] px-3 py-2 rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] hover:border-[#1456A0] dark:hover:border-[#63A4FF] text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] transition flex items-center justify-between gap-2"
                     >
                       <span className="flex items-center gap-2 truncate">
-                        <IconServicios className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A] shrink-0" />
+                        <IconServicios className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF] shrink-0" />
                         <span className="truncate">Servicios en {estadoActivo.nombre}</span>
                       </span>
-                      <IconChevronDerecha className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] shrink-0" />
+                      <IconChevronDerecha className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] shrink-0" />
                     </button>
                   )}
                   {onAbrirTransporte && (
                     <button
                       type="button"
                       onClick={() => onAbrirTransporte(estadoActivo.id)}
-                      className="min-h-[44px] px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] hover:border-[#718653] dark:hover:border-[#B7C77A] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] transition flex items-center justify-between gap-2"
+                      className="min-h-[44px] px-3 py-2 rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] hover:border-[#1456A0] dark:hover:border-[#63A4FF] text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] transition flex items-center justify-between gap-2"
                     >
                       <span className="flex items-center gap-2 truncate">
-                        <IconRutas className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A] shrink-0" />
+                        <IconRutas className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF] shrink-0" />
                         <span className="truncate">Transporte en {estadoActivo.nombre}</span>
                       </span>
-                      <IconChevronDerecha className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] shrink-0" />
+                      <IconChevronDerecha className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] shrink-0" />
                     </button>
                   )}
                 </div>
@@ -850,26 +850,26 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
               {/* Indicadores Principales */}
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className={`${AMANO_SUBCARD_CLASS} p-3`}>
-                  <p className="text-[#5C6E5F] dark:text-[#A3B09A] font-medium">Población (Censo 2011)</p>
-                  <p className="text-lg font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                  <p className="text-[#627D98] dark:text-[#8EA4BE] font-medium">Población (Censo 2011)</p>
+                  <p className="text-lg font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                     {estadoActivo.poblacion_censo_2011.toLocaleString('es-VE')} habs.
                   </p>
-                  <p className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">Fuente: INE Censo 2011</p>
+                  <p className="text-[10px] text-[#627D98] dark:text-[#8EA4BE] mt-0.5">Fuente: INE Censo 2011</p>
                 </div>
 
                 <div className={`${AMANO_SUBCARD_CLASS} p-3`}>
-                  <p className="text-[#5C6E5F] dark:text-[#A3B09A] font-medium">Superficie Territorial</p>
-                  <p className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                  <p className="text-[#627D98] dark:text-[#8EA4BE] font-medium">Superficie Territorial</p>
+                  <p className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                     {estadoActivo.superficie_km2.toLocaleString('es-VE')} km²
                   </p>
-                  <p className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5 tabular-nums">
+                  <p className="text-[10px] text-[#627D98] dark:text-[#8EA4BE] mt-0.5 tabular-nums">
                     Densidad: {(estadoActivo.poblacion_censo_2011 / estadoActivo.superficie_km2).toFixed(1)} hab/km²
                   </p>
                 </div>
               </div>
 
               {/* Pestañas de la Ficha Temática */}
-              <div className="flex items-center gap-1.5 border-b border-[#E2DDD0] dark:border-[#2F4736] pb-2.5 overflow-x-auto">
+              <div className="flex items-center gap-1.5 border-b border-[#E2E7EE] dark:border-[#233854] pb-2.5 overflow-x-auto">
                 {(
                   [
                     { id: 'division', label: `Municipios (${estadoActivo.total_municipios})`, icon: IconPatrimonio },
@@ -889,8 +889,8 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                       onClick={() => setPestañaEstado(t.id)}
                       className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 ${
                         activo
-                          ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs'
-                          : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] border border-[#E2DDD0]/60 dark:border-[#2F4736] hover:border-[#718653]'
+                          ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white shadow-xs'
+                          : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#334E68] dark:text-[#CBD5E1] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0]'
                       }`}
                     >
                       <Icono className={`w-3.5 h-3.5 ${activo ? 'amano-icon-on-accent' : ''}`} />
@@ -903,9 +903,9 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
               {/* CONTENIDO SEGÚN PESTAÑA */}
               {pestañaEstado === 'division' && (
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <div className="flex items-center justify-between text-xs text-[#627D98] dark:text-[#8EA4BE]">
                     <span>
-                      Lista completa de los <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{estadoActivo.municipios.length} municipios</strong>:
+                      Lista completa de los <strong className="text-[#102A43] dark:text-[#F5F7FA]">{estadoActivo.municipios.length} municipios</strong>:
                     </span>
                     <span className="tabular-nums">Total parroquias: {estadoActivo.total_parroquias}</span>
                   </div>
@@ -914,29 +914,29 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                     {estadoActivo.municipios.map((mun) => (
                       <div
                         key={mun.id}
-                        className="p-3 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] bg-[#F5F1E5]/60 dark:bg-[#111B14] transition space-y-1.5"
+                        className="p-3 rounded-xl border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF] bg-[#F1F3F6]/70 dark:bg-[#0D1726] transition space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <button
                             type="button"
                             onClick={() => handleSeleccionarMunicipioLocal(mun.id)}
-                            className="text-left font-black text-xs sm:text-sm text-[#263B2B] dark:text-[#F5F1E5] hover:text-[#173F46] dark:hover:text-[#B7C77A] transition"
+                            className="text-left font-black text-xs sm:text-sm text-[#102A43] dark:text-[#F5F7FA] hover:text-[#1456A0] dark:hover:text-[#63A4FF] transition"
                           >
                             Municipio {mun.nombre}
                           </button>
-                          <span className="text-xs font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums shrink-0">
+                          <span className="text-xs font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums shrink-0">
                             {mun.poblacion.toLocaleString('es-VE')} habs.
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-between text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                        <div className="flex items-center justify-between text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                           <span>
-                            Capital: <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{mun.capital}</strong>
+                            Capital: <strong className="text-[#102A43] dark:text-[#F5F7FA]">{mun.capital}</strong>
                           </span>
                           <button
                             type="button"
                             onClick={() => handleSeleccionarMunicipioLocal(mun.id)}
-                            className="text-[#173F46] dark:text-[#B7C77A] hover:underline font-bold flex items-center gap-0.5"
+                            className="text-[#1456A0] dark:text-[#63A4FF] hover:underline font-bold flex items-center gap-0.5"
                           >
                             <span>Ver {mun.parroquias.length} parroquias</span>
                             <IconChevronDerecha className="w-3 h-3" />
@@ -952,8 +952,8 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                 <div className="space-y-3 text-xs leading-relaxed">
                   {estadoActivo.limites && (
                     <div className={`${AMANO_SUBCARD_CLASS} p-3 space-y-1`}>
-                      <div className="font-black text-[#263B2B] dark:text-[#F5F1E5]">Límites Territoriales:</div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] text-[#3E5343] dark:text-[#D7D2C2]">
+                      <div className="font-black text-[#102A43] dark:text-[#F5F7FA]">Límites Territoriales:</div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] text-[#334E68] dark:text-[#CBD5E1]">
                         <div><strong>Norte:</strong> {estadoActivo.limites.norte}</div>
                         <div><strong>Sur:</strong> {estadoActivo.limites.sur}</div>
                         <div><strong>Este:</strong> {estadoActivo.limites.este}</div>
@@ -963,33 +963,33 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                   )}
 
                   {estadoActivo.geografia && (
-                    <div className="p-3 bg-[#173F46]/8 dark:bg-[#173F46]/25 rounded-xl border border-[#173F46]/20 dark:border-[#9FD0D6]/20 space-y-2">
+                    <div className="p-3 bg-[#1456A0]/8 dark:bg-[#3979C9]/18 rounded-xl border border-[#1456A0]/20 dark:border-[#63A4FF]/20 space-y-2">
                       <div>
-                        <strong className="text-[#263B2B] dark:text-[#F5F1E5] block">Relieve y Paisaje:</strong>
-                        <p className="text-[#3E5343] dark:text-[#D7D2C2] text-[11px]">{estadoActivo.geografia.relieve}</p>
+                        <strong className="text-[#102A43] dark:text-[#F5F7FA] block">Relieve y Paisaje:</strong>
+                        <p className="text-[#334E68] dark:text-[#CBD5E1] text-[11px]">{estadoActivo.geografia.relieve}</p>
                       </div>
                       <div>
-                        <strong className="text-[#263B2B] dark:text-[#F5F1E5] block">Hidrografía y Cuencas:</strong>
-                        <p className="text-[#3E5343] dark:text-[#D7D2C2] text-[11px]">{estadoActivo.geografia.hidrografia}</p>
+                        <strong className="text-[#102A43] dark:text-[#F5F7FA] block">Hidrografía y Cuencas:</strong>
+                        <p className="text-[#334E68] dark:text-[#CBD5E1] text-[11px]">{estadoActivo.geografia.hidrografia}</p>
                       </div>
                       <div>
-                        <strong className="text-[#263B2B] dark:text-[#F5F1E5] block">Ríos Principales:</strong>
+                        <strong className="text-[#102A43] dark:text-[#F5F7FA] block">Ríos Principales:</strong>
                         <div className="flex flex-wrap gap-1 mt-1">
                           {estadoActivo.geografia.rios_principales?.map((r, i) => (
-                            <span key={i} className="px-2 py-0.5 rounded bg-white dark:bg-[#1A291E] text-[11px] border border-[#E2DDD0] dark:border-[#2F4736] text-[#173F46] dark:text-[#9FD0D6] font-bold">
+                            <span key={i} className="px-2 py-0.5 rounded bg-white dark:bg-[#14243A] text-[11px] border border-[#E2E7EE] dark:border-[#233854] text-[#1456A0] dark:text-[#63A4FF] font-bold">
                               {r}
                             </span>
                           ))}
                         </div>
                       </div>
                       <div>
-                        <strong className="text-[#263B2B] dark:text-[#F5F1E5] block">Clima:</strong>
-                        <p className="text-[#3E5343] dark:text-[#D7D2C2] text-[11px]">{estadoActivo.geografia.clima}</p>
+                        <strong className="text-[#102A43] dark:text-[#F5F7FA] block">Clima:</strong>
+                        <p className="text-[#334E68] dark:text-[#CBD5E1] text-[11px]">{estadoActivo.geografia.clima}</p>
                       </div>
                       {estadoActivo.geografia.parques_nacionales && estadoActivo.geografia.parques_nacionales.length > 0 && (
                         <div>
-                          <strong className="text-[#263B2B] dark:text-[#F5F1E5] block">Parques Nacionales y Monumentos:</strong>
-                          <ul className="list-disc list-inside text-[11px] text-[#3E5343] dark:text-[#D7D2C2] mt-1">
+                          <strong className="text-[#102A43] dark:text-[#F5F7FA] block">Parques Nacionales y Monumentos:</strong>
+                          <ul className="list-disc list-inside text-[11px] text-[#334E68] dark:text-[#CBD5E1] mt-1">
                             {estadoActivo.geografia.parques_nacionales.map((pn, i) => (
                               <li key={i}>{pn}</li>
                             ))}
@@ -1000,27 +1000,27 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                   )}
 
                   {metaComplementarios && (
-                    <div className="p-3 bg-[#718653]/12 dark:bg-[#718653]/22 rounded-xl border border-[#718653]/30 space-y-2">
+                    <div className="p-3 bg-[#1456A0]/8 dark:bg-[#3979C9]/18 rounded-xl border border-[#1456A0]/25 space-y-2">
                       <div className="flex items-center justify-between">
-                        <strong className="text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5 text-xs">
-                          <IconPatrimonio className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" />
+                        <strong className="text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-1.5 text-xs">
+                          <IconPatrimonio className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
                           <span>Ecorregiones y Biomas (Geoportal Provita)</span>
                         </strong>
-                        <span className="text-[10px] text-[#556B3A] dark:text-[#B7C77A] font-bold">
+                        <span className="text-[10px] text-[#1456A0] dark:text-[#63A4FF] font-bold">
                           Red ABRAE
                         </span>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                        <div className="p-2.5 rounded-lg bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736]">
-                          <span className="text-[#5C6E5F] dark:text-[#A3B09A] font-medium block">Ecorregión Provita:</span>
-                          <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">{metaComplementarios.ecorregion_provita}</span>
+                        <div className="p-2.5 rounded-lg bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854]">
+                          <span className="text-[#627D98] dark:text-[#8EA4BE] font-medium block">Ecorregión Provita:</span>
+                          <span className="font-bold text-[#102A43] dark:text-[#F5F7FA]">{metaComplementarios.ecorregion_provita}</span>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736]">
-                          <span className="text-[#5C6E5F] dark:text-[#A3B09A] font-medium block">Bioma Predominante:</span>
-                          <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">{metaComplementarios.bioma_provita}</span>
+                        <div className="p-2.5 rounded-lg bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854]">
+                          <span className="text-[#627D98] dark:text-[#8EA4BE] font-medium block">Bioma Predominante:</span>
+                          <span className="font-bold text-[#102A43] dark:text-[#F5F7FA]">{metaComplementarios.bioma_provita}</span>
                         </div>
                       </div>
-                      <div className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] pt-0.5">
+                      <div className="text-[10px] text-[#627D98] dark:text-[#8EA4BE] pt-0.5">
                         Fuente de enriquecimiento ecológico: {metaComplementarios.fuente_ambiental}
                       </div>
                     </div>
@@ -1031,20 +1031,20 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
               {pestañaEstado === 'economia' && (
                 <div className="space-y-3 text-xs leading-relaxed">
                   {estadoActivo.economia_info && (
-                    <div className="p-4 bg-[#718653]/12 dark:bg-[#718653]/22 rounded-xl border border-[#718653]/30 space-y-2.5">
-                      <div className="font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
-                        <IconFinanzas className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" />
+                    <div className="p-4 bg-[#1456A0]/8 dark:bg-[#3979C9]/18 rounded-xl border border-[#1456A0]/25 space-y-2.5">
+                      <div className="font-black text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-1.5">
+                        <IconFinanzas className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
                         <span>Sectores Económicos Principales</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {estadoActivo.economia_info.sectores_principales?.map((sec, i) => (
-                          <span key={i} className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] text-[11px] font-bold">
+                          <span key={i} className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] text-[11px] font-bold">
                             {sec}
                           </span>
                         ))}
                       </div>
-                      <div className="pt-2 text-[#3E5343] dark:text-[#D7D2C2] text-xs">
-                        <strong className="block text-[#263B2B] dark:text-[#F5F1E5] mb-0.5">Dinámica Productiva:</strong>
+                      <div className="pt-2 text-[#334E68] dark:text-[#CBD5E1] text-xs">
+                        <strong className="block text-[#102A43] dark:text-[#F5F7FA] mb-0.5">Dinámica Productiva:</strong>
                         <p>{estadoActivo.economia_info.actividades_productivas}</p>
                       </div>
                     </div>
@@ -1056,9 +1056,9 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                 <div className="space-y-3 text-xs leading-relaxed">
                   {estadoActivo.cultura && (
                     <div className="space-y-3">
-                      <div className="p-3 bg-[#9A6324]/12 dark:bg-[#9A6324]/25 rounded-xl border border-[#9A6324]/25 space-y-1">
-                        <strong className="text-[#87551B] dark:text-[#E5B875] font-black block">Reseña Histórica:</strong>
-                        <p className="text-[#3E5343] dark:text-[#D7D2C2] text-xs">{estadoActivo.cultura.historia_resumen}</p>
+                      <div className="p-3 bg-[#F5C928]/16 dark:bg-[#F5C928]/15 rounded-xl border border-[#F5C928]/55 space-y-1">
+                        <strong className="text-[#102A43] dark:text-[#F5C928] font-black block">Reseña Histórica:</strong>
+                        <p className="text-[#334E68] dark:text-[#CBD5E1] text-xs">{estadoActivo.cultura.historia_resumen}</p>
                       </div>
 
                       {[
@@ -1067,10 +1067,10 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                         { titulo: 'Patrimonio y Monumentos:', items: estadoActivo.cultura.patrimonio },
                       ].map((blk) => (
                         <div key={blk.titulo} className={`${AMANO_SUBCARD_CLASS} p-3 space-y-1.5`}>
-                          <strong className="text-[#263B2B] dark:text-[#F5F1E5] font-black block">{blk.titulo}</strong>
+                          <strong className="text-[#102A43] dark:text-[#F5F7FA] font-black block">{blk.titulo}</strong>
                           <div className="flex flex-wrap gap-1.5">
                             {blk.items?.map((item, i) => (
-                              <span key={i} className="px-2 py-0.5 rounded bg-white dark:bg-[#1A291E] text-[11px] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5]">
+                              <span key={i} className="px-2 py-0.5 rounded bg-white dark:bg-[#14243A] text-[11px] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA]">
                                 {item}
                               </span>
                             ))}
@@ -1084,26 +1084,26 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
 
               {pestañaEstado === 'censo' && (
                 <div className="space-y-3 text-xs leading-relaxed">
-                  <div className="p-4 bg-[#173F46]/10 dark:bg-[#173F46]/30 rounded-xl border border-[#173F46]/20 dark:border-[#9FD0D6]/25 space-y-2">
-                    <div className="font-black text-[#173F46] dark:text-[#F5F1E5] flex items-center gap-1.5">
-                      <IconEscudo className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" />
+                  <div className="p-4 bg-[#1456A0]/10 dark:bg-[#3979C9]/20 rounded-xl border border-[#1456A0]/20 dark:border-[#63A4FF]/25 space-y-2">
+                    <div className="font-black text-[#1456A0] dark:text-[#F5F7FA] flex items-center gap-1.5">
+                      <IconEscudo className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
                       <span>Ficha Censal y Fuentes Cartográficas Oficiales</span>
                     </div>
-                    <p className="text-[#3E5343] dark:text-[#D7D2C2]">
+                    <p className="text-[#334E68] dark:text-[#CBD5E1]">
                       Datos procedentes del <strong>XIV Censo Nacional de Población y Vivienda 2011</strong> ejecutado por el Instituto Nacional de Estadística (INE).
                     </p>
                     <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 tabular-nums">
-                      <div className="p-2 bg-white dark:bg-[#1A291E] rounded-lg border border-[#E2DDD0] dark:border-[#2F4736]">
+                      <div className="p-2 bg-white dark:bg-[#14243A] rounded-lg border border-[#E2E7EE] dark:border-[#233854]">
                         Población Censada: <strong>{estadoActivo.poblacion_censo_2011.toLocaleString('es-VE')}</strong>
                       </div>
-                      <div className="p-2 bg-white dark:bg-[#1A291E] rounded-lg border border-[#E2DDD0] dark:border-[#2F4736]">
+                      <div className="p-2 bg-white dark:bg-[#14243A] rounded-lg border border-[#E2E7EE] dark:border-[#233854]">
                         Año de Referencia: <strong>2011 (INE)</strong>
                       </div>
                     </div>
                   </div>
 
-                  <div className={`${AMANO_SUBCARD_CLASS} p-3 text-[11px] text-[#3E5343] dark:text-[#D7D2C2] space-y-1`}>
-                    <strong className="text-[#263B2B] dark:text-[#F5F1E5] block">Soberanía e Integridad Cartográfica:</strong>
+                  <div className={`${AMANO_SUBCARD_CLASS} p-3 text-[11px] text-[#334E68] dark:text-[#CBD5E1] space-y-1`}>
+                    <strong className="text-[#102A43] dark:text-[#F5F7FA] block">Soberanía e Integridad Cartográfica:</strong>
                     <p>
                       Cartografía elaborada en estricto apego a las líneas base del Instituto Geográfico de Venezuela Simón Bolívar (IGVSB) y el marco del <strong>Acuerdo de Ginebra de 1966</strong> respecto a los 159.542 km² de la Guayana Esequiba.
                     </p>
@@ -1113,43 +1113,43 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
 
               {pestañaEstado === 'postal' && (
                 <div className="space-y-4 text-xs leading-relaxed">
-                  <div className="p-4 bg-[#173F46]/8 dark:bg-[#173F46]/25 rounded-xl border border-[#173F46]/20 dark:border-[#9FD0D6]/20 space-y-2">
+                  <div className="p-4 bg-[#1456A0]/8 dark:bg-[#3979C9]/18 rounded-xl border border-[#1456A0]/20 dark:border-[#63A4FF]/20 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <div className="p-2 bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] rounded-lg">
+                        <div className="p-2 bg-[#1456A0] dark:bg-[#3979C9] text-white rounded-lg">
                           <IconPostales className="w-4 h-4 amano-icon-on-accent" />
                         </div>
                         <div>
-                          <h4 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                          <h4 className="text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
                             Zonas y Códigos Postales · {estadoActivo.nombre}
                           </h4>
-                          <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                          <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                             Fuente Oficial: IPOSTEL / Compilación MadGeoTools (GPLv3)
                           </span>
                         </div>
                       </div>
-                      <span className="text-[11px] font-bold bg-white dark:bg-[#1A291E] text-[#173F46] dark:text-[#B7C77A] px-2.5 py-1 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] tabular-nums">
+                      <span className="text-[11px] font-bold bg-white dark:bg-[#14243A] text-[#1456A0] dark:text-[#63A4FF] px-2.5 py-1 rounded-lg border border-[#E2E7EE] dark:border-[#233854] tabular-nums">
                         {codigosEstado.length} códigos únicos
                       </span>
                     </div>
 
-                    <p className="text-[#3E5343] dark:text-[#D7D2C2] text-[11px] pt-1">
+                    <p className="text-[#334E68] dark:text-[#CBD5E1] text-[11px] pt-1">
                       En Venezuela, los códigos postales son asignados por IPOSTEL con un formato estándar de <strong>4 dígitos numéricos</strong> (preservando ceros iniciales).
                     </p>
                   </div>
 
                   {cargandoCodigos ? (
-                    <div className={`${AMANO_SUBCARD_CLASS} p-8 text-center text-[#5C6E5F] dark:text-[#A3B09A]`}>
-                      <div className="w-6 h-6 border-2 border-[#173F46] dark:border-[#B7C77A] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                    <div className={`${AMANO_SUBCARD_CLASS} p-8 text-center text-[#627D98] dark:text-[#8EA4BE]`}>
+                      <div className="w-6 h-6 border-2 border-[#1456A0] dark:border-[#63A4FF] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                       <span>Consultando base de códigos postales...</span>
                     </div>
                   ) : codigosEstado.length === 0 ? (
                     <div className={`${AMANO_SUBCARD_CLASS} p-6 text-center space-y-2`}>
-                      <IconInfo className="w-6 h-6 text-[#5C6E5F] dark:text-[#A3B09A] mx-auto" />
-                      <p className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                      <IconInfo className="w-6 h-6 text-[#627D98] dark:text-[#8EA4BE] mx-auto" />
+                      <p className="font-bold text-[#102A43] dark:text-[#F5F7FA]">
                         Sin Códigos Postales Estándar Asignados
                       </p>
-                      <p className="text-[#5C6E5F] dark:text-[#A3B09A] text-[11px] max-w-md mx-auto">
+                      <p className="text-[#627D98] dark:text-[#8EA4BE] text-[11px] max-w-md mx-auto">
                         La entidad <strong>{estadoActivo.nombre}</strong> cuenta con un estatus territorial especial que no posee códigos postales estándar de 4 dígitos en la guía nacional de IPOSTEL.
                       </p>
                     </div>
@@ -1157,7 +1157,7 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                     <div className="space-y-3">
                       <div className="flex flex-col sm:flex-row items-center gap-2">
                         <div className="relative w-full">
-                          <IconBuscar className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#5C6E5F] dark:text-[#A3B09A]" />
+                          <IconBuscar className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#627D98] dark:text-[#8EA4BE]" />
                           <input
                             type="text"
                             value={filtroPostalTexto}
@@ -1170,7 +1170,7 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                           <button
                             type="button"
                             onClick={() => setFiltroPostalTexto('')}
-                            className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5] whitespace-nowrap px-2"
+                            className="text-xs text-[#627D98] dark:text-[#8EA4BE] hover:text-[#102A43] dark:hover:text-[#F5F7FA] whitespace-nowrap px-2"
                           >
                             Limpiar
                           </button>
@@ -1178,10 +1178,10 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                       </div>
 
                       <div className="space-y-1">
-                        <span className="text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] block">
+                        <span className="text-[11px] font-bold text-[#334E68] dark:text-[#CBD5E1] block">
                           Selecciona un Código Postal ({codigosEstadoFiltrados.length}):
                         </span>
-                        <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto p-1.5 bg-[#F5F1E5] dark:bg-[#111B14] rounded-xl border border-[#E2DDD0] dark:border-[#2F4736]">
+                        <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto p-1.5 bg-[#F1F3F6] dark:bg-[#0D1726] rounded-xl border border-[#E2E7EE] dark:border-[#233854]">
                           {codigosEstadoFiltrados.map((codigo) => {
                             const isSelected = codigo === codigoSeleccionado;
                             return (
@@ -1191,8 +1191,8 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                                 onClick={() => handleSeleccionarCodigoPostal(codigo)}
                                 className={`min-h-[44px] min-w-[64px] px-3 py-2 rounded-xl text-xs font-black tabular-nums transition flex items-center justify-center gap-1 ${
                                   isSelected
-                                    ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs'
-                                    : 'bg-white dark:bg-[#1A291E] text-[#263B2B] dark:text-[#F5F1E5] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653]'
+                                    ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white shadow-xs'
+                                    : 'bg-white dark:bg-[#14243A] text-[#102A43] dark:text-[#F5F7FA] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0]'
                                 }`}
                               >
                                 <IconPostales className={`w-3 h-3 opacity-75 ${isSelected ? 'amano-icon-on-accent' : ''}`} />
@@ -1204,54 +1204,54 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                       </div>
 
                       {cargandoDetalle ? (
-                        <div className={`${AMANO_SUBCARD_CLASS} p-6 text-center text-[#5C6E5F] dark:text-[#A3B09A]`}>
-                          <div className="w-5 h-5 border-2 border-[#173F46] dark:border-[#B7C77A] border-t-transparent rounded-full animate-spin mx-auto mb-1.5" />
+                        <div className={`${AMANO_SUBCARD_CLASS} p-6 text-center text-[#627D98] dark:text-[#8EA4BE]`}>
+                          <div className="w-5 h-5 border-2 border-[#1456A0] dark:border-[#63A4FF] border-t-transparent rounded-full animate-spin mx-auto mb-1.5" />
                           <span className="text-xs">Cargando desglose de zonas...</span>
                         </div>
                       ) : detalleCodigo ? (
                         <div className={`${AMANO_CARD_CLASS} p-4 space-y-3`}>
-                          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+                          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E2E7EE] dark:border-[#233854]">
                             <div className="flex items-center gap-2">
-                              <span className="text-2xl font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums tracking-wider">
+                              <span className="text-2xl font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums tracking-wider">
                                 CP {detalleCodigo.codigo_postal}
                               </span>
                               <span
                                 className={`px-2 py-0.5 rounded-lg text-[11px] font-bold ${
                                   detalleCodigo.tipo_zona === 'urbana'
-                                    ? 'bg-[#718653]/18 text-[#556B3A] dark:text-[#B7C77A]'
-                                    : 'bg-[#9A6324]/15 text-[#87551B] dark:text-[#E5B875]'
+                                    ? 'bg-[#1456A0]/14 text-[#1456A0] dark:text-[#63A4FF]'
+                                    : 'bg-[#F5C928]/20 text-[#102A43] dark:text-[#F5C928]'
                                 }`}
                               >
                                 {detalleCodigo.tipo_zona === 'urbana' ? 'Zona Urbana' : 'Zona Rural'}
                               </span>
                             </div>
-                            <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                            <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                               {detalleCodigo.estado_validacion}
                             </span>
                           </div>
 
                           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                             <div className={`${AMANO_SUBCARD_CLASS} p-2.5`}>
-                              <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block uppercase font-bold">
+                              <span className="text-[10px] text-[#627D98] dark:text-[#8EA4BE] block uppercase font-bold">
                                 Municipios Cubiertos
                               </span>
-                              <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] truncate" title={detalleCodigo.municipios.join(', ')}>
+                              <div className="font-bold text-[#102A43] dark:text-[#F5F7FA] truncate" title={detalleCodigo.municipios.join(', ')}>
                                 {detalleCodigo.municipios.join(', ') || 'N/D'}
                               </div>
                             </div>
                             <div className={`${AMANO_SUBCARD_CLASS} p-2.5`}>
-                              <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block uppercase font-bold">
+                              <span className="text-[10px] text-[#627D98] dark:text-[#8EA4BE] block uppercase font-bold">
                                 Parroquias
                               </span>
-                              <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] truncate" title={detalleCodigo.parroquias.join(', ')}>
+                              <div className="font-bold text-[#102A43] dark:text-[#F5F7FA] truncate" title={detalleCodigo.parroquias.join(', ')}>
                                 {detalleCodigo.parroquias.join(', ') || 'N/D'}
                               </div>
                             </div>
                             <div className={`${AMANO_SUBCARD_CLASS} p-2.5 col-span-2 sm:col-span-1`}>
-                              <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block uppercase font-bold">
+                              <span className="text-[10px] text-[#627D98] dark:text-[#8EA4BE] block uppercase font-bold">
                                 Total Sectores/Zonas
                               </span>
-                              <div className="font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                              <div className="font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                                 {detalleCodigo.total_zonas} registradas
                               </div>
                             </div>
@@ -1259,17 +1259,17 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
 
                           {detalleCodigo.zonas_muestra && detalleCodigo.zonas_muestra.length > 0 && (
                             <div className="space-y-1.5 pt-1">
-                              <span className="text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] block">
+                              <span className="text-[11px] font-bold text-[#334E68] dark:text-[#CBD5E1] block">
                                 Sectores, Avenidas y Barrios ({detalleCodigo.zonas_muestra.length} de {detalleCodigo.total_zonas}):
                               </span>
-                              <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1.5 bg-[#F5F1E5]/60 dark:bg-[#111B14] rounded-lg border border-[#E2DDD0] dark:border-[#2F4736]">
+                              <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1.5 bg-[#F1F3F6]/70 dark:bg-[#0D1726] rounded-lg border border-[#E2E7EE] dark:border-[#233854]">
                                 {detalleCodigo.zonas_muestra.map((z, idx) => (
                                   <span
                                     key={idx}
-                                    className="px-2 py-1 rounded bg-white dark:bg-[#1A291E] text-[11px] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] truncate max-w-full"
+                                    className="px-2 py-1 rounded bg-white dark:bg-[#14243A] text-[11px] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] truncate max-w-full"
                                     title={`${z.nombre} · Mnp. ${z.municipio}, Pq. ${z.parroquia}`}
                                   >
-                                    <strong className="text-[#173F46] dark:text-[#B7C77A]">{z.nombre}</strong>
+                                    <strong className="text-[#1456A0] dark:text-[#63A4FF]">{z.nombre}</strong>
                                     {z.parroquia ? ` (${z.parroquia})` : ''}
                                   </span>
                                 ))}
@@ -1277,7 +1277,7 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
                             </div>
                           )}
 
-                          <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex flex-col sm:flex-row sm:items-center justify-between text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] gap-1">
+                          <div className="pt-2 border-t border-[#E2E7EE] dark:border-[#233854] flex flex-col sm:flex-row sm:items-center justify-between text-[10px] text-[#627D98] dark:text-[#8EA4BE] gap-1">
                             <span>
                               {detalleCodigo.fuente} · {detalleCodigo.fecha_referencia}
                             </span>
@@ -1294,23 +1294,23 @@ export const TerritoryView: React.FC<TerritoryViewProps> = ({
             </div>
           ) : (
             <div className={`${AMANO_CARD_CLASS} p-8 text-center space-y-4`}>
-              <div className="mx-auto w-12 h-12 rounded-2xl bg-[#173F46]/12 dark:bg-[#B7C77A]/16 text-[#173F46] dark:text-[#B7C77A] flex items-center justify-center">
+              <div className="mx-auto w-12 h-12 rounded-2xl bg-[#1456A0]/12 dark:bg-[#63A4FF]/16 text-[#1456A0] dark:text-[#63A4FF] flex items-center justify-center">
                 <IconBrujula className="w-6 h-6" />
               </div>
 
               <div className="space-y-1">
-                <h3 className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <h3 className="text-xl font-black text-[#102A43] dark:text-[#F5F7FA]">
                   Selecciona una Entidad en el Mapa o en la Lista
                 </h3>
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] max-w-sm mx-auto leading-relaxed">
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] max-w-sm mx-auto leading-relaxed">
                   Haz clic en cualquiera de los 23 estados, Distrito Capital o Dependencias Federales para examinar sus municipios, parroquias, población INE 2011 y descargar su ficha técnica oficial.
                 </p>
               </div>
 
-              <div className="pt-2 text-xs text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
-                Total de entidades federales: <strong className="text-[#263B2B] dark:text-[#F5F1E5]">25</strong> · Municipios:{' '}
-                <strong className="text-[#263B2B] dark:text-[#F5F1E5]">335</strong> · Censo 2011:{' '}
-                <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{censusCheck.totalOficial.toLocaleString('es-VE')} habitantes</strong>
+              <div className="pt-2 text-xs text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
+                Total de entidades federales: <strong className="text-[#102A43] dark:text-[#F5F7FA]">25</strong> · Municipios:{' '}
+                <strong className="text-[#102A43] dark:text-[#F5F7FA]">335</strong> · Censo 2011:{' '}
+                <strong className="text-[#102A43] dark:text-[#F5F7FA]">{censusCheck.totalOficial.toLocaleString('es-VE')} habitantes</strong>
               </div>
             </div>
           )}

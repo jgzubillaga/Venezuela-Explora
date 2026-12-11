@@ -185,11 +185,11 @@ const FilaResultadoBusqueda: React.FC<FilaResultadoBusquedaProps> = ({
     className={`w-full text-left flex items-center justify-between gap-3 transition-colors group ${
       opcion.destacado
         ? activo
-          ? 'p-3.5 bg-[#F5F1E5] dark:bg-[#B7C77A]/20'
-          : 'p-3.5 bg-[#F5F1E5]/70 dark:bg-[#B7C77A]/12 hover:bg-[#F5F1E5] dark:hover:bg-[#B7C77A]/20'
+          ? 'p-3.5 bg-[#1456A0]/10 dark:bg-[#3979C9]/22'
+          : 'p-3.5 bg-[#F1F3F6] dark:bg-[#1B2F4A]/80 hover:bg-[#1456A0]/10 dark:hover:bg-[#3979C9]/20'
         : activo
-        ? 'px-4 py-2.5 bg-[#F5F1E5] dark:bg-[#213326]'
-        : 'px-4 py-2.5 hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/70'
+        ? 'px-4 py-2.5 bg-[#F1F3F6] dark:bg-[#1B2F4A]'
+        : 'px-4 py-2.5 hover:bg-[#F1F3F6]/70 dark:hover:bg-[#1B2F4A]/70'
     }`}
   >
     <div className="flex items-center gap-3 min-w-0">
@@ -201,14 +201,14 @@ const FilaResultadoBusqueda: React.FC<FilaResultadoBusquedaProps> = ({
         {opcion.icono}
       </div>
       <div className="min-w-0">
-        <div className="text-xs sm:text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5] truncate">
+        <div className="text-xs sm:text-sm font-bold text-[#102A43] dark:text-[#F5F7FA] truncate">
           {opcion.titulo}
         </div>
         <div
           className={`text-xs truncate ${
             opcion.destacado
-              ? 'text-[#3E5343] dark:text-[#D7D2C2]'
-              : 'text-[#5C6E5F] dark:text-[#A3B09A]'
+              ? 'text-[#334E68] dark:text-[#CBD5E1]'
+              : 'text-[#627D98] dark:text-[#8EA4BE]'
           }`}
         >
           {opcion.subtitulo}
@@ -218,8 +218,8 @@ const FilaResultadoBusqueda: React.FC<FilaResultadoBusquedaProps> = ({
     <IconFlechaDerecha
       className={`w-4 h-4 shrink-0 transition-colors ${
         activo || opcion.destacado
-          ? 'text-[#173F46] dark:text-[#B7C77A]'
-          : 'text-[#8C9889] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A]'
+          ? 'text-[#1456A0] dark:text-[#63A4FF]'
+          : 'text-[#627D98] group-hover:text-[#1456A0] dark:group-hover:text-[#63A4FF]'
       }`}
     />
   </button>
@@ -398,7 +398,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
         titulo: `Consultar Código Postal ${num}`,
         subtitulo: 'Zonas, parroquias y municipios (Guía IPOSTEL)',
         icono: <IconPostales className="w-4 h-4" />,
-        iconBoxClassName: 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent',
+        iconBoxClassName: 'bg-[#1456A0] dark:bg-[#3979C9] text-white amano-icon-on-accent',
         destacado: true,
         accion: () => {
           onCambiarVista('territorio', `codigo_postal=${num}`);
@@ -414,7 +414,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
         titulo: `Consultar Cédula ${cedula.nac}-${cedula.num}`,
         subtitulo: 'Identidad oficial y ficha territorial',
         icono: <IconCedula className="w-4 h-4" />,
-        iconBoxClassName: 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent',
+        iconBoxClassName: 'bg-[#1456A0] dark:bg-[#3979C9] text-white amano-icon-on-accent',
         destacado: true,
         accion: () => {
           onCambiarVista('personas', `tab=cedula&nac=${cedula.nac}&cedula=${cedula.num}`);
@@ -597,7 +597,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
       secciones.push({
         id: 'sec-herramientas',
         titulo: 'Herramientas A MANO',
-        tituloClassName: 'text-[#173F46] dark:text-[#B7C77A]',
+        tituloClassName: 'text-[#1456A0] dark:text-[#63A4FF]',
         items: resultadosHerramientas,
       });
     }
@@ -606,7 +606,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
       secciones.push({
         id: 'sec-modulos-acciones',
         titulo: 'Módulos y acciones',
-        tituloClassName: 'text-[#556B3A] dark:text-[#B7C77A]',
+        tituloClassName: 'text-[#1456A0] dark:text-[#63A4FF]',
         items: resultadosModulosYAcciones,
       });
     }
@@ -615,7 +615,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
       secciones.push({
         id: 'sec-recetas',
         titulo: 'Comida A MANO · Recetas',
-        tituloClassName: 'text-[#87551B] dark:text-[#E5B875]',
+        tituloClassName: 'text-[#102A43] dark:text-[#F5C928]',
         items: resultadosRecetas,
       });
     }
@@ -624,7 +624,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
       secciones.push({
         id: 'sec-territorio',
         titulo: 'Territorio',
-        tituloClassName: 'text-[#8A2F28] dark:text-[#EB8B83]',
+        tituloClassName: 'text-[#1456A0] dark:text-[#63A4FF]',
         items: resultadosTerritorio,
       });
     }
@@ -633,7 +633,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
       secciones.push({
         id: 'sec-directorio',
         titulo: `Servicios (${totalDirectorioMatch.toLocaleString('es-VE')})`,
-        tituloClassName: 'text-[#173F46] dark:text-[#9FD0D6]',
+        tituloClassName: 'text-[#1456A0] dark:text-[#63A4FF]',
         verTodos: {
           etiqueta: 'Ver todos',
           onClick: () => {
@@ -659,7 +659,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
       secciones.push({
         id: 'sec-transporte',
         titulo: `Transporte (${totalTransporteMatch.toLocaleString('es-VE')})`,
-        tituloClassName: 'text-[#1C4257] dark:text-[#8DC0DE]',
+        tituloClassName: 'text-[#1456A0] dark:text-[#63A4FF]',
         verTodos: {
           etiqueta: 'Ver todos',
           onClick: () => {
@@ -703,7 +703,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
           titulo: `Destino: ${d.nombre}`,
           subtitulo: d.estado,
           icono: <IconUbicacion className="w-4 h-4" />,
-          iconBoxClassName: MODULO_ESTILOS.calculadora.badgeClass,
+          iconBoxClassName: MODULO_ESTILOS.viajes.badgeClass,
           accion: () => {
             onCambiarVista('hoteles', 'tab=destinos');
             completarNavegacion(d.nombre);
@@ -714,7 +714,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
           titulo: p.nombre,
           subtitulo: `Parque Nacional · ${p.ubicacion}`,
           icono: <IconMapa className="w-4 h-4" />,
-          iconBoxClassName: MODULO_ESTILOS.finanzas.badgeClass,
+          iconBoxClassName: MODULO_ESTILOS.ubicacion.badgeClass,
           accion: () => {
             onCambiarVista('hoteles', 'tab=parques');
             completarNavegacion(p.nombre);
@@ -725,7 +725,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
       secciones.push({
         id: 'sec-hoteles',
         titulo: 'Hoteles y Destinos',
-        tituloClassName: 'text-[#1C4257] dark:text-[#8DC0DE]',
+        tituloClassName: 'text-[#1456A0] dark:text-[#63A4FF]',
         verTodos: {
           etiqueta: 'Ver todos',
           onClick: () => {
@@ -744,7 +744,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
           titulo: r.nombre,
           subtitulo: `${r.municipio}, ${r.estado}`,
           icono: <IconPatrimonio className="w-4 h-4" />,
-          iconBoxClassName: MODULO_ESTILOS.organizacion.badgeClass,
+          iconBoxClassName: MODULO_ESTILOS.viajes.badgeClass,
           accion: () => {
             onCambiarVista('patrimonio', `tab=rutas&q=${encodeURIComponent(r.nombre)}`);
             completarNavegacion(r.nombre);
@@ -766,7 +766,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
       secciones.push({
         id: 'sec-patrimonio',
         titulo: 'Patrimonio Cultural',
-        tituloClassName: 'text-[#263B2B] dark:text-[#C8D892]',
+        tituloClassName: 'text-[#102A43] dark:text-[#F5C928]',
         items: itemsPatrimonio,
       });
     }
@@ -775,13 +775,13 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
       secciones.push({
         id: 'sec-pulso',
         titulo: 'Pulso VE · Estado de Servicios',
-        tituloClassName: 'text-[#19534D] dark:text-[#86D1C8]',
+        tituloClassName: 'text-[#D7263D] dark:text-[#E34A59]',
         items: resultadosPulso.map((svc) => ({
           id: `pulso-${svc.slug}`,
           titulo: svc.name,
           subtitulo: `${svc.statusLabel} · ${svc.reportsLast24h} reportes (24h)`,
           icono: <IconPulso className="w-4 h-4" />,
-          iconBoxClassName: MODULO_ESTILOS.deportes.badgeClass,
+          iconBoxClassName: MODULO_ESTILOS.organizacion.badgeClass,
           accion: () => {
             onCambiarVista('pulso', `servicio=${encodeURIComponent(svc.slug)}`);
             completarNavegacion(svc.name);
@@ -892,7 +892,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
       <form onSubmit={handleSubmit} role="search" aria-label="Buscador inteligente A MANO">
         <div className="relative flex items-center">
           <IconBuscar
-            className={`absolute left-4 text-[#263B2B] dark:text-[#F5F1E5] pointer-events-none ${
+            className={`absolute left-4 text-[#1456A0] dark:text-[#3979C9] pointer-events-none ${
               tamano === 'hero' ? 'w-5 h-5' : 'w-4 h-4'
             }`}
           />
@@ -917,7 +917,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
                 ? 'Buscar herramienta, módulo o tasa BCV...'
                 : 'Busca herramientas, módulos, acciones, tasa BCV, recetas o lugares...'
             }
-            className={`w-full bg-white dark:bg-[#1A291E] text-[#263B2B] dark:text-[#F5F1E5] placeholder:text-[#5C6E5F] dark:placeholder:text-[#A3B09A] border border-[#E2DDD0] dark:border-[#2F4736] shadow-xs focus:border-[#173F46] dark:focus:border-[#B7C77A] focus:ring-2 focus:ring-[#718653]/20 dark:focus:ring-[#B7C77A]/20 focus:outline-none transition-all duration-200 ${
+            className={`w-full bg-white dark:bg-[#14243A] text-[#102A43] dark:text-[#F5F7FA] placeholder:text-[#627D98] dark:placeholder:text-[#8EA4BE] border border-[#E2E7EE] dark:border-[#233854] shadow-xs focus:border-[#1456A0] dark:focus:border-[#3979C9] focus:ring-2 focus:ring-[#1456A0]/18 dark:focus:ring-[#3979C9]/25 focus:outline-none transition-all duration-200 ${
               tamano === 'hero'
                 ? 'min-h-[52px] pl-11 py-3 rounded-2xl text-base'
                 : 'min-h-[48px] pl-11 py-2.5 rounded-2xl text-base sm:text-sm'
@@ -933,7 +933,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
 
           <div className="absolute right-1.5 flex items-center gap-1">
             {cargandoRemoto && (
-              <IconCargando className="w-4 h-4 text-[#263B2B] dark:text-[#B7C77A] animate-spin mr-1" />
+              <IconCargando className="w-4 h-4 text-[#1456A0] dark:text-[#3979C9] animate-spin mr-1" />
             )}
             {busqueda && (
               <button
@@ -943,7 +943,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
                   setIndiceActivo(-1);
                   inputRef.current?.focus();
                 }}
-                className="min-h-[40px] min-w-[40px] rounded-xl text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5] hover:bg-[#F5F1E5] dark:hover:bg-[#213326] flex items-center justify-center transition"
+                className="min-h-[40px] min-w-[40px] rounded-xl text-[#627D98] dark:text-[#8EA4BE] hover:text-[#102A43] dark:hover:text-[#F5F7FA] hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] flex items-center justify-center transition"
                 aria-label="Limpiar búsqueda"
               >
                 <IconCerrar className="w-4 h-4" />
@@ -955,7 +955,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
                 onClick={abrirEscaner}
                 title="Escanear producto"
                 aria-label="Escanear producto"
-                className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-xl bg-[#F5F1E5] dark:bg-[#B7C77A]/16 text-[#263B2B] dark:text-[#F5F1E5] hover:bg-[#173F46] hover:text-[#F5F1E5] hover:amano-icon-on-accent dark:hover:bg-[#B7C77A] dark:hover:text-[#111B14] border border-[#E2DDD0] dark:border-[#B7C77A]/30 active:scale-[0.96] flex items-center justify-center transition-all duration-150 shrink-0"
+                className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-xl bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#3979C9] hover:bg-[#1456A0] hover:text-white hover:amano-icon-on-accent dark:hover:bg-[#3979C9] dark:hover:text-white border border-[#E2E7EE] dark:border-[#233854] active:scale-[0.96] flex items-center justify-center transition-all duration-150 shrink-0"
               >
                 <IconEscaner className="w-[18px] h-[18px]" />
               </button>
@@ -971,9 +971,9 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
           aria-label="Resultados de búsqueda"
           className={`${
             tamano === 'modal'
-              ? 'mt-3 bg-white dark:bg-[#1A291E] rounded-2xl border border-[#E2DDD0] dark:border-[#2F4736] max-h-[60vh]'
-              : 'absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#1A291E] rounded-2xl border border-[#E2DDD0] dark:border-[#2F4736] shadow-xl z-50 max-h-[70vh]'
-          } overflow-y-auto divide-y divide-[#E2DDD0] dark:divide-[#2F4736] vx-dropdown-enter`}
+              ? 'mt-3 bg-white dark:bg-[#14243A] rounded-2xl border border-[#E2E7EE] dark:border-[#233854] max-h-[60vh]'
+              : 'absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#14243A] rounded-2xl border border-[#E2E7EE] dark:border-[#233854] shadow-xl z-50 max-h-[70vh]'
+          } overflow-y-auto divide-y divide-[#E2E7EE] dark:divide-[#233854] vx-dropdown-enter`}
         >
           {/* Estado inicial sin texto */}
           {!busqueda.trim() && (
@@ -981,7 +981,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
               {recientes.length > 0 && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-[#5C6E5F] dark:text-[#A3B09A] flex items-center gap-1.5">
+                    <span className="font-bold text-[#627D98] dark:text-[#8EA4BE] flex items-center gap-1.5">
                       <IconRecientes className="w-3.5 h-3.5" />
                       <span>Búsquedas recientes</span>
                     </span>
@@ -995,7 +995,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
                           // ignorar
                         }
                       }}
-                      className="text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#9E3B33] dark:hover:text-[#EB8B83] inline-flex items-center gap-1 text-[11px] font-bold"
+                      className="text-[#627D98] dark:text-[#8EA4BE] hover:text-[#D7263D] dark:hover:text-[#E34A59] inline-flex items-center gap-1 text-[11px] font-bold"
                     >
                       <IconEliminar className="w-3 h-3" />
                       <span>Borrar</span>
@@ -1010,7 +1010,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
                           setBusqueda(item);
                           inputRef.current?.focus();
                         }}
-                        className="min-h-[36px] px-3 py-1 rounded-xl bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A] border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold transition"
+                        className="min-h-[36px] px-3 py-1 rounded-xl bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#3979C9] border border-[#E2E7EE] dark:border-[#233854] text-xs font-bold transition"
                       >
                         {item}
                       </button>
@@ -1020,7 +1020,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
               )}
 
               <div className="space-y-2">
-                <span className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A] block">
+                <span className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE] block">
                   Sugerencias rápidas
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -1032,7 +1032,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
                         setBusqueda(sug);
                         inputRef.current?.focus();
                       }}
-                      className="min-h-[36px] px-3 py-1 rounded-xl bg-[#F5F1E5] dark:bg-[#213326] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-[#3E5343] dark:text-[#D7D2C2] text-xs font-bold transition"
+                      className="min-h-[36px] px-3 py-1 rounded-xl bg-[#F1F3F6] dark:bg-[#1B2F4A] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9] text-[#334E68] dark:text-[#CBD5E1] text-xs font-bold transition"
                     >
                       {sug}
                     </button>
@@ -1047,8 +1047,8 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
             <div key={seccion.id}>
               {seccion.titulo && (
                 <div
-                  className={`px-4 py-2 flex items-center justify-between text-[11px] font-black tracking-wide bg-[#F5F1E5] dark:bg-[#111B14]/70 ${
-                    seccion.tituloClassName || 'text-[#173F46] dark:text-[#B7C77A]'
+                  className={`px-4 py-2 flex items-center justify-between text-[11px] font-black tracking-wide bg-[#F1F3F6] dark:bg-[#0D1726]/75 ${
+                    seccion.tituloClassName || 'text-[#1456A0] dark:text-[#63A4FF]'
                   }`}
                 >
                   <span>{seccion.titulo}</span>
@@ -1084,13 +1084,13 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
           {/* Ayuda con 1 carácter */}
           {busqueda.trim().length === 1 && !tieneResultados && (
             <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+              <p className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">
                 Escribe al menos 2 letras para buscar herramientas, módulos o lugares.
               </p>
               <button
                 type="button"
                 onClick={abrirEscaner}
-                className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#F5F1E5] text-[#263B2B] dark:bg-[#213326] dark:text-[#F5F1E5] hover:border-[#718653] border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-black inline-flex items-center gap-1.5 self-start sm:self-auto transition active:scale-95 shrink-0"
+                className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#F1F3F6] text-[#102A43] dark:bg-[#1B2F4A] dark:text-[#F5F7FA] hover:border-[#1456A0] border border-[#E2E7EE] dark:border-[#233854] text-xs font-black inline-flex items-center gap-1.5 self-start sm:self-auto transition active:scale-95 shrink-0"
               >
                 <IconComidaEscaner className="w-3.5 h-3.5" />
                 <span>Escanear producto</span>
@@ -1101,14 +1101,14 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
           {/* Estado vacío claro cuando no hay coincidencias */}
           {busqueda.trim().length >= 2 && !cargandoRemoto && !tieneResultados && (
             <div className="p-5 text-center space-y-3.5">
-              <div className="mx-auto w-10 h-10 rounded-2xl bg-[#F5F1E5] dark:bg-[#213326] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] flex items-center justify-center">
+              <div className="mx-auto w-10 h-10 rounded-2xl bg-[#F1F3F6] dark:bg-[#1B2F4A] border border-[#E2E7EE] dark:border-[#233854] text-[#1456A0] dark:text-[#3979C9] flex items-center justify-center">
                 <IconSinResultados className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <p className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <p className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                   Sin coincidencias para «{busqueda.trim()}»
                 </p>
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                   Prueba con otra palabra clave, elige una sugerencia o escanea un producto.
                 </p>
               </div>
@@ -1117,7 +1117,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
                 <button
                   type="button"
                   onClick={abrirEscaner}
-                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent hover:opacity-90 text-xs font-black inline-flex items-center gap-1.5 transition active:scale-95"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-[#1456A0] dark:bg-[#3979C9] text-white amano-icon-on-accent hover:bg-[#104684] dark:hover:bg-[#4C8CE0] text-xs font-black inline-flex items-center gap-1.5 transition active:scale-95"
                 >
                   <IconComidaEscaner className="w-3.5 h-3.5" />
                   <span>Escanear producto</span>
@@ -1130,7 +1130,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
                       setBusqueda(sug);
                       inputRef.current?.focus();
                     }}
-                    className="min-h-[36px] px-3 py-1 rounded-xl bg-[#F5F1E5] dark:bg-[#213326] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-[#3E5343] dark:text-[#D7D2C2] text-xs font-bold transition"
+                    className="min-h-[36px] px-3 py-1 rounded-xl bg-[#F1F3F6] dark:bg-[#1B2F4A] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9] text-[#334E68] dark:text-[#CBD5E1] text-xs font-bold transition"
                   >
                     {sug}
                   </button>

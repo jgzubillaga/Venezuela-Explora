@@ -290,7 +290,7 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
       {catalogo && (tab === 'rutas' || tab === 'hitos') && (
         <section className={`${AMANO_CARD_CLASS} p-4 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center`}>
           <div className="relative flex-1">
-            <IconBuscar className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <IconBuscar className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={busqueda}
@@ -307,7 +307,7 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                 type="button"
                 onClick={() => setBusqueda('')}
                 aria-label="Limpiar búsqueda"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#627D98] dark:text-[#8EA4BE] hover:text-[#102A43] dark:hover:text-[#F5F7FA]"
               >
                 <IconCerrar className="w-4 h-4" />
               </button>
@@ -383,11 +383,11 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                     type="button"
                     onClick={() => setRutaExpandidaId(abierta ? null : ruta.id)}
                     aria-expanded={abierta}
-                    className="w-full p-4 sm:p-5 text-left hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/60 transition flex items-start justify-between gap-4"
+                    className="w-full p-4 sm:p-5 text-left hover:bg-[#F1F3F6]/70 dark:hover:bg-[#1B2F4A]/60 transition flex items-start justify-between gap-4"
                   >
                     <div className="space-y-1.5 min-w-0">
-                      <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
-                        <span className="font-bold text-[#173F46] dark:text-[#9FD0D6]">{ruta.estado}</span>
+                      <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#627D98] dark:text-[#8EA4BE]">
+                        <span className="font-bold text-[#1456A0] dark:text-[#63A4FF]">{ruta.estado}</span>
                         <span>·</span>
                         <span>Mnp. {ruta.municipio}</span>
                         <span>·</span>
@@ -395,21 +395,21 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                         {ruta.calificacionPromedio && (
                           <>
                             <span>·</span>
-                            <span className="inline-flex items-center gap-0.5 font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
-                              <IconFavoritos filled className="w-3.5 h-3.5 text-[#9A6324] dark:text-[#E5B875]" />
+                            <span className="inline-flex items-center gap-0.5 font-bold text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
+                              <IconFavoritos filled className="w-3.5 h-3.5 text-[#F5C928]" />
                               {ruta.calificacionPromedio} ({ruta.totalEvaluaciones})
                             </span>
                           </>
                         )}
                       </div>
 
-                      <h2 className="text-lg sm:text-xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                      <h2 className="text-lg sm:text-xl font-black text-[#102A43] dark:text-[#F5F7FA]">
                         {ruta.nombre}
                       </h2>
 
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#3E5343] dark:text-[#D7D2C2] tabular-nums">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#334E68] dark:text-[#CBD5E1] tabular-nums">
                         <span className="inline-flex items-center gap-1">
-                          <IconReloj className="w-3.5 h-3.5 text-[#5C6E5F] dark:text-[#A3B09A]" />
+                          <IconReloj className="w-3.5 h-3.5 text-[#627D98] dark:text-[#8EA4BE]" />
                           Duración: {ruta.duracionEstimada}
                         </span>
                         <span>Mejor inicio: {ruta.mejorHorario}</span>
@@ -421,30 +421,30 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                     </div>
 
                     <IconChevronAbajo
-                      className={`w-5 h-5 text-[#5C6E5F] dark:text-[#A3B09A] shrink-0 mt-1 transition-transform ${
-                        abierta ? 'rotate-180 text-[#173F46] dark:text-[#B7C77A]' : ''
+                      className={`w-5 h-5 text-[#627D98] dark:text-[#8EA4BE] shrink-0 mt-1 transition-transform ${
+                        abierta ? 'rotate-180 text-[#1456A0] dark:text-[#63A4FF]' : ''
                       }`}
                     />
                   </button>
 
                   {abierta && (
-                    <div className="px-4 sm:px-5 pb-5 pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5]/60 dark:bg-[#111B14]/45 space-y-4">
-                      <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-[#3E5343] dark:text-[#D7D2C2]">
+                    <div className="px-4 sm:px-5 pb-5 pt-3 border-t border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6]/70 dark:bg-[#0D1726]/55 space-y-4">
+                      <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-[#334E68] dark:text-[#CBD5E1]">
                         {ruta.categorias.length > 0 && (
                           <div>
-                            <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Enfoque:</strong>{' '}
+                            <strong className="text-[#102A43] dark:text-[#F5F7FA]">Enfoque:</strong>{' '}
                             {ruta.categorias.join(' · ')}
                           </div>
                         )}
                         {ruta.modalidades.length > 0 && (
                           <div>
-                            <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Movilidad recomendada:</strong>{' '}
+                            <strong className="text-[#102A43] dark:text-[#F5F7FA]">Movilidad recomendada:</strong>{' '}
                             {ruta.modalidades.join(' · ')}
                           </div>
                         )}
                         {ruta.indiceSeguridadPromedio && (
                           <div className="tabular-nums">
-                            <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Índice de seguridad:</strong>{' '}
+                            <strong className="text-[#102A43] dark:text-[#F5F7FA]">Índice de seguridad:</strong>{' '}
                             {ruta.indiceSeguridadPromedio} / 5,0
                           </div>
                         )}
@@ -452,21 +452,21 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <h3 className="text-xs font-black uppercase tracking-wider text-[#173F46] dark:text-[#B7C77A]">
+                          <h3 className="text-xs font-black uppercase tracking-wider text-[#1456A0] dark:text-[#63A4FF]">
                             Itinerario de hitos patrimoniales
                           </h3>
                           <ol className="space-y-2">
                             {ruta.hitos.map((h) => (
                               <li
                                 key={`${ruta.id}-${h.orden}-${h.nombre}`}
-                                className="p-2.5 rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] flex items-start gap-2.5 text-xs"
+                                className="p-2.5 rounded-xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] flex items-start gap-2.5 text-xs"
                               >
-                                <span className="w-6 h-6 rounded-lg bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] font-black flex items-center justify-center shrink-0 tabular-nums">
+                                <span className="w-6 h-6 rounded-lg bg-[#1456A0] dark:bg-[#3979C9] text-white font-black flex items-center justify-center shrink-0 tabular-nums">
                                   {h.orden}
                                 </span>
                                 <div>
-                                  <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">{h.nombre}</div>
-                                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                                  <div className="font-bold text-[#102A43] dark:text-[#F5F7FA]">{h.nombre}</div>
+                                  <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                                     Parroquia {h.parroquia}, {h.municipio}
                                   </div>
                                 </div>
@@ -476,11 +476,11 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                         </div>
 
                         <div className="space-y-2">
-                          <h3 className="text-xs font-black uppercase tracking-wider text-[#173F46] dark:text-[#B7C77A]">
+                          <h3 className="text-xs font-black uppercase tracking-wider text-[#1456A0] dark:text-[#63A4FF]">
                             Paradas y nodos de acceso
                           </h3>
                           {ruta.paradas.length === 0 ? (
-                            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                            <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                               Acceso peatonal o traslado guiado directo.
                             </p>
                           ) : (
@@ -488,13 +488,13 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                               {ruta.paradas.map((p) => (
                                 <div
                                   key={`${ruta.id}-${p.codigo}`}
-                                  className="p-2.5 rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] text-xs space-y-0.5"
+                                  className="p-2.5 rounded-xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] text-xs space-y-0.5"
                                 >
-                                  <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
-                                    <IconTransporte className="w-3.5 h-3.5 text-[#173F46] dark:text-[#9FD0D6]" />
+                                  <div className="font-bold text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-1.5">
+                                    <IconTransporte className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                                     <span>{p.nombre}</span>
                                   </div>
-                                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                                  <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                                     {p.modalidad} · Horario {p.horario}
                                     {p.accesible ? ' · Adecuado movilidad reducida' : ''}
                                   </div>
@@ -522,7 +522,7 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                             onClick={() => onAbrirHoteles(ruta.estadoId!)}
                             className={`${AMANO_BTN_SECONDARY} !min-h-[40px] !text-xs`}
                           >
-                            <IconHoteles className="w-4 h-4 text-[#9A6324] dark:text-[#E5B875]" />
+                            <IconHoteles className="w-4 h-4 text-[#1456A0] dark:text-[#F5C928]" />
                             <span>Ver hoteles en {ruta.estado}</span>
                           </button>
                         )}
@@ -545,26 +545,26 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
               className={`${AMANO_CARD_CLASS} p-4 flex flex-col justify-between space-y-3`}
             >
               <div className="space-y-1.5">
-                <div className="text-[11px] font-bold text-[#173F46] dark:text-[#9FD0D6] flex items-center justify-between gap-2">
+                <div className="text-[11px] font-bold text-[#1456A0] dark:text-[#63A4FF] flex items-center justify-between gap-2">
                   <span className="truncate">
                     {hito.estado} · {hito.municipio}
                   </span>
-                  <span className="text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums shrink-0">
+                  <span className="text-[#627D98] dark:text-[#8EA4BE] tabular-nums shrink-0">
                     {hito.elevacionM} msnm
                   </span>
                 </div>
 
-                <h3 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5] leading-snug">
+                <h3 className="text-base font-black text-[#102A43] dark:text-[#F5F7FA] leading-snug">
                   {hito.nombre}
                 </h3>
 
-                <div className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                <div className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                   Parroquia {hito.parroquia} · {hito.libreAcceso ? 'Acceso libre' : 'Acceso controlado'} ·{' '}
                   <span
                     className={
                       hito.estadoOperativo === 'operativo'
-                        ? 'text-[#556B3A] dark:text-[#B7C77A] font-bold'
-                        : 'text-[#87551B] dark:text-[#E5B875] font-bold'
+                        ? 'text-[#1456A0] dark:text-[#63A4FF] font-bold'
+                        : 'text-[#102A43] dark:text-[#F5C928] font-bold'
                     }
                   >
                     {hito.estadoOperativo}
@@ -572,19 +572,19 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                 </div>
 
                 {hito.categorias.length > 0 && (
-                  <p className="text-[11px] text-[#3E5343] dark:text-[#D7D2C2]">{hito.categorias.join(' · ')}</p>
+                  <p className="text-[11px] text-[#334E68] dark:text-[#CBD5E1]">{hito.categorias.join(' · ')}</p>
                 )}
 
                 {hito.tieneRA && (
-                  <div className="text-[11px] font-bold text-[#173F46] dark:text-[#B7C77A] inline-flex items-center gap-1">
-                    <IconDestello className="w-3.5 h-3.5 text-[#9A6324] dark:text-[#E5B875]" />
+                  <div className="text-[11px] font-bold text-[#1456A0] dark:text-[#63A4FF] inline-flex items-center gap-1">
+                    <IconDestello className="w-3.5 h-3.5 text-[#F5C928]" />
                     <span>Anclaje 3D / Realidad Aumentada ({hito.recurso3dId})</span>
                   </div>
                 )}
 
                 {hito.eventos.length > 0 && (
-                  <div className="pt-1 text-[11px] text-[#3E5343] dark:text-[#D7D2C2] flex items-start gap-1.5">
-                    <IconCalendarioOrg className="w-3.5 h-3.5 text-[#173F46] dark:text-[#9FD0D6] shrink-0 mt-0.5" />
+                  <div className="pt-1 text-[11px] text-[#334E68] dark:text-[#CBD5E1] flex items-start gap-1.5">
+                    <IconCalendarioOrg className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF] shrink-0 mt-0.5" />
                     <span>
                       Evento: <strong>{hito.eventos[0].nombre}</strong>
                     </span>
@@ -592,12 +592,12 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                 )}
               </div>
 
-              <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between gap-2 text-xs">
+              <div className="pt-3 border-t border-[#E2E7EE] dark:border-[#233854] flex items-center justify-between gap-2 text-xs">
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${hito.latitud},${hito.longitud}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-[#173F46] dark:text-[#9FD0D6] hover:underline inline-flex items-center gap-1"
+                  className="font-bold text-[#1456A0] dark:text-[#63A4FF] hover:underline inline-flex items-center gap-1"
                 >
                   <IconUbicacion className="w-3.5 h-3.5" />
                   <span>Mapa GPS</span>
@@ -608,7 +608,7 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onAbrirTerritorio(hito.estadoId!)}
-                    className="font-bold text-[#3E5343] dark:text-[#D7D2C2] hover:text-[#173F46] dark:hover:text-[#B7C77A]"
+                    className="font-bold text-[#334E68] dark:text-[#CBD5E1] hover:text-[#1456A0] dark:hover:text-[#63A4FF]"
                   >
                     Ver estado
                   </button>
@@ -623,31 +623,31 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
       {catalogo && tab === 'experiencias' && (
         <div className="space-y-6">
           <section className="space-y-3">
-            <h2 className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5] px-0.5">
+            <h2 className="text-xl font-black text-[#102A43] dark:text-[#F5F7FA] px-0.5">
               Experiencias Patrimoniales Programadas ({catalogo.experiencias.length})
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {catalogo.experiencias.map((exp) => (
                 <article key={exp.id} className={`${AMANO_CARD_CLASS} p-5 space-y-2.5`}>
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-[#173F46] dark:text-[#9FD0D6]">
+                    <span className="font-bold text-[#1456A0] dark:text-[#63A4FF]">
                       {exp.estado} · {exp.municipio}
                     </span>
-                    <span className="font-black text-[#263B2B] dark:text-[#B7C77A] tabular-nums">
+                    <span className="font-black text-[#102A43] dark:text-[#63A4FF] tabular-nums">
                       Bs. {exp.precioTotalBs.toLocaleString('es-VE', { minimumFractionDigits: 2 })}
                     </span>
                   </div>
-                  <h3 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">{exp.titulo}</h3>
-                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">{exp.descripcion}</p>
-                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] space-y-1 pt-1 tabular-nums">
+                  <h3 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">{exp.titulo}</h3>
+                  <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">{exp.descripcion}</p>
+                  <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] space-y-1 pt-1 tabular-nums">
                     <div>
-                      <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Ruta:</strong> {exp.rutaNombre} ·{' '}
-                      <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Cupo:</strong> {exp.cupoMaximo} personas
+                      <strong className="text-[#102A43] dark:text-[#F5F7FA]">Ruta:</strong> {exp.rutaNombre} ·{' '}
+                      <strong className="text-[#102A43] dark:text-[#F5F7FA]">Cupo:</strong> {exp.cupoMaximo} personas
                     </div>
                     <div>
-                      <strong className="text-[#263B2B] dark:text-[#F5F1E5]">Comercio aliado:</strong> {exp.comercioNombre}
+                      <strong className="text-[#102A43] dark:text-[#F5F7FA]">Comercio aliado:</strong> {exp.comercioNombre}
                       {exp.descuentoPct > 0 && (
-                        <span className="text-[#556B3A] dark:text-[#B7C77A] font-bold">
+                        <span className="text-[#1456A0] dark:text-[#F5C928] font-bold">
                           {' '}
                           · {exp.descuentoPct}% dto.{exp.codigoPromo ? ` (Cód. ${exp.codigoPromo})` : ''}
                         </span>
@@ -660,32 +660,32 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-black text-[#263B2B] dark:text-[#F5F1E5] px-0.5">
+            <h2 className="text-xl font-black text-[#102A43] dark:text-[#F5F7FA] px-0.5">
               Guías Turísticos Acreditados RNT ({catalogo.guias.length})
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {catalogo.guias.map((g) => (
                 <article key={g.id} className={`${AMANO_CARD_CLASS} p-4 space-y-2`}>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-bold text-[#173F46] dark:text-[#B7C77A]">
+                    <span className="text-xs font-mono font-bold text-[#1456A0] dark:text-[#63A4FF]">
                       {g.registro}
                     </span>
-                    <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                    <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                       {g.aniosTrayectoria} años
                     </span>
                   </div>
-                  <div className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
-                    <IconUsuarioVerificado className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A] shrink-0" />
+                  <div className="text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-1.5">
+                    <IconUsuarioVerificado className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF] shrink-0" />
                     <span>{g.zonaAsignada}</span>
                   </div>
-                  <div className="text-[11px] text-[#3E5343] dark:text-[#D7D2C2] space-y-1">
+                  <div className="text-[11px] text-[#334E68] dark:text-[#CBD5E1] space-y-1">
                     <div>
                       <strong>Especialidades:</strong> {g.especialidades.join(', ') || 'Patrimonio'}
                     </div>
                     <div>
                       <strong>Idiomas:</strong> {g.idiomas.join(', ') || 'Español'}
                     </div>
-                    <div className="tabular-nums font-bold text-[#173F46] dark:text-[#9FD0D6]">
+                    <div className="tabular-nums font-bold text-[#1456A0] dark:text-[#63A4FF]">
                       Tarifa ref.: Bs. {g.tarifaHoraria.toLocaleString('es-VE')}/hora
                     </div>
                   </div>
@@ -702,14 +702,14 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
           {/* Incidencias */}
           <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
             <div className="flex items-center gap-2">
-              <IconAlerta className="w-4 h-4 text-[#87551B] dark:text-[#E5B875]" />
-              <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <IconAlerta className="w-4 h-4 text-[#D7263D] dark:text-[#F5C928]" />
+              <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Incidencias de Campo ({todasIncidencias.length})
               </h2>
             </div>
 
             <form onSubmit={handleReportarIncidencia} className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-2.5`}>
-              <div className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+              <div className="text-xs font-bold text-[#102A43] dark:text-[#F5F7FA]">
                 Reportar nueva incidencia en ruta o hito
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -751,28 +751,28 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
               </button>
             </form>
 
-            <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+            <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854]">
               {todasIncidencias.map((inc) => (
                 <div key={inc.id} className="py-3 space-y-1">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">{inc.ubicacionNombre}</span>
+                    <span className="font-bold text-[#102A43] dark:text-[#F5F7FA]">{inc.ubicacionNombre}</span>
                     <span
                       className={`font-bold capitalize ${
                         inc.estado === 'resuelto'
-                          ? 'text-[#556B3A] dark:text-[#B7C77A]'
+                          ? 'text-[#1456A0] dark:text-[#63A4FF]'
                           : inc.severidad === 'crítico'
-                          ? 'text-[#9E3B33] dark:text-[#EB8B83]'
-                          : 'text-[#87551B] dark:text-[#E5B875]'
+                          ? 'text-[#B91C2E] dark:text-[#E34A59]'
+                          : 'text-[#102A43] dark:text-[#F5C928]'
                       }`}
                     >
                       {inc.estado} · {inc.severidad}
                     </span>
                   </div>
-                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                     {inc.entidad}
                     {inc.municipio ? `, ${inc.municipio}` : ''} · {inc.tipoElemento}
                   </div>
-                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2]">{inc.narrativa}</p>
+                  <p className="text-xs text-[#334E68] dark:text-[#CBD5E1]">{inc.narrativa}</p>
                 </div>
               ))}
             </div>
@@ -781,14 +781,14 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
           {/* Evaluaciones */}
           <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
             <div className="flex items-center gap-2">
-              <IconAgregarCuadro className="w-4 h-4 text-[#173F46] dark:text-[#9FD0D6]" />
-              <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <IconAgregarCuadro className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
+              <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Evaluaciones e Índice de Seguridad ({todasEvaluaciones.length})
               </h2>
             </div>
 
             <form onSubmit={handleAgregarEvaluacion} className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-2.5`}>
-              <div className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+              <div className="text-xs font-bold text-[#102A43] dark:text-[#F5F7FA]">
                 Añadir valoración de recorrido
               </div>
               <input
@@ -801,7 +801,7 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
               />
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <label className="space-y-1">
-                  <span className="text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="text-[11px] font-bold text-[#334E68] dark:text-[#CBD5E1]">
                     Calificación (1–5)
                   </span>
                   <select
@@ -817,7 +817,7 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                   </select>
                 </label>
                 <label className="space-y-1">
-                  <span className="text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="text-[11px] font-bold text-[#334E68] dark:text-[#CBD5E1]">
                     Seguridad percibida (1–5)
                   </span>
                   <select
@@ -846,20 +846,20 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
               </button>
             </form>
 
-            <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+            <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854]">
               {todasEvaluaciones.map((ev) => (
                 <div key={ev.codigo} className="py-3 space-y-1">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">{ev.objetivoNombre}</span>
-                    <span className="text-[#3E5343] dark:text-[#D7D2C2] font-bold tabular-nums">
+                    <span className="font-bold text-[#102A43] dark:text-[#F5F7FA]">{ev.objetivoNombre}</span>
+                    <span className="text-[#334E68] dark:text-[#CBD5E1] font-bold tabular-nums">
                       ★ {ev.calificacion}/5 · Seg. {ev.indiceSeguridad}/5
                     </span>
                   </div>
-                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                  <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                     {ev.entidad} · {ev.fecha}
                     {ev.verificada ? ' · Recorrido verificado' : ' · Registro local'}
                   </div>
-                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2]">{ev.opinion}</p>
+                  <p className="text-xs text-[#334E68] dark:text-[#CBD5E1]">{ev.opinion}</p>
                 </div>
               ))}
             </div>
@@ -900,16 +900,16 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <section className={`${AMANO_CARD_CLASS} p-5 space-y-3`}>
               <div>
-                <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                   Conservación de Hitos por Estado
                 </h2>
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                   Distribución operativa, sitios en restauración y cobertura de realidad aumentada.
                 </p>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="border-b border-[#E2DDD0] dark:border-[#2F4736] text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] uppercase">
+                  <thead className="border-b border-[#E2E7EE] dark:border-[#233854] text-[11px] text-[#627D98] dark:text-[#8EA4BE] uppercase">
                     <tr>
                       <th className="py-2 pr-2 font-bold">Entidad</th>
                       <th className="py-2 px-2 font-bold text-right">Hitos</th>
@@ -918,15 +918,15 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                       <th className="py-2 pl-2 font-bold text-right">RA 3D</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] tabular-nums">
+                  <tbody className="divide-y divide-[#E2E7EE] dark:divide-[#233854] tabular-nums">
                     {reportes.conservacionPorEstado.slice(0, 14).map((row) => (
-                      <tr key={row.estado} className="hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/50">
-                        <td className="py-2 pr-2 font-bold text-[#263B2B] dark:text-[#F5F1E5]">
+                      <tr key={row.estado} className="hover:bg-[#F1F3F6]/70 dark:hover:bg-[#1B2F4A]/50">
+                        <td className="py-2 pr-2 font-bold text-[#102A43] dark:text-[#F5F7FA]">
                           {row.estadoId ? (
                             <button
                               type="button"
                               onClick={() => onAbrirTerritorio(row.estadoId!)}
-                              className="text-left hover:text-[#173F46] dark:hover:text-[#B7C77A] hover:underline"
+                              className="text-left hover:text-[#1456A0] dark:hover:text-[#63A4FF] hover:underline"
                             >
                               {row.estado}
                             </button>
@@ -934,16 +934,16 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                             row.estado
                           )}
                         </td>
-                        <td className="py-2 px-2 text-right font-black text-[#173F46] dark:text-[#9FD0D6]">
+                        <td className="py-2 px-2 text-right font-black text-[#1456A0] dark:text-[#63A4FF]">
                           {row.total}
                         </td>
-                        <td className="py-2 px-2 text-right text-[#556B3A] dark:text-[#B7C77A] font-semibold">
+                        <td className="py-2 px-2 text-right text-[#1456A0] dark:text-[#63A4FF] font-semibold">
                           {row.operativos}
                         </td>
-                        <td className="py-2 px-2 text-right text-[#87551B] dark:text-[#E5B875] font-semibold">
+                        <td className="py-2 px-2 text-right text-[#102A43] dark:text-[#F5C928] font-semibold">
                           {row.enRestauracion}
                         </td>
-                        <td className="py-2 pl-2 text-right text-[#5C6E5F] dark:text-[#A3B09A]">{row.conRA}</td>
+                        <td className="py-2 pl-2 text-right text-[#627D98] dark:text-[#8EA4BE]">{row.conRA}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -953,16 +953,16 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
 
             <section className={`${AMANO_CARD_CLASS} p-5 space-y-3`}>
               <div>
-                <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                   Accesibilidad de Paradas y Terminales
                 </h2>
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                   Auditoría de adecuación para movilidad reducida y estado operativo en corredores turísticos.
                 </p>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="border-b border-[#E2DDD0] dark:border-[#2F4736] text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] uppercase">
+                  <thead className="border-b border-[#E2E7EE] dark:border-[#233854] text-[11px] text-[#627D98] dark:text-[#8EA4BE] uppercase">
                     <tr>
                       <th className="py-2 pr-2 font-bold">Parada</th>
                       <th className="py-2 px-2 font-bold">Modalidad</th>
@@ -970,25 +970,25 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
                       <th className="py-2 pl-2 font-bold text-right">Estado</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+                  <tbody className="divide-y divide-[#E2E7EE] dark:divide-[#233854]">
                     {reportes.accesibilidadTransporte.paradas.slice(0, 14).map((p) => (
-                      <tr key={p.codigo} className="hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/50">
-                        <td className="py-2 pr-2 font-bold text-[#263B2B] dark:text-[#F5F1E5]">{p.nombre}</td>
-                        <td className="py-2 px-2 text-[#3E5343] dark:text-[#D7D2C2] capitalize">{p.modalidad}</td>
+                      <tr key={p.codigo} className="hover:bg-[#F1F3F6]/70 dark:hover:bg-[#1B2F4A]/50">
+                        <td className="py-2 pr-2 font-bold text-[#102A43] dark:text-[#F5F7FA]">{p.nombre}</td>
+                        <td className="py-2 px-2 text-[#334E68] dark:text-[#CBD5E1] capitalize">{p.modalidad}</td>
                         <td className="py-2 px-2 capitalize">
                           <span
                             className={
                               p.nivelAdecuacion === 'total'
-                                ? 'text-[#556B3A] dark:text-[#B7C77A] font-bold'
+                                ? 'text-[#1456A0] dark:text-[#63A4FF] font-bold'
                                 : p.nivelAdecuacion === 'parcial'
-                                ? 'text-[#87551B] dark:text-[#E5B875] font-bold'
-                                : 'text-[#9E3B33] dark:text-[#EB8B83] font-bold'
+                                ? 'text-[#102A43] dark:text-[#F5C928] font-bold'
+                                : 'text-[#B91C2E] dark:text-[#E34A59] font-bold'
                             }
                           >
                             {p.nivelAdecuacion}
                           </span>
                         </td>
-                        <td className="py-2 pl-2 text-right capitalize text-[#5C6E5F] dark:text-[#A3B09A]">
+                        <td className="py-2 pl-2 text-right capitalize text-[#627D98] dark:text-[#8EA4BE]">
                           {p.estadoOperativo}
                         </td>
                       </tr>
@@ -1001,22 +1001,22 @@ export const RutasPatrimonioView: React.FC<RutasPatrimonioViewProps> = ({
 
           <section className={`${AMANO_CARD_CLASS} p-5 space-y-3`}>
             <div>
-              <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Inventario de Modelos 3D y Anclajes de Realidad Aumentada ({reportes.coberturaRA.totalHitosRA})
               </h2>
-              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+              <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                 Hitos patrimoniales con reconstrucción tridimensional georreferenciada (GLB/GLTF).
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {reportes.coberturaRA.hitos.map((item) => (
                 <div key={item.id} className={`${AMANO_SUBCARD_CLASS} p-3.5 space-y-1 text-xs`}>
-                  <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">{item.nombre}</div>
-                  <div className="text-[11px] text-[#173F46] dark:text-[#9FD0D6] font-bold">{item.estado}</div>
-                  <div className="text-[11px] text-[#3E5343] dark:text-[#D7D2C2] font-mono truncate">
+                  <div className="font-bold text-[#102A43] dark:text-[#F5F7FA]">{item.nombre}</div>
+                  <div className="text-[11px] text-[#1456A0] dark:text-[#63A4FF] font-bold">{item.estado}</div>
+                  <div className="text-[11px] text-[#334E68] dark:text-[#CBD5E1] font-mono truncate">
                     {item.recurso3dId}
                   </div>
-                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums pt-0.5">
+                  <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] tabular-nums pt-0.5">
                     {item.anclajes} anclaje{item.anclajes > 1 ? 's' : ''} · {item.formatos.join('/')}
                     {item.bytesTotal > 0 ? ` · ${(item.bytesTotal / (1024 * 1024)).toFixed(1)} MB` : ''}
                   </div>

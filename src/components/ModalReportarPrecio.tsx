@@ -95,23 +95,23 @@ export const ModalReportarPrecio: React.FC<ModalReportarPrecioProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111B14]/65 backdrop-blur-xs amano-backdrop-enter"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D1726]/65 backdrop-blur-xs amano-backdrop-enter"
       role="dialog"
       aria-modal="true"
       aria-label="Reportar precio"
       onClick={onCerrar}
     >
       <div
-        className="bg-white dark:bg-[#1A291E] rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-[#E2DDD0] dark:border-[#2F4736] space-y-4 max-h-[92vh] overflow-y-auto vx-sheet-enter"
+        className="bg-white dark:bg-[#14243A] rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-[#E2E7EE] dark:border-[#233854] space-y-4 max-h-[92vh] overflow-y-auto vx-sheet-enter"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E2E7EE] dark:border-[#233854]">
           <div className="min-w-0 pr-2">
-            <h3 className="font-black text-base text-[#263B2B] dark:text-[#F5F1E5] truncate">
+            <h3 className="font-black text-base text-[#102A43] dark:text-[#F5F7FA] truncate">
               Reportar precio
             </h3>
-            <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] truncate">
+            <p className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] truncate">
               {producto.nombre}
             </p>
           </div>
@@ -119,7 +119,7 @@ export const ModalReportarPrecio: React.FC<ModalReportarPrecioProps> = ({
             type="button"
             onClick={onCerrar}
             aria-label="Cerrar"
-            className="min-h-[38px] min-w-[38px] rounded-xl text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#263B2B] dark:hover:text-[#F5F1E5] hover:bg-[#F5F1E5] dark:hover:bg-[#213326] flex items-center justify-center transition shrink-0"
+            className="min-h-[38px] min-w-[38px] rounded-xl text-[#627D98] dark:text-[#8EA4BE] hover:text-[#102A43] dark:hover:text-[#F5F7FA] hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] flex items-center justify-center transition shrink-0"
           >
             <IconCerrar className="w-5 h-5" />
           </button>
@@ -129,8 +129,8 @@ export const ModalReportarPrecio: React.FC<ModalReportarPrecioProps> = ({
         <form onSubmit={handleSubmit} className="space-y-3.5">
           {/* Tienda o Supermercado con autocompletado */}
           <div className="space-y-1">
-            <label className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
-              <IconMercados className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
+            <label className="text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-1.5">
+              <IconMercados className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
               <span>Tienda o Comercio</span>
             </label>
             <input
@@ -155,20 +155,20 @@ export const ModalReportarPrecio: React.FC<ModalReportarPrecioProps> = ({
           {/* Precio y Selector de Moneda */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <label className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
-                <IconComparadorPrecios className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
+              <label className="text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-1.5">
+                <IconComparadorPrecios className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                 <span>Precio observado</span>
               </label>
 
               {/* Selector de moneda USD / Bs */}
-              <div className="flex rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] p-0.5 border border-[#E2DDD0] dark:border-[#2F4736]">
+              <div className="flex rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] p-0.5 border border-[#E2E7EE] dark:border-[#233854]">
                 <button
                   type="button"
                   onClick={() => setMoneda('USD')}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
                     moneda === 'USD'
-                      ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-2xs amano-icon-on-accent'
-                      : 'text-[#3E5343] dark:text-[#D7D2C2]'
+                      ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white shadow-2xs amano-icon-on-accent'
+                      : 'text-[#334E68] dark:text-[#CBD5E1]'
                   }`}
                 >
                   USD ($)
@@ -178,8 +178,8 @@ export const ModalReportarPrecio: React.FC<ModalReportarPrecioProps> = ({
                   onClick={() => setMoneda('Bs')}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
                     moneda === 'Bs'
-                      ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-2xs amano-icon-on-accent'
-                      : 'text-[#3E5343] dark:text-[#D7D2C2]'
+                      ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white shadow-2xs amano-icon-on-accent'
+                      : 'text-[#334E68] dark:text-[#CBD5E1]'
                   }`}
                 >
                   Bs.
@@ -188,7 +188,7 @@ export const ModalReportarPrecio: React.FC<ModalReportarPrecioProps> = ({
             </div>
 
             <div className="relative flex items-center">
-              <span className="absolute left-3.5 text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+              <span className="absolute left-3.5 text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">
                 {moneda === 'USD' ? '$' : 'Bs.'}
               </span>
               <input
@@ -206,9 +206,9 @@ export const ModalReportarPrecio: React.FC<ModalReportarPrecioProps> = ({
 
             {/* Conversión en tiempo real */}
             {montoNumerico > 0 && (
-              <div className="p-2.5 rounded-xl bg-[#F5F1E5] dark:bg-[#B7C77A]/15 border border-[#E2DDD0] dark:border-[#718653]/30 text-[11px] text-[#263B2B] dark:text-[#F5F1E5] flex items-center justify-between">
+              <div className="p-2.5 rounded-xl bg-[#F1F3F6] dark:bg-[#1B2F4A] border border-[#E2E7EE] dark:border-[#233854] text-[11px] text-[#102A43] dark:text-[#F5F7FA] flex items-center justify-between">
                 <span>Equivalente aproximado:</span>
-                <span className="font-bold font-mono tabular-nums text-[#173F46] dark:text-[#B7C77A]">
+                <span className="font-bold font-mono tabular-nums text-[#1456A0] dark:text-[#63A4FF]">
                   {moneda === 'USD'
                     ? formatearMoneda(montoConvertido, 'Bs')
                     : formatearMoneda(montoConvertido, 'USD')}
@@ -219,8 +219,8 @@ export const ModalReportarPrecio: React.FC<ModalReportarPrecioProps> = ({
 
           {/* Ciudad / Ubicación */}
           <div className="space-y-1">
-            <label className="text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
-              <IconUbicacion className="w-3.5 h-3.5 text-[#8A2F28] dark:text-[#EB8B83] amano-icon-mono" />
+            <label className="text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-1.5">
+              <IconUbicacion className="w-3.5 h-3.5 text-[#D7263D] dark:text-[#E34A59] amano-icon-mono" />
               <span>Ciudad</span>
             </label>
             <input
@@ -242,7 +242,7 @@ export const ModalReportarPrecio: React.FC<ModalReportarPrecioProps> = ({
           </div>
 
           {errorMsg && (
-            <div className="p-2.5 rounded-xl bg-[#9E3B33]/12 dark:bg-[#9E3B33]/25 border border-[#9E3B33]/35 text-xs text-[#8A2F28] dark:text-[#EB8B83] flex items-center gap-2">
+            <div className="p-2.5 rounded-xl bg-[#D7263D]/10 dark:bg-[#E34A59]/18 border border-[#D7263D]/35 text-xs text-[#D7263D] dark:text-[#E34A59] flex items-center gap-2">
               <IconAlerta className="w-4 h-4 shrink-0 amano-icon-mono" />
               <span>{errorMsg}</span>
             </div>

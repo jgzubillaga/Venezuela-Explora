@@ -243,13 +243,13 @@ export const ConductorView: React.FC = () => {
       {tab === 'viaje' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Parámetros del viaje */}
-          <section className="lg:col-span-7 bg-white dark:bg-[#1A291E] rounded-2xl border border-[#E2DDD0] dark:border-[#2F4736] shadow-xs p-4 sm:p-5 space-y-4">
-            <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+          <section className={`${AMANO_CARD_CLASS} lg:col-span-7 p-4 sm:p-5 space-y-4`}>
+            <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
               Configura tu ruta y vehículo
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-11 gap-2.5 items-end">
-              <label className="sm:col-span-5 space-y-1 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <label className="sm:col-span-5 space-y-1 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 <span>Ciudad de origen</span>
                 <select
                   value={origenId}
@@ -271,7 +271,7 @@ export const ConductorView: React.FC = () => {
                     setOrigenId(destinoId);
                     setDestinoId(origenId);
                   }}
-                  className="min-h-[44px] min-w-[44px] rounded-xl bg-[#F5F1E5] dark:bg-[#213326] hover:bg-[#718653]/20 dark:hover:bg-[#B7C77A]/20 text-[#173F46] dark:text-[#B7C77A] flex items-center justify-center transition"
+                  className="min-h-[44px] min-w-[44px] rounded-xl bg-[#F1F3F6] dark:bg-[#1B2F4A] hover:bg-[#1456A0]/12 dark:hover:bg-[#3979C9]/22 text-[#1456A0] dark:text-[#63A4FF] flex items-center justify-center transition"
                   title="Intercambiar origen y destino"
                   aria-label="Intercambiar origen y destino"
                 >
@@ -279,7 +279,7 @@ export const ConductorView: React.FC = () => {
                 </button>
               </div>
 
-              <label className="sm:col-span-5 space-y-1 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <label className="sm:col-span-5 space-y-1 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 <span>Ciudad de destino</span>
                 <select
                   value={destinoId}
@@ -296,14 +296,14 @@ export const ConductorView: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <div className="inline-flex p-1 bg-[#F5F1E5] dark:bg-[#213326] rounded-xl gap-1">
+              <div className="inline-flex p-1 bg-[#F1F3F6] dark:bg-[#1B2F4A] rounded-xl gap-1">
                 <button
                   type="button"
                   onClick={() => setIdaYVuelta(false)}
                   className={`min-h-[38px] px-3 rounded-lg text-xs font-bold transition ${
                     !idaYVuelta
-                      ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs'
-                      : 'text-[#3E5343] dark:text-[#D7D2C2]'
+                      ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white shadow-xs'
+                      : 'text-[#334E68] dark:text-[#CBD5E1]'
                   }`}
                 >
                   Solo ida
@@ -313,21 +313,21 @@ export const ConductorView: React.FC = () => {
                   onClick={() => setIdaYVuelta(true)}
                   className={`min-h-[38px] px-3 rounded-lg text-xs font-bold transition ${
                     idaYVuelta
-                      ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs'
-                      : 'text-[#3E5343] dark:text-[#D7D2C2]'
+                      ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white shadow-xs'
+                      : 'text-[#334E68] dark:text-[#CBD5E1]'
                   }`}
                 >
                   Ida y vuelta
                 </button>
               </div>
 
-              <label className="flex items-center gap-2 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
-                <IconPersonas className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A]" />
+              <label className="flex items-center gap-2 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
+                <IconPersonas className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE]" />
                 <span>Dividir gastos entre:</span>
                 <select
                   value={pasajeros}
                   onChange={(e) => setPasajeros(Number(e.target.value))}
-                  className="min-h-[38px] px-2.5 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-[#263B2B] dark:text-[#F5F1E5] text-xs font-bold tabular-nums"
+                  className="min-h-[38px] px-2.5 rounded-lg border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] text-[#102A43] dark:text-[#F5F7FA] text-xs font-bold tabular-nums"
                 >
                   {[1, 2, 3, 4, 5].map((n) => (
                     <option key={n} value={n}>
@@ -338,8 +338,8 @@ export const ConductorView: React.FC = () => {
               </label>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
-              <label className="space-y-1 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#E2E7EE] dark:border-[#233854]">
+              <label className="space-y-1 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 <span>Tipo de vehículo</span>
                 <select
                   value={vehiculoId}
@@ -354,7 +354,7 @@ export const ConductorView: React.FC = () => {
                 </select>
               </label>
 
-              <label className="space-y-1 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <label className="space-y-1 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 <span>Rendimiento (km por litro)</span>
                 <input
                   type="text"
@@ -367,8 +367,8 @@ export const ConductorView: React.FC = () => {
             </div>
 
             {/* Modalidad de combustible */}
-            <div className="space-y-2 pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
-              <span className="text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2] block">
+            <div className="space-y-2 pt-2 border-t border-[#E2E7EE] dark:border-[#233854]">
+              <span className="text-xs font-bold text-[#334E68] dark:text-[#CBD5E1] block">
                 Tarifa de combustible
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -389,12 +389,12 @@ export const ConductorView: React.FC = () => {
                       }
                       className={`min-h-[52px] p-2.5 rounded-xl border text-left transition ${
                         activo
-                          ? 'border-[#173F46] dark:border-[#B7C77A] bg-[#718653]/14 dark:bg-[#B7C77A]/16 text-[#263B2B] dark:text-[#F5F1E5]'
-                          : 'border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] hover:border-[#718653] dark:hover:border-[#B7C77A] text-[#3E5343] dark:text-[#D7D2C2]'
+                          ? 'border-[#1456A0] dark:border-[#63A4FF] bg-[#1456A0]/10 dark:bg-[#3979C9]/20 text-[#102A43] dark:text-[#F5F7FA]'
+                          : 'border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] hover:border-[#1456A0] dark:hover:border-[#63A4FF] text-[#334E68] dark:text-[#CBD5E1]'
                       }`}
                     >
                       <div className="text-xs font-black">{m.titulo}</div>
-                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                      <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                         {m.sub}
                       </div>
                     </button>
@@ -403,7 +403,7 @@ export const ConductorView: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <label className="space-y-1 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <label className="space-y-1 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   <span>Precio por litro (USD)</span>
                   <input
                     type="text"
@@ -416,7 +416,7 @@ export const ConductorView: React.FC = () => {
                     className={`${AMANO_INPUT_CLASS} tabular-nums`}
                   />
                 </label>
-                <label className="space-y-1 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <label className="space-y-1 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   <span>Peaje promedio vehículo liviano (USD)</span>
                   <input
                     type="text"
@@ -438,7 +438,7 @@ export const ConductorView: React.FC = () => {
                 idaYVuelta ? '· Ida y vuelta' : '· Solo ida'
               }`}
               valor={
-                <span className="text-3xl font-black text-[#F5F1E5] tabular-nums">
+                <span className="text-3xl font-black text-white tabular-nums">
                   ${' '}
                   {calculo.totalUsd.toLocaleString('es-VE', {
                     minimumFractionDigits: 2,
@@ -448,13 +448,13 @@ export const ConductorView: React.FC = () => {
               }
               detalle={
                 calculo.totalBs > 0 ? (
-                  <span className="tabular-nums text-[#F5F1E5]/90">
+                  <span className="tabular-nums text-white/90">
                     Bs.{' '}
                     {calculo.totalBs.toLocaleString('es-VE', {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })}{' '}
-                    <span className="text-[#D7D2C2]">(BCV Bs. {tasaBcv.toFixed(2)})</span>
+                    <span className="text-[#E2E8F0]">(BCV Bs. {tasaBcv.toFixed(2)})</span>
                   </span>
                 ) : (
                   'Costo estimado total de combustible y peajes'
@@ -465,56 +465,56 @@ export const ConductorView: React.FC = () => {
             <div className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className={`${AMANO_SUBCARD_CLASS} p-3 space-y-0.5`}>
-                  <span className="text-[#5C6E5F] dark:text-[#A3B09A] inline-flex items-center gap-1 font-bold">
-                    <IconRutas className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
+                  <span className="text-[#627D98] dark:text-[#8EA4BE] inline-flex items-center gap-1 font-bold">
+                    <IconRutas className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                     <span>Distancia total</span>
                   </span>
-                  <div className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                  <div className="text-base font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                     {calculo.kmTotales.toLocaleString('es-VE')} km
                   </div>
                 </div>
                 <div className={`${AMANO_SUBCARD_CLASS} p-3 space-y-0.5`}>
-                  <span className="text-[#5C6E5F] dark:text-[#A3B09A] inline-flex items-center gap-1 font-bold">
-                    <IconReloj className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
+                  <span className="text-[#627D98] dark:text-[#8EA4BE] inline-flex items-center gap-1 font-bold">
+                    <IconReloj className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                     <span>Tiempo est.</span>
                   </span>
-                  <div className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                  <div className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                     {calculo.tiempoTexto}
                   </div>
                 </div>
               </div>
 
-              <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] text-xs sm:text-sm">
+              <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854] text-xs sm:text-sm">
                 <div className="py-2.5 flex justify-between gap-2">
-                  <span className="text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="text-[#334E68] dark:text-[#CBD5E1]">
                     Combustible estimado ({calculo.litros.toFixed(1)} L ·{' '}
                     {calculo.tanques.toFixed(2)} tanques)
                   </span>
-                  <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums shrink-0">
+                  <span className="font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums shrink-0">
                     $ {calculo.costoGasolinaUsd.toFixed(2)}
                   </span>
                 </div>
                 <div className="py-2.5 flex justify-between gap-2">
-                  <span className="text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="text-[#334E68] dark:text-[#CBD5E1]">
                     Peajes estimados ({calculo.peajesTotales} estaciones)
                   </span>
-                  <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums shrink-0">
+                  <span className="font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums shrink-0">
                     $ {calculo.costoPeajesUsd.toFixed(2)}
                   </span>
                 </div>
                 {pasajeros > 1 && (
                   <div className="py-2.5 flex justify-between gap-2">
-                    <span className="font-bold text-[#173F46] dark:text-[#B7C77A]">
+                    <span className="font-bold text-[#1456A0] dark:text-[#63A4FF]">
                       Costo por persona ({pasajeros} ocupantes)
                     </span>
-                    <span className="font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums shrink-0">
+                    <span className="font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums shrink-0">
                       $ {calculo.porPasajeroUsd.toFixed(2)}
                     </span>
                   </div>
                 )}
               </div>
 
-              <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] leading-relaxed">
+              <p className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] leading-relaxed">
                 Estimación referencial basada en distancia vial promedio y rendimiento indicado.
                 Considera un 15% extra por aire acondicionado, pendientes andinas o tráfico urbano.
               </p>
@@ -527,28 +527,28 @@ export const ConductorView: React.FC = () => {
         <section className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm sm:text-base font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
-                <IconEscudo className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" />
+              <h2 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-2">
+                <IconEscudo className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
                 <span>Checklist de documentos y seguridad vial</span>
               </h2>
-              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+              <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                 Marca lo que tienes en regla y guarda fechas de vencimiento para evitar multas en
                 alcabalas.
               </p>
             </div>
-            <div className="text-xs font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+            <div className="text-xs font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
               {progresoDocs}% completado
             </div>
           </div>
 
-          <div className="w-full h-2.5 bg-[#F5F1E5] dark:bg-[#213326] rounded-full overflow-hidden">
+          <div className="w-full h-2.5 bg-[#F1F3F6] dark:bg-[#1B2F4A] rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#173F46] dark:bg-[#B7C77A] transition-all duration-200"
+              className="h-full bg-[#1456A0] dark:bg-[#3979C9] transition-all duration-200"
               style={{ width: `${progresoDocs}%` }}
             />
           </div>
 
-          <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+          <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854]">
             {CHECKLIST_DOCUMENTOS_CONDUCTOR.map((doc) => {
               const marcado = estadoDocs.marcados.includes(doc.id);
               const fechaVenc = estadoDocs.vencimientos[doc.id] || '';
@@ -571,21 +571,21 @@ export const ConductorView: React.FC = () => {
                     className="flex items-start gap-3 text-left flex-1 min-w-0"
                   >
                     {marcado ? (
-                      <IconCheckCirculo className="w-5 h-5 text-[#556B3A] dark:text-[#B7C77A] shrink-0 mt-0.5" />
+                      <IconCheckCirculo className="w-5 h-5 text-[#1456A0] dark:text-[#63A4FF] shrink-0 mt-0.5" />
                     ) : (
-                      <IconCasilla className="w-5 h-5 text-[#5C6E5F] dark:text-[#A3B09A] shrink-0 mt-0.5" />
+                      <IconCasilla className="w-5 h-5 text-[#627D98] dark:text-[#8EA4BE] shrink-0 mt-0.5" />
                     )}
                     <div className="min-w-0">
                       <div
                         className={`text-sm font-bold ${
                           marcado
-                            ? 'line-through text-[#5C6E5F] dark:text-[#A3B09A]'
-                            : 'text-[#263B2B] dark:text-[#F5F1E5]'
+                            ? 'line-through text-[#627D98] dark:text-[#8EA4BE]'
+                            : 'text-[#102A43] dark:text-[#F5F7FA]'
                         }`}
                       >
                         {doc.nombre}
                       </div>
-                      <div className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">
+                      <div className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-0.5">
                         {doc.organismo} · {doc.obligatorio ? 'Obligatorio' : 'Recomendado'} —{' '}
                         {doc.consejo}
                       </div>
@@ -594,23 +594,23 @@ export const ConductorView: React.FC = () => {
 
                   {llevaVencimiento && (
                     <div className="flex items-center gap-2 shrink-0 pl-8 sm:pl-0">
-                      <label className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] flex items-center gap-1.5">
+                      <label className="text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE] flex items-center gap-1.5">
                         <span>Vence:</span>
                         <input
                           type="date"
                           value={fechaVenc}
                           onChange={(e) => actualizarVencimiento(doc.id, e.target.value)}
-                          className="min-h-[38px] px-2.5 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-xs tabular-nums text-[#263B2B] dark:text-[#F5F1E5]"
+                          className="min-h-[38px] px-2.5 rounded-lg border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] text-xs tabular-nums text-[#102A43] dark:text-[#F5F7FA]"
                         />
                       </label>
                       {dias !== null && (
                         <span
                           className={`text-xs font-bold tabular-nums whitespace-nowrap ${
                             dias < 0
-                              ? 'text-[#9E3B33] dark:text-[#EB8B83]'
+                              ? 'text-[#B91C2E] dark:text-[#E34A59]'
                               : dias <= 30
-                              ? 'text-[#87551B] dark:text-[#E5B875]'
-                              : 'text-[#556B3A] dark:text-[#B7C77A]'
+                              ? 'text-[#B45309] dark:text-[#F5C928]'
+                              : 'text-[#1456A0] dark:text-[#63A4FF]'
                           }`}
                         >
                           {dias < 0
@@ -633,7 +633,7 @@ export const ConductorView: React.FC = () => {
         <section className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
           <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
             <div className="relative flex-1 max-w-md">
-              <IconBuscar className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <IconBuscar className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={busquedaInf}
@@ -668,33 +668,33 @@ export const ConductorView: React.FC = () => {
               }}
             />
           ) : (
-            <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+            <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854]">
               {infraccionesFiltradas.map((inf) => (
                 <div key={inf.id} className="py-3.5 space-y-1">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span
                       className={`font-black ${
                         inf.categoria === 'Muy Grave'
-                          ? 'text-[#9E3B33] dark:text-[#EB8B83]'
+                          ? 'text-[#B91C2E] dark:text-[#E34A59]'
                           : inf.categoria === 'Grave'
-                          ? 'text-[#87551B] dark:text-[#E5B875]'
-                          : 'text-[#5C6E5F] dark:text-[#A3B09A]'
+                          ? 'text-[#B45309] dark:text-[#F5C928]'
+                          : 'text-[#627D98] dark:text-[#8EA4BE]'
                       }`}
                     >
                       {inf.categoria}
                     </span>
-                    <span className="text-[#C7BFA9] dark:text-[#2F4736]">·</span>
-                    <span className="text-[#5C6E5F] dark:text-[#A3B09A] font-bold">
+                    <span className="text-[#CBD5E1] dark:text-[#233854]">·</span>
+                    <span className="text-[#627D98] dark:text-[#8EA4BE] font-bold">
                       {inf.articulo}
                     </span>
                   </div>
-                  <p className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                  <p className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                     {inf.descripcion}
                   </p>
-                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2]">
+                  <p className="text-xs text-[#334E68] dark:text-[#CBD5E1]">
                     <strong>Sanción referencial:</strong> {inf.sancionReferencial}
                   </p>
-                  <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                     <strong>Prevención:</strong> {inf.recomendacion}
                   </p>
                 </div>
@@ -707,9 +707,9 @@ export const ConductorView: React.FC = () => {
             texto="Guía orientativa basada en la Ley de Transporte Terrestre vigente. Las multas oficiales se gestionan exclusivamente vía portales del INTT."
           />
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
             <span className="inline-flex items-center gap-1.5 font-bold">
-              <IconConductor className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
+              <IconConductor className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
               <span>Checklist y cálculos almacenados localmente sin conexión.</span>
             </span>
             {busquedaInf && (

@@ -65,35 +65,35 @@ export const CalendarioTributarioView: React.FC = () => {
       <div className={`${AMANO_CARD_CLASS} p-5`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-black text-[#173F46] dark:text-[#B7C77A] uppercase tracking-wider mb-1">
-              <span className="w-2 h-2 rounded-full bg-[#173F46] dark:bg-[#B7C77A]" />
+            <div className="flex items-center gap-2 text-xs font-black text-[#1456A0] dark:text-[#63A4FF] uppercase tracking-wider mb-1">
+              <span className="w-2 h-2 rounded-full bg-[#1456A0] dark:bg-[#63A4FF]" />
               <span>SENIAT · Administración Tributaria Nacional</span>
               <span className="opacity-40">·</span>
-              <span className="text-[#5C6E5F] dark:text-[#A3B09A] font-medium">Ejercicio Fiscal 2026</span>
+              <span className="text-[#627D98] dark:text-[#8EA4BE] font-medium">Ejercicio Fiscal 2026</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-[#F5F7FA]">
               Calendario y Obligaciones Tributarias 2026
             </h2>
-            <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-1 max-w-2xl">
+            <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-1 max-w-2xl">
               Cronograma oficial de vencimientos para Sujetos Pasivos Especiales (SPE), Contribuyentes Ordinarios y Personas Naturales según el terminal de RIF.
             </p>
           </div>
 
-          <span className="px-3 py-1.5 rounded-xl bg-[#173F46]/10 dark:bg-[#173F46]/35 border border-[#173F46]/25 text-xs font-black text-[#173F46] dark:text-[#9FD0D6] self-start sm:self-center">
+          <span className="px-3 py-1.5 rounded-xl bg-[#1456A0]/10 dark:bg-[#3979C9]/20 border border-[#1456A0]/25 dark:border-[#3979C9]/40 text-xs font-black text-[#1456A0] dark:text-[#63A4FF] self-start sm:self-center">
             SNAT/2025/000109
           </span>
         </div>
       </div>
 
       <div className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
-        <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+        <div className="text-xs font-black text-[#102A43] dark:text-[#F5F7FA] uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-[#E2E7EE] dark:border-[#233854]">
           <IconFiltro className="w-4 h-4" />
           <span>Filtros de Segmentación Fiscal</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className="block text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-[#334E68] dark:text-[#CBD5E1] uppercase tracking-wider mb-1">
               Tipo de Contribuyente
             </label>
             <select value={tipoFiltro} onChange={(e) => setTipoFiltro(e.target.value)} className={AMANO_INPUT_CLASS}>
@@ -106,7 +106,7 @@ export const CalendarioTributarioView: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-[#334E68] dark:text-[#CBD5E1] uppercase tracking-wider mb-1">
               Último Dígito del RIF (SPE)
             </label>
             <select value={terminalFiltro} onChange={(e) => setTerminalFiltro(e.target.value)} className={AMANO_INPUT_CLASS}>
@@ -118,7 +118,7 @@ export const CalendarioTributarioView: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-[#334E68] dark:text-[#CBD5E1] uppercase tracking-wider mb-1">
               Impuesto u Obligación
             </label>
             <select value={tributoFiltro} onChange={(e) => setTributoFiltro(e.target.value)} className={AMANO_INPUT_CLASS}>
@@ -131,9 +131,9 @@ export const CalendarioTributarioView: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-[#5C6E5F] dark:text-[#A3B09A] pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+        <div className="flex items-center justify-between text-xs text-[#627D98] dark:text-[#8EA4BE] pt-2 border-t border-[#E2E7EE] dark:border-[#233854]">
           <span>{cargando ? 'Filtrando...' : `${obligaciones.length} obligaciones tributarias programadas`}</span>
-          <span className="text-[#556B3A] dark:text-[#B7C77A] font-bold flex items-center gap-1">
+          <span className="text-[#1456A0] dark:text-[#63A4FF] font-bold flex items-center gap-1">
             <IconCheckCirculo className="w-3.5 h-3.5" /> Motor Tributario Propio
           </span>
         </div>
@@ -143,43 +143,43 @@ export const CalendarioTributarioView: React.FC = () => {
         {obligaciones.map((ob) => (
           <div
             key={ob.id}
-            className={`${AMANO_CARD_CLASS} p-5 hover:border-[#718653] dark:hover:border-[#B7C77A] transition space-y-3`}
+            className={`${AMANO_CARD_CLASS} p-5 hover:border-[#1456A0] dark:hover:border-[#63A4FF] transition space-y-3`}
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#E2E7EE] dark:border-[#233854]">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-[#173F46]/12 dark:bg-[#173F46]/35 border border-[#173F46]/25 text-[#173F46] dark:text-[#9FD0D6] font-black text-xs uppercase">
+                <span className="px-2.5 py-1 rounded-lg bg-[#1456A0]/12 dark:bg-[#3979C9]/22 border border-[#1456A0]/25 text-[#1456A0] dark:text-[#63A4FF] font-black text-xs uppercase">
                   {ob.tributo.replace('_', ' ')}
                 </span>
-                <span className="text-xs text-[#3E5343] dark:text-[#D7D2C2] font-bold">
+                <span className="text-xs text-[#334E68] dark:text-[#CBD5E1] font-bold">
                   {ob.terminalRifAplica}
                 </span>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-black bg-[#9E3B33]/12 dark:bg-[#9E3B33]/25 text-[#8A2F28] dark:text-[#EB8B83] tabular-nums amano-icon-mono">
+                <span className="flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-black bg-[#D7263D]/12 dark:bg-[#E34A59]/22 text-[#B91C2E] dark:text-[#E34A59] tabular-nums amano-icon-mono">
                   <IconReloj className="w-3.5 h-3.5" /> Vence: {ob.fechaLimiteFormateada}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5]">
+                <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#102A43] dark:text-[#F5F7FA]">
                   {ob.frecuencia}
                 </span>
               </div>
             </div>
 
-            <div className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">{ob.nombreTributo}</div>
-            <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">{ob.descripcion}</p>
+            <div className="text-base font-black text-[#102A43] dark:text-[#F5F7FA]">{ob.nombreTributo}</div>
+            <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">{ob.descripcion}</p>
 
             {ob.instruccionesPago && (
-              <div className="p-3 bg-[#9A6324]/12 dark:bg-[#9A6324]/25 border border-[#9A6324]/30 rounded-xl text-xs text-[#7C4D16] dark:text-[#F5F1E5] leading-relaxed">
+              <div className="p-3 bg-[#F5C928]/16 dark:bg-[#F5C928]/14 border border-[#F5C928]/55 dark:border-[#F5C928]/40 rounded-xl text-xs text-[#102A43] dark:text-[#F5F7FA] leading-relaxed">
                 <strong>Instrucciones y Fraccionamiento:</strong> {ob.instruccionesPago}
               </div>
             )}
 
-            <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+            <div className="pt-2 border-t border-[#E2E7EE] dark:border-[#233854] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
               <div>
-                Base legal: <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{ob.baseLegal}</strong> ({ob.gacetaOProvidencia})
+                Base legal: <strong className="text-[#102A43] dark:text-[#F5F7FA]">{ob.baseLegal}</strong> ({ob.gacetaOProvidencia})
               </div>
               <div>
-                Período: <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5]">{ob.periodoImpositivo}</span>
+                Período: <span className="font-bold text-[#102A43] dark:text-[#F5F7FA]">{ob.periodoImpositivo}</span>
               </div>
             </div>
           </div>
@@ -195,8 +195,8 @@ export const CalendarioTributarioView: React.FC = () => {
         )}
       </div>
 
-      <div className={`${AMANO_SUBCARD_CLASS} p-4 text-xs space-y-1.5 text-[#3E5343] dark:text-[#D7D2C2]`}>
-        <div className="font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
+      <div className={`${AMANO_SUBCARD_CLASS} p-4 text-xs space-y-1.5 text-[#334E68] dark:text-[#CBD5E1]`}>
+        <div className="font-black text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-1.5">
           <IconEscudo className="w-4 h-4" />
           <span>Rigor Normativo y Seguridad Jurídica Tributaria</span>
         </div>

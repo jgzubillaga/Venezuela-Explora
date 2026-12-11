@@ -179,7 +179,7 @@ export const EducacionView: React.FC = () => {
           <section className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
             <div className="flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
               <div className="relative flex-1 max-w-md">
-                <IconBuscar className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <IconBuscar className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={busqueda}
@@ -218,28 +218,28 @@ export const EducacionView: React.FC = () => {
                 {universidadesFiltradas.map((u) => (
                   <article
                     key={u.id}
-                    className={`${AMANO_SUBCARD_CLASS} p-4 hover:border-[#718653] dark:hover:border-[#B7C77A] transition flex flex-col justify-between gap-3`}
+                    className={`${AMANO_SUBCARD_CLASS} p-4 hover:border-[#1456A0] dark:hover:border-[#63A4FF] transition flex flex-col justify-between gap-3`}
                   >
                     <div className="space-y-1.5">
-                      <h3 className="text-base font-black text-[#173F46] dark:text-[#9FD0D6] leading-snug">
+                      <h3 className="text-base font-black text-[#1456A0] dark:text-[#63A4FF] leading-snug">
                         {u.siglas} · {u.nombre}
                       </h3>
-                      <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] flex items-center gap-1.5">
-                        <IconUbicacion className="w-3.5 h-3.5 shrink-0 text-[#718653] dark:text-[#B7C77A]" />
+                      <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] flex items-center gap-1.5">
+                        <IconUbicacion className="w-3.5 h-3.5 shrink-0 text-[#1456A0] dark:text-[#63A4FF]" />
                         <span>
                           {u.estado} ({u.ciudad}) ·{' '}
-                          <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{u.tipo}</strong>
+                          <strong className="text-[#102A43] dark:text-[#F5F7FA]">{u.tipo}</strong>
                         </span>
                       </p>
-                      <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2]">
+                      <p className="text-xs text-[#334E68] dark:text-[#CBD5E1]">
                         <strong>Ingreso:</strong> {u.ingreso}
                       </p>
-                      <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                         <strong>Áreas destacadas:</strong> {u.areasPrincipales.join(' · ')}
                       </p>
                     </div>
 
-                    <div className="pt-2 border-t border-[#E2DDD0]/70 dark:border-[#2F4736] flex justify-end">
+                    <div className="pt-2 border-t border-[#E2E7EE]/70 dark:border-[#233854] flex justify-end">
                       <a
                         href={u.web}
                         target="_blank"
@@ -258,18 +258,18 @@ export const EducacionView: React.FC = () => {
 
           {/* Guía rápida OPSU SNI */}
           <section className={`${AMANO_CARD_CLASS} p-5 space-y-3`}>
-            <h2 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h2 className="text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
               Pasos clave para el ingreso universitario (SNI – OPSU)
             </h2>
             <ol className="space-y-2">
               {PASOS_OPSU_INGRESO.map((paso, idx) => (
                 <li
                   key={idx}
-                  className="text-xs sm:text-sm text-[#3E5343] dark:text-[#D7D2C2] flex items-start gap-2.5"
+                  className="text-xs sm:text-sm text-[#334E68] dark:text-[#CBD5E1] flex items-start gap-2.5"
                 >
-                  <IconCheckCirculo className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A] shrink-0 mt-0.5" />
+                  <IconCheckCirculo className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF] shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                    <strong className="text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                       {idx + 1}.
                     </strong>{' '}
                     {paso}
@@ -287,15 +287,15 @@ export const EducacionView: React.FC = () => {
           <section className={`lg:col-span-8 ${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                   Tus materias y unidades de crédito (UC)
                 </h2>
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                   Se guarda automáticamente en este dispositivo.
                 </p>
               </div>
 
-              <div className="inline-flex p-1 bg-[#F5F1E5] dark:bg-[#213326] rounded-xl gap-1">
+              <div className="inline-flex p-1 bg-[#F1F3F6] dark:bg-[#1B2F4A] rounded-xl gap-1">
                 {([20, 10, 5] as const).map((esc) => (
                   <button
                     key={esc}
@@ -303,8 +303,8 @@ export const EducacionView: React.FC = () => {
                     onClick={() => setEscalaMax(esc)}
                     className={`min-h-[36px] px-3 rounded-lg text-xs font-bold tabular-nums transition ${
                       escalaMax === esc
-                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] shadow-xs'
-                        : 'text-[#3E5343] dark:text-[#D7D2C2]'
+                        ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white shadow-xs'
+                        : 'text-[#334E68] dark:text-[#CBD5E1]'
                     }`}
                   >
                     Escala 0–{esc}
@@ -345,7 +345,7 @@ export const EducacionView: React.FC = () => {
                     type="button"
                     onClick={() => eliminarMateria(m.id)}
                     disabled={materias.length <= 1}
-                    className="col-span-1 min-h-[44px] rounded-xl text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#9E3B33] dark:hover:text-[#EB8B83] hover:bg-[#9E3B33]/10 disabled:opacity-30 flex items-center justify-center transition"
+                    className="col-span-1 min-h-[44px] rounded-xl text-[#627D98] dark:text-[#8EA4BE] hover:text-[#B91C2E] dark:hover:text-[#E34A59] hover:bg-[#D7263D]/10 disabled:opacity-30 flex items-center justify-center transition"
                     aria-label="Eliminar materia"
                   >
                     <IconEliminar className="w-4 h-4" />
@@ -354,7 +354,7 @@ export const EducacionView: React.FC = () => {
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E2DDD0]/70 dark:border-[#2F4736]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E2E7EE]/70 dark:border-[#233854]">
               <button type="button" onClick={agregarMateria} className={AMANO_BTN_PRIMARY}>
                 <IconMas className="w-4 h-4 amano-icon-on-accent" />
                 <span>Agregar materia</span>
@@ -377,71 +377,71 @@ export const EducacionView: React.FC = () => {
               tono="petroleo"
               etiqueta="Índice / Promedio Ponderado"
               valor={
-                <span className="text-4xl font-black text-[#F5F1E5] tabular-nums">
+                <span className="text-4xl font-black text-white tabular-nums">
                   {resumenAcademico.ponderado.toFixed(2)}
-                  <span className="text-base font-normal text-[#D7D2C2]"> / {escalaMax}</span>
+                  <span className="text-base font-normal text-[#E2E8F0]"> / {escalaMax}</span>
                 </span>
               }
               detalle={
-                <span className="tabular-nums text-[#D7D2C2]">
+                <span className="tabular-nums text-[#E2E8F0]">
                   {resumenAcademico.validas} materias · {resumenAcademico.totalCreditos} UC totales
                 </span>
               }
             />
 
             <div className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
-              <div className="divide-y divide-[#E2DDD0]/70 dark:divide-[#2F4736] text-xs sm:text-sm">
+              <div className="divide-y divide-[#E2E7EE]/70 dark:divide-[#233854] text-xs sm:text-sm">
                 <div className="py-2 flex justify-between">
-                  <span className="text-[#3E5343] dark:text-[#D7D2C2]">Promedio simple</span>
-                  <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                  <span className="text-[#334E68] dark:text-[#CBD5E1]">Promedio simple</span>
+                  <span className="font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                     {resumenAcademico.simple.toFixed(2)} / {escalaMax}
                   </span>
                 </div>
                 <div className="py-2 flex justify-between">
-                  <span className="text-[#3E5343] dark:text-[#D7D2C2]">Equivalente escala 0–20</span>
-                  <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                  <span className="text-[#334E68] dark:text-[#CBD5E1]">Equivalente escala 0–20</span>
+                  <span className="font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                     {resumenAcademico.equiv20.toFixed(2)} pts
                   </span>
                 </div>
                 <div className="py-2 flex justify-between">
-                  <span className="text-[#3E5343] dark:text-[#D7D2C2]">Equivalente GPA (0–4.0)</span>
-                  <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                  <span className="text-[#334E68] dark:text-[#CBD5E1]">Equivalente GPA (0–4.0)</span>
+                  <span className="font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                     {resumenAcademico.equivGpa4.toFixed(2)}
                   </span>
                 </div>
               </div>
 
               {/* Simulador: ¿Qué nota necesito? */}
-              <div className="pt-3 border-t border-[#E2DDD0]/70 dark:border-[#2F4736] space-y-3">
-                <h3 className="text-xs font-black text-[#173F46] dark:text-[#B7C77A]">
+              <div className="pt-3 border-t border-[#E2E7EE]/70 dark:border-[#233854] space-y-3">
+                <h3 className="text-xs font-black text-[#1456A0] dark:text-[#63A4FF]">
                   ¿Qué nota necesito en la próxima materia?
                 </h3>
                 <div className="grid grid-cols-2 gap-2">
-                  <label className="space-y-1 text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <label className="space-y-1 text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE]">
                     <span>Meta deseada</span>
                     <input
                       type="text"
                       inputMode="decimal"
                       value={metaPromedio}
                       onChange={(e) => setMetaPromedio(e.target.value)}
-                      className="w-full min-h-[40px] px-2.5 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums"
+                      className="w-full min-h-[40px] px-2.5 rounded-lg border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] tabular-nums"
                     />
                   </label>
-                  <label className="space-y-1 text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <label className="space-y-1 text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE]">
                     <span>UC de la materia</span>
                     <input
                       type="text"
                       inputMode="decimal"
                       value={creditosProximos}
                       onChange={(e) => setCreditosProximos(e.target.value)}
-                      className="w-full min-h-[40px] px-2.5 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums"
+                      className="w-full min-h-[40px] px-2.5 rounded-lg border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] tabular-nums"
                     />
                   </label>
                 </div>
 
                 {resumenAcademico.notaNecesaria !== null && (
                   <div
-                    className={`${AMANO_SUBCARD_CLASS} p-3 text-xs text-[#3E5343] dark:text-[#D7D2C2] tabular-nums`}
+                    className={`${AMANO_SUBCARD_CLASS} p-3 text-xs text-[#334E68] dark:text-[#CBD5E1] tabular-nums`}
                   >
                     {resumenAcademico.notaNecesaria > escalaMax ? (
                       <span>
@@ -453,7 +453,7 @@ export const EducacionView: React.FC = () => {
                     ) : (
                       <span>
                         Necesitas sacar al menos{' '}
-                        <strong className="text-[#173F46] dark:text-[#B7C77A] text-sm">
+                        <strong className="text-[#1456A0] dark:text-[#63A4FF] text-sm">
                           {resumenAcademico.notaNecesaria.toFixed(2)} / {escalaMax}
                         </strong>{' '}
                         para alcanzar {metaPromedio}.

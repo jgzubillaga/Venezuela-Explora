@@ -225,18 +225,18 @@ class LazyErrorBoundary extends Component<LazyErrorBoundaryProps, LazyErrorBound
   render() {
     if (this.state.hasError) {
       return (
-        <div className="bg-white dark:bg-[#1A291E] rounded-2xl border border-[#E2DDD0] dark:border-[#2F4736] p-6 sm:p-8 text-center space-y-3 shadow-sm">
-          <h2 className="text-base sm:text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+        <div className="bg-white dark:bg-[#14243A] rounded-2xl border border-[#E2E7EE] dark:border-[#233854] p-6 sm:p-8 text-center space-y-3 shadow-sm">
+          <h2 className="text-base sm:text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
             No se pudo cargar este módulo
           </h2>
-          <p className="text-xs sm:text-sm text-[#3E5343] dark:text-[#D7D2C2] max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-[#334E68] dark:text-[#CBD5E1] max-w-md mx-auto">
             Verifica tu conexión si es la primera vez que abres esta herramienta o intenta recargarla.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
             <button
               type="button"
               onClick={() => this.setState({ hasError: false })}
-              className="min-h-[42px] px-4 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-92 transition"
+              className="min-h-[42px] px-4 rounded-xl bg-[#1456A0] dark:bg-[#3979C9] text-white amano-icon-on-accent text-xs font-bold inline-flex items-center gap-1.5 hover:bg-[#104684] dark:hover:bg-[#4C8CE0] transition"
             >
               <IconReiniciar className="w-4 h-4" />
               <span>Reintentar</span>
@@ -244,7 +244,7 @@ class LazyErrorBoundary extends Component<LazyErrorBoundaryProps, LazyErrorBound
             <button
               type="button"
               onClick={this.props.onVolverInicio}
-              className="min-h-[42px] px-4 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] transition"
+              className="min-h-[42px] px-4 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-xs font-bold text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] transition"
             >
               Volver al inicio
             </button>
@@ -438,10 +438,10 @@ export default function App() {
   const mostrarBannerInstalar = isInstallable && !isInstalled && !isBannerDismissed;
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-white text-[#263B2B] dark:bg-[#111B14] dark:text-[#F5F1E5] flex flex-col antialiased selection:bg-[#718653]/25 selection:text-[#263B2B] dark:selection:bg-[#B7C77A]/25 dark:selection:text-[#F5F1E5]">
+    <div className="min-h-screen overflow-x-hidden bg-white text-[#102A43] dark:bg-[#0D1726] dark:text-[#F5F7FA] flex flex-col antialiased selection:bg-[#1456A0]/15 selection:text-[#102A43] dark:selection:bg-[#3979C9]/30 dark:selection:text-[#F5F7FA]">
       {/* Aviso sutil cuando no hay conexión */}
       {!isOnline && (
-        <div className="bg-[#263B2B] dark:bg-[#1A291E] text-[#F5F1E5] border-b border-[#718653]/40 text-xs font-bold py-1.5 px-4 text-center flex items-center justify-center gap-1.5 sticky top-0 z-50 amano-icon-on-accent">
+        <div className="bg-[#102A43] dark:bg-[#14243A] text-white border-b border-[#D7263D]/60 text-xs font-bold py-1.5 px-4 text-center flex items-center justify-center gap-1.5 sticky top-0 z-50 amano-icon-on-accent">
           <IconOffline className="w-4 h-4 shrink-0" />
           <span>Sin conexión · Las herramientas locales y datos en caché siguen funcionando.</span>
         </div>
@@ -460,16 +460,16 @@ export default function App() {
       {/* Aviso discreto de instalación PWA cuando el navegador lo permite */}
       {mostrarBannerInstalar && (
         <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-3">
-          <div className="rounded-2xl bg-[#F5F1E5] dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] px-3.5 py-2.5 shadow-xs flex items-center justify-between gap-3">
+          <div className="rounded-2xl bg-[#F1F3F6] dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] px-3.5 py-2.5 shadow-xs flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="w-8 h-8 rounded-xl bg-white dark:bg-[#213326] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] flex items-center justify-center shrink-0">
+              <span className="w-8 h-8 rounded-xl bg-white dark:bg-[#1B2F4A] border border-[#E2E7EE] dark:border-[#233854] text-[#1456A0] dark:text-[#3979C9] flex items-center justify-center shrink-0">
                 <IconInstalar className="w-4 h-4" />
               </span>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] truncate">
+                <p className="text-xs sm:text-sm font-black text-[#102A43] dark:text-[#F5F7FA] truncate">
                   Instala A MANO en tu pantalla de inicio
                 </p>
-                <p className="text-[11px] text-[#3E5343] dark:text-[#D7D2C2] truncate">
+                <p className="text-[11px] text-[#334E68] dark:text-[#CBD5E1] truncate">
                   Acceso directo y herramientas listas sin conexión.
                 </p>
               </div>
@@ -478,7 +478,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleInstalarApp}
-                className="min-h-[36px] px-3 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] hover:opacity-92 text-[#F5F1E5] dark:text-[#111B14] text-xs font-black transition"
+                className="min-h-[36px] px-3 rounded-xl bg-[#1456A0] dark:bg-[#3979C9] hover:bg-[#104684] dark:hover:bg-[#4C8CE0] text-white text-xs font-black transition"
               >
                 Instalar app
               </button>
@@ -486,7 +486,7 @@ export default function App() {
                 type="button"
                 onClick={dismissBanner}
                 aria-label="Ocultar aviso de instalación"
-                className="min-h-[36px] min-w-[36px] rounded-xl text-[#5C6E5F] dark:text-[#A3B09A] hover:bg-white dark:hover:bg-[#213326] flex items-center justify-center transition"
+                className="min-h-[36px] min-w-[36px] rounded-xl text-[#627D98] dark:text-[#8EA4BE] hover:bg-white dark:hover:bg-[#1B2F4A] flex items-center justify-center transition"
               >
                 <IconCerrar className="w-4 h-4" />
               </button>
@@ -645,15 +645,15 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 md:bottom-5 right-4 left-4 sm:left-auto z-50 sm:max-w-sm rounded-2xl bg-[#263B2B] dark:bg-[#1A291E] text-[#F5F1E5] border border-[#718653]/45 shadow-xl p-3.5 flex items-center justify-between gap-3 vx-sheet-enter"
+          className="fixed bottom-20 md:bottom-5 right-4 left-4 sm:left-auto z-50 sm:max-w-sm rounded-2xl bg-[#102A43] dark:bg-[#14243A] text-white border border-[#1456A0]/50 shadow-xl p-3.5 flex items-center justify-between gap-3 vx-sheet-enter"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-8 h-8 rounded-xl bg-[#718653]/30 text-[#F5F1E5] amano-icon-on-accent flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded-xl bg-[#1456A0] text-white amano-icon-on-accent flex items-center justify-center shrink-0">
               <IconReiniciar className="w-4 h-4" />
             </span>
             <div className="min-w-0">
               <p className="text-xs font-black truncate">Nueva versión disponible</p>
-              <p className="text-[11px] text-[#D7D2C2] truncate">
+              <p className="text-[11px] text-[#CBD5E1] truncate">
                 Actualiza para aplicar las mejoras recientes.
               </p>
             </div>
@@ -662,7 +662,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => updateServiceWorker(true)}
-              className="min-h-[34px] px-3 rounded-xl bg-[#B7C77A] hover:bg-[#C8D78F] text-[#111B14] text-xs font-black transition"
+              className="min-h-[34px] px-3 rounded-xl bg-[#F5C928] hover:opacity-92 text-[#102A43] text-xs font-black transition"
             >
               Actualizar
             </button>
@@ -670,7 +670,7 @@ export default function App() {
               type="button"
               onClick={() => setNeedRefresh(false)}
               aria-label="Cerrar aviso de actualización"
-              className="min-h-[34px] min-w-[34px] rounded-xl text-[#D7D2C2] hover:text-[#F5F1E5] hover:bg-white/10 amano-icon-mono flex items-center justify-center transition"
+              className="min-h-[34px] min-w-[34px] rounded-xl text-[#CBD5E1] hover:text-white hover:bg-white/10 amano-icon-mono flex items-center justify-center transition"
             >
               <IconCerrar className="w-3.5 h-3.5" />
             </button>

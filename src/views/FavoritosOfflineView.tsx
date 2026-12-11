@@ -194,18 +194,18 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
       {/* Resumen de conexión y caché offline */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className={`${AMANO_CARD_CLASS} p-4 space-y-1.5`}>
-          <div className="flex items-center justify-between text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+          <div className="flex items-center justify-between text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">
             <span>Estado de red</span>
             {isOnline ? (
-              <IconOnline className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A]" />
+              <IconOnline className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
             ) : (
-              <IconOffline className="w-4 h-4 text-[#87551B] dark:text-[#E5B875]" />
+              <IconOffline className="w-4 h-4 text-[#B91C2E] dark:text-[#E34A59]" />
             )}
           </div>
-          <div className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+          <div className="text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
             {isOnline ? 'En línea' : 'Sin conexión (Modo Offline)'}
           </div>
-          <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2]">
+          <p className="text-xs text-[#334E68] dark:text-[#CBD5E1]">
             {isOnline
               ? 'Puedes sincronizar tasas y respaldar tus datos ahora.'
               : 'Tus favoritos, checklists y herramientas locales siguen activos.'}
@@ -213,14 +213,14 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
         </div>
 
         <div className={`${AMANO_CARD_CLASS} p-4 space-y-1.5`}>
-          <div className="flex items-center justify-between text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+          <div className="flex items-center justify-between text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">
             <span>Última tasa BCV en caché</span>
-            <IconTasasBcv className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
+            <IconTasasBcv className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
           </div>
-          <div className="tabular-nums text-base font-black text-[#173F46] dark:text-[#B7C77A]">
+          <div className="tabular-nums text-base font-black text-[#1456A0] dark:text-[#63A4FF]">
             {tasasCache ? `Bs. ${tasasCache.usdBcv.toFixed(2)} / USD` : 'Aún sin sincronizar'}
           </div>
-          <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] tabular-nums">
+          <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] tabular-nums">
             {tasasCache
               ? `P2P: Bs. ${tasasCache.usdtP2p.toFixed(2)} · ${tasasCache.fechaActualizacion}`
               : 'Pulsa sincronizar para guardar tasas offline.'}
@@ -228,12 +228,12 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
         </div>
 
         <div className={`${AMANO_CARD_CLASS} p-4 flex flex-col justify-between gap-2.5`}>
-          <div className="flex items-center justify-between text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+          <div className="flex items-center justify-between text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">
             <span className="inline-flex items-center gap-1.5">
               <IconHistorial className="w-3.5 h-3.5" />
               <span>Almacenamiento local</span>
             </span>
-            <span className="tabular-nums font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <span className="tabular-nums font-black text-[#102A43] dark:text-[#F5F7FA]">
               {usoKb} KB
             </span>
           </div>
@@ -263,9 +263,9 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <section className={`lg:col-span-8 ${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-2">
+            <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-2">
               <IconFavoritos
-                className="w-5 h-5 text-[#8B600D] dark:text-[#E8C568]"
+                className="w-5 h-5 text-[#F5C928]"
                 filled
               />
               <span className="tabular-nums">Elementos guardados ({favoritos.length})</span>
@@ -280,8 +280,8 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
                     onClick={() => setFiltroTipo(t)}
                     className={`min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold border transition ${
                       filtroTipo === t
-                        ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
-                        : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653]'
+                        ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent'
+                        : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#334E68] dark:text-[#CBD5E1] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                     }`}
                   >
                     {t === 'todos' ? 'Todos' : ETIQUETAS_TIPO[t]}
@@ -293,7 +293,7 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
 
           {favoritos.length > 0 && (
             <div className="relative">
-              <IconBuscar className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <IconBuscar className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={busquedaFav}
@@ -306,7 +306,7 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
                   type="button"
                   onClick={() => setBusquedaFav('')}
                   aria-label="Limpiar búsqueda"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#5C6E5F] dark:text-[#A3B09A] hover:bg-[#F5F1E5] dark:hover:bg-[#213326] transition"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#627D98] dark:text-[#8EA4BE] hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] transition"
                 >
                   <IconCerrar className="w-4 h-4" />
                 </button>
@@ -340,7 +340,7 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
                   }}
                 />
                 <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
-                  <span className="text-[#5C6E5F] dark:text-[#A3B09A] font-bold">
+                  <span className="text-[#627D98] dark:text-[#8EA4BE] font-bold">
                     O guarda rápido:
                   </span>
                   {[
@@ -377,7 +377,7 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
                         setUsoKb(calcularUsoAlmacenamientoLocalKb());
                         mostrarToast(`«${sug.titulo}» guardado en Favoritos`);
                       }}
-                      className="min-h-[38px] px-3 py-1 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] hover:text-[#173F46] dark:hover:text-[#B7C77A] font-bold text-[#263B2B] dark:text-[#F5F1E5] transition"
+                      className="min-h-[38px] px-3 py-1 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF] hover:text-[#1456A0] dark:hover:text-[#63A4FF] font-bold text-[#102A43] dark:text-[#F5F7FA] transition"
                     >
                       + {sug.titulo}
                     </button>
@@ -398,27 +398,27 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
               />
             )
           ) : (
-            <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] border border-[#E2DDD0] dark:border-[#2F4736] rounded-2xl overflow-hidden">
+            <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854] border border-[#E2E7EE] dark:border-[#233854] rounded-2xl overflow-hidden">
               {favoritosFiltrados.map((item) => (
                 <SwipeableRow
                   key={item.id}
                   onSwipeLeft={() => handleEliminarFavorito(item)}
                   etiquetaIzquierda="Quitar"
                 >
-                  <div className="p-3.5 bg-white dark:bg-[#1A291E] hover:bg-[#F5F1E5] dark:hover:bg-[#213326] transition space-y-2">
+                  <div className="p-3.5 bg-white dark:bg-[#14243A] hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] transition space-y-2">
                     <div className="flex items-start justify-between gap-3">
                       <button
                         type="button"
                         onClick={() => handleAbrirFavorito(item.rutaHash)}
                         className="text-left min-w-0 flex-1 group"
                       >
-                        <div className="text-[11px] font-black text-[#173F46] dark:text-[#B7C77A]">
+                        <div className="text-[11px] font-black text-[#1456A0] dark:text-[#63A4FF]">
                           {ETIQUETAS_TIPO[item.tipo]}
                         </div>
-                        <div className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A] truncate">
+                        <div className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA] group-hover:text-[#1456A0] dark:group-hover:text-[#63A4FF] truncate">
                           {item.titulo}
                         </div>
-                        <div className="text-xs text-[#3E5343] dark:text-[#D7D2C2] truncate">
+                        <div className="text-xs text-[#334E68] dark:text-[#CBD5E1] truncate">
                           {item.subtitulo}
                         </div>
                       </button>
@@ -427,7 +427,7 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
                         <button
                           type="button"
                           onClick={() => handleAbrirFavorito(item.rutaHash)}
-                          className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#173F46]/10 dark:bg-[#B7C77A]/15 text-[#173F46] dark:text-[#B7C77A] hover:bg-[#173F46] hover:text-[#F5F1E5] dark:hover:bg-[#B7C77A] dark:hover:text-[#111B14] text-xs font-bold transition flex items-center gap-1"
+                          className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#1456A0]/10 dark:bg-[#3979C9]/20 text-[#1456A0] dark:text-[#63A4FF] hover:bg-[#1456A0] hover:text-white dark:hover:bg-[#3979C9] dark:hover:text-white text-xs font-bold transition flex items-center gap-1"
                         >
                           <span>Abrir</span>
                           <IconFlechaDerecha className="w-3.5 h-3.5" />
@@ -435,7 +435,7 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
                         <button
                           type="button"
                           onClick={() => handleEliminarFavorito(item)}
-                          className="min-h-[40px] min-w-[40px] rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#9E3B33] dark:hover:text-[#EB8B83] hover:border-[#9E3B33]/40 flex items-center justify-center transition"
+                          className="min-h-[40px] min-w-[40px] rounded-xl border border-[#E2E7EE] dark:border-[#233854] text-[#627D98] dark:text-[#8EA4BE] hover:text-[#B91C2E] dark:hover:text-[#E34A59] hover:border-[#D7263D]/40 flex items-center justify-center transition"
                           aria-label={`Eliminar ${item.titulo} de favoritos`}
                         >
                           <IconEliminar className="w-4 h-4" />
@@ -461,17 +461,17 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
                           value={textoNota}
                           onChange={(e) => setTextoNota(e.target.value)}
                           placeholder="Escribe una nota personal (ej. fecha de cita, dirección)..."
-                          className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-xs text-[#263B2B] dark:text-[#F5F1E5] focus:border-[#718653] dark:focus:border-[#B7C77A] focus:outline-none"
+                          className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-xs text-[#102A43] dark:text-[#F5F7FA] focus:border-[#1456A0] dark:focus:border-[#63A4FF] focus:outline-none"
                         />
                         <button
                           type="submit"
-                          className="min-h-[38px] px-3.5 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] text-xs font-black"
+                          className="min-h-[38px] px-3.5 rounded-xl bg-[#1456A0] dark:bg-[#3979C9] text-white text-xs font-black"
                         >
                           Guardar
                         </button>
                       </form>
                     ) : (
-                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                         <span className="truncate">
                           {item.nota ? `Nota: ${item.nota}` : 'Sin nota personal'}
                         </span>
@@ -481,7 +481,7 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
                             setEditandoNotaId(item.id);
                             setTextoNota(item.nota || '');
                           }}
-                          className="text-[#173F46] dark:text-[#B7C77A] hover:underline font-bold shrink-0"
+                          className="text-[#1456A0] dark:text-[#63A4FF] hover:underline font-bold shrink-0"
                         >
                           {item.nota ? 'Editar nota' : 'Añadir nota'}
                         </button>
@@ -497,13 +497,13 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
         {/* Columna derecha: Disponibilidad offline + Exportar/Importar */}
         <aside className="lg:col-span-4 space-y-4">
           <div className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-3`}>
-            <h3 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h3 className="text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
               Disponible sin conexión
             </h3>
-            <ul className="space-y-2 text-xs text-[#3E5343] dark:text-[#D7D2C2]">
+            <ul className="space-y-2 text-xs text-[#334E68] dark:text-[#CBD5E1]">
               {MODULOS_OFFLINE_LISTOS.map((m, idx) => (
                 <li key={idx} className="flex items-start gap-2 leading-relaxed">
-                  <IconCheckCirculo className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A] shrink-0 mt-0.5" />
+                  <IconCheckCirculo className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF] shrink-0 mt-0.5" />
                   <span>{m}</span>
                 </li>
               ))}
@@ -511,10 +511,10 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
           </div>
 
           <div className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-3`}>
-            <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h3 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
               Respaldo de favoritos y checklists
             </h3>
-            <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+            <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
               Exporta un archivo JSON para conservar tus favoritos, notas y avances de trámites al cambiar de teléfono o navegador.
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -542,7 +542,7 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
                 className="hidden"
               />
             </div>
-            <div className={`${AMANO_SUBCARD_CLASS} p-3 text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]`}>
+            <div className={`${AMANO_SUBCARD_CLASS} p-3 text-[11px] text-[#627D98] dark:text-[#8EA4BE]`}>
               Todos los datos se almacenan exclusivamente en este navegador.
             </div>
           </div>

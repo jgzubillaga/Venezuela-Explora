@@ -193,7 +193,7 @@ export const PagoMovilView: React.FC = () => {
     QRCode.toDataURL(textoCompartir, {
       width: 240,
       margin: 2,
-      color: { dark: '#173F46', light: '#FFFFFF' },
+      color: { dark: '#102A43', light: '#FFFFFF' },
     })
       .then((url) => {
         if (activo) setQrDataUrl(url);
@@ -351,7 +351,7 @@ export const PagoMovilView: React.FC = () => {
             ) : (
               <section className={`${AMANO_CARD_CLASS} p-4 space-y-3`}>
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                  <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                     Cuentas y contactos guardados ({perfiles.length})
                   </h2>
                   <button
@@ -372,7 +372,7 @@ export const PagoMovilView: React.FC = () => {
 
                 <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
                   <div className="relative flex-1">
-                    <IconBuscar className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <IconBuscar className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="search"
                       value={busquedaPerfil}
@@ -385,7 +385,7 @@ export const PagoMovilView: React.FC = () => {
                         type="button"
                         onClick={() => setBusquedaPerfil('')}
                         aria-label="Limpiar búsqueda de cuentas"
-                        className="absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md flex items-center justify-center text-[#5C6E5F] dark:text-[#A3B09A]"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md flex items-center justify-center text-[#627D98] dark:text-[#8EA4BE]"
                       >
                         <IconCerrar className="w-3.5 h-3.5" />
                       </button>
@@ -426,8 +426,8 @@ export const PagoMovilView: React.FC = () => {
                           key={p.id}
                           className={`p-3 rounded-xl border transition flex items-center justify-between gap-2 ${
                             activo
-                              ? 'border-[#173F46] dark:border-[#B7C77A] bg-[#173F46]/10 dark:bg-[#B7C77A]/15'
-                              : 'border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] bg-[#F5F1E5] dark:bg-[#111B14]'
+                              ? 'border-[#1456A0] dark:border-[#63A4FF] bg-[#1456A0]/8 dark:bg-[#3979C9]/18'
+                              : 'border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF] bg-[#F1F3F6] dark:bg-[#0D1726]'
                           }`}
                         >
                           <button
@@ -435,20 +435,20 @@ export const PagoMovilView: React.FC = () => {
                             onClick={() => handleCargarEnFormulario(p)}
                             className="text-left min-w-0 flex-1"
                           >
-                            <div className="text-xs font-black text-[#263B2B] dark:text-[#F5F1E5] truncate">
+                            <div className="text-xs font-black text-[#102A43] dark:text-[#F5F7FA] truncate">
                               {p.alias}
                             </div>
-                            <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] truncate tabular-nums mt-0.5">
+                            <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] truncate tabular-nums mt-0.5">
                               {p.codigoBanco} {b?.nombreCorto} · {p.tipoDoc}-{p.cedula}
                             </div>
-                            <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                            <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                               {p.prefijo}-{p.telefono} · {p.categoria === 'propia' ? 'Cuenta propia' : 'Contacto'}
                             </div>
                           </button>
                           <button
                             type="button"
                             onClick={() => handleEliminarPerfil(p.id)}
-                            className="min-h-[36px] min-w-[36px] rounded-lg text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#9E3B33] dark:hover:text-[#EB8B83] hover:bg-[#9E3B33]/10 flex items-center justify-center shrink-0 transition"
+                            className="min-h-[36px] min-w-[36px] rounded-lg text-[#627D98] dark:text-[#8EA4BE] hover:text-[#B91C2E] dark:hover:text-[#E34A59] hover:bg-[#D7263D]/10 flex items-center justify-center shrink-0 transition"
                             aria-label={`Eliminar ${p.alias}`}
                           >
                             <IconEliminar className="w-4 h-4" />
@@ -466,16 +466,16 @@ export const PagoMovilView: React.FC = () => {
               className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                   {perfilActivoId ? 'Editar o crear nuevo perfil' : 'Configurar datos de Pago Móvil'}
                 </h2>
-                <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                <span className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                   Almacenamiento 100% local en tu equipo
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label className="space-y-1 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <label className="space-y-1 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   <span>Nombre o alias</span>
                   <input
                     ref={inputAliasRef}
@@ -490,7 +490,7 @@ export const PagoMovilView: React.FC = () => {
                   />
                 </label>
 
-                <label className="space-y-1 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <label className="space-y-1 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   <span>Tipo de perfil</span>
                   <select
                     value={categoria}
@@ -506,7 +506,7 @@ export const PagoMovilView: React.FC = () => {
                 </label>
               </div>
 
-              <label className="block space-y-1 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <label className="block space-y-1 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 <span>Banco (Código SUDEBAN)</span>
                 <select
                   value={codigoBanco}
@@ -525,7 +525,7 @@ export const PagoMovilView: React.FC = () => {
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-1 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <div className="space-y-1 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   <span>Cédula o RIF</span>
                   <div className="flex gap-2">
                     <select
@@ -556,7 +556,7 @@ export const PagoMovilView: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="space-y-1 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                <div className="space-y-1 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]">
                   <span>Teléfono afiliado</span>
                   <div className="flex gap-2">
                     <select
@@ -589,16 +589,16 @@ export const PagoMovilView: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] space-y-3">
+              <div className="pt-3 border-t border-[#E2E7EE] dark:border-[#233854] space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                     Monto opcional a cobrar (se incluye en el QR y WhatsApp)
                   </span>
                   <button
                     type="button"
                     onClick={cargarTasaBcv}
                     disabled={cargandoTasa}
-                    className="text-[#173F46] dark:text-[#9FD0D6] hover:underline inline-flex items-center gap-1 font-bold tabular-nums"
+                    className="text-[#1456A0] dark:text-[#63A4FF] hover:underline inline-flex items-center gap-1 font-bold tabular-nums"
                   >
                     <IconCargando className={`w-3.5 h-3.5 ${cargandoTasa ? 'animate-spin' : ''}`} />
                     <span>
@@ -610,7 +610,7 @@ export const PagoMovilView: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <label className="space-y-1 text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <label className="space-y-1 text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">
                     <span>Monto en USD (convierte a Bs. BCV)</span>
                     <input
                       type="text"
@@ -625,7 +625,7 @@ export const PagoMovilView: React.FC = () => {
                     />
                   </label>
 
-                  <label className="space-y-1 text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <label className="space-y-1 text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">
                     <span>O monto directo en Bolívares (Bs.)</span>
                     <input
                       type="text"
@@ -653,21 +653,21 @@ export const PagoMovilView: React.FC = () => {
 
           <div className="lg:col-span-5">
             <section className={`${AMANO_CARD_CLASS} p-5 space-y-4`}>
-              <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+              <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#E2E7EE] dark:border-[#233854]">
                 <div>
-                  <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">Tarjeta lista para compartir</p>
-                  <h3 className="text-lg font-black text-[#173F46] dark:text-[#B7C77A]">
+                  <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">Tarjeta lista para compartir</p>
+                  <h3 className="text-lg font-black text-[#1456A0] dark:text-[#63A4FF]">
                     {datosActivos.alias}
                   </h3>
                 </div>
-                <IconPerfil className="w-5 h-5 text-[#5C6E5F] dark:text-[#A3B09A] shrink-0" />
+                <IconPerfil className="w-5 h-5 text-[#627D98] dark:text-[#8EA4BE] shrink-0" />
               </div>
 
-              <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] text-sm">
+              <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854] text-sm">
                 <div className="py-2.5 flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Banco</div>
-                    <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                    <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">Banco</div>
+                    <div className="font-bold text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                       {bancoActivo.codigo} · {bancoActivo.nombreCorto}
                     </div>
                   </div>
@@ -677,7 +677,7 @@ export const PagoMovilView: React.FC = () => {
                     className={`${AMANO_BTN_SECONDARY} !min-h-[36px] !px-2.5 !py-1 !text-xs`}
                   >
                     {copiadoKey === 'banco' ? (
-                      <IconCheck className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A]" />
+                      <IconCheck className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                     ) : (
                       <IconCopiar className="w-3.5 h-3.5" />
                     )}
@@ -687,8 +687,8 @@ export const PagoMovilView: React.FC = () => {
 
                 <div className="py-2.5 flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Cédula / RIF</div>
-                    <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                    <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">Cédula / RIF</div>
+                    <div className="font-bold text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                       {documentoCompleto || 'Ingresa cédula o RIF'}
                     </div>
                   </div>
@@ -699,7 +699,7 @@ export const PagoMovilView: React.FC = () => {
                       className={`${AMANO_BTN_SECONDARY} !min-h-[36px] !px-2.5 !py-1 !text-xs`}
                     >
                       {copiadoKey === 'cedula' ? (
-                        <IconCheck className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A]" />
+                        <IconCheck className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                       ) : (
                         <IconCopiar className="w-3.5 h-3.5" />
                       )}
@@ -710,8 +710,8 @@ export const PagoMovilView: React.FC = () => {
 
                 <div className="py-2.5 flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">Teléfono</div>
-                    <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] tabular-nums">
+                    <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">Teléfono</div>
+                    <div className="font-bold text-[#102A43] dark:text-[#F5F7FA] tabular-nums">
                       {datosActivos.telefono ? `${datosActivos.prefijo}-${datosActivos.telefono}` : 'Ingresa 7 dígitos'}
                     </div>
                   </div>
@@ -722,7 +722,7 @@ export const PagoMovilView: React.FC = () => {
                       className={`${AMANO_BTN_SECONDARY} !min-h-[36px] !px-2.5 !py-1 !text-xs`}
                     >
                       {copiadoKey === 'telefono' ? (
-                        <IconCheck className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A]" />
+                        <IconCheck className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                       ) : (
                         <IconCopiar className="w-3.5 h-3.5" />
                       )}
@@ -734,10 +734,10 @@ export const PagoMovilView: React.FC = () => {
                 {montoBsCalculado > 0 && (
                   <div className="py-2.5 flex items-center justify-between gap-2">
                     <div>
-                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                         Monto exacto en Bolívares
                       </div>
-                      <div className="font-black text-[#173F46] dark:text-[#B7C77A] text-base tabular-nums">
+                      <div className="font-black text-[#1456A0] dark:text-[#63A4FF] text-base tabular-nums">
                         Bs.{' '}
                         {montoBsCalculado.toLocaleString('es-VE', {
                           minimumFractionDigits: 2,
@@ -751,7 +751,7 @@ export const PagoMovilView: React.FC = () => {
                       className={`${AMANO_BTN_SECONDARY} !min-h-[36px] !px-2.5 !py-1 !text-xs`}
                     >
                       {copiadoKey === 'monto' ? (
-                        <IconCheck className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A]" />
+                        <IconCheck className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                       ) : (
                         <IconCopiar className="w-3.5 h-3.5" />
                       )}
@@ -764,19 +764,19 @@ export const PagoMovilView: React.FC = () => {
               <div className="pt-2 flex flex-col items-center justify-center text-center space-y-2.5">
                 {qrDataUrl ? (
                   <>
-                    <div className="p-3 bg-white rounded-2xl border border-[#E2DDD0] inline-block">
+                    <div className="p-3 bg-white rounded-2xl border border-[#E2E7EE] inline-block">
                       <img
                         src={qrDataUrl}
                         alt={`Código QR Pago Móvil ${datosActivos.alias}`}
                         className="w-44 h-44 object-contain"
                       />
                     </div>
-                    <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                    <p className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                       Muestra este QR en caja o descárgalo para recibir pagos sin dictar datos.
                     </p>
                   </>
                 ) : (
-                  <div className={`${AMANO_SUBCARD_CLASS} w-full py-8 px-4 border-dashed text-xs text-[#5C6E5F] dark:text-[#A3B09A]`}>
+                  <div className={`${AMANO_SUBCARD_CLASS} w-full py-8 px-4 border-dashed text-xs text-[#627D98] dark:text-[#8EA4BE]`}>
                     Completa cédula (mín. 5 dígitos) y teléfono (7 dígitos) para generar el QR al instante.
                   </div>
                 )}
@@ -804,8 +804,8 @@ export const PagoMovilView: React.FC = () => {
                   aria-disabled={!datosValidos}
                   className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-black inline-flex items-center justify-center gap-2 transition ${
                     datosValidos
-                      ? 'bg-[#556B3A] dark:bg-[#718653] hover:opacity-92 text-[#F5F1E5]'
-                      : 'bg-[#F5F1E5] dark:bg-[#213326] text-[#5C6E5F] dark:text-[#A3B09A] pointer-events-none'
+                      ? 'bg-[#1456A0] dark:bg-[#3979C9] hover:opacity-92 text-white'
+                      : 'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#627D98] dark:text-[#8EA4BE] pointer-events-none'
                   }`}
                 >
                   <IconCompartir className={`w-4 h-4 ${datosValidos ? 'amano-icon-on-accent' : ''}`} />
@@ -832,7 +832,7 @@ export const PagoMovilView: React.FC = () => {
         <section className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
           <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
             <div className="relative flex-1 max-w-md">
-              <IconBuscar className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] absolute left-3 top-1/2 -translate-y-1/2" />
+              <IconBuscar className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={busquedaBanco}
@@ -854,7 +854,7 @@ export const PagoMovilView: React.FC = () => {
             />
           </div>
 
-          <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736]">
+          <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854]">
             {bancosFiltrados.map((b) => (
               <div
                 key={b.codigo}
@@ -862,19 +862,19 @@ export const PagoMovilView: React.FC = () => {
               >
                 <div className="min-w-0 space-y-0.5">
                   <div className="flex items-baseline gap-2.5">
-                    <span className="font-mono text-base font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                    <span className="font-mono text-base font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                       {b.codigo}
                     </span>
-                    <span className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                    <span className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                       {b.nombreCorto}
                     </span>
-                    <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">· {b.tipo}</span>
+                    <span className="text-xs text-[#627D98] dark:text-[#8EA4BE]">· {b.tipo}</span>
                   </div>
-                  <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">{b.nombre}</p>
+                  <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">{b.nombre}</p>
                   {b.smsPagoMovil && (
-                    <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] tabular-nums">
+                    <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] tabular-nums">
                       SMS Pago Móvil:{' '}
-                      <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{b.smsPagoMovil}</strong> ·{' '}
+                      <strong className="text-[#102A43] dark:text-[#F5F7FA]">{b.smsPagoMovil}</strong> ·{' '}
                       {b.formatoSms}
                     </p>
                   )}
@@ -887,7 +887,7 @@ export const PagoMovilView: React.FC = () => {
                     className={`${AMANO_BTN_SECONDARY} !min-h-[40px] !px-3 !text-xs`}
                   >
                     {copiadoKey === `cod-${b.codigo}` ? (
-                      <IconCheck className="w-3.5 h-3.5 text-[#556B3A] dark:text-[#B7C77A]" />
+                      <IconCheck className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                     ) : (
                       <IconCopiar className="w-3.5 h-3.5" />
                     )}
@@ -896,7 +896,7 @@ export const PagoMovilView: React.FC = () => {
 
                   <a
                     href={`tel:${b.telefonoAtencion.replace(/[^0-9+]/g, '')}`}
-                    className="min-h-[40px] px-3 rounded-xl bg-[#173F46]/10 dark:bg-[#173F46]/35 hover:opacity-85 text-xs font-bold text-[#173F46] dark:text-[#9FD0D6] inline-flex items-center gap-1.5 tabular-nums transition"
+                    className="min-h-[40px] px-3 rounded-xl bg-[#1456A0]/10 dark:bg-[#3979C9]/20 hover:opacity-85 text-xs font-bold text-[#1456A0] dark:text-[#63A4FF] inline-flex items-center gap-1.5 tabular-nums transition"
                   >
                     <IconTelefono className="w-3.5 h-3.5" />
                     <span>{b.telefonoAtencion}</span>

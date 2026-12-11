@@ -92,12 +92,12 @@ const CAPAS_MAPA_CONFIG: Array<{
   etiqueta: string;
   color: string;
 }> = [
-  { id: 'carreteras', etiqueta: 'Carreteras troncales', color: '#173F46' },
-  { id: 'puentes_tuneles', etiqueta: 'Puentes y túneles', color: '#718653' },
-  { id: 'terminales', etiqueta: 'Terminales y metro', color: '#263B2B' },
+  { id: 'carreteras', etiqueta: 'Carreteras troncales', color: '#1456A0' },
+  { id: 'puentes_tuneles', etiqueta: 'Puentes y túneles', color: '#3979C9' },
+  { id: 'terminales', etiqueta: 'Terminales y metro', color: '#102A43' },
   { id: 'aeropuertos', etiqueta: 'Aeropuertos', color: '#0284C7' },
-  { id: 'puertos', etiqueta: 'Puertos y muelles', color: '#0F766E' },
-  { id: 'estaciones_servicio', etiqueta: 'Estaciones de servicio', color: '#9A6324' },
+  { id: 'puertos', etiqueta: 'Puertos y muelles', color: '#0D9488' },
+  { id: 'estaciones_servicio', etiqueta: 'Estaciones de servicio', color: '#F5C928' },
 ];
 
 const CUENCAS_ACUATICAS: Array<{ id: CuencaAcuatica | ''; etiqueta: string }> = [
@@ -456,7 +456,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
         .map((c) => ({
           id: c.id,
           nombre: `${c.codigo} · ${c.nombre}`,
-          color_hex: c.id === corredorActivoId ? '#9E3B33' : '#173F46',
+          color_hex: c.id === corredorActivoId ? '#D7263D' : '#1456A0',
           coordenadas: c.geometria_linea,
           grosor: c.id === corredorActivoId ? 4 : 2.3,
         })),
@@ -469,7 +469,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
     lineas.push({
       id: 'linea-recta',
       nombre: `Distancia en línea recta (${resultadoRuta.metricas.distancia_linea_recta_km} km)`,
-      color_hex: '#5C6E5F',
+      color_hex: '#627D98',
       coordenadas: [
         [resultadoRuta.origen.lng, resultadoRuta.origen.lat],
         [resultadoRuta.destino.lng, resultadoRuta.destino.lat],
@@ -483,7 +483,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
           lineas.push({
             id: `ruta-alt-${idx}`,
             nombre: `Alternativa ${alt.indice} (${alt.distancia_carretera_km} km)`,
-            color_hex: '#A3B09A',
+            color_hex: '#8EA4BE',
             coordenadas: alt.geometria_linea,
             grosor: 2.2,
           });
@@ -494,7 +494,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
       lineas.push({
         id: `ruta-activa-${activa.indice}`,
         nombre: `Ruta por carretera (${activa.distancia_carretera_km} km)`,
-        color_hex: '#173F46',
+        color_hex: '#1456A0',
         coordenadas: activa.geometria_linea,
         grosor: 3.8,
       });
@@ -505,7 +505,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
       lineas.push({
         id: 'ruta-principal',
         nombre: 'Ruta por carretera',
-        color_hex: '#173F46',
+        color_hex: '#1456A0',
         coordenadas: resultadoRuta.geometria_linea,
         grosor: 3.8,
       });
@@ -522,7 +522,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
         cantidad: 1,
         latitud: resultadoRuta.origen.lat,
         longitud: resultadoRuta.origen.lng,
-        color_hex: '#556B3A',
+        color_hex: '#1456A0',
         titulo: `Origen: ${resultadoRuta.origen.nombre}`,
         subtitulo: resultadoRuta.origen.estado_nombre || 'Venezuela',
         estado_id: resultadoRuta.origen.estado_id,
@@ -533,7 +533,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
         cantidad: 1,
         latitud: resultadoRuta.destino.lat,
         longitud: resultadoRuta.destino.lng,
-        color_hex: '#9E3B33',
+        color_hex: '#D7263D',
         titulo: `Destino: ${resultadoRuta.destino.nombre}`,
         subtitulo: resultadoRuta.destino.estado_nombre || 'Venezuela',
         estado_id: resultadoRuta.destino.estado_id,
@@ -598,7 +598,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
         />
 
         <div className="flex items-center gap-2 overflow-x-auto scrollbar-none text-xs">
-          <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] uppercase tracking-wider shrink-0">
+          <span className="text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE] uppercase tracking-wider shrink-0">
             Vistas transversales:
           </span>
           {tabsComplementarias.map((t) => {
@@ -611,8 +611,8 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                 onClick={() => cambiarSeccion(t.id)}
                 className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 flex items-center gap-1.5 border ${
                   activo
-                    ? 'bg-[#718653]/18 dark:bg-[#B7C77A]/20 text-[#263B2B] dark:text-[#B7C77A] border-[#718653] dark:border-[#B7C77A]'
-                    : 'bg-transparent text-[#3E5343] dark:text-[#D7D2C2] hover:bg-[#F5F1E5] dark:hover:bg-[#213326] border-transparent'
+                    ? 'bg-[#1456A0]/12 dark:bg-[#63A4FF]/18 text-[#102A43] dark:text-[#63A4FF] border-[#1456A0] dark:border-[#63A4FF]'
+                    : 'bg-transparent text-[#334E68] dark:text-[#CBD5E1] hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] border-transparent'
                 }`}
               >
                 <Icono className="w-3.5 h-3.5" />
@@ -628,10 +628,10 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
         <div className="space-y-4">
           <div className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
             <div>
-              <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Cálculo de Distancias y Rutas entre Entidades y Municipios
               </h2>
-              <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">
+              <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-0.5">
                 Diferencia explícitamente la distancia geodésica en línea recta, la distancia vial por carretera sobre OpenStreetMap (OSRM) y el tiempo estimado teórico sin tráfico en vivo.
               </p>
             </div>
@@ -639,7 +639,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-11 gap-3 items-end">
               {/* Origen */}
               <div className={`${AMANO_SUBCARD_CLASS} md:col-span-5 space-y-2 p-3`}>
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#556B3A] dark:text-[#B7C77A] block">
+                <span className="text-[11px] font-black uppercase tracking-wider text-[#1456A0] dark:text-[#63A4FF] block">
                   Origen
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -686,7 +686,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                     setDestinoEstadoId(oEst);
                     setDestinoMunicipioId(oMun);
                   }}
-                  className="min-h-[44px] min-w-[44px] rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E] hover:border-[#718653] dark:hover:border-[#B7C77A] text-[#173F46] dark:text-[#B7C77A] flex items-center justify-center transition"
+                  className="min-h-[44px] min-w-[44px] rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-white dark:bg-[#14243A] hover:border-[#1456A0] dark:hover:border-[#63A4FF] text-[#1456A0] dark:text-[#63A4FF] flex items-center justify-center transition"
                   title="Intercambiar origen y destino"
                 >
                   <IconIntercambiar className="w-4 h-4" />
@@ -695,7 +695,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
 
               {/* Destino */}
               <div className={`${AMANO_SUBCARD_CLASS} md:col-span-5 space-y-2 p-3`}>
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#8A2F28] dark:text-[#EB8B83] block">
+                <span className="text-[11px] font-black uppercase tracking-wider text-[#B91C2E] dark:text-[#E34A59] block">
                   Destino
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -752,7 +752,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                       setDestinoEstadoId(ej.d);
                       setDestinoMunicipioId('');
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-[#3E5343] dark:text-[#D7D2C2] font-bold transition"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF] text-[#334E68] dark:text-[#CBD5E1] font-bold transition"
                   >
                     {ej.label}
                   </button>
@@ -839,7 +839,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                 <div className="space-y-3">
                   {resultadoRuta.alternativas.length > 0 && (
                     <div className={`${AMANO_CARD_CLASS} p-4 space-y-2`}>
-                      <h3 className="text-xs font-black uppercase tracking-wider text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <h3 className="text-xs font-black uppercase tracking-wider text-[#627D98] dark:text-[#8EA4BE]">
                         Trazados viales (OSRM / OSM)
                       </h3>
                       {resultadoRuta.alternativas.map((alt, idx) => (
@@ -849,8 +849,8 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                           onClick={() => setAlternativaActivaIdx(idx)}
                           className={`w-full min-h-[44px] p-2.5 rounded-xl border text-left transition flex items-center justify-between text-xs ${
                             alternativaActivaIdx === idx
-                              ? 'border-[#173F46] dark:border-[#B7C77A] bg-[#173F46]/10 dark:bg-[#B7C77A]/15 text-[#173F46] dark:text-[#B7C77A]'
-                              : 'border-[#E2DDD0] dark:border-[#2F4736] hover:bg-[#F5F1E5] dark:hover:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2]'
+                              ? 'border-[#1456A0] dark:border-[#63A4FF] bg-[#1456A0]/10 dark:bg-[#3979C9]/20 text-[#1456A0] dark:text-[#63A4FF]'
+                              : 'border-[#E2E7EE] dark:border-[#233854] hover:bg-[#F1F3F6] dark:hover:bg-[#0D1726] text-[#334E68] dark:text-[#CBD5E1]'
                           }`}
                         >
                           <span className="font-bold">
@@ -867,23 +867,23 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
 
                   {resultadoRuta.corredores_relacionados.length > 0 && (
                     <div className={`${AMANO_CARD_CLASS} p-4 space-y-2`}>
-                      <h3 className="text-xs font-black uppercase tracking-wider text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <h3 className="text-xs font-black uppercase tracking-wider text-[#627D98] dark:text-[#8EA4BE]">
                         Corredores troncales vinculados
                       </h3>
                       <ul className="space-y-1.5 text-xs">
                         {resultadoRuta.corredores_relacionados.map((c) => (
                           <li
                             key={c.id}
-                            className="flex items-center justify-between gap-2 text-[#3E5343] dark:text-[#D7D2C2]"
+                            className="flex items-center justify-between gap-2 text-[#334E68] dark:text-[#CBD5E1]"
                           >
                             <span className="truncate">
-                              <strong className="text-[#173F46] dark:text-[#B7C77A]">
+                              <strong className="text-[#1456A0] dark:text-[#63A4FF]">
                                 {c.codigo}
                               </strong>{' '}
                               · {c.nombre}
                             </span>
                             {c.longitud_referencial_km && (
-                              <span className="text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums shrink-0">
+                              <span className="text-[#627D98] dark:text-[#8EA4BE] tabular-nums shrink-0">
                                 {c.longitud_referencial_km} km
                               </span>
                             )}
@@ -894,13 +894,13 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                   )}
 
                   <div className={`${AMANO_CARD_CLASS} p-4 space-y-2.5`}>
-                    <h3 className="text-xs font-black uppercase tracking-wider text-[#5C6E5F] dark:text-[#A3B09A]">
+                    <h3 className="text-xs font-black uppercase tracking-wider text-[#627D98] dark:text-[#8EA4BE]">
                       Nodos aéreos y portuarios vinculados
                     </h3>
 
                     {resultadoRuta.conectividad_modal.aeropuertos_origen.length > 0 && (
                       <div className="space-y-1">
-                        <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] block">
+                        <span className="text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE] block">
                           Aeropuertos en {resultadoRuta.origen.estado_nombre}
                         </span>
                         {resultadoRuta.conectividad_modal.aeropuertos_origen.map((a) => (
@@ -908,10 +908,10 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                             key={a.id}
                             type="button"
                             onClick={() => abrirDetalle(a.id)}
-                            className="w-full text-left text-xs text-[#173F46] dark:text-[#9FD0D6] hover:underline flex items-center justify-between py-0.5 font-bold"
+                            className="w-full text-left text-xs text-[#1456A0] dark:text-[#63A4FF] hover:underline flex items-center justify-between py-0.5 font-bold"
                           >
                             <span className="truncate">{a.nombre}</span>
-                            <span className="font-mono text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] shrink-0 ml-2">
+                            <span className="font-mono text-[11px] text-[#627D98] dark:text-[#8EA4BE] shrink-0 ml-2">
                               {[a.iata, a.oaci].filter(Boolean).join(' / ')}
                             </span>
                           </button>
@@ -920,8 +920,8 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                     )}
 
                     {resultadoRuta.conectividad_modal.aeropuertos_destino.length > 0 && (
-                      <div className="space-y-1 pt-1 border-t border-[#E2DDD0] dark:border-[#2F4736]">
-                        <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] block">
+                      <div className="space-y-1 pt-1 border-t border-[#E2E7EE] dark:border-[#233854]">
+                        <span className="text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE] block">
                           Aeropuertos en {resultadoRuta.destino.estado_nombre}
                         </span>
                         {resultadoRuta.conectividad_modal.aeropuertos_destino.map((a) => (
@@ -929,10 +929,10 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                             key={a.id}
                             type="button"
                             onClick={() => abrirDetalle(a.id)}
-                            className="w-full text-left text-xs text-[#173F46] dark:text-[#9FD0D6] hover:underline flex items-center justify-between py-0.5 font-bold"
+                            className="w-full text-left text-xs text-[#1456A0] dark:text-[#63A4FF] hover:underline flex items-center justify-between py-0.5 font-bold"
                           >
                             <span className="truncate">{a.nombre}</span>
-                            <span className="font-mono text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] shrink-0 ml-2">
+                            <span className="font-mono text-[11px] text-[#627D98] dark:text-[#8EA4BE] shrink-0 ml-2">
                               {[a.iata, a.oaci].filter(Boolean).join(' / ')}
                             </span>
                           </button>
@@ -941,8 +941,8 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                     )}
 
                     {resultadoRuta.conectividad_modal.puertos_destino.length > 0 && (
-                      <div className="space-y-1 pt-1 border-t border-[#E2DDD0] dark:border-[#2F4736]">
-                        <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] block">
+                      <div className="space-y-1 pt-1 border-t border-[#E2E7EE] dark:border-[#233854]">
+                        <span className="text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE] block">
                           Puertos en {resultadoRuta.destino.estado_nombre}
                         </span>
                         {resultadoRuta.conectividad_modal.puertos_destino.map((p) => (
@@ -950,7 +950,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                             key={p.id}
                             type="button"
                             onClick={() => abrirDetalle(p.id)}
-                            className="w-full text-left text-xs text-[#556B3A] dark:text-[#B7C77A] hover:underline truncate block py-0.5 font-bold"
+                            className="w-full text-left text-xs text-[#1456A0] dark:text-[#63A4FF] hover:underline truncate block py-0.5 font-bold"
                           >
                             {p.nombre}
                           </button>
@@ -958,7 +958,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                       </div>
                     )}
 
-                    <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] leading-relaxed">
+                    <p className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] pt-2 border-t border-[#E2E7EE] dark:border-[#233854] leading-relaxed">
                       {resultadoRuta.metricas.aviso_tiempo_real}
                     </p>
                   </div>
@@ -975,10 +975,10 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
           <div className={`${AMANO_CARD_CLASS} p-4 space-y-3`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                   Mapa Nacional de Conectividad por Capas
                 </h2>
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                   Visualización sobre la cartografía oficial de A mano · {mapaResumen.total_lineas}{' '}
                   corredores y {mapaResumen.total_puntos.toLocaleString('es-VE')} nodos activos
                 </p>
@@ -1008,8 +1008,8 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                     onClick={() => toggleCapa(c.id)}
                     className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-2 ${
                       activa
-                        ? 'bg-[#263B2B] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
-                        : 'bg-[#F5F1E5] dark:bg-[#111B14] text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                        ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent'
+                        : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#334E68] dark:text-[#CBD5E1] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                     }`}
                   >
                     <span
@@ -1025,7 +1025,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
 
           <div className="relative">
             {cargandoMapa && (
-              <div className="absolute top-14 right-4 z-20 bg-white/95 dark:bg-[#1A291E]/95 px-3 py-1.5 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] text-xs font-bold text-[#173F46] dark:text-[#B7C77A] flex items-center gap-1.5 shadow-xs">
+              <div className="absolute top-14 right-4 z-20 bg-white/95 dark:bg-[#14243A]/95 px-3 py-1.5 rounded-xl border border-[#E2E7EE] dark:border-[#233854] text-xs font-bold text-[#1456A0] dark:text-[#63A4FF] flex items-center gap-1.5 shadow-xs">
                 <IconCargando className="w-3.5 h-3.5 animate-spin" />
                 <span>Actualizando capas...</span>
               </div>
@@ -1052,42 +1052,42 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
         <div className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Cobertura Nacional de Infraestructura de Transporte
               </h2>
-              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+              <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                 Distribución verificada en las 25 entidades federales canónicas y estado documental de la Guayana Esequiba.
               </p>
             </div>
-            <div className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+            <div className="text-xs text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
               Vinculados al Directorio Nacional:{' '}
-              <strong className="text-[#263B2B] dark:text-[#F5F1E5]">
+              <strong className="text-[#102A43] dark:text-[#F5F7FA]">
                 {estadisticas.resumen.total_vinculados_directorio}
               </strong>{' '}
               · Sin estado confirmado:{' '}
-              <strong className="text-[#263B2B] dark:text-[#F5F1E5]">
+              <strong className="text-[#102A43] dark:text-[#F5F7FA]">
                 {estadisticas.resumen.registros_sin_estado_asignado}
               </strong>
             </div>
           </div>
 
-          <div className="md:hidden divide-y divide-[#E2DDD0] dark:divide-[#2F4736] -mx-4 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+          <div className="md:hidden divide-y divide-[#E2E7EE] dark:divide-[#233854] -mx-4 border-t border-[#E2E7EE] dark:border-[#233854]">
             {estadisticas.cobertura_entidades.map((ent) => (
               <div key={ent.estado_id} className="p-4 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                    <div className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                       {ent.estado_nombre}
                     </div>
-                    <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                    <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                       {ent.capital}
                     </div>
                   </div>
-                  <span className="text-sm font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                  <span className="text-sm font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                     {ent.total_registros.toLocaleString('es-VE')} nodos
                   </span>
                 </div>
-                <div className="text-[11px] text-[#3E5343] dark:text-[#D7D2C2] tabular-nums">
+                <div className="text-[11px] text-[#334E68] dark:text-[#CBD5E1] tabular-nums">
                   Vial: {ent.infraestructura_vial} · Terrestre: {ent.transporte_terrestre} · Aéreo:{' '}
                   {ent.aeropuertos} · Puertos: {ent.puertos} · Estaciones: {ent.estaciones_movilidad}
                 </div>
@@ -1103,7 +1103,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                     Ver en mapa por capas
                   </button>
                 ) : (
-                  <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                     Sin registros verificados
                   </span>
                 )}
@@ -1114,7 +1114,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#E2DDD0] dark:border-[#2F4736] text-[11px] uppercase tracking-wider text-[#5C6E5F] dark:text-[#A3B09A]">
+                <tr className="border-b border-[#E2E7EE] dark:border-[#233854] text-[11px] uppercase tracking-wider text-[#627D98] dark:text-[#8EA4BE]">
                   <th className="py-2.5 pr-3">Entidad federal</th>
                   <th className="py-2.5 px-2 text-right">Total</th>
                   <th className="py-2.5 px-2 text-right">Vial</th>
@@ -1125,36 +1125,36 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                   <th className="py-2.5 pl-3 text-right">Acción</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] tabular-nums">
+              <tbody className="divide-y divide-[#E2E7EE] dark:divide-[#233854] tabular-nums">
                 {estadisticas.cobertura_entidades.map((ent) => (
                   <tr
                     key={ent.estado_id}
-                    className="hover:bg-[#F5F1E5]/70 dark:hover:bg-[#213326]/60"
+                    className="hover:bg-[#F1F3F6]/70 dark:hover:bg-[#1B2F4A]/60"
                   >
                     <td className="py-2.5 pr-3">
-                      <div className="font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                      <div className="font-black text-[#102A43] dark:text-[#F5F7FA]">
                         {ent.estado_nombre}
                       </div>
-                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                      <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                         {ent.capital}
                       </div>
                     </td>
-                    <td className="py-2.5 px-2 text-right font-black text-[#173F46] dark:text-[#B7C77A]">
+                    <td className="py-2.5 px-2 text-right font-black text-[#1456A0] dark:text-[#63A4FF]">
                       {ent.total_registros.toLocaleString('es-VE')}
                     </td>
-                    <td className="py-2.5 px-2 text-right text-[#3E5343] dark:text-[#D7D2C2]">
+                    <td className="py-2.5 px-2 text-right text-[#334E68] dark:text-[#CBD5E1]">
                       {ent.infraestructura_vial}
                     </td>
-                    <td className="py-2.5 px-2 text-right text-[#3E5343] dark:text-[#D7D2C2]">
+                    <td className="py-2.5 px-2 text-right text-[#334E68] dark:text-[#CBD5E1]">
                       {ent.transporte_terrestre}
                     </td>
-                    <td className="py-2.5 px-2 text-right text-[#3E5343] dark:text-[#D7D2C2]">
+                    <td className="py-2.5 px-2 text-right text-[#334E68] dark:text-[#CBD5E1]">
                       {ent.aeropuertos}
                     </td>
-                    <td className="py-2.5 px-2 text-right text-[#3E5343] dark:text-[#D7D2C2]">
+                    <td className="py-2.5 px-2 text-right text-[#334E68] dark:text-[#CBD5E1]">
                       {ent.puertos}
                     </td>
-                    <td className="py-2.5 px-2 text-right text-[#3E5343] dark:text-[#D7D2C2]">
+                    <td className="py-2.5 px-2 text-right text-[#334E68] dark:text-[#CBD5E1]">
                       {ent.estaciones_movilidad}
                     </td>
                     <td className="py-2.5 pl-3 text-right">
@@ -1165,12 +1165,12 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                             setEstadoMapaId(ent.estado_id);
                             setSeccion('mapa');
                           }}
-                          className="text-[#173F46] dark:text-[#B7C77A] hover:underline font-bold whitespace-nowrap"
+                          className="text-[#1456A0] dark:text-[#63A4FF] hover:underline font-bold whitespace-nowrap"
                         >
                           Ver en mapa
                         </button>
                       ) : (
-                        <span className="text-[#5C6E5F] dark:text-[#A3B09A]">Sin registros</span>
+                        <span className="text-[#627D98] dark:text-[#8EA4BE]">Sin registros</span>
                       )}
                     </td>
                   </tr>
@@ -1185,10 +1185,10 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
       {seccion === 'fuentes' && (
         <div className="space-y-3">
           <div className={`${AMANO_CARD_CLASS} p-4 sm:p-5`}>
-            <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
               Fuentes de Información, Licencias y Limitaciones Técnicas
             </h2>
-            <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-1">
+            <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-1">
               Todos los registros de infraestructura, corredores y cálculos de rutas provienen de fuentes abiertas o institucionales documentadas. No se generan rutas, horarios, tarifas, frecuencias ni estados operativos ficticios.
             </p>
           </div>
@@ -1199,19 +1199,19 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
               return (
                 <div key={f.id} className={`${AMANO_CARD_CLASS} p-4 space-y-2`}>
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                    <h3 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                       {f.nombre}
                     </h3>
-                    <span className="text-[11px] font-black text-[#173F46] dark:text-[#B7C77A] tabular-nums shrink-0">
+                    <span className="text-[11px] font-black text-[#1456A0] dark:text-[#63A4FF] tabular-nums shrink-0">
                       {f.registros_incorporados > 0
                         ? `${f.registros_incorporados.toLocaleString('es-VE')} reg.`
                         : 'Referencia'}
                     </span>
                   </div>
-                  <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+                  <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
                     {f.tipo_informacion}
                   </p>
-                  <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] space-y-1 pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+                  <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] space-y-1 pt-2 border-t border-[#E2E7EE] dark:border-[#233854]">
                     <div>
                       <strong>Responsable:</strong> {f.responsable}
                     </div>
@@ -1231,7 +1231,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                       href={safeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#173F46] dark:text-[#9FD0D6] hover:underline pt-1"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#1456A0] dark:text-[#63A4FF] hover:underline pt-1"
                     >
                       <span>Consultar fuente original</span>
                       <IconEnlaceExterno className="w-3.5 h-3.5" />
@@ -1267,11 +1267,11 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
               </div>
 
               <div className={`${AMANO_CARD_CLASS} p-4 flex flex-col max-h-[430px]`}>
-                <div className="pb-2 border-b border-[#E2DDD0] dark:border-[#2F4736]">
-                  <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <div className="pb-2 border-b border-[#E2E7EE] dark:border-[#233854]">
+                  <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                     Corredores y Troncales Nacionales ({corredoresFiltrados.length})
                   </h2>
-                  <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <p className="text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                     Toca un corredor para destacarlo sobre el mapa oficial.
                   </p>
                 </div>
@@ -1285,24 +1285,24 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                         onClick={() => setCorredorActivoId(activo ? null : c.id)}
                         className={`w-full text-left p-2.5 rounded-xl border transition text-xs ${
                           activo
-                            ? 'border-[#9E3B33] bg-[#9E3B33]/10 dark:bg-[#9E3B33]/22'
-                            : 'border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] bg-[#F5F1E5] dark:bg-[#111B14]'
+                            ? 'border-[#D7263D] bg-[#D7263D]/10 dark:bg-[#E34A59]/20'
+                            : 'border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF] bg-[#F1F3F6] dark:bg-[#0D1726]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-black text-[#173F46] dark:text-[#B7C77A]">
+                          <span className="font-black text-[#1456A0] dark:text-[#63A4FF]">
                             {c.codigo}
                           </span>
                           {c.longitud_referencial_km && (
-                            <span className="text-[11px] font-bold text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                            <span className="text-[11px] font-bold text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                               ~{c.longitud_referencial_km.toLocaleString('es-VE')} km
                             </span>
                           )}
                         </div>
-                        <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
+                        <div className="font-bold text-[#102A43] dark:text-[#F5F7FA] mt-0.5">
                           {c.nombre}
                         </div>
-                        <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5 truncate">
+                        <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] mt-0.5 truncate">
                           {c.estados_recorridos_nombres.join(' · ')}
                         </div>
                       </button>
@@ -1336,7 +1336,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
           <div className={`${AMANO_CARD_CLASS} p-4 space-y-3`}>
             <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
               <div className="md:col-span-5 relative flex items-center">
-                <IconBuscar className="w-4 h-4 text-[#5C6E5F] dark:text-[#A3B09A] absolute left-3 pointer-events-none" />
+                <IconBuscar className="w-4 h-4 text-[#627D98] dark:text-[#8EA4BE] absolute left-3 pointer-events-none" />
                 <input
                   type="text"
                   value={busqueda}
@@ -1360,7 +1360,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                       setBusqueda('');
                       setPagina(1);
                     }}
-                    className="absolute right-2.5 p-1 text-[#5C6E5F] hover:text-[#263B2B] dark:text-[#A3B09A] dark:hover:text-[#F5F1E5]"
+                    className="absolute right-2.5 p-1 text-[#627D98] hover:text-[#102A43] dark:text-[#8EA4BE] dark:hover:text-[#F5F7FA]"
                     aria-label="Limpiar texto"
                   >
                     <IconCerrar className="w-3.5 h-3.5" />
@@ -1463,7 +1463,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-2">
                 {seccion === 'aeropuertos' && (
-                  <label className="inline-flex items-center gap-2 cursor-pointer text-[#3E5343] dark:text-[#D7D2C2] font-bold">
+                  <label className="inline-flex items-center gap-2 cursor-pointer text-[#334E68] dark:text-[#CBD5E1] font-bold">
                     <input
                       type="checkbox"
                       checked={soloIata}
@@ -1471,7 +1471,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                         setSoloIata(e.target.checked);
                         setPagina(1);
                       }}
-                      className="rounded border-[#E2DDD0] dark:border-[#2F4736] accent-[#173F46]"
+                      className="rounded border-[#E2E7EE] dark:border-[#233854] accent-[#1456A0]"
                     />
                     <span>Solo aeropuertos con código IATA</span>
                   </label>
@@ -1484,7 +1484,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                       setCuencaId(e.target.value as CuencaAcuatica | '');
                       setPagina(1);
                     }}
-                    className="px-2.5 py-1.5 rounded-lg border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-xs text-[#263B2B] dark:text-[#F5F1E5]"
+                    className="px-2.5 py-1.5 rounded-lg border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] text-xs text-[#102A43] dark:text-[#F5F7FA]"
                   >
                     {CUENCAS_ACUATICAS.map((c) => (
                       <option key={c.id || 'all'} value={c.id}>
@@ -1506,14 +1506,14 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                       setSoloIata(false);
                       setPagina(1);
                     }}
-                    className="text-[#8A2F28] dark:text-[#EB8B83] hover:underline font-bold"
+                    className="text-[#B91C2E] dark:text-[#E34A59] hover:underline font-bold"
                   >
                     Limpiar filtros
                   </button>
                 )}
               </div>
 
-              <span className="text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+              <span className="text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                 {cargandoLista
                   ? 'Consultando...'
                   : `${totalResultados.toLocaleString('es-VE')} registros encontrados`}
@@ -1557,26 +1557,26 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                     key={reg.id}
                     type="button"
                     onClick={() => abrirDetalle(reg.id)}
-                    className={`${AMANO_CARD_CLASS} hover:border-[#718653] dark:hover:border-[#B7C77A] p-4 text-left transition hover:shadow-sm flex flex-col justify-between gap-2.5 group`}
+                    className={`${AMANO_CARD_CLASS} hover:border-[#1456A0] dark:hover:border-[#63A4FF] p-4 text-left transition hover:shadow-sm flex flex-col justify-between gap-2.5 group`}
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-[11px] font-bold text-[#173F46] dark:text-[#9FD0D6]">
+                        <span className="text-[11px] font-bold text-[#1456A0] dark:text-[#63A4FF]">
                           {reg.subcategoria_nombre}
                         </span>
                         {(iata || oaci || codigoVia) && (
-                          <span className="text-[11px] font-mono font-black text-[#263B2B] dark:text-[#B7C77A] shrink-0">
+                          <span className="text-[11px] font-mono font-black text-[#102A43] dark:text-[#63A4FF] shrink-0">
                             {[iata, oaci, codigoVia].filter(Boolean).join(' / ')}
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A] leading-snug line-clamp-2">
+                      <h3 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA] group-hover:text-[#1456A0] dark:group-hover:text-[#63A4FF] leading-snug line-clamp-2">
                         {reg.nombre}
                       </h3>
 
-                      <div className="text-xs text-[#3E5343] dark:text-[#D7D2C2] flex items-center gap-1.5">
-                        <IconUbicacion className="w-3.5 h-3.5 text-[#5C6E5F] dark:text-[#A3B09A] shrink-0" />
+                      <div className="text-xs text-[#334E68] dark:text-[#CBD5E1] flex items-center gap-1.5">
+                        <IconUbicacion className="w-3.5 h-3.5 text-[#627D98] dark:text-[#8EA4BE] shrink-0" />
                         <span className="truncate">
                           {reg.estado_nombre
                             ? [reg.ciudad_localidad, reg.municipio_nombre, reg.estado_nombre]
@@ -1586,7 +1586,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                         </span>
                       </div>
 
-                      <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                      <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                         {reg.categoria_id === 'aeropuertos' && (
                           <span>
                             {pistas.length > 0 ? `${pistas.length} pista(s)` : 'Sin datos de pista'}
@@ -1612,13 +1612,13 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                       </div>
                     </div>
 
-                    <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+                    <div className="pt-2 border-t border-[#E2E7EE] dark:border-[#233854] flex items-center justify-between text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
                       <span className="truncate">
                         {reg.directorio_establecimiento_id
                           ? 'Vinculado al Directorio Nacional'
                           : reg.fuente_nombre.split('—')[0].trim()}
                       </span>
-                      <IconFlechaDerecha className="w-3.5 h-3.5 text-[#5C6E5F] dark:text-[#A3B09A] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A] shrink-0" />
+                      <IconFlechaDerecha className="w-3.5 h-3.5 text-[#627D98] dark:text-[#8EA4BE] group-hover:text-[#1456A0] dark:group-hover:text-[#63A4FF] shrink-0" />
                     </div>
                   </button>
                 );
@@ -1637,9 +1637,9 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                 <IconChevronIzquierda className="w-4 h-4" />
                 <span>Anterior</span>
               </button>
-              <span className="text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
-                Página <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{pagina}</strong> de{' '}
-                <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{totalPaginas}</strong>
+              <span className="text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
+                Página <strong className="text-[#102A43] dark:text-[#F5F7FA]">{pagina}</strong> de{' '}
+                <strong className="text-[#102A43] dark:text-[#F5F7FA]">{totalPaginas}</strong>
               </span>
               <button
                 type="button"
@@ -1673,24 +1673,24 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
         maxWidthClass="sm:max-w-2xl"
       >
         {cargandoDetalle || !detalleActivo ? (
-          <div className="p-10 flex items-center justify-center gap-2 text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
-            <IconCargando className="w-4 h-4 animate-spin text-[#173F46] dark:text-[#B7C77A]" />
+          <div className="p-10 flex items-center justify-center gap-2 text-xs text-[#627D98] dark:text-[#8EA4BE]">
+            <IconCargando className="w-4 h-4 animate-spin text-[#1456A0] dark:text-[#63A4FF]" />
             <span>Cargando ficha técnica...</span>
           </div>
         ) : (
           <div className="space-y-4">
             <div className={`${AMANO_SUBCARD_CLASS} grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs p-3.5`}>
               <div>
-                <span className="text-[10px] font-bold uppercase text-[#5C6E5F] dark:text-[#A3B09A] block">
+                <span className="text-[10px] font-bold uppercase text-[#627D98] dark:text-[#8EA4BE] block">
                   Ubicación territorial
                 </span>
-                <span className="font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <span className="font-black text-[#102A43] dark:text-[#F5F7FA]">
                   {detalleActivo.estado_nombre || 'Pendiente de revisión territorial'}
                 </span>
                 {(detalleActivo.municipio_nombre ||
                   detalleActivo.parroquia_nombre ||
                   detalleActivo.ciudad_localidad) && (
-                  <div className="text-[#3E5343] dark:text-[#D7D2C2] mt-0.5">
+                  <div className="text-[#334E68] dark:text-[#CBD5E1] mt-0.5">
                     {[
                       detalleActivo.ciudad_localidad,
                       detalleActivo.parroquia_nombre ? `Pq. ${detalleActivo.parroquia_nombre}` : null,
@@ -1703,25 +1703,25 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                   </div>
                 )}
                 {detalleActivo.codigo_postal && (
-                  <div className="text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5 font-mono">
+                  <div className="text-[#627D98] dark:text-[#8EA4BE] mt-0.5 font-mono">
                     CP {detalleActivo.codigo_postal}
                   </div>
                 )}
               </div>
 
               <div>
-                <span className="text-[10px] font-bold uppercase text-[#5C6E5F] dark:text-[#A3B09A] block">
+                <span className="text-[10px] font-bold uppercase text-[#627D98] dark:text-[#8EA4BE] block">
                   Coordenadas geográficas
                 </span>
                 {detalleActivo.latitud !== null && detalleActivo.longitud !== null ? (
-                  <div className="font-mono text-[#263B2B] dark:text-[#F5F1E5] mt-0.5">
+                  <div className="font-mono text-[#102A43] dark:text-[#F5F7FA] mt-0.5">
                     {detalleActivo.latitud.toFixed(5)}°, {detalleActivo.longitud.toFixed(5)}°
                   </div>
                 ) : (
-                  <div className="text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">No georreferenciado</div>
+                  <div className="text-[#627D98] dark:text-[#8EA4BE] mt-0.5">No georreferenciado</div>
                 )}
                 {detalleActivo.operador && (
-                  <div className="text-[#3E5343] dark:text-[#D7D2C2] mt-1">
+                  <div className="text-[#334E68] dark:text-[#CBD5E1] mt-1">
                     <strong>Operador:</strong> {detalleActivo.operador}
                   </div>
                 )}
@@ -1732,26 +1732,26 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
               <div className="space-y-2.5 text-xs">
                 <div className="grid grid-cols-3 gap-2">
                   <div className={`${AMANO_SUBCARD_CLASS} p-2.5`}>
-                    <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block">
+                    <span className="text-[10px] text-[#627D98] dark:text-[#8EA4BE] block">
                       Código IATA
                     </span>
-                    <span className="font-mono font-black text-[#173F46] dark:text-[#B7C77A] text-sm">
+                    <span className="font-mono font-black text-[#1456A0] dark:text-[#63A4FF] text-sm">
                       {(detalleActivo.detalles.codigo_iata as string) || 'N/A'}
                     </span>
                   </div>
                   <div className={`${AMANO_SUBCARD_CLASS} p-2.5`}>
-                    <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block">
+                    <span className="text-[10px] text-[#627D98] dark:text-[#8EA4BE] block">
                       Código OACI
                     </span>
-                    <span className="font-mono font-black text-[#173F46] dark:text-[#B7C77A] text-sm">
+                    <span className="font-mono font-black text-[#1456A0] dark:text-[#63A4FF] text-sm">
                       {(detalleActivo.detalles.codigo_oaci as string) || 'N/A'}
                     </span>
                   </div>
                   <div className={`${AMANO_SUBCARD_CLASS} p-2.5`}>
-                    <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block">
+                    <span className="text-[10px] text-[#627D98] dark:text-[#8EA4BE] block">
                       Elevación
                     </span>
-                    <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] tabular-nums text-sm">
+                    <span className="font-black text-[#102A43] dark:text-[#F5F7FA] tabular-nums text-sm">
                       {typeof detalleActivo.detalles.elevacion_pies === 'number'
                         ? `${detalleActivo.detalles.elevacion_pies} pies`
                         : 'No reportada'}
@@ -1761,12 +1761,12 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
 
                 {Array.isArray(detalleActivo.detalles.pistas) &&
                   detalleActivo.detalles.pistas.length > 0 && (
-                    <div className="border border-[#E2DDD0] dark:border-[#2F4736] rounded-xl overflow-hidden">
-                      <div className="bg-[#F5F1E5] dark:bg-[#111B14] px-3 py-1.5 text-[11px] font-bold text-[#263B2B] dark:text-[#F5F1E5] border-b border-[#E2DDD0] dark:border-[#2F4736]">
+                    <div className="border border-[#E2E7EE] dark:border-[#233854] rounded-xl overflow-hidden">
+                      <div className="bg-[#F1F3F6] dark:bg-[#0D1726] px-3 py-1.5 text-[11px] font-bold text-[#102A43] dark:text-[#F5F7FA] border-b border-[#E2E7EE] dark:border-[#233854]">
                         Especificaciones técnicas de pistas (OurAirports)
                       </div>
                       <table className="w-full text-left text-[11px] tabular-nums">
-                        <thead className="text-[#5C6E5F] dark:text-[#A3B09A] border-b border-[#E2DDD0] dark:border-[#2F4736]">
+                        <thead className="text-[#627D98] dark:text-[#8EA4BE] border-b border-[#E2E7EE] dark:border-[#233854]">
                           <tr>
                             <th className="py-1.5 px-3">Pista</th>
                             <th className="py-1.5 px-2">Longitud</th>
@@ -1775,7 +1775,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                             <th className="py-1.5 px-3">Iluminada</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5]">
+                        <tbody className="divide-y divide-[#E2E7EE] dark:divide-[#233854] text-[#102A43] dark:text-[#F5F7FA]">
                           {(detalleActivo.detalles.pistas as PistaAeronautica[]).map((p, idx) => (
                             <tr key={idx}>
                               <td className="py-1.5 px-3 font-mono font-bold">
@@ -1801,18 +1801,18 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
             {detalleActivo.categoria_id === 'puertos' && (
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className={`${AMANO_SUBCARD_CLASS} p-2.5`}>
-                  <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block">
+                  <span className="text-[10px] text-[#627D98] dark:text-[#8EA4BE] block">
                     Cuenca / Sistema acuático
                   </span>
-                  <span className="font-bold text-[#173F46] dark:text-[#B7C77A]">
+                  <span className="font-bold text-[#1456A0] dark:text-[#63A4FF]">
                     {etiquetaCuenca(detalleActivo.detalles.cuenca_sistema as string)}
                   </span>
                 </div>
                 <div className={`${AMANO_SUBCARD_CLASS} p-2.5`}>
-                  <span className="text-[10px] text-[#5C6E5F] dark:text-[#A3B09A] block">
+                  <span className="text-[10px] text-[#627D98] dark:text-[#8EA4BE] block">
                     Tipo de navegación
                   </span>
-                  <span className="font-bold text-[#263B2B] dark:text-[#F5F1E5] capitalize">
+                  <span className="font-bold text-[#102A43] dark:text-[#F5F7FA] capitalize">
                     {(detalleActivo.detalles.tipo_navegacion as string) || 'No especificado'}
                   </span>
                 </div>
@@ -1820,7 +1820,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
             )}
 
             {detalleActivo.categoria_id === 'infraestructura_vial' && (
-              <div className={`${AMANO_SUBCARD_CLASS} p-3 text-xs space-y-1 text-[#263B2B] dark:text-[#F5F1E5]`}>
+              <div className={`${AMANO_SUBCARD_CLASS} p-3 text-xs space-y-1 text-[#102A43] dark:text-[#F5F7FA]`}>
                 {typeof detalleActivo.detalles.codigo_via === 'string' &&
                   detalleActivo.detalles.codigo_via && (
                     <div>
@@ -1833,14 +1833,14 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                     {detalleActivo.detalles.longitud_km.toLocaleString('es-VE')} km
                   </div>
                 )}
-                <div className="text-[#5C6E5F] dark:text-[#A3B09A]">
+                <div className="text-[#627D98] dark:text-[#8EA4BE]">
                   Transitabilidad y condiciones físicas actuales no confirmadas en tiempo real.
                 </div>
               </div>
             )}
 
             {detalleActivo.descripcion && (
-              <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+              <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
                 {detalleActivo.descripcion}
               </p>
             )}
@@ -1861,7 +1861,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                         {
                           id: `det-${detalleActivo.id}`,
                           nombre: detalleActivo.nombre,
-                          color_hex: '#9E3B33',
+                          color_hex: '#D7263D',
                           coordenadas: detalleActivo.detalles.geometria_linea as Array<
                             [number, number]
                           >,
@@ -1875,8 +1875,8 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
 
             {detalleActivo.servicios_cercanos_directorio &&
               detalleActivo.servicios_cercanos_directorio.length > 0 && (
-                <div className="p-3.5 rounded-xl bg-[#173F46]/8 dark:bg-[#173F46]/28 border border-[#173F46]/25 dark:border-[#9FD0D6]/25 space-y-2">
-                  <div className="text-xs font-black text-[#173F46] dark:text-[#B7C77A] flex items-center gap-1.5">
+                <div className="p-3.5 rounded-xl bg-[#1456A0]/8 dark:bg-[#1456A0]/25 border border-[#1456A0]/25 dark:border-[#63A4FF]/25 space-y-2">
+                  <div className="text-xs font-black text-[#1456A0] dark:text-[#63A4FF] flex items-center gap-1.5">
                     <IconServicios className="w-4 h-4" />
                     <span>Servicios cercanos del Directorio Nacional (radio 5 km)</span>
                   </div>
@@ -1889,18 +1889,18 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                           setDetalleActivo(null);
                           onAbrirDirectorio(`id=${encodeURIComponent(srv.id)}`);
                         }}
-                        className="p-2 rounded-lg bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-left transition text-xs flex items-center justify-between gap-2"
+                        className="p-2 rounded-lg bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF] text-left transition text-xs flex items-center justify-between gap-2"
                       >
                         <div className="min-w-0">
-                          <div className="font-bold text-[#263B2B] dark:text-[#F5F1E5] truncate">
+                          <div className="font-bold text-[#102A43] dark:text-[#F5F7FA] truncate">
                             {srv.nombre}
                           </div>
-                          <div className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] truncate">
+                          <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] truncate">
                             {srv.subcategoria_nombre}
                           </div>
                         </div>
                         {srv.distancia_km !== undefined && (
-                          <span className="text-[11px] font-bold text-[#173F46] dark:text-[#9FD0D6] tabular-nums shrink-0">
+                          <span className="text-[11px] font-bold text-[#1456A0] dark:text-[#63A4FF] tabular-nums shrink-0">
                             {srv.distancia_km} km
                           </span>
                         )}
@@ -1952,7 +1952,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
                   rel="noopener noreferrer"
                   className={AMANO_BTN_SECONDARY}
                 >
-                  <IconUbicacionActual className="w-3.5 h-3.5 text-[#173F46] dark:text-[#B7C77A]" />
+                  <IconUbicacionActual className="w-3.5 h-3.5 text-[#1456A0] dark:text-[#63A4FF]" />
                   <span>Cómo llegar</span>
                 </a>
               )}
@@ -1974,7 +1974,7 @@ export const TransporteView: React.FC<TransporteViewProps> = ({
               })()}
             </div>
 
-            <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] space-y-0.5">
+            <div className="pt-3 border-t border-[#E2E7EE] dark:border-[#233854] text-[11px] text-[#627D98] dark:text-[#8EA4BE] space-y-0.5">
               <div>
                 <strong>Fuente:</strong> {detalleActivo.fuente_nombre}
               </div>

@@ -88,7 +88,7 @@ export const PopulationView: React.FC = () => {
             <span className="inline-flex flex-wrap items-center gap-2">
               <span>{verificacion.sumaCalculada.toLocaleString('es-VE')} habs.</span>
               {verificacion.coincide && (
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#556B3A] dark:text-[#B7C77A]">
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#1456A0] dark:text-[#63A4FF]">
                   <IconCheckCirculo className="w-4 h-4" />
                   <span>100% cuadrado</span>
                 </span>
@@ -118,12 +118,12 @@ export const PopulationView: React.FC = () => {
 
       {/* Gráfico y Distribución de Población por Entidad Federal */}
       <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-5`}>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E2E7EE] dark:border-[#233854]">
           <div>
-            <h2 className="text-lg sm:text-xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h2 className="text-lg sm:text-xl font-black text-[#102A43] dark:text-[#F5F7FA]">
               Distribución Demográfica por Entidad Federal
             </h2>
-            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+            <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
               Porcentaje sobre el total nacional y habitantes censados en 2011.
             </p>
           </div>
@@ -152,30 +152,30 @@ export const PopulationView: React.FC = () => {
               <div key={est.id} className="group space-y-1">
                 <div className="flex items-center justify-between gap-2 text-xs font-bold">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-6 text-[#5C6E5F] dark:text-[#A3B09A] font-mono text-[11px] text-right shrink-0 tabular-nums">
+                    <span className="w-6 text-[#627D98] dark:text-[#8EA4BE] font-mono text-[11px] text-right shrink-0 tabular-nums">
                       {orden === 'desc' ? index + 1 : 25 - index}.
                     </span>
-                    <span className="font-black text-[#263B2B] dark:text-[#F5F1E5] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A] transition truncate">
+                    <span className="font-black text-[#102A43] dark:text-[#F5F7FA] group-hover:text-[#1456A0] dark:group-hover:text-[#63A4FF] transition truncate">
                       {est.nombre}
                     </span>
-                    <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] font-normal hidden sm:inline">
+                    <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] font-normal hidden sm:inline">
                       ({est.capital})
                     </span>
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="font-mono text-[#5C6E5F] dark:text-[#A3B09A] text-[11px] tabular-nums">
+                    <span className="font-mono text-[#627D98] dark:text-[#8EA4BE] text-[11px] tabular-nums">
                       {porcentajeNacional}%
                     </span>
-                    <span className="font-black text-[#173F46] dark:text-[#B7C77A] text-sm tabular-nums">
+                    <span className="font-black text-[#1456A0] dark:text-[#63A4FF] text-sm tabular-nums">
                       {est.poblacion_censo_2011.toLocaleString('es-VE')} habs.
                     </span>
                   </div>
                 </div>
 
-                <div className="w-full h-2.5 rounded-full bg-[#F5F1E5] dark:bg-[#213326] overflow-hidden">
+                <div className="w-full h-2.5 rounded-full bg-[#F1F3F6] dark:bg-[#1B2F4A] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#173F46] group-hover:bg-[#718653] dark:bg-[#B7C77A] dark:group-hover:bg-[#9FD0D6] transition-all duration-300"
+                    className="h-full rounded-full bg-[#1456A0] group-hover:bg-[#3979C9] dark:bg-[#3979C9] dark:group-hover:bg-[#63A4FF] transition-all duration-300"
                     style={{ width: `${porcentajeRelativo}%` }}
                   />
                 </div>
@@ -187,15 +187,15 @@ export const PopulationView: React.FC = () => {
 
       {/* Auditoría Territorial: 1.134 vs. 1.142 Parroquias */}
       <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-4`}>
-        <div className="flex items-center gap-3 pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
-          <div className="p-2.5 rounded-xl bg-[#718653]/14 dark:bg-[#B7C77A]/18 text-[#173F46] dark:text-[#B7C77A] shrink-0">
+        <div className="flex items-center gap-3 pb-3 border-b border-[#E2E7EE] dark:border-[#233854]">
+          <div className="p-2.5 rounded-xl bg-[#1456A0]/10 dark:bg-[#63A4FF]/15 text-[#1456A0] dark:text-[#63A4FF] shrink-0">
             <IconGraficos className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base sm:text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h3 className="text-base sm:text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
               Auditoría Territorial: Discrepancia Histórica de Parroquias (1.134 vs. 1.142)
             </h3>
-            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+            <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
               Análisis comparativo de las bases censales del INE entre el Censo 2001 y el Censo
               2011.
             </p>
@@ -204,10 +204,10 @@ export const PopulationView: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-2`}>
-            <span className="font-black text-[#173F46] dark:text-[#9FD0D6] uppercase tracking-wider text-[11px] block">
+            <span className="font-black text-[#1456A0] dark:text-[#63A4FF] uppercase tracking-wider text-[11px] block">
               1. Origen de la Discrepancia
             </span>
-            <p className="text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+            <p className="text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
               En el <strong>XIII Censo 2001</strong> se registraron oficialmente{' '}
               <strong>1.134 parroquias</strong> en todo el país. Posteriormente, durante la década
               2001–2011, diversos Consejos Legislativos Estadales promulgaron reformas a sus Leyes de
@@ -215,25 +215,25 @@ export const PopulationView: React.FC = () => {
               escisión comunitaria y crecimiento urbano, alcanzando las{' '}
               <strong>1.142 parroquias</strong> reflejadas en el <strong>XIV Censo 2011</strong>.
             </p>
-            <div className={`${AMANO_CARD_CLASS} p-2.5 rounded-lg text-[11px] text-[#3E5343] dark:text-[#D7D2C2]`}>
+            <div className={`${AMANO_CARD_CLASS} p-2.5 rounded-lg text-[11px] text-[#334E68] dark:text-[#CBD5E1]`}>
               <strong>Entidades con reformas:</strong> Zulia (escisiones en Mara y Guajira), Apure
               (Páez), Falcón (Paraguaná) y Anzoátegui.
             </div>
           </div>
 
           <div className={`${AMANO_SUBCARD_CLASS} p-4 space-y-2`}>
-            <span className="font-black text-[#173F46] dark:text-[#9FD0D6] uppercase tracking-wider text-[11px] block">
+            <span className="font-black text-[#1456A0] dark:text-[#63A4FF] uppercase tracking-wider text-[11px] block">
               2. Principio de Cero Ficción Estadística
             </span>
-            <p className="text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+            <p className="text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
               En aquellas parroquias donde el INE no publicó un desglose censal independiente o
               cuya demarcación fue posterior a la recolección de campo, A MANO muestra de manera
               explícita la etiqueta:
             </p>
-            <div className="p-2.5 rounded-lg bg-[#9A6324]/12 dark:bg-[#9A6324]/25 border border-[#9A6324]/30 text-[#7C4D16] dark:text-[#E5B875] font-black text-center">
+            <div className="p-2.5 rounded-lg bg-[#F5C928]/16 dark:bg-[#F5C928]/15 border border-[#F5C928]/50 text-[#102A43] dark:text-[#F5C928] font-black text-center">
               &ldquo;Dato censal parroquial no disponible&rdquo;
             </div>
-            <p className="text-[#5C6E5F] dark:text-[#A3B09A] text-[11px] leading-relaxed">
+            <p className="text-[#627D98] dark:text-[#8EA4BE] text-[11px] leading-relaxed">
               Se rechaza categóricamente la práctica de dividir la población municipal en porcentajes
               proporcionales inventados. La integridad científica prevalece sobre datos ficticios.
             </p>

@@ -357,9 +357,9 @@ export const RrhhHubView: React.FC = () => {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-20 md:bottom-5 right-4 z-40 max-w-md bg-[#263B2B] dark:bg-[#1A291E] text-[#F5F1E5] border border-[#718653]/45 px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 text-xs font-bold print:hidden amano-toast-enter"
+          className="fixed bottom-20 md:bottom-5 right-4 z-40 max-w-md bg-[#102A43] dark:bg-[#1B2F4A] text-white border border-[#1456A0]/45 dark:border-[#63A4FF]/35 px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 text-xs font-bold print:hidden amano-toast-enter"
         >
-          <IconCheckCirculo className="w-4 h-4 text-[#B7C77A] amano-icon-mono shrink-0" />
+          <IconCheckCirculo className="w-4 h-4 text-[#F5C928] amano-icon-mono shrink-0" />
           <span>{toast}</span>
         </div>
       )}
@@ -383,8 +383,8 @@ export const RrhhHubView: React.FC = () => {
                 onClick={() => setMostrarGuardados((v) => !v)}
                 className={`min-h-[44px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-1.5 transition whitespace-nowrap ${
                   mostrarGuardados
-                    ? 'border-[#173F46] dark:border-[#B7C77A] bg-[#718653]/16 dark:bg-[#B7C77A]/18 text-[#173F46] dark:text-[#B7C77A]'
-                    : 'border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E] text-[#263B2B] dark:text-[#F5F1E5] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                    ? 'border-[#1456A0] dark:border-[#63A4FF] bg-[#1456A0]/10 dark:bg-[#3979C9]/20 text-[#1456A0] dark:text-[#63A4FF]'
+                    : 'border-[#E2E7EE] dark:border-[#233854] bg-white dark:bg-[#14243A] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                 }`}
               >
                 <IconFavoritos filled={mostrarGuardados} className="w-4 h-4" />
@@ -394,7 +394,7 @@ export const RrhhHubView: React.FC = () => {
               <button
                 type="button"
                 onClick={iniciarNuevoCalculo}
-                className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-white dark:bg-[#1A291E] hover:border-[#9E3B33] text-[#3E5343] dark:text-[#D7D2C2] hover:text-[#8A2F28] dark:hover:text-[#EB8B83] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition whitespace-nowrap"
+                className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-white dark:bg-[#14243A] hover:border-[#D7263D] dark:hover:border-[#E34A59] text-[#334E68] dark:text-[#CBD5E1] hover:text-[#B91C2E] dark:hover:text-[#E34A59] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition whitespace-nowrap"
               >
                 <IconReiniciar className="w-4 h-4" />
                 <span>Nuevo cálculo</span>
@@ -409,10 +409,10 @@ export const RrhhHubView: React.FC = () => {
         <section className={`${AMANO_CARD_CLASS} p-5 space-y-3 print:hidden`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <h2 className="text-sm font-black text-[#102A43] dark:text-[#F5F7FA]">
                 Cálculos guardados en este dispositivo
               </h2>
-              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+              <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
                 Almacenamiento privado y opcional en tu navegador. Ningún dato se sube a servidores externos.
               </p>
             </div>
@@ -420,7 +420,7 @@ export const RrhhHubView: React.FC = () => {
               <button
                 type="button"
                 onClick={handleBorrarTodosGuardados}
-                className="min-h-[36px] px-3 rounded-lg text-xs font-bold text-[#8A2F28] dark:text-[#EB8B83] hover:bg-[#9E3B33]/10 flex items-center gap-1 transition"
+                className="min-h-[36px] px-3 rounded-lg text-xs font-bold text-[#B91C2E] dark:text-[#E34A59] hover:bg-[#D7263D]/10 flex items-center gap-1 transition"
               >
                 <IconEliminar className="w-3.5 h-3.5 amano-icon-mono" />
                 <span>Borrar todo</span>
@@ -429,40 +429,40 @@ export const RrhhHubView: React.FC = () => {
           </div>
 
           {guardados.length === 0 ? (
-            <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] py-3">
+            <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] py-3">
               Aún no has guardado ningún cálculo. Al obtener un resultado podrás guardarlo opcionalmente para reutilizarlo después.
             </p>
           ) : (
-            <div className="divide-y divide-[#E2DDD0] dark:divide-[#2F4736] border-t border-[#E2DDD0] dark:border-[#2F4736]">
+            <div className="divide-y divide-[#E2E7EE] dark:divide-[#233854] border-t border-[#E2E7EE] dark:border-[#233854]">
               {guardados.map((item) => (
                 <div
                   key={item.id}
                   className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                 >
                   <div className="min-w-0">
-                    <p className="font-bold text-[#263B2B] dark:text-[#F5F1E5] truncate">
+                    <p className="font-bold text-[#102A43] dark:text-[#F5F7FA] truncate">
                       {item.trabajador_nombre} · {item.etiqueta_calculo}
                     </p>
-                    <p className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                    <p className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                       {item.trabajador_cedula} · {item.resumen_corto} · Guardado{' '}
                       {new Date(item.guardado_en).toLocaleDateString('es-VE')}
                     </p>
                   </div>
                   <div className="flex items-center gap-2.5 shrink-0">
-                    <strong className="font-mono text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+                    <strong className="font-mono text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
                       {formatMonto(item.total_referencial, item.moneda)}
                     </strong>
                     <button
                       type="button"
                       onClick={() => reutilizarGuardado(item)}
-                      className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] font-bold hover:opacity-92 transition whitespace-nowrap"
+                      className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#1456A0] dark:bg-[#3979C9] text-white font-bold hover:opacity-92 transition whitespace-nowrap"
                     >
                       Reutilizar datos
                     </button>
                     <button
                       type="button"
                       onClick={() => handleEliminarGuardado(item.id)}
-                      className="min-h-[38px] min-w-[38px] rounded-xl text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#8A2F28] dark:hover:text-[#EB8B83] flex items-center justify-center transition"
+                      className="min-h-[38px] min-w-[38px] rounded-xl text-[#627D98] dark:text-[#8EA4BE] hover:text-[#B91C2E] dark:hover:text-[#E34A59] flex items-center justify-center transition"
                       aria-label="Eliminar cálculo guardado"
                     >
                       <IconEliminar className="w-4 h-4" />
@@ -480,10 +480,10 @@ export const RrhhHubView: React.FC = () => {
         <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-5 print:hidden`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]">
+              <h2 className="text-base font-black text-[#102A43] dark:text-[#F5F7FA]">
                 1. Datos del trabajador
               </h2>
-              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5">
+              <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] mt-0.5">
                 Introdúcelos una sola vez. Todos los calculadores reutilizarán estos datos automáticamente.
               </p>
             </div>
@@ -491,7 +491,7 @@ export const RrhhHubView: React.FC = () => {
               <button
                 type="button"
                 onClick={iniciarNuevoCalculo}
-                className="text-xs font-bold text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#8A2F28] dark:hover:text-[#EB8B83] transition"
+                className="text-xs font-bold text-[#627D98] dark:text-[#8EA4BE] hover:text-[#B91C2E] dark:hover:text-[#E34A59] transition"
               >
                 Limpiar formulario
               </button>
@@ -501,11 +501,11 @@ export const RrhhHubView: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {/* CAMPO 1: CÉDULA DE IDENTIDAD */}
             <div className="space-y-1.5 text-xs sm:col-span-2 lg:col-span-2">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2] flex items-center gap-1.5">
-                <IconCedula className="w-4 h-4 text-[#173F46] dark:text-[#B7C77A]" />
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1] flex items-center gap-1.5">
+                <IconCedula className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF]" />
                 <span>
                   Cédula de identidad{' '}
-                  <span className="font-normal text-[#5C6E5F] dark:text-[#A3B09A]">
+                  <span className="font-normal text-[#627D98] dark:text-[#8EA4BE]">
                     (consulta automática de titular vía Consultar Cédula)
                   </span>
                 </span>
@@ -516,7 +516,7 @@ export const RrhhHubView: React.FC = () => {
                     aria-label="Nacionalidad"
                     value={contexto.nacionalidad}
                     onChange={(e) => handleNacionalidadChange(e.target.value as 'V' | 'E')}
-                    className="min-h-[44px] px-3 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5] focus:outline-none focus:border-[#173F46] dark:focus:border-[#B7C77A]"
+                    className="min-h-[44px] px-3 rounded-xl border border-[#CBD5E1] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] text-sm font-bold text-[#102A43] dark:text-[#F5F7FA] focus:outline-none focus:border-[#1456A0] dark:focus:border-[#63A4FF]"
                   >
                     <option value="V">V</option>
                     <option value="E">E</option>
@@ -563,12 +563,12 @@ export const RrhhHubView: React.FC = () => {
                   aria-live="polite"
                   className={`flex items-start gap-1.5 text-[11px] leading-snug pt-0.5 font-semibold ${
                     estadoCedula === 'encontrado'
-                      ? 'text-[#556B3A] dark:text-[#B7C77A]'
+                      ? 'text-[#1456A0] dark:text-[#63A4FF]'
                       : estadoCedula === 'error'
-                      ? 'text-[#87551B] dark:text-[#E5B875]'
+                      ? 'text-[#B91C2E] dark:text-[#F5C928]'
                       : estadoCedula === 'consultando'
-                      ? 'text-[#173F46] dark:text-[#9FD0D6]'
-                      : 'text-[#5C6E5F] dark:text-[#A3B09A]'
+                      ? 'text-[#1456A0] dark:text-[#63A4FF]'
+                      : 'text-[#627D98] dark:text-[#8EA4BE]'
                   }`}
                 >
                   {estadoCedula === 'consultando' && (
@@ -590,7 +590,7 @@ export const RrhhHubView: React.FC = () => {
 
             {/* CAMPO 2: NOMBRE Y APELLIDO */}
             <label className="block space-y-1.5 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Nombre y apellido del trabajador
               </span>
               <input
@@ -608,7 +608,7 @@ export const RrhhHubView: React.FC = () => {
 
             {/* CAMPO 3: FECHA DE INGRESO */}
             <label className="block space-y-1.5 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Fecha de ingreso *
               </span>
               <input
@@ -621,9 +621,9 @@ export const RrhhHubView: React.FC = () => {
 
             {/* CAMPO 4: FECHA DE EGRESO O CORTE */}
             <label className="block space-y-1.5 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                 Fecha de egreso o corte{' '}
-                <span className="font-normal text-[#5C6E5F] dark:text-[#A3B09A]">(opcional)</span>
+                <span className="font-normal text-[#627D98] dark:text-[#8EA4BE]">(opcional)</span>
               </span>
               <input
                 type="date"
@@ -635,7 +635,7 @@ export const RrhhHubView: React.FC = () => {
 
             {/* CAMPO 5: SALARIO MENSUAL */}
             <div className="space-y-1.5 text-xs">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2] block">
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1] block">
                 Salario mensual actual *
               </span>
               <div className="flex gap-2">
@@ -643,7 +643,7 @@ export const RrhhHubView: React.FC = () => {
                   aria-label="Moneda del salario"
                   value={contexto.moneda}
                   onChange={(e) => actualizarContexto({ moneda: e.target.value as 'VES' | 'USD' })}
-                  className="min-h-[44px] px-3 rounded-xl border border-[#E2DDD0] dark:border-[#2F4736] bg-[#F5F1E5] dark:bg-[#111B14] text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5] focus:outline-none focus:border-[#173F46] dark:focus:border-[#B7C77A]"
+                  className="min-h-[44px] px-3 rounded-xl border border-[#CBD5E1] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] text-sm font-bold text-[#102A43] dark:text-[#F5F7FA] focus:outline-none focus:border-[#1456A0] dark:focus:border-[#63A4FF]"
                 >
                   <option value="VES">Bs.</option>
                   <option value="USD">US$</option>
@@ -656,14 +656,14 @@ export const RrhhHubView: React.FC = () => {
                   className={`${AMANO_INPUT_CLASS} font-mono tabular-nums`}
                 />
               </div>
-              <span className="text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] block">
+              <span className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] block">
                 Formato venezolano: punto (.) miles, coma (,) decimales. Sin conversión automática entre Bs. y US$.
               </span>
             </div>
 
             {/* CAMPO 6: TIPO DE SALARIO */}
             <label className="block space-y-1.5 text-xs sm:col-span-2 lg:col-span-3">
-              <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">Tipo de salario</span>
+              <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">Tipo de salario</span>
               <select
                 value={contexto.tipo_salario}
                 onChange={(e) =>
@@ -681,11 +681,11 @@ export const RrhhHubView: React.FC = () => {
           </div>
 
           {/* Sección plegable */}
-          <div className="border-t border-[#E2DDD0] dark:border-[#2F4736] pt-3">
+          <div className="border-t border-[#E2E7EE] dark:border-[#233854] pt-3">
             <button
               type="button"
               onClick={() => setMostrarAdicionales((v) => !v)}
-              className="text-xs font-bold text-[#173F46] dark:text-[#B7C77A] flex items-center gap-1.5 hover:underline"
+              className="text-xs font-bold text-[#1456A0] dark:text-[#63A4FF] flex items-center gap-1.5 hover:underline"
             >
               <IconChevronAbajo
                 className={`w-4 h-4 transition-transform ${mostrarAdicionales ? 'rotate-180' : ''}`}
@@ -696,7 +696,7 @@ export const RrhhHubView: React.FC = () => {
             {mostrarAdicionales && (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3 pt-1">
                 <label className="block space-y-1 text-xs">
-                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                     Jornada laboral
                   </span>
                   <select
@@ -715,7 +715,7 @@ export const RrhhHubView: React.FC = () => {
                 </label>
 
                 <label className="block space-y-1 text-xs">
-                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                     Bonificaciones salariales/mes ({contexto.moneda === 'VES' ? 'Bs.' : 'US$'})
                   </span>
                   <MontoVenezolanoInput
@@ -729,7 +729,7 @@ export const RrhhHubView: React.FC = () => {
                 </label>
 
                 <label className="block space-y-1 text-xs">
-                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                     Comisiones promedio/mes ({contexto.moneda === 'VES' ? 'Bs.' : 'US$'})
                   </span>
                   <MontoVenezolanoInput
@@ -741,7 +741,7 @@ export const RrhhHubView: React.FC = () => {
                 </label>
 
                 <label className="block space-y-1 text-xs">
-                  <span className="font-bold text-[#3E5343] dark:text-[#D7D2C2]">
+                  <span className="font-bold text-[#334E68] dark:text-[#CBD5E1]">
                     Días de utilidades/año (30–120)
                   </span>
                   <input
@@ -758,8 +758,8 @@ export const RrhhHubView: React.FC = () => {
           </div>
 
           {mensajeErrorSeleccion && (
-            <div className="p-3.5 rounded-xl bg-[#9A6324]/12 dark:bg-[#9A6324]/25 border border-[#9A6324]/30 text-[#7C4D16] dark:text-[#F5F1E5] text-xs flex items-center gap-2">
-              <IconAlerta className="w-4 h-4 text-[#87551B] dark:text-[#E5B875] amano-icon-mono shrink-0" />
+            <div className="p-3.5 rounded-xl bg-[#F5C928]/16 dark:bg-[#F5C928]/14 border border-[#F5C928]/45 text-[#102A43] dark:text-[#F5F7FA] text-xs flex items-center gap-2">
+              <IconAlerta className="w-4 h-4 text-[#B91C2E] dark:text-[#F5C928] amano-icon-mono shrink-0" />
               <span>{mensajeErrorSeleccion}</span>
             </div>
           )}
@@ -781,17 +781,17 @@ export const RrhhHubView: React.FC = () => {
         <section
           className={`${AMANO_CARD_CLASS} px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 print:hidden`}
         >
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#3E5343] dark:text-[#D7D2C2]">
-            <strong className="text-sm text-[#263B2B] dark:text-[#F5F1E5] font-black">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#334E68] dark:text-[#CBD5E1]">
+            <strong className="text-sm text-[#102A43] dark:text-[#F5F7FA] font-black">
               {contexto.nombre.trim() || 'Trabajador'}
             </strong>
-            <span aria-hidden="true" className="text-[#C7BFA9] dark:text-[#2F4736]">
+            <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#233854]">
               ·
             </span>
             <span className="font-mono tabular-nums">
               {contexto.cedula ? `${contexto.nacionalidad}-${contexto.cedula}` : 'Sin cédula'}
             </span>
-            <span aria-hidden="true" className="text-[#C7BFA9] dark:text-[#2F4736]">
+            <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#233854]">
               ·
             </span>
             <span className="tabular-nums">
@@ -800,13 +800,13 @@ export const RrhhHubView: React.FC = () => {
                 ? `Egreso ${contexto.fecha_egreso}`
                 : `Corte ${entidades.fechaCorteEfectiva}`}
             </span>
-            <span aria-hidden="true" className="text-[#C7BFA9] dark:text-[#2F4736]">
+            <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#233854]">
               ·
             </span>
-            <strong className="font-mono text-[#173F46] dark:text-[#B7C77A] tabular-nums">
+            <strong className="font-mono text-[#1456A0] dark:text-[#63A4FF] tabular-nums">
               {formatMonto(parsearMontoVenezolano(contexto.salario_mensual), contexto.moneda)}/mes
             </strong>
-            <span aria-hidden="true" className="text-[#C7BFA9] dark:text-[#2F4736]">
+            <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#233854]">
               ·
             </span>
             <span className="capitalize">Salario {contexto.tipo_salario}</span>
@@ -831,11 +831,11 @@ export const RrhhHubView: React.FC = () => {
           <div className="flex flex-wrap items-baseline justify-between gap-2 px-0.5">
             <h2
               id="seleccion-calculo-titulo"
-              className="text-base font-black text-[#263B2B] dark:text-[#F5F1E5]"
+              className="text-base font-black text-[#102A43] dark:text-[#F5F7FA]"
             >
               2. ¿Qué deseas calcular?
             </h2>
-            <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">
+            <span className="text-xs text-[#627D98] dark:text-[#8EA4BE]">
               Selecciona una operación para calcular al instante con los datos ingresados
             </span>
           </div>
@@ -848,21 +848,21 @@ export const RrhhHubView: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => seleccionarCalculo(item.id)}
-                  className={`${AMANO_CARD_CLASS} p-5 hover:border-[#718653] dark:hover:border-[#B7C77A] text-left transition-all duration-150 active:scale-[0.99] flex flex-col justify-between gap-3 group min-h-[150px]`}
+                  className={`${AMANO_CARD_CLASS} p-5 hover:border-[#1456A0] dark:hover:border-[#63A4FF] text-left transition-all duration-150 active:scale-[0.99] flex flex-col justify-between gap-3 group min-h-[150px]`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-10 h-10 rounded-xl bg-[#718653]/14 dark:bg-[#B7C77A]/15 text-[#173F46] dark:text-[#B7C77A] group-hover:bg-[#173F46] dark:group-hover:bg-[#B7C77A] group-hover:text-[#F5F1E5] dark:group-hover:text-[#111B14] flex items-center justify-center transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-[#1456A0]/10 dark:bg-[#3979C9]/18 text-[#1456A0] dark:text-[#63A4FF] group-hover:bg-[#1456A0] dark:group-hover:bg-[#3979C9] group-hover:text-white flex items-center justify-center transition-colors">
                       <Icono className="w-5 h-5" />
                     </div>
-                    <span className="text-xs font-mono text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums">
+                    <span className="text-xs font-mono text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
                       {item.numero}
                     </span>
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-[15px] font-black text-[#263B2B] dark:text-[#F5F1E5] group-hover:text-[#173F46] dark:group-hover:text-[#B7C77A] leading-snug">
+                    <h3 className="text-sm sm:text-[15px] font-black text-[#102A43] dark:text-[#F5F7FA] group-hover:text-[#1456A0] dark:group-hover:text-[#63A4FF] leading-snug">
                       {item.titulo}
                     </h3>
-                    <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] leading-relaxed mt-1">
+                    <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] leading-relaxed mt-1">
                       {item.descripcion}
                     </p>
                   </div>
@@ -888,8 +888,8 @@ export const RrhhHubView: React.FC = () => {
                   onClick={() => seleccionarCalculo(item.id)}
                   className={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition whitespace-nowrap shrink-0 ${
                     activo
-                      ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent shadow-xs amano-icon-on-accent'
-                      : 'bg-white dark:bg-[#1A291E] text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                      ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent shadow-xs amano-icon-on-accent'
+                      : 'bg-white dark:bg-[#14243A] text-[#334E68] dark:text-[#CBD5E1] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                   }`}
                 >
                   <Icono className="w-4 h-4 shrink-0" />
@@ -932,8 +932,8 @@ export const RrhhHubView: React.FC = () => {
               />
             )
           ) : (
-            <div className="bg-white dark:bg-[#1A291E] rounded-2xl border border-[#9A6324]/35 p-5 text-xs text-[#7C4D16] dark:text-[#F5F1E5] flex items-center gap-2">
-              <IconAlerta className="w-4 h-4 text-[#87551B] dark:text-[#E5B875] amano-icon-mono shrink-0" />
+            <div className="bg-white dark:bg-[#14243A] rounded-2xl border border-[#F5C928]/45 p-5 text-xs text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-2">
+              <IconAlerta className="w-4 h-4 text-[#B91C2E] dark:text-[#F5C928] amano-icon-mono shrink-0" />
               <span>{entidades.erroresBasicos.join(' ')}</span>
             </div>
           )}

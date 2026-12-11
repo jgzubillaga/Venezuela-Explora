@@ -219,7 +219,7 @@ export const DocumentosView: React.FC = () => {
   };
 
   const plantillaActiva = PLANTILLAS.find((p) => p.id === tipo)!;
-  const labelCls = 'space-y-1 text-xs font-bold text-[#3E5343] dark:text-[#D7D2C2]';
+  const labelCls = 'space-y-1 text-xs font-bold text-[#334E68] dark:text-[#CBD5E1]';
 
   return (
     <div className="space-y-5 max-w-6xl mx-auto">
@@ -231,7 +231,7 @@ export const DocumentosView: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <aside className={`lg:col-span-4 ${AMANO_CARD_CLASS} p-3 space-y-1.5`}>
-          <div className="px-2 py-1 text-xs font-black text-[#5C6E5F] dark:text-[#A3B09A]">
+          <div className="px-2 py-1 text-xs font-black text-[#627D98] dark:text-[#8EA4BE]">
             Elige una plantilla
           </div>
           {PLANTILLAS.map((item) => {
@@ -244,15 +244,15 @@ export const DocumentosView: React.FC = () => {
                 onClick={() => setTipo(item.id)}
                 className={`w-full min-h-[58px] p-3 rounded-xl border text-left transition flex items-center gap-3 ${
                   activa
-                    ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] border-transparent'
-                    : 'bg-transparent border-transparent hover:bg-[#F5F1E5] dark:hover:bg-[#213326] hover:border-[#E2DDD0] dark:hover:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5]'
+                    ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent'
+                    : 'bg-transparent border-transparent hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] hover:border-[#E2E7EE] dark:hover:border-[#233854] text-[#102A43] dark:text-[#F5F7FA]'
                 }`}
               >
                 <div
                   className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                     activa
-                      ? 'bg-[#F5F1E5]/15 dark:bg-[#111B14]/15'
-                      : 'bg-[#173F46]/10 dark:bg-[#173F46]/40 text-[#173F46] dark:text-[#9FD0D6]'
+                      ? 'bg-white/15'
+                      : 'bg-[#1456A0]/10 dark:bg-[#3979C9]/20 text-[#1456A0] dark:text-[#63A4FF]'
                   }`}
                 >
                   <Icono className={`w-4 h-4 ${activa ? 'amano-icon-on-accent' : ''}`} />
@@ -261,7 +261,7 @@ export const DocumentosView: React.FC = () => {
                   <div className="text-xs sm:text-sm font-black truncate">{item.titulo}</div>
                   <div
                     className={`text-[11px] truncate ${
-                      activa ? 'opacity-85' : 'text-[#5C6E5F] dark:text-[#A3B09A]'
+                      activa ? 'opacity-85' : 'text-[#627D98] dark:text-[#8EA4BE]'
                     }`}
                   >
                     {item.resumen}
@@ -271,8 +271,8 @@ export const DocumentosView: React.FC = () => {
             );
           })}
 
-          <div className="pt-3 mt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] px-2 text-[11px] text-[#5C6E5F] dark:text-[#A3B09A] flex items-start gap-2">
-            <IconEscudo className="w-4 h-4 text-[#556B3A] dark:text-[#B7C77A] shrink-0 mt-0.5" />
+          <div className="pt-3 mt-2 border-t border-[#E2E7EE] dark:border-[#233854] px-2 text-[11px] text-[#627D98] dark:text-[#8EA4BE] flex items-start gap-2">
+            <IconEscudo className="w-4 h-4 text-[#1456A0] dark:text-[#63A4FF] shrink-0 mt-0.5" />
             <span>
               Privacidad garantizada: los PDF se crean 100% en tu dispositivo y no se almacenan en servidores.
             </span>
@@ -283,14 +283,14 @@ export const DocumentosView: React.FC = () => {
           onSubmit={handleDescargarPdf}
           className={`lg:col-span-8 ${AMANO_CARD_CLASS} p-4 sm:p-6 space-y-5`}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E2E7EE] dark:border-[#233854]">
             <div className="flex items-center gap-2.5">
-              <IconDocumentos className="w-5 h-5 text-[#173F46] dark:text-[#B7C77A]" />
+              <IconDocumentos className="w-5 h-5 text-[#1456A0] dark:text-[#63A4FF]" />
               <div>
-                <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5]">
+                <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA]">
                   {plantillaActiva.titulo}
                 </h2>
-                <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A]">{plantillaActiva.resumen}</p>
+                <p className="text-xs text-[#627D98] dark:text-[#8EA4BE]">{plantillaActiva.resumen}</p>
               </div>
             </div>
           </div>
@@ -397,7 +397,7 @@ export const DocumentosView: React.FC = () => {
                       type="button"
                       onClick={calcularBsDesdeUsd}
                       title="Calcular monto en Bolívares"
-                      className="min-h-[44px] min-w-[44px] rounded-xl bg-[#173F46]/12 dark:bg-[#173F46]/45 text-[#173F46] dark:text-[#9FD0D6] hover:opacity-85 flex items-center justify-center shrink-0"
+                      className="min-h-[44px] min-w-[44px] rounded-xl bg-[#1456A0]/12 dark:bg-[#3979C9]/25 text-[#1456A0] dark:text-[#63A4FF] hover:opacity-85 flex items-center justify-center shrink-0"
                     >
                       <IconCargando className="w-4 h-4" />
                     </button>
@@ -971,12 +971,12 @@ export const DocumentosView: React.FC = () => {
             </div>
           )}
 
-          <div className="pt-3 border-t border-[#E2DDD0] dark:border-[#2F4736] flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-3 border-t border-[#E2E7EE] dark:border-[#233854] flex flex-wrap items-center justify-between gap-3">
             <span
               className={`text-xs ${
                 descargado
-                  ? 'text-[#556B3A] dark:text-[#B7C77A] font-bold'
-                  : 'text-[#5C6E5F] dark:text-[#A3B09A]'
+                  ? 'text-[#1456A0] dark:text-[#63A4FF] font-bold'
+                  : 'text-[#627D98] dark:text-[#8EA4BE]'
               }`}
             >
               {descargado

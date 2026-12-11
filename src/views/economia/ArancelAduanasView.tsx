@@ -71,16 +71,16 @@ export const ArancelAduanasView: React.FC = () => {
       <div className={`${AMANO_CARD_CLASS} p-5`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-black text-[#173F46] dark:text-[#B7C77A] uppercase tracking-wider mb-1">
-              <span className="w-2 h-2 rounded-full bg-[#718653] dark:bg-[#B7C77A]" />
+            <div className="flex items-center gap-2 text-xs font-black text-[#1456A0] dark:text-[#63A4FF] uppercase tracking-wider mb-1">
+              <span className="w-2 h-2 rounded-full bg-[#1456A0] dark:bg-[#63A4FF]" />
               <span>Comercio Exterior y Aduanas</span>
               <span className="opacity-40">·</span>
-              <span className="text-[#5C6E5F] dark:text-[#A3B09A] font-medium">Decreto 4.944 / Reformas 2026</span>
+              <span className="text-[#627D98] dark:text-[#8EA4BE] font-medium">Decreto 4.944 / Reformas 2026</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#263B2B] dark:text-[#F5F1E5]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-[#F5F7FA]">
               Arancel de Aduanas y Nomenclatura Común
             </h2>
-            <p className="text-xs text-[#3E5343] dark:text-[#D7D2C2] mt-1 max-w-2xl">
+            <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-1 max-w-2xl">
               Base de datos estructurada conforme al Arancel de Aduanas de Venezuela (G.O. Extraordinaria N° 6.784 y reformas 2026).
             </p>
           </div>
@@ -101,7 +101,7 @@ export const ArancelAduanasView: React.FC = () => {
         <form onSubmit={handleBuscar} className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
             <div className="sm:col-span-8">
-              <label className="block text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-[#334E68] dark:text-[#CBD5E1] uppercase tracking-wider mb-1">
                 Buscar por código (ej. 1006.30, 8471, 3004) o descripción
               </label>
               <div className="relative">
@@ -114,7 +114,7 @@ export const ArancelAduanasView: React.FC = () => {
                 />
                 <button
                   type="submit"
-                  className="absolute right-2.5 top-2.5 p-1 text-[#5C6E5F] dark:text-[#A3B09A] hover:text-[#173F46] dark:hover:text-[#B7C77A]"
+                  className="absolute right-2.5 top-2.5 p-1 text-[#627D98] dark:text-[#8EA4BE] hover:text-[#1456A0] dark:hover:text-[#63A4FF]"
                   aria-label="Buscar arancel"
                 >
                   <IconBuscar className="w-4 h-4" />
@@ -123,7 +123,7 @@ export const ArancelAduanasView: React.FC = () => {
             </div>
 
             <div className="sm:col-span-4">
-              <label className="block text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-[#334E68] dark:text-[#CBD5E1] uppercase tracking-wider mb-1">
                 Filtrar por Capítulo
               </label>
               <select
@@ -147,9 +147,9 @@ export const ArancelAduanasView: React.FC = () => {
           </div>
         </form>
 
-        <div className="flex items-center justify-between text-xs text-[#5C6E5F] dark:text-[#A3B09A] pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736]">
+        <div className="flex items-center justify-between text-xs text-[#627D98] dark:text-[#8EA4BE] pt-2 border-t border-[#E2E7EE] dark:border-[#233854]">
           <span className="tabular-nums">{cargando ? 'Buscando partidas...' : `${totalEncontrados} registros arancelarios listados`}</span>
-          <span className="text-[#556B3A] dark:text-[#B7C77A] font-bold flex items-center gap-1">
+          <span className="text-[#1456A0] dark:text-[#63A4FF] font-bold flex items-center gap-1">
             <IconCheckCirculo className="w-3.5 h-3.5" /> Base de Datos Oficial
           </span>
         </div>
@@ -159,41 +159,41 @@ export const ArancelAduanasView: React.FC = () => {
         {resultados.map((item) => (
           <div
             key={item.codigo_limpio}
-            className={`${AMANO_CARD_CLASS} p-5 hover:border-[#718653] dark:hover:border-[#B7C77A] transition space-y-3`}
+            className={`${AMANO_CARD_CLASS} p-5 hover:border-[#1456A0] dark:hover:border-[#63A4FF] transition space-y-3`}
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#E2DDD0] dark:border-[#2F4736]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#E2E7EE] dark:border-[#233854]">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-[#173F46]/12 dark:bg-[#173F46]/35 border border-[#173F46]/25 text-[#173F46] dark:text-[#9FD0D6] font-black text-sm tabular-nums">
+                <span className="px-2.5 py-1 rounded-lg bg-[#1456A0]/12 dark:bg-[#3979C9]/22 border border-[#1456A0]/25 text-[#1456A0] dark:text-[#63A4FF] font-black text-sm tabular-nums">
                   {item.codigo_arancelario}
                 </span>
-                <span className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] font-bold">
+                <span className="text-xs text-[#627D98] dark:text-[#8EA4BE] font-bold">
                   {item.capitulo}
                 </span>
               </div>
 
               <div className="flex items-center gap-2 tabular-nums">
-                <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#9A6324]/15 text-[#87551B] dark:text-[#E5B875]">
+                <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#F5C928]/22 dark:bg-[#F5C928]/16 text-[#102A43] dark:text-[#F5C928]">
                   Ad-Valórem: {item.tarifa_ad_valorem}%
                 </span>
-                <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#F5F1E5] dark:bg-[#213326] text-[#263B2B] dark:text-[#F5F1E5]">
+                <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#102A43] dark:text-[#F5F7FA]">
                   Unidad: {item.unidad_fisica}
                 </span>
               </div>
             </div>
 
-            <div className="text-sm font-bold text-[#263B2B] dark:text-[#F5F1E5] leading-relaxed">
+            <div className="text-sm font-bold text-[#102A43] dark:text-[#F5F7FA] leading-relaxed">
               {item.descripcion}
             </div>
 
             <div className="space-y-1.5 pt-1">
-              <div className="text-[11px] font-bold text-[#3E5343] dark:text-[#D7D2C2] uppercase tracking-wider">
+              <div className="text-[11px] font-bold text-[#334E68] dark:text-[#CBD5E1] uppercase tracking-wider">
                 Regímenes Legales Exigibles para Nacionalización:
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {item.regimenes_legales.map((reg, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5] text-xs"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] text-xs"
                   >
                     <IconDocumentos className="w-3 h-3" />
                     <span>{reg}</span>
@@ -202,17 +202,17 @@ export const ArancelAduanasView: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#5C6E5F] dark:text-[#A3B09A]">
+            <div className="pt-2 border-t border-[#E2E7EE] dark:border-[#233854] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#627D98] dark:text-[#8EA4BE]">
               <div>
-                Norma: <strong className="text-[#263B2B] dark:text-[#F5F1E5]">{item.documento_normativo}</strong> ({item.gaceta_oficial})
+                Norma: <strong className="text-[#102A43] dark:text-[#F5F7FA]">{item.documento_normativo}</strong> ({item.gaceta_oficial})
               </div>
               <div>
-                Estado: <span className="text-[#556B3A] dark:text-[#B7C77A] font-bold">{item.fecha_vigencia}</span>
+                Estado: <span className="text-[#1456A0] dark:text-[#63A4FF] font-bold">{item.fecha_vigencia}</span>
               </div>
             </div>
 
             {item.condiciones_especiales && (
-              <div className="p-2.5 bg-[#9A6324]/12 dark:bg-[#9A6324]/25 border border-[#9A6324]/30 rounded-xl text-[11px] text-[#7C4D16] dark:text-[#F5F1E5]">
+              <div className="p-2.5 bg-[#F5C928]/16 dark:bg-[#F5C928]/14 border border-[#F5C928]/55 dark:border-[#F5C928]/40 rounded-xl text-[11px] text-[#102A43] dark:text-[#F5F7FA]">
                 <strong>Nota Técnica:</strong> {item.condiciones_especiales}
               </div>
             )}
@@ -229,8 +229,8 @@ export const ArancelAduanasView: React.FC = () => {
         )}
       </div>
 
-      <div className={`${AMANO_SUBCARD_CLASS} p-4 text-xs space-y-1.5 text-[#3E5343] dark:text-[#D7D2C2]`}>
-        <div className="font-black text-[#263B2B] dark:text-[#F5F1E5] flex items-center gap-1.5">
+      <div className={`${AMANO_SUBCARD_CLASS} p-4 text-xs space-y-1.5 text-[#334E68] dark:text-[#CBD5E1]`}>
+        <div className="font-black text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-1.5">
           <IconEscudo className="w-4 h-4" />
           <span>Aviso Legal y Advertencia Aduanera Obligatoria</span>
         </div>

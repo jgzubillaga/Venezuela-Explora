@@ -2,9 +2,10 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Sistema de componentes visuales compartidos de A MANO — Bosque, Oliva, Marfil & Petróleo.
- * Provee tarjetas, encabezados, navegación de retorno, pestañas segmentadas, campos,
- * indicadores numéricos, modales y estados uniformes en modo claro y oscuro.
+ * Sistema de componentes visuales compartidos de A MANO — Identidad Tecnológica Venezolana.
+ * Blanco puro (#FFFFFF), Azul venezolano (#1456A0), Azul noche (#102A43),
+ * Amarillo vibrante (#F5C928), Rojo selectivo (#D7263D) y Gris claro (#F1F3F6),
+ * con modo oscuro propio (#0D1726 / #14243A / #3979C9).
  */
 
 import React, { useEffect, useState } from 'react';
@@ -32,19 +33,19 @@ import {
 import { mostrarToast } from './ToastProvider';
 
 export const AMANO_CARD_CLASS =
-  'bg-white dark:bg-[#1A291E] rounded-2xl border border-[#E2DDD0] dark:border-[#2F4736] shadow-xs';
+  'bg-white dark:bg-[#14243A] rounded-2xl border border-[#E2E7EE] dark:border-[#233854] shadow-xs';
 
 export const AMANO_SUBCARD_CLASS =
-  'bg-[#F5F1E5] dark:bg-[#111B14] rounded-xl border border-[#E2DDD0] dark:border-[#2F4736]';
+  'bg-[#F1F3F6] dark:bg-[#0D1726] rounded-xl border border-[#E2E7EE] dark:border-[#233854]';
 
 export const AMANO_INPUT_CLASS =
-  'w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] text-base sm:text-sm text-[#263B2B] dark:text-[#F5F1E5] placeholder:text-[#5C6E5F] dark:placeholder:text-[#A3B09A] focus:border-[#173F46] dark:focus:border-[#B7C77A] focus:ring-2 focus:ring-[#718653]/20 dark:focus:ring-[#B7C77A]/20 focus:outline-none transition';
+  'w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] text-base sm:text-sm text-[#102A43] dark:text-[#F5F7FA] placeholder:text-[#627D98] dark:placeholder:text-[#8EA4BE] focus:border-[#1456A0] dark:focus:border-[#3979C9] focus:ring-2 focus:ring-[#1456A0]/18 dark:focus:ring-[#3979C9]/25 focus:outline-none transition';
 
 export const AMANO_BTN_PRIMARY =
-  'min-h-[44px] px-4 py-2 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] hover:opacity-92 text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent text-xs sm:text-sm font-black transition inline-flex items-center justify-center gap-1.5 shadow-xs disabled:opacity-50';
+  'min-h-[44px] px-4 py-2 rounded-xl bg-[#1456A0] dark:bg-[#3979C9] hover:bg-[#104684] dark:hover:bg-[#4C8CE0] text-white amano-icon-on-accent text-xs sm:text-sm font-black transition inline-flex items-center justify-center gap-1.5 shadow-xs disabled:opacity-50';
 
 export const AMANO_BTN_SECONDARY =
-  'min-h-[44px] px-4 py-2 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-[#263B2B] dark:text-[#F5F1E5] text-xs sm:text-sm font-bold transition inline-flex items-center justify-center gap-1.5 disabled:opacity-50';
+  'min-h-[44px] px-4 py-2 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9] text-[#102A43] dark:text-[#F5F7FA] text-xs sm:text-sm font-bold transition inline-flex items-center justify-center gap-1.5 disabled:opacity-50';
 
 export const OfflineStatusPill: React.FC<{ compacto?: boolean }> = ({ compacto = false }) => {
   const isOnline = useOnlineStatus();
@@ -54,8 +55,8 @@ export const OfflineStatusPill: React.FC<{ compacto?: boolean }> = ({ compacto =
         compacto ? 'text-[11px]' : 'text-xs'
       } ${
         isOnline
-          ? 'text-[#556B3A] dark:text-[#B7C77A]'
-          : 'text-[#87551B] dark:text-[#E5B875]'
+          ? 'text-[#1456A0] dark:text-[#63A4FF]'
+          : 'text-[#D7263D] dark:text-[#E34A59]'
       }`}
       title={
         isOnline
@@ -80,7 +81,7 @@ export const BackLinkButton: React.FC<{
   <button
     type="button"
     onClick={onClick}
-    className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-bold text-[#173F46] dark:text-[#B7C77A] hover:underline"
+    className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-bold text-[#1456A0] dark:text-[#63A4FF] hover:underline"
   >
     <IconVolver className="w-3.5 h-3.5 shrink-0" />
     <span>{etiqueta}</span>
@@ -103,19 +104,19 @@ export const MetricHighlightCard: React.FC<{
 }> = ({ etiqueta, valor, detalle, tono = 'neutro', className = '' }) => {
   const tonoClass = {
     bosque:
-      'bg-[#263B2B] dark:bg-[#1A291E] border-[#263B2B] dark:border-[#718653]/40 text-[#F5F1E5]',
+      'bg-[#102A43] dark:bg-[#14243A] border-[#102A43] dark:border-[#3979C9]/45 text-[#FFFFFF]',
     petroleo:
-      'bg-[#173F46] dark:bg-[#173F46]/90 border-[#173F46] dark:border-[#9FD0D6]/25 text-[#F5F1E5]',
+      'bg-[#1456A0] dark:bg-[#1B3A63] border-[#1456A0] dark:border-[#3979C9]/40 text-[#FFFFFF]',
     oliva:
-      'bg-[#718653]/14 dark:bg-[#718653]/22 border-[#718653]/35 text-[#263B2B] dark:text-[#F5F1E5]',
+      'bg-[#F5C928]/16 dark:bg-[#F5C928]/14 border-[#F5C928]/55 dark:border-[#F5C928]/40 text-[#102A43] dark:text-[#F5F7FA]',
     neutro:
-      'bg-white dark:bg-[#1A291E] border-[#E2DDD0] dark:border-[#2F4736] text-[#263B2B] dark:text-[#F5F1E5]',
+      'bg-white dark:bg-[#14243A] border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA]',
   }[tono];
 
   const labelClass =
     tono === 'bosque' || tono === 'petroleo'
-      ? 'text-[#D7D2C2]'
-      : 'text-[#5C6E5F] dark:text-[#A3B09A]';
+      ? 'text-[#E2E8F0]'
+      : 'text-[#627D98] dark:text-[#8EA4BE]';
 
   return (
     <div className={`rounded-2xl border p-4 shadow-xs ${tonoClass} ${className}`}>
@@ -166,8 +167,8 @@ export function SegmentedTabs<T extends string>({
             onClick={() => onChange(item.id)}
             className={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 border transition-all duration-150 ${
               activo
-                ? 'bg-[#173F46] dark:bg-[#B7C77A] text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent border-transparent shadow-xs'
-                : 'bg-white dark:bg-[#1A291E] text-[#3E5343] dark:text-[#D7D2C2] border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+                ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white amano-icon-on-accent border-transparent shadow-xs'
+                : 'bg-white dark:bg-[#14243A] text-[#334E68] dark:text-[#CBD5E1] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9]'
             }`}
           >
             {Icono && <Icono className="w-4 h-4 shrink-0" />}
@@ -175,7 +176,7 @@ export function SegmentedTabs<T extends string>({
             {item.badge !== undefined && (
               <span
                 className={`text-[10px] font-black tabular-nums ${
-                  activo ? 'opacity-85' : 'text-[#5C6E5F] dark:text-[#A3B09A]'
+                  activo ? 'opacity-90' : 'text-[#627D98] dark:text-[#8EA4BE]'
                 }`}
               >
                 ({item.badge})
@@ -243,11 +244,11 @@ export const PinToolButton: React.FC<{
         compacto ? 'min-w-[40px] px-2.5' : 'px-3'
       } ${
         fijada
-          ? 'bg-[#F5F1E5] dark:bg-[#213326] border-[#718653]/45 dark:border-[#B7C77A]/40 text-[#263B2B] dark:text-[#B7C77A]'
-          : 'bg-white dark:bg-[#1A291E] border-[#E2DDD0] dark:border-[#2F4736] text-[#3E5343] dark:text-[#D7D2C2] hover:border-[#718653] dark:hover:border-[#B7C77A]'
+          ? 'bg-[#F5C928]/16 dark:bg-[#F5C928]/15 border-[#F5C928]/70 dark:border-[#F5C928]/50 text-[#102A43] dark:text-[#F5F7FA]'
+          : 'bg-white dark:bg-[#14243A] border-[#E2E7EE] dark:border-[#233854] text-[#334E68] dark:text-[#CBD5E1] hover:border-[#1456A0] dark:hover:border-[#3979C9]'
       }`}
     >
-      <IconFavoritos className="w-4 h-4 shrink-0" filled={fijada} />
+      <IconFavoritos className="w-4 h-4 shrink-0 text-[#1456A0] dark:text-[#63A4FF]" filled={fijada} />
       {!compacto && <span>{fijada ? 'Fijado' : 'Fijar'}</span>}
     </button>
   );
@@ -277,14 +278,14 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   herramientaId,
 }) => {
   return (
-    <header className="pb-4 border-b border-[#E2DDD0] dark:border-[#2F4736] space-y-2.5">
+    <header className="pb-4 border-b border-[#E2E7EE] dark:border-[#233854] space-y-2.5">
       {navegacionPrevia && <div>{navegacionPrevia}</div>}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
         <div className="space-y-1 max-w-3xl">
-          <h1 className="text-2xl sm:text-3xl font-black text-[#263B2B] dark:text-[#F5F1E5] tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-[#F5F7FA] tracking-tight leading-tight">
             {titulo}
           </h1>
-          <p className="text-xs sm:text-sm text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
             {descripcion}
           </p>
         </div>
@@ -297,11 +298,11 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
       </div>
 
       {estadisticas && estadisticas.length > 0 && (
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5C6E5F] dark:text-[#A3B09A] tabular-nums pt-0.5">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#627D98] dark:text-[#8EA4BE] tabular-nums pt-0.5">
           {estadisticas.map((stat, idx) => (
             <React.Fragment key={stat.etiqueta}>
               {idx > 0 && (
-                <span aria-hidden="true" className="text-[#C7BFA9] dark:text-[#2F4736]">
+                <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#233854]">
                   ·
                 </span>
               )}
@@ -309,8 +310,8 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                 <strong
                   className={
                     stat.acento
-                      ? 'text-[#173F46] dark:text-[#B7C77A] font-bold'
-                      : 'text-[#263B2B] dark:text-[#F5F1E5] font-bold'
+                      ? 'text-[#1456A0] dark:text-[#63A4FF] font-bold'
+                      : 'text-[#102A43] dark:text-[#F5F7FA] font-bold'
                   }
                 >
                   {typeof stat.valor === 'number' ? stat.valor.toLocaleString('es-VE') : stat.valor}
@@ -337,19 +338,19 @@ export const SkeletonCardGrid: React.FC<{ count?: number; columns?: 2 | 3 }> = (
       {Array.from({ length: count }).map((_, idx) => (
         <div
           key={idx}
-          className="bg-white dark:bg-[#1A291E] rounded-2xl border border-[#E2DDD0] dark:border-[#2F4736] p-4 space-y-3 animate-pulse shadow-xs"
+          className="bg-white dark:bg-[#14243A] rounded-2xl border border-[#E2E7EE] dark:border-[#233854] p-4 space-y-3 animate-pulse shadow-xs"
         >
           <div className="flex items-center justify-between gap-2">
-            <div className="h-3 w-28 bg-[#F5F1E5] dark:bg-[#213326] rounded" />
-            <div className="h-3 w-12 bg-[#F5F1E5] dark:bg-[#213326] rounded" />
+            <div className="h-3 w-28 bg-[#F1F3F6] dark:bg-[#1B2F4A] rounded" />
+            <div className="h-3 w-12 bg-[#F1F3F6] dark:bg-[#1B2F4A] rounded" />
           </div>
           <div className="space-y-2">
-            <div className="h-4 w-4/5 bg-[#F5F1E5] dark:bg-[#213326] rounded" />
-            <div className="h-3 w-3/5 bg-[#F5F1E5] dark:bg-[#111B14] rounded" />
+            <div className="h-4 w-4/5 bg-[#F1F3F6] dark:bg-[#1B2F4A] rounded" />
+            <div className="h-3 w-3/5 bg-[#F1F3F6] dark:bg-[#0D1726] rounded" />
           </div>
-          <div className="pt-2 border-t border-[#E2DDD0] dark:border-[#2F4736] flex items-center justify-between">
-            <div className="h-3 w-24 bg-[#F5F1E5] dark:bg-[#111B14] rounded" />
-            <div className="h-3 w-4 bg-[#F5F1E5] dark:bg-[#213326] rounded" />
+          <div className="pt-2 border-t border-[#E2E7EE] dark:border-[#233854] flex items-center justify-between">
+            <div className="h-3 w-24 bg-[#F1F3F6] dark:bg-[#0D1726] rounded" />
+            <div className="h-3 w-4 bg-[#F1F3F6] dark:bg-[#1B2F4A] rounded" />
           </div>
         </div>
       ))}
@@ -365,19 +366,19 @@ export const ViewSkeletonFallback: React.FC = () => {
       aria-live="polite"
       aria-label="Cargando módulo"
     >
-      <div className="pb-4 border-b border-[#E2DDD0] dark:border-[#2F4736] space-y-2.5">
-        <div className="h-7 w-56 sm:w-72 rounded-xl bg-[#F5F1E5] dark:bg-[#213326]" />
-        <div className="h-3.5 w-full max-w-xl rounded-lg bg-[#F5F1E5] dark:bg-[#1A291E]" />
+      <div className="pb-4 border-b border-[#E2E7EE] dark:border-[#233854] space-y-2.5">
+        <div className="h-7 w-56 sm:w-72 rounded-xl bg-[#F1F3F6] dark:bg-[#1B2F4A]" />
+        <div className="h-3.5 w-full max-w-xl rounded-lg bg-[#F1F3F6] dark:bg-[#14243A]" />
         <div className="flex flex-wrap gap-2 pt-1">
-          <div className="h-4 w-24 rounded-md bg-[#718653]/18 dark:bg-[#B7C77A]/18" />
-          <div className="h-4 w-28 rounded-md bg-[#F5F1E5] dark:bg-[#1A291E]" />
+          <div className="h-4 w-24 rounded-md bg-[#1456A0]/15 dark:bg-[#3979C9]/22" />
+          <div className="h-4 w-28 rounded-md bg-[#F1F3F6] dark:bg-[#14243A]" />
         </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <div className="h-10 w-28 rounded-xl bg-[#718653]/18 dark:bg-[#B7C77A]/18 border border-[#718653]/30" />
-        <div className="h-10 w-28 rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736]" />
-        <div className="h-10 w-24 rounded-xl bg-white dark:bg-[#1A291E] border border-[#E2DDD0] dark:border-[#2F4736]" />
+        <div className="h-10 w-28 rounded-xl bg-[#1456A0]/15 dark:bg-[#3979C9]/22 border border-[#1456A0]/25" />
+        <div className="h-10 w-28 rounded-xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854]" />
+        <div className="h-10 w-24 rounded-xl bg-white dark:bg-[#14243A] border border-[#E2E7EE] dark:border-[#233854]" />
       </div>
 
       <SkeletonCardGrid count={6} columns={3} />
@@ -410,7 +411,7 @@ export const EmptyState: React.FC<{
 
   return (
     <div
-      className={`bg-white dark:bg-[#1A291E] rounded-2xl border border-[#E2DDD0] dark:border-[#2F4736] shadow-xs text-center ${
+      className={`bg-white dark:bg-[#14243A] rounded-2xl border border-[#E2E7EE] dark:border-[#233854] shadow-xs text-center ${
         compacto ? 'p-5 sm:p-6 space-y-3' : 'p-7 sm:p-10 space-y-4'
       }`}
     >
@@ -424,23 +425,23 @@ export const EmptyState: React.FC<{
             stroke="currentColor"
             strokeWidth="1.2"
             strokeDasharray="4 4"
-            className="text-[#C7BFA9] dark:text-[#2F4736]"
+            className="text-[#CBD5E1] dark:text-[#233854]"
           />
           <circle
             cx="32"
             cy="32"
             r="22"
-            className="fill-[#F5F1E5] dark:fill-[#213326]"
+            className="fill-[#F1F3F6] dark:fill-[#1B2F4A]"
           />
         </svg>
-        <Icono className="relative w-6 h-6 text-[#263B2B] dark:text-[#F5F1E5]" />
+        <Icono className="relative w-6 h-6 text-[#1456A0] dark:text-[#3979C9]" />
       </div>
 
       <div className="space-y-1 max-w-md mx-auto">
-        <h3 className="text-sm sm:text-base font-black text-[#263B2B] dark:text-[#F5F1E5] leading-snug">
+        <h3 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F5F7FA] leading-snug">
           {titulo}
         </h3>
-        <p className="text-xs sm:text-sm text-[#3E5343] dark:text-[#D7D2C2] leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
           {descripcion}
         </p>
       </div>
@@ -451,7 +452,7 @@ export const EmptyState: React.FC<{
             <button
               type="button"
               onClick={onAccion}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#173F46] dark:bg-[#B7C77A] hover:opacity-92 text-[#F5F1E5] dark:text-[#111B14] amano-icon-on-accent text-xs sm:text-sm font-bold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-xs"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#1456A0] dark:bg-[#3979C9] hover:bg-[#104684] dark:hover:bg-[#4C8CE0] text-white amano-icon-on-accent text-xs sm:text-sm font-bold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-xs"
             >
               {variante !== 'explorar' && <IconoAccion className="w-4 h-4 shrink-0" />}
               <span>{etiquetaAccion}</span>
@@ -462,7 +463,7 @@ export const EmptyState: React.FC<{
             <button
               type="button"
               onClick={accionSecundaria.onClick}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] border border-[#E2DDD0] dark:border-[#2F4736] hover:border-[#718653] dark:hover:border-[#B7C77A] text-[#263B2B] dark:text-[#F5F1E5] text-xs sm:text-sm font-bold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9] text-[#102A43] dark:text-[#F5F7FA] text-xs sm:text-sm font-bold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
             >
               <span>{accionSecundaria.etiqueta}</span>
             </button>
@@ -479,19 +480,19 @@ export const FeedbackNotice: React.FC<{
   onCerrar?: () => void;
 }> = ({ tipo, texto, onCerrar }) => {
   const estilos = {
-    info: 'bg-[#173F46]/10 dark:bg-[#173F46]/35 border-[#173F46]/25 dark:border-[#9FD0D6]/30 text-[#173F46] dark:text-[#F5F1E5]',
-    exito: 'bg-[#F5F1E5] dark:bg-[#718653]/25 border-[#718653]/35 text-[#263B2B] dark:text-[#F5F1E5]',
-    alerta: 'bg-[#9A6324]/12 dark:bg-[#9A6324]/25 border-[#9A6324]/30 text-[#7C4D16] dark:text-[#F5F1E5]',
-    error: 'bg-[#9E3B33]/12 dark:bg-[#9E3B33]/28 border-[#9E3B33]/35 text-[#8A2F28] dark:text-[#F5F1E5]',
+    info: 'bg-[#1456A0]/8 dark:bg-[#3979C9]/18 border-[#1456A0]/25 dark:border-[#3979C9]/40 text-[#102A43] dark:text-[#F5F7FA]',
+    exito: 'bg-[#F1F3F6] dark:bg-[#1B2F4A] border-[#1456A0]/30 dark:border-[#3979C9]/40 text-[#102A43] dark:text-[#F5F7FA]',
+    alerta: 'bg-[#F5C928]/16 dark:bg-[#F5C928]/14 border-[#F5C928]/60 dark:border-[#F5C928]/40 text-[#102A43] dark:text-[#F5F7FA]',
+    error: 'bg-[#D7263D]/10 dark:bg-[#E34A59]/20 border-[#D7263D]/35 dark:border-[#E34A59]/45 text-[#9B1628] dark:text-[#F5F7FA]',
   }[tipo];
 
   const Icono = tipo === 'exito' ? IconCheckCirculo : tipo === 'error' ? IconAlerta : IconInfo;
 
   const iconColor = {
-    info: 'text-[#173F46] dark:text-[#9FD0D6]',
-    exito: 'text-[#263B2B] dark:text-[#B7C77A]',
-    alerta: 'text-[#87551B] dark:text-[#E5B875] amano-icon-mono',
-    error: 'text-[#8A2F28] dark:text-[#EB8B83] amano-icon-mono',
+    info: 'text-[#1456A0] dark:text-[#63A4FF]',
+    exito: 'text-[#1456A0] dark:text-[#63A4FF]',
+    alerta: 'text-[#102A43] dark:text-[#F5C928]',
+    error: 'text-[#D7263D] dark:text-[#E34A59]',
   }[tipo];
 
   return (
@@ -547,27 +548,27 @@ export const BottomSheetModal: React.FC<BottomSheetModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#111B14]/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 amano-backdrop-enter"
+      className="fixed inset-0 z-50 bg-[#0D1726]/68 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 amano-backdrop-enter"
       onClick={onCerrar}
       role="dialog"
       aria-modal="true"
       aria-label={titulo}
     >
       <div
-        className={`w-full ${maxWidthClass} bg-white dark:bg-[#1A291E] rounded-t-3xl sm:rounded-2xl shadow-2xl border border-[#E2DDD0] dark:border-[#2F4736] max-h-[88vh] flex flex-col overflow-hidden vx-sheet-enter`}
+        className={`w-full ${maxWidthClass} bg-white dark:bg-[#14243A] rounded-t-3xl sm:rounded-2xl shadow-2xl border border-[#E2E7EE] dark:border-[#233854] max-h-[88vh] flex flex-col overflow-hidden vx-sheet-enter`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sm:hidden pt-2.5 pb-1 flex justify-center shrink-0">
-          <div className="w-10 h-1 bg-[#E2DDD0] dark:bg-[#2F4736] rounded-full" />
+          <div className="w-10 h-1 bg-[#E2E7EE] dark:bg-[#233854] rounded-full" />
         </div>
 
-        <div className="flex items-start justify-between gap-3 px-5 py-3.5 border-b border-[#E2DDD0] dark:border-[#2F4736] shrink-0">
+        <div className="flex items-start justify-between gap-3 px-5 py-3.5 border-b border-[#E2E7EE] dark:border-[#233854] shrink-0">
           <div className="min-w-0">
-            <h2 className="text-lg font-black text-[#263B2B] dark:text-[#F5F1E5] truncate">
+            <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA] truncate">
               {titulo}
             </h2>
             {subtitulo && (
-              <p className="text-xs text-[#5C6E5F] dark:text-[#A3B09A] mt-0.5 truncate">
+              <p className="text-xs text-[#627D98] dark:text-[#8EA4BE] mt-0.5 truncate">
                 {subtitulo}
               </p>
             )}
@@ -575,7 +576,7 @@ export const BottomSheetModal: React.FC<BottomSheetModalProps> = ({
           <button
             type="button"
             onClick={onCerrar}
-            className="min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] rounded-xl bg-[#F5F1E5] dark:bg-[#111B14] hover:bg-[#E2DDD0]/60 dark:hover:bg-[#213326] text-[#3E5343] dark:text-[#D7D2C2] flex items-center justify-center shrink-0 transition"
+            className="min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] rounded-xl bg-[#F1F3F6] dark:bg-[#0D1726] hover:bg-[#E2E7EE] dark:hover:bg-[#1B2F4A] text-[#334E68] dark:text-[#CBD5E1] flex items-center justify-center shrink-0 transition"
             aria-label="Cerrar"
           >
             <IconCerrar className="w-4 h-4" />
