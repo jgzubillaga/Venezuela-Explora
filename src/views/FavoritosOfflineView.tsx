@@ -185,7 +185,7 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <PageHeader
         icono={IconFavoritos}
         titulo="Favoritos y Modo Sin Conexión"
@@ -193,8 +193,8 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
       />
 
       {/* Resumen de conexión y caché offline */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className={`${AMANO_CARD_CLASS} p-4 space-y-1.5`}>
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-4">
+        <div className={`${AMANO_CARD_CLASS} p-3.5 sm:p-4 space-y-1 sm:space-y-1.5`}>
           <div className="flex items-center justify-between text-xs font-bold text-[#627D98] dark:text-[#8EA4BE]">
             <span>Estado de red</span>
             {isOnline ? (
@@ -261,10 +261,10 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
       )}
 
       {/* Contenido principal: Favoritos guardados + Preparación offline y respaldos */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <section className={`lg:col-span-8 ${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h2 className="text-lg font-black text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-2">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+        <section className={`lg:col-span-8 ${AMANO_CARD_CLASS} p-3.5 sm:p-5 space-y-3 sm:space-y-4`}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+            <h2 className="text-base sm:text-lg font-black text-[#102A43] dark:text-[#F5F7FA] flex items-center gap-2">
               <IconFavoritos
                 className="w-5 h-5 text-[#F5C928]"
                 filled
@@ -272,14 +272,14 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
               <span className="tabular-nums">Elementos guardados ({favoritos.length})</span>
             </h2>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex overflow-x-auto scrollbar-none gap-1.5 pb-0.5 sm:flex-wrap sm:pb-0">
               {(['todos', 'estado', 'municipio', 'tramite', 'emergencia', 'calendario', 'herramienta'] as const).map(
                 (t) => (
                   <button
                     key={t}
                     type="button"
                     onClick={() => setFiltroTipo(t)}
-                    className={`min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold border transition ${
+                    className={`min-h-[34px] sm:min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 border transition ${
                       filtroTipo === t
                         ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent'
                         : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#334E68] dark:text-[#CBD5E1] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'

@@ -141,7 +141,7 @@ export const EconomiaHubView: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="space-y-4 sm:space-y-8">
       <PageHeader
         moduloId="finanzas"
         titulo="Economía, Tributos y Cotizaciones"
@@ -156,7 +156,7 @@ export const EconomiaHubView: React.FC = () => {
       />
 
       {/* 1. NAVEGACIÓN PRINCIPAL DE HERRAMIENTAS */}
-      <section className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
+      <section className={`${AMANO_CARD_CLASS} p-3.5 sm:p-5 space-y-3 sm:space-y-4`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-black uppercase tracking-wider text-[#627D98] dark:text-[#8EA4BE]">
             Herramientas económicas
@@ -167,12 +167,12 @@ export const EconomiaHubView: React.FC = () => {
         </div>
 
         {/* BLOQUE PRINCIPAL: IVA Y COMPARADOR DE PRECIOS */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
           {/* Orientación del IVA */}
           <button
             type="button"
             onClick={() => handleSeleccionarServicio('iva')}
-            className={`min-h-[64px] p-4 rounded-xl border text-left transition flex items-start gap-3.5 group relative ${
+            className={`min-h-[58px] sm:min-h-[64px] p-3.5 sm:p-4 rounded-xl border text-left transition flex items-start gap-3 sm:gap-3.5 group relative ${
               servicioActivo === 'iva'
                 ? 'bg-[#102A43] dark:bg-[#3979C9] text-white border-transparent shadow-xs amano-icon-on-accent'
                 : 'bg-[#F1F3F6] dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
@@ -204,7 +204,7 @@ export const EconomiaHubView: React.FC = () => {
 
           {/* Comparador de precios y escáner */}
           <div
-            className={`min-h-[64px] p-4 rounded-xl border text-left transition flex flex-col justify-between gap-3 group relative ${
+            className={`min-h-[58px] sm:min-h-[64px] p-3.5 sm:p-4 rounded-xl border text-left transition flex flex-col justify-between gap-2.5 sm:gap-3 group relative ${
               servicioActivo === 'comparador'
                 ? 'bg-[#102A43] dark:bg-[#1B2F4A] text-white border-[#1456A0] dark:border-[#3979C9] shadow-xs'
                 : 'bg-[#F1F3F6] dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
@@ -212,7 +212,7 @@ export const EconomiaHubView: React.FC = () => {
           >
             <div
               onClick={() => handleSeleccionarServicio('comparador', 'escaner')}
-              className="flex items-start gap-3.5 cursor-pointer"
+              className="flex items-start gap-3 sm:gap-3.5 cursor-pointer"
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
@@ -247,14 +247,14 @@ export const EconomiaHubView: React.FC = () => {
             </div>
 
             {/* Tres accesos directos */}
-            <div className="pt-2.5 border-t border-[#E2E7EE]/30 dark:border-[#233854] grid grid-cols-1 sm:grid-cols-3 gap-1.5 w-full">
+            <div className="pt-2 sm:pt-2.5 border-t border-[#E2E7EE]/30 dark:border-[#233854] flex flex-wrap sm:grid sm:grid-cols-3 gap-1.5 w-full">
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleSeleccionarServicio('comparador', 'escaner');
                 }}
-                className={`min-h-[42px] px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                className={`min-h-[38px] sm:min-h-[42px] px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   servicioActivo === 'comparador' && seccionComparador === 'escaner'
                     ? 'bg-[#F5C928] text-[#102A43] shadow-xs amano-icon-mono'
                     : servicioActivo === 'comparador'

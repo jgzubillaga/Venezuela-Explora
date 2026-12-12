@@ -289,7 +289,7 @@ export const NotasTareasView: React.FC = () => {
   }, [notas, busquedaNotas]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3.5 sm:space-y-5">
       <PageHeader
         moduloId="organizacion"
         titulo="Notas y Tareas Rápidas"
@@ -313,9 +313,9 @@ export const NotasTareasView: React.FC = () => {
       />
 
       {seccion === 'tareas' && (
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {/* Agregar tarea en 1 paso + plantillas 1 toque */}
-          <div className={`${AMANO_CARD_CLASS} p-4 space-y-3`}>
+          <div className={`${AMANO_CARD_CLASS} p-3.5 sm:p-4 space-y-2.5 sm:space-y-3`}>
             <form onSubmit={agregarTarea} className="flex flex-col sm:flex-row gap-2.5">
               <input
                 ref={inputTareaRef}

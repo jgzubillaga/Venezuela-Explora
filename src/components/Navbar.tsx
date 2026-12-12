@@ -21,8 +21,8 @@ import {
 } from '../config/toolRegistry';
 import {
   AManoLogo,
+  IconAjustes,
   IconBuscar,
-  IconEscaner,
   IconExplorar,
   IconFavoritos,
   IconInicio,
@@ -37,7 +37,6 @@ import { BottomSheetModal } from './ui/DesignSystem';
 import { UnifiedSearchBar } from './UnifiedSearchBar';
 import { useTheme } from '../hooks/useTheme';
 import { obtenerFavoritos, suscribirFavoritos } from '../services/favoritosService';
-import { registrarUsoHerramientaPorId } from '../services/recientesService';
 
 export type { VistaActiva };
 
@@ -123,65 +122,44 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   const moduloActual = obtenerModuloDeVista(vistaActiva, moduloActivoId);
-  const tituloMovil = obtenerTituloContextual(vistaActiva, moduloActivoId);
   const enInicio = vistaActiva === 'inicio';
 
   const tabInicioActiva = enInicio && !sheetModulosAbierto && !buscadorModalAbierto;
-  const tabEscanearActiva =
-    vistaActiva === 'comida' && !sheetModulosAbierto && !buscadorModalAbierto;
-  const tabBuscarActiva = buscadorModalAbierto;
   const tabFavoritosActiva =
     vistaActiva === 'favoritos' && !sheetModulosAbierto && !buscadorModalAbierto;
-
-  const enfocarBuscador = () => {
-    setSheetModulosAbierto(false);
-    if (enInicio) {
-      const inputInicio = document.getElementById('amano-home-search-input') as HTMLInputElement | null;
-      if (inputInicio) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (focusTimerRef.current !== null) {
-          window.clearTimeout(focusTimerRef.current);
-        }
-        focusTimerRef.current = window.setTimeout(() => {
-          inputInicio.focus();
-          focusTimerRef.current = null;
-        }, 180);
-        return;
-      }
-    }
-    setBuscadorModalAbierto(true);
-  };
+  const tabAjustesActiva =
+    vistaActiva === 'cuenta' && !sheetModulosAbierto && !buscadorModalAbierto;
+  const tabModulosActiva =
+    sheetModulosAbierto ||
+    (!enInicio && !tabFavoritosActiva && !tabAjustesActiva && !buscadorModalAbierto);
 
   return (
     <>
-      {/* Barra superior compacta de 3 zonas */}
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#0D1726]/95 backdrop-blur-md border-b border-[#E2E7EE] dark:border-[#233854]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14 md:h-15 gap-3 lg:gap-8">
-            {/* Zona 1: Logotipo oficial A MANO */}
-            <div className="flex items-center gap-2 min-w-0">
+      {/* Barra superior compacta: compacta y no fija en móvil; sticky limpia de 3 zonas en escritorio */}
+      <header className="relative md:sticky md:top-0 z-40 bg-white/95 dark:bg-[#0D1726]/95 backdrop-blur-md border-b border-[#E2E7EE] dark:border-[#233854]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-12 md:h-15 gap-2 lg:gap-8">
+            {/* Zona 1: Logotipo oficial + nombre A MANO */}
+            <div className="flex items-center gap-1.5 min-w-0">
               {!enInicio && (
                 <button
                   type="button"
                   onClick={() => navegarA('inicio')}
-                  className="md:hidden min-h-[44px] min-w-[44px] -ml-1.5 rounded-xl flex items-center justify-center text-[#1456A0] dark:text-[#3979C9] hover:bg-[#F1F3F6] dark:hover:bg-[#14243A] transition shrink-0"
+                  className="md:hidden min-h-[40px] min-w-[38px] -ml-1 rounded-xl flex items-center justify-center text-[#1456A0] dark:text-[#3979C9] hover:bg-[#F1F3F6] dark:hover:bg-[#14243A] transition shrink-0"
                   aria-label="Volver al inicio"
                 >
-                  <IconVolver className="w-5 h-5" />
+                  <IconVolver className="w-[18px] h-[18px]" />
                 </button>
               )}
 
               <button
                 type="button"
                 onClick={() => navegarA('inicio')}
-                className="flex items-center gap-2.5 min-w-0 text-left group"
+                className="flex items-center gap-2 md:gap-2.5 min-w-0 text-left group"
                 aria-label="A MANO - Ir al inicio"
               >
-                <AManoLogo className="w-8 h-8 md:w-9 md:h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" />
-                <span className="md:hidden text-base font-black tracking-tight text-[#102A43] dark:text-[#F5F7FA] truncate">
-                  {enInicio ? 'A MANO' : tituloMovil}
-                </span>
-                <span className="hidden md:inline text-xl font-black tracking-tight text-[#102A43] dark:text-[#F5F7FA] whitespace-nowrap shrink-0">
+                <AManoLogo className="w-7 h-7 md:w-9 md:h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" />
+                <span className="text-[15px] md:text-xl font-black tracking-tight text-[#102A43] dark:text-[#F5F7FA] whitespace-nowrap shrink-0">
                   A MANO
                 </span>
               </button>
@@ -249,7 +227,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             </nav>
 
-            {/* Zona 3: Buscador rápido, Módulos en móvil (fuera de Inicio), Tema y PWA */}
+            {/* Zona 3: Buscador rápido, Selector de Tema y PWA (sin botón redundante en móvil) */}
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
@@ -257,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setSheetModulosAbierto(false);
                   setBuscadorModalAbierto(true);
                 }}
-                className="min-h-[44px] min-w-[44px] md:min-h-[38px] md:min-w-0 md:px-3 rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#14243A] hover:border-[#1456A0] dark:hover:border-[#3979C9] text-[#102A43] dark:text-[#F5F7FA] text-xs font-bold transition flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                className="min-h-[40px] min-w-[40px] md:min-h-[38px] md:min-w-0 md:px-3 rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#14243A] hover:border-[#1456A0] dark:hover:border-[#3979C9] text-[#102A43] dark:text-[#F5F7FA] text-xs font-bold transition flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                 aria-label="Abrir buscador rápido (Ctrl+K)"
                 title="Buscar en A MANO (Ctrl+K)"
               >
@@ -268,29 +246,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </kbd>
               </button>
 
-              {!enInicio && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setBuscadorModalAbierto(false);
-                    setSheetModulosAbierto(true);
-                  }}
-                  className={`md:hidden min-h-[44px] min-w-[44px] rounded-xl text-xs font-bold transition flex items-center justify-center shrink-0 border ${
-                    sheetModulosAbierto
-                      ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white amano-icon-on-accent border-transparent'
-                      : 'bg-white dark:bg-[#14243A] text-[#1456A0] dark:text-[#3979C9] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9]'
-                  }`}
-                  aria-label="Cambiar a otro módulo"
-                  title="Módulos A MANO"
-                >
-                  <IconExplorar className="w-4 h-4" />
-                </button>
-              )}
-
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="min-h-[44px] min-w-[44px] md:min-h-[38px] md:min-w-[38px] rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-white dark:bg-[#14243A] hover:border-[#1456A0] dark:hover:border-[#3979C9] text-[#1456A0] dark:text-[#F5C928] flex items-center justify-center transition shrink-0"
+                className="min-h-[40px] min-w-[40px] md:min-h-[38px] md:min-w-[38px] rounded-xl border border-[#E2E7EE] dark:border-[#233854] bg-white dark:bg-[#14243A] hover:border-[#1456A0] dark:hover:border-[#3979C9] text-[#1456A0] dark:text-[#F5C928] flex items-center justify-center transition shrink-0"
                 aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
                 title={isDark ? 'Modo claro' : 'Modo oscuro'}
               >
@@ -305,9 +264,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </header>
 
-      {/* Barra Inferior Fija para Móvil (< 768px): Inicio, Escanear, Buscar, Favoritos */}
+      {/* Barra Inferior Fija para Móvil (< 768px): Inicio, Favoritos, Módulos, Ajustes */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0D1726]/95 backdrop-blur-md border-t border-[#E2E7EE] dark:border-[#233854] shadow-[0_-4px_20px_rgba(16,42,67,0.08)] dark:shadow-[0_-4px_24px_rgba(0,0,0,0.45)] px-2 pt-1.5 pb-safe grid grid-cols-4"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/96 dark:bg-[#0D1726]/96 backdrop-blur-md border-t border-[#E2E7EE] dark:border-[#233854] shadow-[0_-4px_18px_rgba(16,42,67,0.07)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.45)] px-1.5 pt-1 pb-safe grid grid-cols-4"
         aria-label="Navegación principal móvil"
       >
         {[
@@ -316,39 +275,36 @@ export const Navbar: React.FC<NavbarProps> = ({
             label: 'Inicio',
             icono: IconInicio,
             activo: tabInicioActiva,
-            destacado: false,
             onClick: () => navegarA('inicio'),
             ariaCurrent: tabInicioActiva ? ('page' as const) : undefined,
-          },
-          {
-            id: 'escanear',
-            label: 'Escanear',
-            icono: IconEscaner,
-            activo: tabEscanearActiva,
-            destacado: true,
-            onClick: () => {
-              registrarUsoHerramientaPorId('com-nutricion');
-              navegarA('comida', 'tab=nutricion&escaner=1');
-            },
-            ariaCurrent: tabEscanearActiva ? ('page' as const) : undefined,
-          },
-          {
-            id: 'buscar',
-            label: 'Buscar',
-            icono: IconBuscar,
-            activo: tabBuscarActiva,
-            destacado: false,
-            onClick: enfocarBuscador,
           },
           {
             id: 'favoritos',
             label: 'Favoritos',
             icono: IconFavoritos,
             activo: tabFavoritosActiva,
-            destacado: false,
             onClick: () => navegarA('favoritos'),
             ariaCurrent: tabFavoritosActiva ? ('page' as const) : undefined,
             contador: totalFavoritos,
+          },
+          {
+            id: 'modulos',
+            label: 'Módulos',
+            icono: IconExplorar,
+            activo: tabModulosActiva,
+            onClick: () => {
+              setBuscadorModalAbierto(false);
+              setSheetModulosAbierto((prev) => !prev);
+            },
+            ariaCurrent: sheetModulosAbierto ? ('true' as const) : undefined,
+          },
+          {
+            id: 'ajustes',
+            label: 'Ajustes',
+            icono: IconAjustes,
+            activo: tabAjustesActiva,
+            onClick: () => navegarA('cuenta'),
+            ariaCurrent: tabAjustesActiva ? ('page' as const) : undefined,
           },
         ].map((item) => {
           const Icono = item.icono;
@@ -358,40 +314,41 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={item.onClick}
               aria-current={item.ariaCurrent}
-              className="relative min-h-[56px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-transform duration-150 select-none"
+              className="relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-transform duration-150 select-none"
             >
-              {/* Indicador superior de estado activo */}
+              {/* Indicador superior discreto de sección activa */}
               <span
                 aria-hidden="true"
-                className={`absolute top-0 left-1/2 -translate-x-1/2 h-[3px] rounded-full transition-all duration-200 ${
+                className={`absolute top-0 left-1/2 -translate-x-1/2 h-[2.5px] rounded-full transition-all duration-200 ${
                   item.activo
-                    ? 'w-8 bg-[#1456A0] dark:bg-[#3979C9] opacity-100'
+                    ? 'w-7 bg-[#1456A0] dark:bg-[#F5C928] opacity-100'
                     : 'w-0 opacity-0'
                 }`}
               />
 
               {/* Contenedor del icono */}
               <span
-                className={`relative w-12 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${
-                  item.destacado
-                    ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white amano-icon-on-accent shadow-xs'
-                    : item.activo
+                className={`relative w-11 h-7 rounded-full flex items-center justify-center transition-all duration-150 ${
+                  item.activo
                     ? 'bg-[#1456A0]/10 dark:bg-[#3979C9]/22 text-[#1456A0] dark:text-[#63A4FF]'
                     : 'text-[#627D98] dark:text-[#8EA4BE]'
                 }`}
               >
-                <Icono className="w-[21px] h-[21px]" />
+                <Icono
+                  className="w-[19px] h-[19px]"
+                  {...(item.id === 'favoritos' ? { filled: item.activo } : {})}
+                />
                 {typeof item.contador === 'number' && item.contador > 0 && (
-                  <span className="absolute -top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#F5C928] text-[#102A43] text-[9px] font-black leading-none flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#F5C928] text-[#102A43] text-[9px] font-black leading-none flex items-center justify-center tabular-nums">
                     {item.contador > 9 ? '9+' : item.contador}
                   </span>
                 )}
               </span>
 
               <span
-                className={`text-[11px] leading-tight whitespace-nowrap transition-colors duration-200 ${
-                  item.destacado || item.activo
-                    ? 'font-black text-[#1456A0] dark:text-[#63A4FF]'
+                className={`text-[10.5px] leading-none whitespace-nowrap transition-colors duration-150 ${
+                  item.activo
+                    ? 'font-black text-[#1456A0] dark:text-[#F5C928]'
                     : 'font-bold text-[#627D98] dark:text-[#8EA4BE]'
                 }`}
               >

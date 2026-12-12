@@ -199,7 +199,7 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3.5 sm:space-y-5">
       <PageHeader
         moduloId="ubicacion"
         titulo="Ubicación y Coordenadas"

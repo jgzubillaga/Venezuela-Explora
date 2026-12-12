@@ -69,9 +69,9 @@ export const ModuloHubView: React.FC<ModuloHubViewProps> = ({ moduloId, onCambia
   }, [herramientas, busqueda, soloOffline]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3.5 sm:space-y-5">
       {/* Encabezado modular abierto con emblema propio */}
-      <header className="pb-4 border-b border-[#E2E7EE] dark:border-[#233854] space-y-3">
+      <header className="pb-3 sm:pb-4 border-b border-[#E2E7EE] dark:border-[#233854] space-y-2 sm:space-y-3">
         <button
           type="button"
           onClick={() => onCambiarVista('inicio')}
@@ -81,22 +81,22 @@ export const ModuloHubView: React.FC<ModuloHubViewProps> = ({ moduloId, onCambia
           <span>Volver al inicio</span>
         </button>
 
-        <div className="flex items-start gap-3.5 sm:gap-4">
+        <div className="flex items-start gap-2.5 sm:gap-4">
           <ModuleRibbonIcon
             moduloId={modulo.id}
-            className="w-10 h-10 sm:w-11 sm:h-11 text-[#1456A0] dark:text-[#63A4FF] shrink-0 mt-0.5"
+            className="w-8 h-8 sm:w-11 sm:h-11 text-[#1456A0] dark:text-[#63A4FF] shrink-0 mt-0.5"
           />
-          <div className="space-y-1 min-w-0">
+          <div className="space-y-0.5 sm:space-y-1 min-w-0">
             <div className="flex items-center gap-2">
               <span className={`inline-block w-6 h-0.5 rounded-full ${estiloModulo.accentBarClass}`} />
-              <span className="text-[11px] font-black uppercase tracking-[0.11em] text-[#627D98] dark:text-[#8EA4BE]">
+              <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.11em] text-[#627D98] dark:text-[#8EA4BE]">
                 Módulo A MANO · {herramientas.length} herramientas
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-[#F5F7FA] tracking-tight leading-tight">
+            <h1 className="text-xl sm:text-3xl font-black text-[#102A43] dark:text-[#F5F7FA] tracking-tight leading-tight">
               {modulo.nombre}
             </h1>
-            <p className="text-xs sm:text-sm text-[#334E68] dark:text-[#CBD5E1] max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#334E68] dark:text-[#CBD5E1] max-w-2xl leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
               {modulo.descripcion}
             </p>
           </div>
@@ -112,7 +112,7 @@ export const ModuloHubView: React.FC<ModuloHubViewProps> = ({ moduloId, onCambia
               key={m.id}
               type="button"
               onClick={() => onCambiarVista(m.vistaPrincipal, m.queryPrincipal)}
-              className={`min-h-[42px] px-3.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-2 border transition-all duration-150 ${
+              className={`min-h-[38px] sm:min-h-[42px] px-3 sm:px-3.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 sm:gap-2 border transition-all duration-150 ${
                 activo
                   ? 'bg-[#102A43] dark:bg-[#3979C9] text-white amano-icon-on-accent border-transparent shadow-xs'
                   : 'bg-white dark:bg-[#14243A] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9]'
@@ -195,7 +195,7 @@ export const ModuloHubView: React.FC<ModuloHubViewProps> = ({ moduloId, onCambia
           }}
         />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
           {herramientasFiltradas.map((h) => {
             const Icono = h.icono;
             const favId = `tool-${h.id}`;
@@ -210,7 +210,7 @@ export const ModuloHubView: React.FC<ModuloHubViewProps> = ({ moduloId, onCambia
             return (
               <div
                 key={h.id}
-                className="amano-card-enter relative overflow-hidden bg-white dark:bg-[#14243A] rounded-2xl border border-[#E2E7EE] dark:border-[#233854] shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#1456A0] dark:hover:border-[#3979C9] p-4.5 transition-all duration-200 flex flex-col justify-between gap-3.5 group"
+                className="amano-card-enter relative overflow-hidden bg-white dark:bg-[#14243A] rounded-2xl border border-[#E2E7EE] dark:border-[#233854] shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#1456A0] dark:hover:border-[#3979C9] p-3.5 sm:p-4.5 transition-all duration-200 flex flex-col justify-between gap-2.5 sm:gap-3.5 group"
               >
                 <span
                   aria-hidden="true"
@@ -223,14 +223,14 @@ export const ModuloHubView: React.FC<ModuloHubViewProps> = ({ moduloId, onCambia
                       registrarUsoHerramientaPorId(h.id);
                       onCambiarVista(h.vista, h.query);
                     }}
-                    className="flex items-start gap-3 text-left min-w-0 flex-1"
+                    className="flex items-start gap-2.5 sm:gap-3 text-left min-w-0 flex-1"
                   >
-                    <Icono className="w-7 h-7 text-[#1456A0] dark:text-[#63A4FF] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-105" />
+                    <Icono className="w-6 h-6 sm:w-7 sm:h-7 text-[#1456A0] dark:text-[#63A4FF] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-105" />
                     <div className="min-w-0">
                       <h2 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F5F7FA] group-hover:text-[#1456A0] dark:group-hover:text-[#63A4FF] transition-colors leading-snug">
                         {h.titulo}
                       </h2>
-                      <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-1 leading-relaxed">
+                      <p className="text-xs text-[#334E68] dark:text-[#CBD5E1] mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
                         {h.subtitulo}
                       </p>
                     </div>

@@ -495,8 +495,8 @@ export default function App() {
         </div>
       )}
 
-      {/* Contenedor Principal — fluye de forma natural sin estirar huecos antes del footer */}
-      <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-4 md:pb-8">
+      {/* Contenedor Principal — compacto en móvil y espacioso en escritorio */}
+      <main className="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-3 md:pt-6 pb-3 md:pb-8">
         <div
           key={`${vistaActiva}-${vistaActiva === 'modulo' ? moduloActivoId : ''}`}
           className="vx-view-enter"
@@ -645,7 +645,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 md:bottom-5 right-4 left-4 sm:left-auto z-50 sm:max-w-sm rounded-2xl bg-[#102A43] dark:bg-[#14243A] text-white border border-[#1456A0]/50 shadow-xl p-3.5 flex items-center justify-between gap-3 vx-sheet-enter"
+          className="fixed bottom-16 md:bottom-5 right-3 left-3 sm:left-auto z-50 sm:max-w-sm rounded-2xl bg-[#102A43] dark:bg-[#14243A] text-white border border-[#1456A0]/50 shadow-xl p-3.5 flex items-center justify-between gap-3 vx-sheet-enter"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-8 h-8 rounded-xl bg-[#1456A0] text-white amano-icon-on-accent flex items-center justify-center shrink-0">

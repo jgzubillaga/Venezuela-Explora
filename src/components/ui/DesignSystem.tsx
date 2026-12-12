@@ -98,7 +98,7 @@ export const SectionCard: React.FC<{
   children: React.ReactNode;
   className?: string;
 }> = ({ children, className = '' }) => (
-  <section className={`${AMANO_CARD_CLASS} p-4 sm:p-5 ${className}`}>{children}</section>
+  <section className={`${AMANO_CARD_CLASS} p-3.5 sm:p-5 ${className}`}>{children}</section>
 );
 
 export const MetricHighlightCard: React.FC<{
@@ -171,7 +171,7 @@ export function SegmentedTabs<T extends string>({
             role="tab"
             aria-selected={activo}
             onClick={() => onChange(item.id)}
-            className={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-2 border transition-all duration-150 ${
+            className={`min-h-[38px] sm:min-h-[42px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 sm:gap-2 border transition-all duration-150 ${
               activo
                 ? 'bg-[#102A43] dark:bg-[#3979C9] text-white amano-icon-on-accent border-transparent shadow-xs'
                 : 'bg-white dark:bg-[#14243A] text-[#334E68] dark:text-[#CBD5E1] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9]'
@@ -300,24 +300,24 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   const IconoVista = IconoPersonalizado || herramienta?.icono;
 
   return (
-    <header className="pb-4 border-b border-[#E2E7EE] dark:border-[#233854] space-y-2.5">
+    <header className="pb-3 sm:pb-4 border-b border-[#E2E7EE] dark:border-[#233854] space-y-2 sm:space-y-2.5">
       {navegacionPrevia && <div>{navegacionPrevia}</div>}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-        <div className="flex items-start gap-3 sm:gap-3.5 max-w-3xl min-w-0">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-3">
+        <div className="flex items-start gap-2.5 sm:gap-3.5 max-w-3xl min-w-0">
           {(IconoVista || moduloResueltoId) && (
             <div className="pt-0.5 shrink-0" aria-hidden="true">
               {IconoVista ? (
-                <IconoVista className="w-8 h-8 sm:w-9 sm:h-9 text-[#1456A0] dark:text-[#63A4FF]" />
+                <IconoVista className="w-7 h-7 sm:w-9 sm:h-9 text-[#1456A0] dark:text-[#63A4FF]" />
               ) : moduloResueltoId ? (
                 <ModuleRibbonIcon
                   moduloId={moduloResueltoId}
-                  className="w-8 h-8 sm:w-9 sm:h-9 text-[#1456A0] dark:text-[#63A4FF]"
+                  className="w-7 h-7 sm:w-9 sm:h-9 text-[#1456A0] dark:text-[#63A4FF]"
                 />
               ) : null}
             </div>
           )}
 
-          <div className="space-y-1 min-w-0">
+          <div className="space-y-0.5 sm:space-y-1 min-w-0">
             {moduloMeta && (
               <div className="flex items-center gap-2">
                 <span
@@ -325,21 +325,21 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                     estiloModulo?.accentBarClass || 'bg-[#F5C928]'
                   }`}
                 />
-                <span className="text-[11px] font-black uppercase tracking-[0.11em] text-[#627D98] dark:text-[#8EA4BE]">
+                <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.11em] text-[#627D98] dark:text-[#8EA4BE]">
                   {moduloMeta.nombreCorto}
                 </span>
               </div>
             )}
-            <h1 className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-[#F5F7FA] tracking-tight leading-tight">
+            <h1 className="text-xl sm:text-3xl font-black text-[#102A43] dark:text-[#F5F7FA] tracking-tight leading-tight">
               {titulo}
             </h1>
-            <p className="text-xs sm:text-sm text-[#334E68] dark:text-[#CBD5E1] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#334E68] dark:text-[#CBD5E1] leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
               {descripcion}
             </p>
           </div>
         </div>
         {(accion || herramientaId) && (
-          <div className="shrink-0 self-start md:self-end flex flex-wrap items-center gap-2">
+          <div className="shrink-0 self-start md:self-end flex flex-wrap items-center gap-1.5 sm:gap-2">
             {accion}
             {herramientaId && <PinToolButton herramientaId={herramientaId} />}
           </div>

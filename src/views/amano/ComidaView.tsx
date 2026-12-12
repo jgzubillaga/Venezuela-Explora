@@ -569,7 +569,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3.5 sm:space-y-5">
       <PageHeader
         moduloId="comida"
         titulo="Comida A MANO"
@@ -584,8 +584,8 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
       />
 
       {/* Tabs del módulo (Escáner primero) + acceso directo al conversor unificado */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="flex overflow-x-auto scrollbar-none gap-1.5 pb-0.5 sm:flex-wrap sm:gap-2 sm:pb-0">
           {tabs.map((t) => {
             const Icono = t.icono;
             const activo = tab === t.id;
@@ -594,14 +594,14 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 border ${
+                className={`min-h-[38px] sm:min-h-[44px] px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1.5 sm:gap-2 border ${
                   activo
                     ? 'bg-[#102A43] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
                     : 'bg-white dark:bg-[#14243A] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                 }`}
               >
                 <Icono
-                  className={`w-4 h-4 ${
+                  className={`w-4 h-4 shrink-0 ${
                     activo
                       ? 'text-[#F5C928] amano-icon-on-accent'
                       : 'text-[#1456A0] dark:text-[#63A4FF]'
@@ -617,11 +617,11 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
           <button
             type="button"
             onClick={() => onCambiarVista('calculadora', 'tab=unidades')}
-            className="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] text-[#1456A0] dark:text-[#63A4FF] hover:border-[#1456A0] dark:hover:border-[#63A4FF] inline-flex items-center gap-1.5 transition"
+            className="self-start sm:self-auto min-h-[36px] sm:min-h-[44px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border border-[#E2E7EE] dark:border-[#233854] bg-[#F1F3F6] dark:bg-[#0D1726] text-[#1456A0] dark:text-[#63A4FF] hover:border-[#1456A0] dark:hover:border-[#63A4FF] inline-flex items-center gap-1.5 transition shrink-0"
           >
-            <IconConversor className="w-3.5 h-3.5" />
+            <IconConversor className="w-3.5 h-3.5 shrink-0" />
             <span>Conversor cocina y horno</span>
-            <IconFlechaDerecha className="w-3.5 h-3.5" />
+            <IconFlechaDerecha className="w-3.5 h-3.5 shrink-0" />
           </button>
         )}
       </div>
@@ -755,13 +755,13 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
 
       {/* TAB 1 (PRINCIPAL): ESCÁNER DE PRODUCTOS (INGREDIENTES Y NUTRICIÓN) */}
       {tab === 'nutricion' && (
-        <div className="space-y-4">
+        <div className="space-y-3.5 sm:space-y-4">
           {/* Tarjeta principal destacada del Escáner */}
-          <div className={`${AMANO_CARD_CLASS} p-4 sm:p-5 space-y-4`}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-start gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#F5C928]/20 dark:bg-[#F5C928]/15 text-[#8F6A00] dark:text-[#F5C928] flex items-center justify-center shrink-0">
-                  <IconComidaEscaner className="w-6 h-6" />
+          <div className={`${AMANO_CARD_CLASS} p-3.5 sm:p-5 space-y-3 sm:space-y-4`}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+              <div className="flex items-start gap-2.5 sm:gap-3">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#F5C928]/20 dark:bg-[#F5C928]/15 text-[#8F6A00] dark:text-[#F5C928] flex items-center justify-center shrink-0">
+                  <IconComidaEscaner className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -770,7 +770,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                     </h2>
                     <OfflineStatusPill compacto />
                   </div>
-                  <p className="text-xs sm:text-sm text-[#334E68] dark:text-[#CBD5E1] mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#334E68] dark:text-[#CBD5E1] mt-0.5 leading-snug">
                     Escanea un código de barras con la cámara o escribe el nombre para ver ingredientes, calorías y Nutri-Score.
                   </p>
                 </div>

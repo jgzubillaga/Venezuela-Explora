@@ -29,14 +29,14 @@ export const AccountView: React.FC<AccountViewProps> = ({
   onToggleModoPruebas,
 }) => {
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-4 sm:space-y-6">
       <PageHeader
         titulo="Mi Cuenta y Seguridad"
         descripcion="Administración de permisos, perfil de acceso libre y configuración de servicios."
       />
 
       {/* Tarjeta de Perfil de Usuario */}
-      <section className={`${AMANO_CARD_CLASS} p-5 sm:p-6 space-y-5`}>
+      <section className={`${AMANO_CARD_CLASS} p-4 sm:p-6 space-y-4 sm:space-y-5`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E7EE] dark:border-[#233854]">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-[#1456A0] dark:bg-[#3979C9] text-white flex items-center justify-center font-black text-xl shadow-xs shrink-0">
@@ -208,11 +208,11 @@ export const AccountView: React.FC<AccountViewProps> = ({
       {/* Tarjeta del creador de A MANO */}
       <section
         aria-label="Sobre el creador de A MANO"
-        className={`${AMANO_CARD_CLASS} p-6`}
+        className={`${AMANO_CARD_CLASS} p-4 sm:p-6`}
       >
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
-          <div className="w-16 h-16 rounded-2xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] flex items-center justify-center shrink-0 text-[#102A43] dark:text-[#F5F7FA]">
-            <JgzLogo className="w-12 h-12" />
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#F1F3F6] dark:bg-[#0D1726] border border-[#E2E7EE] dark:border-[#233854] flex items-center justify-center shrink-0 text-[#102A43] dark:text-[#F5F7FA]">
+            <JgzLogo className="w-10 h-10 sm:w-12 sm:h-12" />
           </div>
           <div className="space-y-1 min-w-0">
             <h3 className="text-base font-black text-[#102A43] dark:text-[#F5F7FA] tracking-tight">

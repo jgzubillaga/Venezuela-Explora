@@ -892,8 +892,8 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
       <form onSubmit={handleSubmit} role="search" aria-label="Buscador inteligente A MANO">
         <div className="relative flex items-center">
           <IconBuscar
-            className={`absolute left-4 text-[#1456A0] dark:text-[#3979C9] pointer-events-none ${
-              tamano === 'hero' ? 'w-5 h-5' : 'w-4 h-4'
+            className={`absolute left-3.5 md:left-4 text-[#1456A0] dark:text-[#3979C9] pointer-events-none ${
+              tamano === 'hero' ? 'w-[18px] h-[18px] md:w-5 md:h-5' : 'w-4 h-4'
             }`}
           />
           <input
@@ -919,14 +919,14 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
             }
             className={`w-full bg-white dark:bg-[#14243A] text-[#102A43] dark:text-[#F5F7FA] placeholder:text-[#627D98] dark:placeholder:text-[#8EA4BE] border border-[#E2E7EE] dark:border-[#233854] shadow-xs focus:border-[#1456A0] dark:focus:border-[#3979C9] focus:ring-2 focus:ring-[#1456A0]/18 dark:focus:ring-[#3979C9]/25 focus:outline-none transition-all duration-200 ${
               tamano === 'hero'
-                ? 'min-h-[52px] pl-11 py-3 rounded-2xl text-base'
-                : 'min-h-[48px] pl-11 py-2.5 rounded-2xl text-base sm:text-sm'
+                ? 'min-h-[46px] md:min-h-[52px] pl-10 md:pl-11 py-2.5 md:py-3 rounded-xl md:rounded-2xl text-base'
+                : 'min-h-[44px] md:min-h-[48px] pl-10 md:pl-11 py-2 md:py-2.5 rounded-xl md:rounded-2xl text-base sm:text-sm'
             } ${
               mostrarBotonEscaner
                 ? busqueda
-                  ? 'pr-24'
-                  : 'pr-14'
-                : 'pr-11'
+                  ? 'pr-[86px] md:pr-24'
+                  : 'pr-12 md:pr-14'
+                : 'pr-10 md:pr-11'
             }`}
             autoComplete="off"
           />
@@ -943,7 +943,7 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
                   setIndiceActivo(-1);
                   inputRef.current?.focus();
                 }}
-                className="min-h-[40px] min-w-[40px] rounded-xl text-[#627D98] dark:text-[#8EA4BE] hover:text-[#102A43] dark:hover:text-[#F5F7FA] hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] flex items-center justify-center transition"
+                className="min-h-[36px] min-w-[36px] md:min-h-[40px] md:min-w-[40px] rounded-xl text-[#627D98] dark:text-[#8EA4BE] hover:text-[#102A43] dark:hover:text-[#F5F7FA] hover:bg-[#F1F3F6] dark:hover:bg-[#1B2F4A] flex items-center justify-center transition"
                 aria-label="Limpiar búsqueda"
               >
                 <IconCerrar className="w-4 h-4" />
@@ -955,9 +955,9 @@ export const UnifiedSearchBar: React.FC<UnifiedSearchBarProps> = ({
                 onClick={abrirEscaner}
                 title="Escanear producto"
                 aria-label="Escanear producto"
-                className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-xl bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#3979C9] hover:bg-[#1456A0] hover:text-white hover:amano-icon-on-accent dark:hover:bg-[#3979C9] dark:hover:text-white border border-[#E2E7EE] dark:border-[#233854] active:scale-[0.96] flex items-center justify-center transition-all duration-150 shrink-0"
+                className="w-9 h-9 md:w-10 md:h-10 min-w-[36px] min-h-[36px] md:min-w-[40px] md:min-h-[40px] rounded-xl bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#3979C9] hover:bg-[#1456A0] hover:text-white hover:amano-icon-on-accent dark:hover:bg-[#3979C9] dark:hover:text-white border border-[#E2E7EE] dark:border-[#233854] active:scale-[0.96] flex items-center justify-center transition-all duration-150 shrink-0"
               >
-                <IconEscaner className="w-[18px] h-[18px]" />
+                <IconEscaner className="w-[17px] h-[17px] md:w-[18px] md:h-[18px]" />
               </button>
             )}
           </div>
