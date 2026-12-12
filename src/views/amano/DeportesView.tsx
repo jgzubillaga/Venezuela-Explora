@@ -520,6 +520,7 @@ export const DeportesView: React.FC = () => {
   return (
     <div className="space-y-5">
       <PageHeader
+        moduloId="deportes"
         titulo="Deportes A MANO"
         descripcion="LVBP (Béisbol Venezolano) primero, seguido por los deportes activos de temporada. Las ligas en receso pasan automáticamente al final."
         herramientaId={tab === 'marcadores' ? 'dep-marcadores' : 'dep-entrenamiento'}
@@ -535,13 +536,19 @@ export const DeportesView: React.FC = () => {
           <button
             type="button"
             onClick={() => setTab('marcadores')}
-            className={`min-h-[46px] px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 border ${
+            className={`min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 border ${
               tab === 'marcadores'
-                ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
+                ? 'bg-[#102A43] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
                 : 'bg-white dark:bg-[#14243A] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
             }`}
           >
-            <IconCompeticiones className={`w-4 h-4 ${tab === 'marcadores' ? 'amano-icon-on-accent' : ''}`} />
+            <IconCompeticiones
+              className={`w-4 h-4 ${
+                tab === 'marcadores'
+                  ? 'text-[#F5C928] amano-icon-on-accent'
+                  : 'text-[#1456A0] dark:text-[#63A4FF]'
+              }`}
+            />
             <span>Marcadores en Vivo</span>
           </button>
 
@@ -550,13 +557,19 @@ export const DeportesView: React.FC = () => {
             onClick={() => {
               if (!esEntrenamiento) setTab('cronometro');
             }}
-            className={`min-h-[46px] px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 border ${
+            className={`min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 border ${
               esEntrenamiento
-                ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
+                ? 'bg-[#102A43] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
                 : 'bg-white dark:bg-[#14243A] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
             }`}
           >
-            <IconDeportes className={`w-4 h-4 ${esEntrenamiento ? 'amano-icon-on-accent' : ''}`} />
+            <IconDeportes
+              className={`w-4 h-4 ${
+                esEntrenamiento
+                  ? 'text-[#F5C928] amano-icon-on-accent'
+                  : 'text-[#1456A0] dark:text-[#63A4FF]'
+              }`}
+            />
             <span>Entrenamiento (Crono · HIIT · Ritmo)</span>
           </button>
         </div>
@@ -577,7 +590,11 @@ export const DeportesView: React.FC = () => {
                       : 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                   }`}
                 >
-                  <Icono className={`w-3.5 h-3.5 ${activo ? 'amano-icon-on-accent' : ''}`} />
+                  <Icono
+                    className={`w-3.5 h-3.5 ${
+                      activo ? 'text-[#F5C928] amano-icon-on-accent' : 'text-[#1456A0] dark:text-[#63A4FF]'
+                    }`}
+                  />
                   <span>{st.label}</span>
                 </button>
               );
@@ -599,14 +616,20 @@ export const DeportesView: React.FC = () => {
                     key={l.id}
                     type="button"
                     onClick={() => setLigaActiva(l.id)}
-                    className={`min-h-[76px] p-2.5 rounded-2xl border transition flex flex-col items-center justify-center text-center gap-1 ${
+                    className={`relative min-h-[76px] p-2.5 rounded-2xl border transition flex flex-col items-center justify-center text-center gap-1 ${
                       activa
-                        ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
+                        ? 'bg-[#102A43] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
                         : l.enTemporada
                         ? 'bg-[#F1F3F6] dark:bg-[#0D1726] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                         : 'bg-transparent text-[#627D98]/75 dark:text-[#8EA4BE]/60 border-[#E2E7EE]/70 dark:border-[#233854]/70 hover:border-[#1456A0]'
                     }`}
                   >
+                    {activa && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-4 top-0 h-[2px] rounded-b-full bg-[#F5C928]"
+                      />
+                    )}
                     <SportIcon
                       cat={l.cat}
                       className={`w-5 h-5 ${

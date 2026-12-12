@@ -607,6 +607,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
   return (
     <div className="space-y-5">
       <PageHeader
+        moduloId="calculadora"
         titulo="Calculadora A MANO"
         descripcion="Todas las calculadoras reunidas en un solo lugar. Toca la que necesites y obtén resultados al instante."
         herramientaId={herramientaIdActiva}
@@ -616,7 +617,7 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
         ]}
       />
 
-      {/* Selector táctil unificado de las 8 calculadoras */}
+      {/* Selector unificado y directo de las 8 calculadoras */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
         {selectorCalculadoras.map((item) => {
           const Icono = item.icono;
@@ -626,13 +627,25 @@ export const CalculadoraView: React.FC<CalculadoraViewProps> = () => {
               key={item.id}
               type="button"
               onClick={() => seleccionarTab(item.id)}
-              className={`min-h-[60px] p-2.5 rounded-2xl border transition flex flex-col items-center justify-center gap-1 text-center ${
+              className={`relative min-h-[62px] p-2.5 rounded-2xl border transition-all duration-150 flex flex-col items-center justify-center gap-1.5 text-center ${
                 activo
-                  ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
+                  ? 'bg-[#102A43] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
                   : 'bg-white dark:bg-[#14243A] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
               }`}
             >
-              <Icono className={`w-4 h-4 shrink-0 ${activo ? 'amano-icon-on-accent' : ''}`} />
+              {activo && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-4 top-0 h-[2px] rounded-b-full bg-[#F5C928]"
+                />
+              )}
+              <Icono
+                className={`w-5 h-5 shrink-0 ${
+                  activo
+                    ? 'text-[#F5C928] amano-icon-on-accent'
+                    : 'text-[#1456A0] dark:text-[#63A4FF]'
+                }`}
+              />
               <span className="text-[11px] font-black leading-tight line-clamp-2">{item.label}</span>
             </button>
           );

@@ -291,6 +291,7 @@ export const NotasTareasView: React.FC = () => {
   return (
     <div className="space-y-5">
       <PageHeader
+        moduloId="organizacion"
         titulo="Notas y Tareas Rápidas"
         descripcion="Organiza pendientes y apuntes en tu dispositivo. Toca para editar o desliza una tarea para completarla o borrarla."
         herramientaId="org-notas"

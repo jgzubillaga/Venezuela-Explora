@@ -187,6 +187,7 @@ export const FavoritosOfflineView: React.FC<FavoritosOfflineViewProps> = ({ onCa
   return (
     <div className="space-y-6">
       <PageHeader
+        icono={IconFavoritos}
         titulo="Favoritos y Modo Sin Conexión"
         descripcion="Accede a tus estados, municipios, trámites, fechas y herramientas guardadas incluso con señal débil o sin conexión a internet."
       />

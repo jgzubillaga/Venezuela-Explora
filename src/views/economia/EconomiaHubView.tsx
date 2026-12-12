@@ -143,12 +143,13 @@ export const EconomiaHubView: React.FC = () => {
   return (
     <div className="space-y-6 sm:space-y-8">
       <PageHeader
+        moduloId="finanzas"
         titulo="Economía, Tributos y Cotizaciones"
         descripcion="Herramientas de orientación del IVA, escáner y comparador de precios, y tipos de cambio oficiales del BCV."
         herramientaId={herramientaIdActiva}
         accion={
           <div className="flex items-center gap-1.5 text-xs text-[#334E68] dark:text-[#CBD5E1]">
-            <IconEscudo className="w-4 h-4 shrink-0" />
+            <IconEscudo className="w-4 h-4 shrink-0 text-[#1456A0] dark:text-[#63A4FF]" />
             <span>Normativa tributaria y financiera vigente</span>
           </div>
         }
@@ -173,19 +174,17 @@ export const EconomiaHubView: React.FC = () => {
             onClick={() => handleSeleccionarServicio('iva')}
             className={`min-h-[64px] p-4 rounded-xl border text-left transition flex items-start gap-3.5 group relative ${
               servicioActivo === 'iva'
-                ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent shadow-xs amano-icon-on-accent'
+                ? 'bg-[#102A43] dark:bg-[#3979C9] text-white border-transparent shadow-xs amano-icon-on-accent'
                 : 'bg-[#F1F3F6] dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
             }`}
           >
-            <div
-              className={`p-2.5 rounded-xl shrink-0 transition-colors ${
+            <IconIva
+              className={`w-6 h-6 shrink-0 mt-0.5 ${
                 servicioActivo === 'iva'
-                  ? 'bg-white/15 amano-icon-on-accent'
-                  : 'bg-[#1456A0]/12 dark:bg-[#3979C9]/22 text-[#1456A0] dark:text-[#63A4FF]'
+                  ? 'text-[#F5C928] amano-icon-on-accent'
+                  : 'text-[#1456A0] dark:text-[#63A4FF]'
               }`}
-            >
-              <IconIva className="w-5 h-5" />
-            </div>
+            />
 
             <div className="space-y-1 flex-1 min-w-0">
               <span className="text-sm sm:text-base font-black block truncate">
@@ -223,15 +222,13 @@ export const EconomiaHubView: React.FC = () => {
                 }
               }}
             >
-              <div
-                className={`p-2.5 rounded-xl shrink-0 transition-colors ${
+              <IconComidaEscaner
+                className={`w-6 h-6 shrink-0 mt-0.5 ${
                   servicioActivo === 'comparador'
-                    ? 'bg-white/15 amano-icon-on-accent'
-                    : 'bg-[#F5C928]/22 dark:bg-[#F5C928]/16 text-[#102A43] dark:text-[#F5C928]'
+                    ? 'text-[#F5C928] amano-icon-on-accent'
+                    : 'text-[#1456A0] dark:text-[#63A4FF]'
                 }`}
-              >
-                <IconComidaEscaner className="w-5 h-5" />
-              </div>
+              />
 
               <div className="space-y-1 flex-1 min-w-0">
                 <span className="text-sm sm:text-base font-black block truncate">
@@ -323,20 +320,18 @@ export const EconomiaHubView: React.FC = () => {
                 onClick={() => handleSeleccionarServicio(item.id)}
                 className={`w-full min-h-[48px] p-3 rounded-xl border text-left transition flex items-center justify-between gap-3 ${
                   activo
-                    ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent shadow-xs amano-icon-on-accent'
+                    ? 'bg-[#102A43] dark:bg-[#3979C9] text-white border-transparent shadow-xs amano-icon-on-accent'
                     : 'bg-[#F1F3F6] dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] text-[#102A43] dark:text-[#F5F7FA] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div
-                    className={`p-2 rounded-lg shrink-0 ${
+                  <Icono
+                    className={`w-5 h-5 shrink-0 ${
                       activo
-                        ? 'bg-white/15 amano-icon-on-accent'
-                        : item.badgeClass
+                        ? 'text-[#F5C928] amano-icon-on-accent'
+                        : 'text-[#1456A0] dark:text-[#63A4FF]'
                     }`}
-                  >
-                    <Icono className="w-4 h-4" />
-                  </div>
+                  />
                   <div className="min-w-0">
                     <span className="font-black text-xs sm:text-sm block truncate">
                       {item.titulo}

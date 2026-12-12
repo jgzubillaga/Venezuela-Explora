@@ -438,23 +438,33 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={mod.id}
                   type="button"
                   onClick={() => navegarA(mod.vistaPrincipal, mod.queryPrincipal)}
-                  className={`min-h-[104px] p-3.5 rounded-2xl border transition-all duration-200 flex flex-col items-center justify-center text-center gap-2 hover:-translate-y-0.5 hover:shadow-sm ${
+                  className={`min-h-[104px] p-3.5 rounded-2xl border transition-all duration-150 flex flex-col items-center justify-center text-center gap-2 hover:-translate-y-0.5 group ${
                     activo
-                      ? 'bg-[#1456A0]/8 dark:bg-[#3979C9]/20 border-[#1456A0] dark:border-[#3979C9]'
+                      ? 'bg-[#102A43] dark:bg-[#3979C9]/22 border-[#102A43] dark:border-[#3979C9] text-white amano-icon-on-accent'
                       : 'bg-white dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9]'
                   }`}
                 >
-                  <div
-                    className={`w-11 h-11 rounded-xl flex items-center justify-center ${estilo.badgeClass}`}
+                  <span
+                    className={`transition-transform duration-150 group-hover:scale-105 ${
+                      activo ? 'text-[#63A4FF]' : estilo.openIconClass
+                    }`}
                   >
-                    <ModuleRibbonIcon moduloId={mod.id} className="w-6 h-6" />
-                  </div>
+                    <ModuleRibbonIcon moduloId={mod.id} className="w-8 h-8" />
+                  </span>
                   <div className="space-y-0.5">
-                    <span className="block text-xs font-black text-[#102A43] dark:text-[#F5F7FA] leading-tight">
+                    <span
+                      className={`block text-xs font-black leading-tight ${
+                        activo ? 'text-white' : 'text-[#102A43] dark:text-[#F5F7FA]'
+                      }`}
+                    >
                       {mod.nombreCorto}
                     </span>
-                    <span className="block text-[10px] font-bold text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
-                      {mod.id === 'calculadora' ? `${cantidad} calc.` : `${cantidad} herr.`}
+                    <span
+                      className={`block text-[10px] font-bold tabular-nums ${
+                        activo ? 'text-[#F5C928]' : 'text-[#627D98] dark:text-[#8EA4BE]'
+                      }`}
+                    >
+                      {cantidad} herr.
                     </span>
                   </div>
                 </button>
@@ -464,25 +474,41 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => navegarA('favoritos')}
-              className={`min-h-[104px] p-3.5 rounded-2xl border transition-all duration-200 flex flex-col items-center justify-center text-center gap-2 hover:-translate-y-0.5 hover:shadow-sm ${
+              className={`min-h-[104px] p-3.5 rounded-2xl border transition-all duration-150 flex flex-col items-center justify-center text-center gap-2 hover:-translate-y-0.5 group ${
                 vistaActiva === 'favoritos'
-                  ? 'bg-[#1456A0]/8 dark:bg-[#3979C9]/20 border-[#1456A0] dark:border-[#3979C9]'
-                  : 'bg-white dark:bg-[#0D1726] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#3979C9]'
+                  ? 'bg-[#102A43] dark:bg-[#3979C9]/22 border-[#102A43] dark:border-[#3979C9] text-white amano-icon-on-accent'
+                  : 'bg-[#F5C928]/10 dark:bg-[#F5C928]/8 border-[#F5C928]/40 dark:border-[#F5C928]/30 hover:border-[#1456A0] dark:hover:border-[#3979C9]'
               }`}
             >
-              <div
-                className={`w-11 h-11 rounded-xl flex items-center justify-center ${MODULO_ESTILOS.favoritos.badgeClass}`}
+              <span
+                className={`transition-transform duration-150 group-hover:scale-105 ${
+                  vistaActiva === 'favoritos'
+                    ? 'text-[#F5C928]'
+                    : 'text-[#1456A0] dark:text-[#F5C928]'
+                }`}
               >
                 <IconFavoritos
-                  className="w-5 h-5"
+                  className="w-8 h-8"
                   filled={vistaActiva === 'favoritos' || totalFavoritos > 0}
                 />
-              </div>
+              </span>
               <div className="space-y-0.5">
-                <span className="block text-xs font-black text-[#102A43] dark:text-[#F5F7FA] leading-tight">
+                <span
+                  className={`block text-xs font-black leading-tight ${
+                    vistaActiva === 'favoritos'
+                      ? 'text-white'
+                      : 'text-[#102A43] dark:text-[#F5F7FA]'
+                  }`}
+                >
                   Favoritos
                 </span>
-                <span className="block text-[10px] font-bold text-[#627D98] dark:text-[#8EA4BE] tabular-nums">
+                <span
+                  className={`block text-[10px] font-bold tabular-nums ${
+                    vistaActiva === 'favoritos'
+                      ? 'text-[#F5C928]'
+                      : 'text-[#627D98] dark:text-[#8EA4BE]'
+                  }`}
+                >
                   {totalFavoritos > 0 ? `${totalFavoritos} guardados` : 'Guardados'}
                 </span>
               </div>

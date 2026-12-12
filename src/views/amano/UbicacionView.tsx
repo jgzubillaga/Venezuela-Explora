@@ -201,6 +201,7 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
   return (
     <div className="space-y-5">
       <PageHeader
+        moduloId="ubicacion"
         titulo="Ubicación y Coordenadas"
         descripcion="Obtén tus coordenadas GPS exactas en formato decimal y DMS, mide distancias geodésicas y accede al mapa territorial."
         herramientaId="ubi-gps"
@@ -504,19 +505,27 @@ export const UbicacionView: React.FC<UbicacionViewProps> = ({ onCambiarVista }) 
                 key={acc.titulo}
                 type="button"
                 onClick={() => onCambiarVista(acc.vista, acc.query)}
-                className={`text-left p-3.5 ${AMANO_CARD_CLASS} hover:border-[#1456A0] dark:hover:border-[#3979C9] transition flex items-start gap-3 group`}
+                className={`text-left p-3.5 ${AMANO_CARD_CLASS} ${
+                  esEmergencia
+                    ? 'hover:border-[#D7263D] dark:hover:border-[#E34A59]'
+                    : 'hover:border-[#1456A0] dark:hover:border-[#3979C9]'
+                } transition flex items-start gap-3 group`}
               >
-                <div
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                <Icono
+                  className={`w-5 h-5 shrink-0 mt-0.5 transition-transform duration-150 group-hover:scale-105 ${
                     esEmergencia
-                      ? 'bg-[#D7263D]/12 dark:bg-[#E34A59]/22 text-[#D7263D] dark:text-[#E34A59]'
-                      : 'bg-[#F1F3F6] dark:bg-[#1B2F4A] text-[#1456A0] dark:text-[#63A4FF]'
+                      ? 'text-[#D7263D] dark:text-[#E34A59]'
+                      : 'text-[#1456A0] dark:text-[#63A4FF]'
                   }`}
-                >
-                  <Icono className="w-4 h-4" />
-                </div>
+                />
                 <div className="min-w-0">
-                  <div className="text-xs font-black text-[#102A43] dark:text-[#F5F7FA] group-hover:text-[#1456A0] dark:group-hover:text-[#63A4FF] truncate">
+                  <div
+                    className={`text-xs font-black truncate ${
+                      esEmergencia
+                        ? 'text-[#D7263D] dark:text-[#E34A59]'
+                        : 'text-[#102A43] dark:text-[#F5F7FA] group-hover:text-[#1456A0] dark:group-hover:text-[#63A4FF]'
+                    }`}
+                  >
                     {acc.titulo}
                   </div>
                   <div className="text-[11px] text-[#627D98] dark:text-[#8EA4BE] line-clamp-2 mt-0.5">

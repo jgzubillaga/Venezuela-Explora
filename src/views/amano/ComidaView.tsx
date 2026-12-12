@@ -571,6 +571,7 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
   return (
     <div className="space-y-5">
       <PageHeader
+        moduloId="comida"
         titulo="Comida A MANO"
         descripcion="Escáner de productos (ingredientes e información nutricional), recetas interactivas con temporizador y lista de compras rápida."
         herramientaId={
@@ -595,11 +596,17 @@ export const ComidaView: React.FC<ComidaViewProps> = ({ onCambiarVista }) => {
                 onClick={() => setTab(t.id)}
                 className={`min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 border ${
                   activo
-                    ? 'bg-[#1456A0] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
+                    ? 'bg-[#102A43] dark:bg-[#3979C9] text-white border-transparent shadow-xs'
                     : 'bg-white dark:bg-[#14243A] text-[#102A43] dark:text-[#F5F7FA] border-[#E2E7EE] dark:border-[#233854] hover:border-[#1456A0] dark:hover:border-[#63A4FF]'
                 }`}
               >
-                <Icono className={`w-4 h-4 ${activo ? 'amano-icon-on-accent' : ''}`} />
+                <Icono
+                  className={`w-4 h-4 ${
+                    activo
+                      ? 'text-[#F5C928] amano-icon-on-accent'
+                      : 'text-[#1456A0] dark:text-[#63A4FF]'
+                  }`}
+                />
                 <span>{t.label}</span>
               </button>
             );

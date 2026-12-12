@@ -3,45 +3,45 @@
   "fuente_tipo": "comunitaria_abierta",
   "fuente_url": "https://bcv.today",
   "estado_proveedor": "en_linea",
-  "fecha_efectiva": "2026-11-12",
-  "fecha_actualizacion_fuente": "2026-11-12T01:37:56.128489+00:00",
-  "fecha_consulta_servidor": "2026-11-12T13:06:18.604Z",
+  "fecha_efectiva": "2026-12-11",
+  "fecha_actualizacion_fuente": "2026-12-11T10:01:08.852443+00:00",
+  "fecha_consulta_servidor": "2026-12-12T00:08:39.591Z",
   "moneda_base": "VES",
   "tasas": {
     "USD": {
       "codigo": "USD",
       "nombre": "Dólar de los Estados Unidos",
       "simbolo": "$",
-      "tasa_bs": 904.4485,
-      "tasa_bs_str": "904.4485"
+      "tasa_bs": 939.3233,
+      "tasa_bs_str": "939.3233"
     },
     "EUR": {
       "codigo": "EUR",
       "nombre": "Euro de la Unión Europea",
       "simbolo": "€",
-      "tasa_bs": 1003.49465523,
-      "tasa_bs_str": "1003.4947"
+      "tasa_bs": 1014.03707528,
+      "tasa_bs_str": "1014.0371"
     },
     "CNY": {
       "codigo": "CNY",
       "nombre": "Yuan Chino",
       "simbolo": "¥",
-      "tasa_bs": 135.60354133,
-      "tasa_bs_str": "135.6035"
+      "tasa_bs": 140.64463144,
+      "tasa_bs_str": "140.6446"
     },
     "TRY": {
       "codigo": "TRY",
       "nombre": "Lira Turca",
       "simbolo": "₺",
-      "tasa_bs": 18.00702363,
-      "tasa_bs_str": "18.0070"
+      "tasa_bs": 18.38335217,
+      "tasa_bs_str": "18.3834"
     },
     "RUB": {
       "codigo": "RUB",
       "nombre": "Rublo Ruso",
       "simbolo": "₽",
-      "tasa_bs": 10.94483705,
-      "tasa_bs_str": "10.9448"
+      "tasa_bs": 11.40277894,
+      "tasa_bs_str": "11.4028"
     }
   },
   "monedas_disponibles": [

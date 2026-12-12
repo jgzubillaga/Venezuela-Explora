@@ -251,15 +251,13 @@ export const EmergenciasView: React.FC<EmergenciasViewProps> = ({ onAbrirDirecto
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div
-                  className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                <Icono
+                  className={`w-6 h-6 shrink-0 ${
                     esPrincipal
-                      ? 'bg-white/15 text-white'
-                      : 'bg-[#D7263D]/10 dark:bg-[#E34A59]/20 text-[#B91C2E] dark:text-[#E34A59]'
+                      ? 'text-white amano-icon-on-accent'
+                      : 'text-[#D7263D] dark:text-[#E34A59]'
                   }`}
-                >
-                  <Icono className={`w-5 h-5 ${esPrincipal ? 'amano-icon-on-accent' : ''}`} />
-                </div>
+                />
                 <div className="min-w-0">
                   <div
                     className={`text-sm font-black truncate ${
